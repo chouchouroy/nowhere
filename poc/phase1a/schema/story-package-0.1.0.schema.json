@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nowhere.local/story-package-0.1.0.json",
+  "title": "NOWHERE Story Package 0.1.0",
+  "description": "Phase 1A 실험용 최소 패키지. 제품 전체 스키마가 아니다.",
+  "type": "object",
+  "required": ["schemaVersion", "datasetId", "prologue", "masterStory", "chapters", "timeline", "foreshadowing", "reveals", "hidden", "ending", "assertions"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "datasetId": { "type": "string" },
+    "prologue": { "type": "string" },
+    "masterStory": {
+      "type": "object",
+      "required": ["mystery", "summary"],
+      "properties": {
+        "mystery": { "type": "string" },
+        "summary": { "type": "string" },
+        "worldRules": { "type": "array", "items": { "type": "string" } },
+        "coreReveal": { "type": "string" }
+      }
+    },
+    "characters": { "type": "array" },
+    "chapters": { "type": "array", "minItems": 2 },
+    "timeline": { "type": "array" },
+    "foreshadowing": { "type": "array", "minItems": 1 },
+    "reveals": { "type": "array", "minItems": 1 },
+    "hidden": { "type": "object" },
+    "ending": { "type": "object" },
+    "assertions": { "type": "array" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "q4-A-staged-rich-s7",
+  "model": "qwen3.5:4b",
+  "approach": "A-staged",
+  "dataset": "A",
+  "seed": 7,
+  "status": "runtime_error",
+  "error": "fetch failed"
+}

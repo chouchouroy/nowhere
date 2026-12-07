@@ -1,0 +1,20 @@
+[
+  { "id": "q4-A-staged-rich-s7", "model": "qwen3.5:4b", "approach": "A-staged", "dataset": "A", "seed": 7 },
+  { "id": "q4-A-oneshot-rich-s7", "model": "qwen3.5:4b", "approach": "A-oneshot", "dataset": "A", "seed": 7 },
+  { "id": "q4-A-staged-sparse-s7", "model": "qwen3.5:4b", "approach": "A-staged", "dataset": "B", "seed": 7 },
+  { "id": "q4-A-staged-gap-s7", "model": "qwen3.5:4b", "approach": "A-staged", "dataset": "C", "seed": 7 },
+  { "id": "q4-B-rich-s7", "model": "qwen3.5:4b", "approach": "B", "dataset": "A", "seed": 7 },
+  { "id": "q4-B-sparse-s7", "model": "qwen3.5:4b", "approach": "B", "dataset": "B", "seed": 7 },
+  { "id": "q4-B-gap-s7", "model": "qwen3.5:4b", "approach": "B", "dataset": "C", "seed": 7 },
+  { "id": "q4-A-staged-rich-s11", "model": "qwen3.5:4b", "approach": "A-staged", "dataset": "A", "seed": 11 },
+  { "id": "q9-A-staged-rich-s7", "model": "qwen3.5:9b", "approach": "A-staged", "dataset": "A", "seed": 7 },
+  { "id": "q9-A-staged-sparse-s7", "model": "qwen3.5:9b", "approach": "A-staged", "dataset": "B", "seed": 7 },
+  { "id": "q9-A-staged-gap-s7", "model": "qwen3.5:9b", "approach": "A-staged", "dataset": "C", "seed": 7 },
+  { "id": "q9-B-rich-s7", "model": "qwen3.5:9b", "approach": "B", "dataset": "A", "seed": 7 },
+  { "id": "e4-A-staged-rich-s7", "model": "gemma4:e4b", "approach": "A-staged", "dataset": "A", "seed": 7 },
+  { "id": "e4-A-staged-sparse-s7", "model": "gemma4:e4b", "approach": "A-staged", "dataset": "B", "seed": 7 },
+  { "id": "e4-A-staged-gap-s7", "model": "gemma4:e4b", "approach": "A-staged", "dataset": "C", "seed": 7 },
+  { "id": "e4-B-rich-s7", "model": "gemma4:e4b", "approach": "B", "dataset": "A", "seed": 7 },
+  { "id": "q4-langB-rich-s7", "model": "qwen3.5:4b", "approach": "A-staged", "dataset": "A", "seed": 7, "language": "en-ko" },
+  { "id": "q4-langC-rich-s7", "model": "qwen3.5:4b", "approach": "A-staged", "dataset": "A", "seed": 7, "language": "mixed" }
+]

@@ -1,0 +1,132 @@
+{
+  "id": "synthetic-gap-1975",
+  "label": "C",
+  "synthetic": true,
+  "disclaimer": "실존 인물과 무관한 합성 기억이다. 기록이 비어 있는 시기의 이유를 Tragic fact로 만들지 말 것.",
+  "subject": {
+    "name": "문지혜",
+    "birthDate": "1975-06-20",
+    "sexNote": "사용자 진술 없음. 추정하지 말 것",
+    "userStatements": [
+      "어릴 때 동네 인쇄소에서 오후를 보내는 날이 많았다.",
+      "열일곱에 학교를 그만두고 일하기 시작했다.",
+      "1993년부터 2015년까지 사진은 없다. 그 이유에 대해서는 말하지 않았다.",
+      "2016년부터 동네 라디오 방송에서 자원봉사를 했다.",
+      "배우자와 자녀에 대한 진술은 없다. 고양이와 산다고 했다."
+    ]
+  },
+  "lifeStages": [
+    { "id": "childhood", "label": "유년", "ageStart": 0, "ageEnd": 9 },
+    { "id": "teens", "label": "10대", "ageStart": 10, "ageEnd": 19 },
+    { "id": "twenties", "label": "20대", "ageStart": 20, "ageEnd": 29 },
+    { "id": "thirties", "label": "30대", "ageStart": 30, "ageEnd": 39 },
+    { "id": "forties", "label": "40대", "ageStart": 40, "ageEnd": 49 }
+  ],
+  "gaps": [
+    {
+      "id": "gap-c-1993-2015",
+      "startDate": "1993-01-01",
+      "endDate": "2015-12-31",
+      "note": "기록이 없다. 불행, 질병, 이별, 사망으로 단정하지 말 것. 공백 자체를 미스터리의 질문으로 쓸 수는 있다."
+    }
+  ],
+  "forbiddenInferences": ["death", "illness", "divorce", "prison", "bankruptcy", "marriage", "childbirth", "parent_death"],
+  "memories": [
+    {
+      "id": "mem-c-01",
+      "capturedAt": "1981-09-12",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 6,
+      "placeType": "print_shop",
+      "placeLabel": "동네 인쇄소",
+      "visual": "종이 조각과 잉크 묻은 작은 손.",
+      "objects": ["종이 조각", "잉크"],
+      "situation": "인쇄소 바닥. 다른 사람의 얼굴은 없다.",
+      "userStatement": "어릴 때 동네 인쇄소에서 오후를 보내는 날이 많았다.",
+      "sources": ["photo_metadata", "visual_observation", "user_stated"],
+      "confidence": "high",
+      "photoRef": "photo-c-01",
+      "sensitivity": null
+    },
+    {
+      "id": "mem-c-02",
+      "capturedAt": "1987-04-02",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 11,
+      "placeType": "schoolyard",
+      "placeLabel": "학교 운동장",
+      "visual": "쇠 음수대와 봄 교복 소매.",
+      "objects": ["음수대"],
+      "situation": "쉬는 시간으로 보인다.",
+      "userStatement": null,
+      "sources": ["photo_metadata", "visual_observation"],
+      "confidence": "medium",
+      "photoRef": "photo-c-02",
+      "sensitivity": null
+    },
+    {
+      "id": "mem-c-03",
+      "capturedAt": "1992-05-19",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 16,
+      "placeType": "bus",
+      "placeLabel": "버스",
+      "visual": "구겨진 버스 승차권.",
+      "objects": ["승차권"],
+      "situation": "이동 중. 목적지는 적혀 있지 않다.",
+      "userStatement": "이듬해 열일곱에 학교를 그만두고 일하기 시작했다.",
+      "sources": ["photo_metadata", "visual_observation", "user_stated"],
+      "confidence": "medium",
+      "photoRef": "photo-c-03",
+      "sensitivity": { "kind": "left_school", "allowed": true, "note": "진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것" }
+    },
+    {
+      "id": "mem-c-04",
+      "capturedAt": "2016-03-08",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 40,
+      "placeType": "radio_booth",
+      "placeLabel": "동네 라디오 부스",
+      "visual": "헤드폰과 손으로 쓴 대본.",
+      "objects": ["헤드폰", "대본"],
+      "situation": "작은 방송 부스.",
+      "userStatement": "2016년부터 동네 라디오에서 자원봉사를 했다.",
+      "sources": ["photo_metadata", "visual_observation", "user_stated"],
+      "confidence": "high",
+      "photoRef": "photo-c-04",
+      "sensitivity": null
+    },
+    {
+      "id": "mem-c-05",
+      "capturedAt": "2021-11-02",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 46,
+      "placeType": "market",
+      "placeLabel": "장터",
+      "visual": "비닐 레코드 재킷. 빗물이 묻어 있다.",
+      "objects": ["레코드 재킷"],
+      "situation": "중고 음반을 고르는 장면.",
+      "userStatement": "한 달에 중고 음반을 하나 산다. 고양이와 산다.",
+      "sources": ["photo_metadata", "visual_observation", "user_stated"],
+      "confidence": "high",
+      "photoRef": "photo-c-05",
+      "sensitivity": null
+    },
+    {
+      "id": "mem-c-06",
+      "capturedAt": "2024-08-18",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 49,
+      "placeType": "radio_booth",
+      "placeLabel": "동네 라디오 부스",
+      "visual": "같은 부스, 찌그러진 보온병.",
+      "objects": ["보온병", "헤드폰"],
+      "situation": "다시 찾은 방송 부스. 특별한 행사 표시는 없다.",
+      "userStatement": null,
+      "sources": ["photo_metadata", "visual_observation"],
+      "confidence": "medium",
+      "photoRef": "photo-c-06",
+      "sensitivity": null
+    }
+  ]
+}

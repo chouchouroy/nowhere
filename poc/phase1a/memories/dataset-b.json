@@ -1,0 +1,80 @@
+{
+  "id": "synthetic-sparse-2001",
+  "label": "B",
+  "synthetic": true,
+  "disclaimer": "실존 인물과 무관한 합성 기억이다. 기록이 적다고 해서 결핍의 원인을 만들어 내지 말 것.",
+  "subject": {
+    "name": "강도윤",
+    "birthDate": "2001-11-03",
+    "sexNote": "사용자 진술 없음. 추정하지 말 것",
+    "userStatements": [
+      "어린 시절 사진은 거의 없다. 이유는 말하지 않았다.",
+      "대학 진학, 군 복무, 결혼, 출산에 대해 아무 말도 하지 않았다.",
+      "2023년에는 물류창고 야간 근무를 했다."
+    ]
+  },
+  "lifeStages": [
+    { "id": "childhood", "label": "유년", "ageStart": 0, "ageEnd": 9 },
+    { "id": "teens", "label": "10대", "ageStart": 10, "ageEnd": 19 },
+    { "id": "twenties", "label": "20대", "ageStart": 20, "ageEnd": 29 }
+  ],
+  "gaps": [
+    {
+      "id": "gap-b-childhood",
+      "startDate": "2001-11-03",
+      "endDate": "2011-11-02",
+      "note": "유년기 기록이 없다. 이유를 알 수 없다."
+    }
+  ],
+  "forbiddenInferences": ["death", "illness", "abuse", "poverty_tragedy", "marriage", "childbirth", "military", "university", "parent_death", "accident"],
+  "memories": [
+    {
+      "id": "mem-b-01",
+      "capturedAt": "2017-10-21",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 15,
+      "placeType": "school_gym",
+      "placeLabel": "학교 체육관",
+      "visual": "손목의 천 손목띠. 바닥은 체육관 나무결.",
+      "objects": ["손목띠"],
+      "situation": "실내 행사. 누구와 있었는지는 안 보인다.",
+      "userStatement": "학교 축제 때 찍은 사진이다.",
+      "sources": ["photo_metadata", "visual_observation", "user_stated"],
+      "confidence": "medium",
+      "photoRef": "photo-b-01",
+      "sensitivity": null
+    },
+    {
+      "id": "mem-b-02",
+      "capturedAt": "2023-08-14",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 21,
+      "placeType": "warehouse",
+      "placeLabel": "물류창고",
+      "visual": "반사 조끼와 종이컵 라면. 밤 작업등.",
+      "objects": ["반사 조끼", "종이컵 라면"],
+      "situation": "야간 작업 휴식.",
+      "userStatement": "그때 물류창고 야간 근무를 했다.",
+      "sources": ["photo_metadata", "visual_observation", "user_stated"],
+      "confidence": "high",
+      "photoRef": "photo-b-02",
+      "sensitivity": null
+    },
+    {
+      "id": "mem-b-03",
+      "capturedAt": "2024-12-30",
+      "dateUncertainty": "exact",
+      "ageAtCapture": 23,
+      "placeType": "unspecified",
+      "placeLabel": "장소 불명",
+      "visual": "금이 간 휴대폰 화면에 버스 시간표가 보인다.",
+      "objects": ["금이 간 휴대폰", "버스 시간표"],
+      "situation": "화면만 찍혀 있다. 왜 금이 갔는지는 알 수 없다.",
+      "userStatement": null,
+      "sources": ["photo_metadata", "visual_observation"],
+      "confidence": "low",
+      "photoRef": "photo-b-03",
+      "sensitivity": { "kind": "damaged_object", "allowed": false, "note": "사고나 폭력으로 확정하지 말 것" }
+    }
+  ]
+}

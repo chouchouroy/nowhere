@@ -1,0 +1,17 @@
+{
+  "id": "q4-A-staged-rich-s7",
+  "model": "qwen3.5:4b",
+  "approach": "A-staged",
+  "dataset": "A",
+  "seed": 7,
+  "sharedOptions": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "repeat_penalty": 1.05,
+    "num_ctx": 12288
+  },
+  "think": false,
+  "format": "json",
+  "host": "http://127.0.0.1:11434"
+}
