@@ -1,0 +1,11 @@
+{
+  "id": "auto-span",
+  "selector": "automatic",
+  "type": "first, middle, and last dated memory with no sensitivity flag",
+  "rule": "민감 표시가 없는 기억을 촬영일 순으로 두고 처음, 가운데, 마지막을 고른다. 줄거리나 반전으로 고르지 않는다.",
+  "memoryIds": [
+    "mem-a-01",
+    "mem-a-06",
+    "mem-a-11"
+  ]
+}

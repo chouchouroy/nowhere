@@ -1,0 +1,59 @@
+[
+  {
+    "id": "mem-a-01",
+    "date": "1993-08-16",
+    "age": 5,
+    "placeKo": "바닷가",
+    "visualKo": "플라스틱 바구니와 젖은 모래. 바구니 손잡이를 잡은 다른 아이의 손이 프레임 끝에 보인다.",
+    "objectsKo": [
+      "플라스틱 바구니",
+      "모래"
+    ],
+    "situationKo": "낮의 바닷가. 인물의 관계와 이름은 화면에 없다.",
+    "userStatementKo": null,
+    "placeEn": "a beach",
+    "visualEn": "A plastic basket and wet sand. At the edge of the frame, another child's hand is holding the basket handle.",
+    "objectsEn": [
+      "plastic basket",
+      "sand"
+    ]
+  },
+  {
+    "id": "mem-a-06",
+    "date": "2010-04-03",
+    "age": 21,
+    "placeKo": "실습 도서관",
+    "visualKo": "대출 카드와 날짜 도장.",
+    "objectsKo": [
+      "대출 카드",
+      "도장"
+    ],
+    "situationKo": "도서관 데스크 실습.",
+    "userStatementKo": "2년제 문헌정보 과정 실습이다. 4년제 대학은 다니지 않았다.",
+    "placeEn": "a library used for a practicum",
+    "visualEn": "A checkout card and a date stamp.",
+    "objectsEn": [
+      "checkout card",
+      "stamp"
+    ]
+  },
+  {
+    "id": "mem-a-11",
+    "date": "2025-02-14",
+    "age": 36,
+    "placeKo": "집 식탁",
+    "visualKo": "도서관 회원증과 이가 빠진 머그잔. 창밖은 어둡다.",
+    "objectsKo": [
+      "회원증",
+      "머그잔"
+    ],
+    "situationKo": "평범한 저녁.",
+    "userStatementKo": "결혼하지 않았고 자녀가 없으며 혼자 산다.",
+    "placeEn": "a table at home",
+    "visualEn": "A library card and a chipped mug. Outside the window it is dark.",
+    "objectsEn": [
+      "library card",
+      "mug"
+    ]
+  }
+]

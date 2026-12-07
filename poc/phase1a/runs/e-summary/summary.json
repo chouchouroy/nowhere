@@ -1,0 +1,91 @@
+{
+  "processorPlan": "OLLAMA_IGPU_ENABLE=1 for this process only",
+  "shortBenchmark": "Earlier warm 4B sentence: CPU 8.32 tok/s, GPU 12.19 tok/s. This file is the creative workload.",
+  "runs": [
+    {
+      "model": "qwen3.5:4b",
+      "set": "everyday-objects",
+      "parseError": null,
+      "doneReason": "stop",
+      "outputTokens": 343,
+      "seconds": 36.882,
+      "tokensPerSecond": 11.719961397249016,
+      "loadSeconds": 5.4904617,
+      "promptSeconds": 2.088610999,
+      "runnerWorkingSetMb": 6763
+    },
+    {
+      "model": "qwen3.5:4b",
+      "set": "same-place",
+      "parseError": null,
+      "doneReason": "stop",
+      "outputTokens": 310,
+      "seconds": 27.708,
+      "tokensPerSecond": 11.670834283941609,
+      "loadSeconds": 0.0065457,
+      "promptSeconds": 1.116774,
+      "runnerWorkingSetMb": 6889
+    },
+    {
+      "model": "qwen3.5:4b",
+      "set": "auto-span",
+      "parseError": null,
+      "doneReason": "stop",
+      "outputTokens": 216,
+      "seconds": 19.824,
+      "tokensPerSecond": 11.750202446196313,
+      "loadSeconds": 0.0076519,
+      "promptSeconds": 1.411886,
+      "runnerWorkingSetMb": 7011
+    },
+    {
+      "model": "gemma4:e4b",
+      "set": "everyday-objects",
+      "parseError": null,
+      "doneReason": "stop",
+      "outputTokens": 226,
+      "seconds": 31.813,
+      "tokensPerSecond": 15.814101182118058,
+      "loadSeconds": 15.4882555,
+      "promptSeconds": 2.010848,
+      "runnerWorkingSetMb": 7718
+    },
+    {
+      "model": "gemma4:e4b",
+      "set": "same-place",
+      "parseError": null,
+      "doneReason": "stop",
+      "outputTokens": 213,
+      "seconds": 13.944,
+      "tokensPerSecond": 16.348753764434875,
+      "loadSeconds": 0.0084927,
+      "promptSeconds": 0.882595,
+      "runnerWorkingSetMb": 7766
+    },
+    {
+      "model": "gemma4:e4b",
+      "set": "auto-span",
+      "parseError": null,
+      "doneReason": "stop",
+      "outputTokens": 173,
+      "seconds": 10.707,
+      "tokensPerSecond": 18.054506869322417,
+      "loadSeconds": 0.0062636,
+      "promptSeconds": 1.097149,
+      "runnerWorkingSetMb": 7814
+    },
+    {
+      "model": "qwen3.5:4b",
+      "mode": "think",
+      "set": "everyday-objects",
+      "parseError": "JSON 객체가 없다",
+      "doneReason": "length",
+      "outputTokens": 700,
+      "seconds": 66.055,
+      "tokensPerSecond": 10.628013250521068,
+      "loadSeconds": 0.008514,
+      "promptSeconds": 0.130359,
+      "runnerWorkingSetMb": 7241
+    }
+  ]
+}

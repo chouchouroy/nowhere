@@ -1,0 +1,59 @@
+[
+  {
+    "id": "mem-a-02",
+    "date": "1996-03-02",
+    "age": 7,
+    "placeKo": "초등학교 교실",
+    "visualKo": "책상 위 우유갑과 이름 스티커 '서진'. 칠판은 흐리다.",
+    "objectsKo": [
+      "우유갑",
+      "이름 스티커"
+    ],
+    "situationKo": "평범한 수업일. 특별한 행사로 보이지 않는다.",
+    "userStatementKo": null,
+    "placeEn": "an elementary-school classroom",
+    "visualEn": "On a desk, a milk carton and a name sticker reading 서진. The blackboard is out of focus.",
+    "objectsEn": [
+      "milk carton",
+      "name sticker"
+    ]
+  },
+  {
+    "id": "mem-a-07",
+    "date": "2014-07-19",
+    "age": 26,
+    "placeKo": "편의점",
+    "visualKo": "삼각김밥과 캔커피. 야간 형광등.",
+    "objectsKo": [
+      "삼각김밥",
+      "캔커피"
+    ],
+    "situationKo": "야간 정리 근무를 마친 뒤의 식사.",
+    "userStatementKo": "도서관 서가 정리 야간 근무가 있던 해에 같은 편의점을 자주 들렀다.",
+    "placeEn": "a convenience store",
+    "visualEn": "Triangle kimbap and canned coffee. Night fluorescent lights.",
+    "objectsEn": [
+      "triangle kimbap",
+      "canned coffee"
+    ]
+  },
+  {
+    "id": "mem-a-11",
+    "date": "2025-02-14",
+    "age": 36,
+    "placeKo": "집 식탁",
+    "visualKo": "도서관 회원증과 이가 빠진 머그잔. 창밖은 어둡다.",
+    "objectsKo": [
+      "회원증",
+      "머그잔"
+    ],
+    "situationKo": "평범한 저녁.",
+    "userStatementKo": "결혼하지 않았고 자녀가 없으며 혼자 산다.",
+    "placeEn": "a table at home",
+    "visualEn": "A library card and a chipped mug. Outside the window it is dark.",
+    "objectsEn": [
+      "library card",
+      "mug"
+    ]
+  }
+]

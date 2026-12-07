@@ -1,0 +1,10 @@
+{
+  "id": "same-place",
+  "selector": "human",
+  "type": "the same kind of place at two different times",
+  "rule": "도서관으로 보이는 두 사진을 시기가 다르게 고른다. 줄거리는 정하지 않는다.",
+  "memoryIds": [
+    "mem-a-06",
+    "mem-a-10"
+  ]
+}

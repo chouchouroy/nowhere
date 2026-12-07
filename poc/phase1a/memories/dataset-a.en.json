@@ -1,0 +1,137 @@
+{
+  "sourceId": "synthetic-rich-1988",
+  "translation": "manual-fixture",
+  "translationNote": "실험용으로 사람이 맞춘 영어 표현이다. 제품의 자동 번역이 검증되었다는 뜻이 아니다. 실제 서비스는 이 내부 표현을 자동으로 만들어야 한다.",
+  "conflictsLeftUnresolved": [
+    "주제 진술은 2006년 이후 편지를 끊었다고 하고, mem-a-05의 진술은 그 뒤로 편지를 쓰지 않았다고 한다. 두 문장을 하나로 합치지 않는다.",
+    "mem-a-09의 시각 정보는 빈 복도와 얼굴 없음이고, 상황 문장은 환자가 누구인지 화면에 없다고 한다. 어느 쪽으로도 고치지 않는다."
+  ],
+  "subject": {
+    "name": "한서진",
+    "birthDate": "1988-04-12",
+    "sex": "not stated"
+  },
+  "memories": [
+    {
+      "id": "mem-a-01",
+      "capturedAt": "1993-08-16",
+      "ageAtCapture": 5,
+      "placeLabel": "a beach",
+      "visual": "A plastic basket and wet sand. At the edge of the frame, another child's hand is holding the basket handle.",
+      "objects": ["plastic basket", "sand"],
+      "situation": "A beach in daytime. No relationship and no name are on screen.",
+      "userStatement": null,
+      "userStatementOriginal": null
+    },
+    {
+      "id": "mem-a-02",
+      "capturedAt": "1996-03-02",
+      "ageAtCapture": 7,
+      "placeLabel": "an elementary-school classroom",
+      "visual": "On a desk, a milk carton and a name sticker reading 서진. The blackboard is out of focus.",
+      "objects": ["milk carton", "name sticker"],
+      "situation": "An ordinary class day. It does not look like a special event.",
+      "userStatement": null,
+      "userStatementOriginal": null
+    },
+    {
+      "id": "mem-a-03",
+      "capturedAt": "2003-05-17",
+      "ageAtCapture": 15,
+      "placeLabel": "a school playground",
+      "visual": "A paper wristband and a flyer for a fried-food booth. Evening lights.",
+      "objects": ["paper wristband", "flyer"],
+      "situation": "A school festival. Who the person came with is not visible.",
+      "userStatement": "It is a photograph taken at a school festival.",
+      "userStatementOriginal": "학교 축제에서 찍은 사진이다."
+    },
+    {
+      "id": "mem-a-04",
+      "capturedAt": "2004-11-02",
+      "ageAtCapture": 16,
+      "placeLabel": "a window seat on a city bus",
+      "visual": "A rainy window and an earphone cord.",
+      "objects": ["earphones", "bus window"],
+      "situation": "Inside a bus. It looks like a commute to or from school.",
+      "userStatement": "In that period, there were many weekdays when I went to a cram school after school.",
+      "userStatementOriginal": "그때는 평일 방과 후에 학원에 가는 날이 많았다."
+    },
+    {
+      "id": "mem-a-05",
+      "capturedAt": "2006-09-01",
+      "ageAtCapture": 18,
+      "placeLabel": "a train-station platform",
+      "visual": "Two paper cups on a bench. One cup is almost empty.",
+      "objects": ["paper cup"],
+      "situation": "A platform. The other person's face is absent.",
+      "userStatement": "It was the month a close friend moved to another city. After that, I did not write letters.",
+      "userStatementOriginal": "가까운 친구가 다른 도시로 이사한 달이다. 그 뒤로 편지를 쓰지 않았다. 이 기억은 이야기에 써도 된다."
+    },
+    {
+      "id": "mem-a-06",
+      "capturedAt": "2010-04-03",
+      "ageAtCapture": 21,
+      "placeLabel": "a library used for a practicum",
+      "visual": "A checkout card and a date stamp.",
+      "objects": ["checkout card", "stamp"],
+      "situation": "Practice at a library desk.",
+      "userStatement": "It was a practicum in a two-year library-and-information program. I did not attend a four-year university.",
+      "userStatementOriginal": "2년제 문헌정보 과정 실습이다. 4년제 대학은 다니지 않았다."
+    },
+    {
+      "id": "mem-a-07",
+      "capturedAt": "2014-07-19",
+      "ageAtCapture": 26,
+      "placeLabel": "a convenience store",
+      "visual": "Triangle kimbap and canned coffee. Night fluorescent lights.",
+      "objects": ["triangle kimbap", "canned coffee"],
+      "situation": "A meal after finishing a night shift.",
+      "userStatement": "In the year I had night shifts shelving books at the library, I often stopped at this same convenience store.",
+      "userStatementOriginal": "도서관 서가 정리 야간 근무가 있던 해에 같은 편의점을 자주 들렀다."
+    },
+    {
+      "id": "mem-a-08",
+      "capturedAt": "2016-01-08",
+      "ageAtCapture": 27,
+      "placeLabel": "an alley",
+      "visual": "Snow on a bicycle seat.",
+      "objects": ["bicycle", "snow"],
+      "situation": "An alley before work.",
+      "userStatement": "That winter I commuted by bicycle.",
+      "userStatementOriginal": "그 겨울에는 자전거로 출퇴근했다."
+    },
+    {
+      "id": "mem-a-09",
+      "capturedAt": "2019-11-12",
+      "ageAtCapture": 31,
+      "placeLabel": "a hospital corridor",
+      "visual": "Fluorescent lights and a plastic chair in an empty corridor. No person's face.",
+      "objects": ["fluorescent light", "plastic chair"],
+      "situation": "A hospital corridor. Who the patient is does not appear on screen.",
+      "userStatement": null,
+      "userStatementOriginal": null
+    },
+    {
+      "id": "mem-a-10",
+      "capturedAt": "2022-06-05",
+      "ageAtCapture": 34,
+      "placeLabel": "the return desk of a municipal library",
+      "visual": "A wet umbrella and a return stamp.",
+      "objects": ["umbrella", "return stamp"],
+      "situation": "A work day in the rain.",
+      "userStatement": "I have worked at this municipal library since 2018.",
+      "userStatementOriginal": "2018년부터 이 구립도서관에서 일한다."
+    },
+    {
+      "id": "mem-a-11",
+      "capturedAt": "2025-02-14",
+      "ageAtCapture": 36,
+      "placeLabel": "a table at home",
+      "visual": "A library card and a chipped mug. Outside the window it is dark.",
+      "objects": ["library card", "mug"],
+      "situation": "An ordinary evening.",
+      "userStatement": "I am not married, I have no children, and I live alone.",
+      "userStatementOriginal": "결혼하지 않았고 자녀가 없으며 혼자 산다."
+    }
+  ]
+}

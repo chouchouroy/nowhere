@@ -1,0 +1,23 @@
+{
+  "content": "{\n  \"event\": \"The 'Silent Archive' Protocol, where memories are physically manifesting into reality in the present day.\",\n  \"question\": \"Why does a library card from a practicum still exist as an object in your home, and why is it glowing with the color of a beach basket?\",\n  \"truth\": \"Memories do not fade; they accumulate weight until they become too heavy for one person to hold alone, forcing them to be shared or stored permanently.\",\n  \"clueMemoryId\": \"mem-a-01\",\n  \"clueDetail\": \"A plastic basket and wet sand found in the memory record where no relationship was explicitly confirmed by the subject.\",\n  \"reinterpretation\": \"The 'basket' is not an object of play but a vessel for unshared history; because Han Seo-jin confirmed nothing about that specific image, the universe decided to carry that silence forward, manifesting it years later as a glowing artifact at her home, proving that every forgotten moment demands a witness.\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 464,
+  "outputTokens": 216,
+  "promptSeconds": 1.411886,
+  "evalSeconds": 18.382662,
+  "loadSeconds": 0.0076519,
+  "tokensPerSecond": 11.750202446196313,
+  "seconds": 19.824,
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% GPU     4096       llamacpp    19 minutes from now    \n",
+  "runnerWorkingSetMb": 7011,
+  "parsed": {
+    "event": "The 'Silent Archive' Protocol, where memories are physically manifesting into reality in the present day.",
+    "question": "Why does a library card from a practicum still exist as an object in your home, and why is it glowing with the color of a beach basket?",
+    "truth": "Memories do not fade; they accumulate weight until they become too heavy for one person to hold alone, forcing them to be shared or stored permanently.",
+    "clueMemoryId": "mem-a-01",
+    "clueDetail": "A plastic basket and wet sand found in the memory record where no relationship was explicitly confirmed by the subject.",
+    "reinterpretation": "The 'basket' is not an object of play but a vessel for unshared history; because Han Seo-jin confirmed nothing about that specific image, the universe decided to carry that silence forward, manifesting it years later as a glowing artifact at her home, proving that every forgotten moment demands a witness."
+  },
+  "parseError": null
+}

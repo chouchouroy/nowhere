@@ -1,0 +1,23 @@
+{
+  "content": "{\n  \"event\": \"The Chrono-Echo Phenomenon\",\n  \"question\": \"What was the true nature of the 'practicum' at the library desk in 2010?\",\n  \"truth\": \"The library practicum was not a standard academic internship, but a clandestine archival data retrieval mission linked to anomalous temporal signatures.\",\n  \"clueMemoryId\": \"mem-a-06\",\n  \"clueDetail\": \"A checkout card and a date stamp.\",\n  \"reinterpretation\": \"The 'checkout card' in mem-a-06 is not a standard library borrowing pass, but an artifact used to log temporal access points. The date stamp signifies the exact calibration point for retrieving information from specific historical echoes (like the one seen in mem-a-01).\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 467,
+  "outputTokens": 173,
+  "promptSeconds": 1.097149,
+  "evalSeconds": 9.582095,
+  "loadSeconds": 0.0062636,
+  "tokensPerSecond": 18.054506869322417,
+  "seconds": 10.707,
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4:e4b    dc35e8d9c606    409 MB    100% GPU     4096       llamacpp    19 minutes from now    \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% GPU     4096       llamacpp    19 minutes from now    \n",
+  "runnerWorkingSetMb": 7814,
+  "parsed": {
+    "event": "The Chrono-Echo Phenomenon",
+    "question": "What was the true nature of the 'practicum' at the library desk in 2010?",
+    "truth": "The library practicum was not a standard academic internship, but a clandestine archival data retrieval mission linked to anomalous temporal signatures.",
+    "clueMemoryId": "mem-a-06",
+    "clueDetail": "A checkout card and a date stamp.",
+    "reinterpretation": "The 'checkout card' in mem-a-06 is not a standard library borrowing pass, but an artifact used to log temporal access points. The date stamp signifies the exact calibration point for retrieving information from specific historical echoes (like the one seen in mem-a-01)."
+  },
+  "parseError": null
+}

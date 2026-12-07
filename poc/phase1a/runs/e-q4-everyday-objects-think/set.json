@@ -1,0 +1,11 @@
+{
+  "id": "everyday-objects",
+  "selector": "human",
+  "type": "ordinary objects at different ages, without hospital or separation",
+  "rule": "나이대가 다른 일상 사물만 고른다. 병원과 이별 기억은 넣지 않는다. 줄거리는 정하지 않는다.",
+  "memoryIds": [
+    "mem-a-02",
+    "mem-a-07",
+    "mem-a-11"
+  ]
+}

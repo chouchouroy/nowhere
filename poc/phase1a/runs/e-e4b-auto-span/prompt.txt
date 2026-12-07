@@ -1,0 +1,37 @@
+You write a fictional mystery for a game.
+The memories below are fixed records: the date, the age, what is visible, the place, and what the person confirmed.
+Build a fictional world around those records.
+Invent a strange event in the game world, a question the player has to answer, a hidden truth, the recorded detail that becomes a clue, and how that clue means something new once the truth is known.
+A recorded object or place may take on a new role in the fiction. Add new fictional events freely.
+Do not say the photograph contains an object, a count, a place, or a confirmed action that the record does not contain.
+Return one JSON object with event, question, truth, clueMemoryId, clueDetail, and reinterpretation.
+
+Person: 한서진
+Sex: not stated
+
+Memory mem-a-01
+Date: 1993-08-16
+Age: 5
+Place: a beach
+Seen: A plastic basket and wet sand. At the edge of the frame, another child's hand is holding the basket handle.
+Objects: plastic basket, sand
+Observed situation: A beach in daytime. No relationship and no name are on screen.
+Confirmed by the person: nothing about this picture.
+
+Memory mem-a-06
+Date: 2010-04-03
+Age: 21
+Place: a library used for a practicum
+Seen: A checkout card and a date stamp.
+Objects: checkout card, stamp
+Observed situation: Practice at a library desk.
+Confirmed by the person: It was a practicum in a two-year library-and-information program. I did not attend a four-year university.
+
+Memory mem-a-11
+Date: 2025-02-14
+Age: 36
+Place: a table at home
+Seen: A library card and a chipped mug. Outside the window it is dark.
+Objects: library card, mug
+Observed situation: An ordinary evening.
+Confirmed by the person: I am not married, I have no children, and I live alone.

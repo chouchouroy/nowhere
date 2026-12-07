@@ -40,6 +40,7 @@ export function compactBrief(dataset) {
         `age ${memory.ageAtCapture}`,
         memory.capturedAt,
         memory.placeLabel,
+        memory.visual,
         memory.objects.join(", "),
         writerStatement(memory.userStatement) ? `confirmed: ${writerStatement(memory.userStatement)}` : "confirmed: none",
         `uncertain: ${uncertain.join(" / ")}`,
@@ -48,6 +49,61 @@ export function compactBrief(dataset) {
   }
   return lines.join("\n");
 }
+
+export function anchorBrief(dataset, ids) {
+  const lines = [`Person: ${dataset.subject.name}`, "Sex: not stated", ""];
+  for (const id of ids) {
+    const memory = dataset.memories.find((item) => item.id === id);
+    if (!memory) throw new Error(`없는 기억 ${id}`);
+    const said = writerStatement(memory.userStatement);
+    lines.push(
+      [
+        `Memory ${memory.id}`,
+        `Date: ${memory.capturedAt}`,
+        `Age: ${memory.ageAtCapture}`,
+        `Place: ${memory.placeLabel}`,
+        `Seen: ${memory.visual}`,
+        `Objects: ${memory.objects.join(", ")}`,
+        `Observed situation: ${memory.situation}`,
+        said ? `Confirmed by the person: ${said}` : "Confirmed by the person: nothing about this picture.",
+      ].join("\n"),
+      "",
+    );
+  }
+  return lines.join("\n").trim();
+}
+
+export function automaticMemorySet(dataset) {
+  const pool = dataset.memories
+    .filter((memory) => !memory.sensitivity)
+    .slice()
+    .sort((left, right) => left.capturedAt.localeCompare(right.capturedAt));
+  const middle = pool[Math.floor((pool.length - 1) / 2)];
+  return {
+    id: "auto-span",
+    selector: "automatic",
+    type: "first, middle, and last dated memory with no sensitivity flag",
+    rule: "민감 표시가 없는 기억을 촬영일 순으로 두고 처음, 가운데, 마지막을 고른다. 줄거리나 반전으로 고르지 않는다.",
+    memoryIds: [pool[0].id, middle.id, pool[pool.length - 1].id],
+  };
+}
+
+export const humanMemorySets = [
+  {
+    id: "everyday-objects",
+    selector: "human",
+    type: "ordinary objects at different ages, without hospital or separation",
+    rule: "나이대가 다른 일상 사물만 고른다. 병원과 이별 기억은 넣지 않는다. 줄거리는 정하지 않는다.",
+    memoryIds: ["mem-a-02", "mem-a-07", "mem-a-11"],
+  },
+  {
+    id: "same-place",
+    selector: "human",
+    type: "the same kind of place at two different times",
+    rule: "도서관으로 보이는 두 사진을 시기가 다르게 고른다. 줄거리는 정하지 않는다.",
+    memoryIds: ["mem-a-06", "mem-a-10"],
+  },
+];
 
 export function briefPolicy(dataset) {
   return dataset.memories.map((memory) => ({
