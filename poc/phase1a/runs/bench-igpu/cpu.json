@@ -1,0 +1,12 @@
+{
+  "content": "A fraying white paper wristband with faded black letters and a torn ribbon, once bearing the name of an enthusiastic student attending the annual spring fair.",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 27,
+  "outputTokens": 31,
+  "promptSeconds": 0.411031,
+  "evalSeconds": 3.728118,
+  "tokensPerSecond": 8.315187448465956,
+  "seconds": 4.203,
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% CPU     4096       llamacpp    19 minutes from now    \nqwen3.5:9b    56671c2ab938    6.2 GB    100% CPU     4096       llamacpp    19 minutes from now    \n"
+}

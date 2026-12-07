@@ -1,0 +1,12 @@
+{
+  "content": "A fraying white paper wristband bearing the faded event logo and the printed name of a student who likely just finished wearing it for hours in the humid afternoon sun sits discarded on the empty dance floor.",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 27,
+  "outputTokens": 41,
+  "promptSeconds": 0.148201,
+  "evalSeconds": 3.364743,
+  "tokensPerSecond": 12.185180264882044,
+  "seconds": 3.568,
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% GPU     4096       llamacpp    19 minutes from now    \n"
+}

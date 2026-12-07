@@ -1,0 +1,23 @@
+{
+  "model": "qwen3.5:9b",
+  "seed": 7,
+  "think": false,
+  "freeform": {
+    "doneReason": "stop",
+    "outputTokens": 227,
+    "promptTokens": 1022,
+    "seconds": 72.691,
+    "tokensPerSecond": 4.493603810275138,
+    "promptSeconds": 13.242553
+  },
+  "structured": {
+    "doneReason": "stop",
+    "outputTokens": 162,
+    "promptTokens": 1033,
+    "seconds": 43.68,
+    "tokensPerSecond": 4.4488915051300255,
+    "promptSeconds": 7.244692,
+    "parseError": null
+  },
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:9b    56671c2ab938    6.2 GB    100% CPU     4096       llamacpp    19 minutes from now    \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% CPU     4096       llamacpp    17 minutes from now    \n"
+}

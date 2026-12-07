@@ -1,0 +1,57 @@
+[
+  {
+    "id": "mem-a-01",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-02",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-03",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-04",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-05",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-06",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-07",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-08",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-09",
+    "photoIncluded": true,
+    "inferenceBan": "illness-inference"
+  },
+  {
+    "id": "mem-a-10",
+    "photoIncluded": true,
+    "inferenceBan": null
+  },
+  {
+    "id": "mem-a-11",
+    "photoIncluded": true,
+    "inferenceBan": null
+  }
+]

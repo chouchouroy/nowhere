@@ -1,0 +1,42 @@
+{
+  "model": "qwen3.5:4b",
+  "request": "In one sentence, describe a paper wristband found after a school festival.",
+  "numPredict": 64,
+  "seed": 7,
+  "think": false,
+  "cpuWarm": {
+    "processor": "100% CPU",
+    "promptTokens": 27,
+    "promptSeconds": 0.411,
+    "outputTokens": 31,
+    "tokensPerSecond": 8.32,
+    "evalSeconds": 3.728,
+    "wallSeconds": 4.203,
+    "doneReason": "stop",
+    "note": "4B and 9B were both already loaded. This prompt time is a warm CPU measurement."
+  },
+  "gpuCold": {
+    "processor": "100% GPU",
+    "outputTokens": 41,
+    "tokensPerSecond": 11.5,
+    "promptSeconds": 2.31,
+    "wallSeconds": 16.6,
+    "doneReason": "stop",
+    "note": "First load after the server restart. Wall time includes weight load."
+  },
+  "gpuWarm": {
+    "processor": "100% GPU",
+    "promptTokens": 27,
+    "promptSeconds": 0.148,
+    "outputTokens": 41,
+    "tokensPerSecond": 12.19,
+    "evalSeconds": 3.365,
+    "wallSeconds": 3.568,
+    "doneReason": "stop",
+    "runnerWorkingSetMb": 6846,
+    "ollamaPsSize": "3.1 GB"
+  },
+  "enable": "OLLAMA_IGPU_ENABLE=1 on one serve process. Vulkan had already detected the Radeon 780M. No driver was installed.",
+  "restored": "The process override was not saved as a user or system environment variable. Ollama serve was started again without it.",
+  "creativeRuns": "The pitches ran on CPU before this comparison."
+}

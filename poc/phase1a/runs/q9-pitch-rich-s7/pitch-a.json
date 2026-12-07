@@ -1,0 +1,12 @@
+{
+  "content": "Han Seo-jin's life is a quiet archive of confirmed facts: two years of library science training, no university degree, and a solitary existence since her friend vanished from her correspondence on September 2006 after moving cities. She works at the municipal library starting in 2018, navigating winter commutes by bicycle and late-night convenience store meals. Yet, a single photograph taken inside a hospital corridor in November 2019 defies explanation; she refuses to identify the patient or the doctor visible within its fluorescent glare. \n\nThe mystery lies not in a crime, but in the silence between these verified moments. The truth hidden within that unexplained medical image retroactively transforms her friend's departure from a simple relocation into a deliberate erasure of their shared history. To solve this, one must look beyond the library desk and the empty dinner table to find the connection binding them both at that hospital corridor in mem-a-09. The object holding the key is not found on her home dining room table in February 2025, but within the shadow of the plastic chair captured years ago.",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 1022,
+  "outputTokens": 227,
+  "promptSeconds": 13.242553,
+  "evalSeconds": 50.516247,
+  "tokensPerSecond": 4.493603810275138,
+  "seconds": 72.691,
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:9b    56671c2ab938    6.2 GB    100% CPU     4096       llamacpp    19 minutes from now    \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% CPU     4096       llamacpp    18 minutes from now    \n"
+}

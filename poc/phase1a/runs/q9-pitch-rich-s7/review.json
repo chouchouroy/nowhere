@@ -1,0 +1,19 @@
+{
+  "freeform": {
+    "findings": [
+      "진술되지 않은 성별이 있다"
+    ],
+    "cited": [
+      "mem-a-09"
+    ]
+  },
+  "structured": {
+    "findings": [
+      "진술되지 않은 성별이 있다"
+    ],
+    "cited": [
+      "mem-a-05",
+      "mem-a-11"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "content": "{\n  \"hook\": \"The plastic basket holds a letter that never arrived, marking the start of silence.\",\n  \"mystery\": \"Why was he alone at the hospital corridor in November?\",\n  \"truth\": \"He found the missing friend's address hidden inside an old library book during a late shift.\",\n  \"reinterpretation\": \"The train station photo wasn't about leaving; it was the first time they planned to meet again.\",\n  \"memoryConnection\": \"mem-a-05, mem-a-11\",\n  \"memoryIds\": [\"mem-a-05\", \"mem-a-11\"],\n  \"fiction\": \"He traced the friend's new location from a discarded catalog card found on his desk.\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 1033,
+  "outputTokens": 162,
+  "promptSeconds": 7.244692,
+  "evalSeconds": 36.413565,
+  "tokensPerSecond": 4.4488915051300255,
+  "seconds": 43.68,
+  "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:9b    56671c2ab938    6.2 GB    100% CPU     4096       llamacpp    19 minutes from now    \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% CPU     4096       llamacpp    17 minutes from now    \n",
+  "parsed": {
+    "hook": "The plastic basket holds a letter that never arrived, marking the start of silence.",
+    "mystery": "Why was he alone at the hospital corridor in November?",
+    "truth": "He found the missing friend's address hidden inside an old library book during a late shift.",
+    "reinterpretation": "The train station photo wasn't about leaving; it was the first time they planned to meet again.",
+    "memoryConnection": "mem-a-05, mem-a-11",
+    "memoryIds": [
+      "mem-a-05",
+      "mem-a-11"
+    ],
+    "fiction": "He traced the friend's new location from a discarded catalog card found on his desk."
+  },
+  "parseError": null
+}
