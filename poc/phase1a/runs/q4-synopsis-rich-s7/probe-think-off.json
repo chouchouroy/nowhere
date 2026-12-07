@@ -1,0 +1,18 @@
+{
+  "name": "probe-think-off",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\"ok\":true,\"note\":\"ready\"}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 24,
+  "outputTokens": 10,
+  "promptNs": 379735000,
+  "evalNs": 1116126000,
+  "seconds": 6.397,
+  "parseError": null,
+  "parsed": {
+    "ok": true,
+    "note": "ready"
+  }
+}

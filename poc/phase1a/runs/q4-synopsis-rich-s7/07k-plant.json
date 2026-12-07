@@ -1,0 +1,17 @@
+{
+  "name": "07k-plant",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{ \"text\": \"한서진이 희미해진 페이지를 가진 도서관 카탈로그 책을 발견하고, 일부 기록에 날짜가 전혀 없는 것을 주의한다.\" }",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 62,
+  "outputTokens": 36,
+  "promptNs": 698135000,
+  "evalNs": 4493016000,
+  "seconds": 5.204,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진이 희미해진 페이지를 가진 도서관 카탈로그 책을 발견하고, 일부 기록에 날짜가 전혀 없는 것을 주의한다."
+  }
+}

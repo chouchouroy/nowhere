@@ -1,0 +1,17 @@
+{
+  "name": "07k-genre1",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n  \"text\": \"한서진이 일상 속의 작은 순간들을 품고 걸어가는 평범하고도 아름다운 하루였다.\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 44,
+  "outputTokens": 31,
+  "promptNs": 538874000,
+  "evalNs": 4030094000,
+  "seconds": 4.595,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진이 일상 속의 작은 순간들을 품고 걸어가는 평범하고도 아름다운 하루였다."
+  }
+}

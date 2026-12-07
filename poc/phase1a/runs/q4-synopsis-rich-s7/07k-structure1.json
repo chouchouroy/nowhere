@@ -1,0 +1,17 @@
+{
+  "name": "07k-structure1",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\"text\": \"한서진은 시간이 지나며 성장해 나갔다.\"}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 45,
+  "outputTokens": 17,
+  "promptNs": 610469000,
+  "evalNs": 2042689000,
+  "seconds": 2.719,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진은 시간이 지나며 성장해 나갔다."
+  }
+}

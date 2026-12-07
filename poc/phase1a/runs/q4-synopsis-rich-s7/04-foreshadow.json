@@ -1,0 +1,20 @@
+{
+  "name": "04-foreshadow",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n\"plantMemoryId\": \"mem-a-06\",\n\"plantDetail\": \"Seo-jin finds a library catalog book with faded pages, noting that some entries lack dates entirely.\",\n\"payoffTarget\": \"Chapter 2 plot mentions the unexplained hospital corridor appearing as an image disconnected from her life.\",\n\"payoffDetail\": \"The sterile corridor's emptiness mirrors the missing dates in the catalog she studied during night shifts.\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 446,
+  "outputTokens": 96,
+  "promptNs": 3658704000,
+  "evalNs": 12066884000,
+  "seconds": 15.756,
+  "parseError": null,
+  "parsed": {
+    "plantMemoryId": "mem-a-06",
+    "plantDetail": "Seo-jin finds a library catalog book with faded pages, noting that some entries lack dates entirely.",
+    "payoffTarget": "Chapter 2 plot mentions the unexplained hospital corridor appearing as an image disconnected from her life.",
+    "payoffDetail": "The sterile corridor's emptiness mirrors the missing dates in the catalog she studied during night shifts."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "mystery": {
+    "question": "What is the significance of the hospital corridor memory from 2019, which feels disconnected from Han Seo-jin's library-focused life?",
+    "twist": "The hospital corridor represents a synthetic insertion designed to test narrative consistency rather than depicting illness or death; it exists solely as an atmospheric placeholder within her constructed memories.",
+    "hospitalPhoto": "setting_only"
+  },
+  "summary": "Han Seo-jin (b. 1988) holds a library diploma and has worked as a municipal librarian since 2018, living alone without family or children. A friend stopped writing to her in September 2006 after moving away. Among her synthetic memories, a 2019 hospital corridor appears disconnected from her life of quiet study; this image serves only as an atmospheric placeholder within her constructed past, holding no meaning regarding health or mortality.",
+  "chapters": [
+    {
+      "lifeStageId": "twenties",
+      "genre": "Slice of Life",
+      "structure": "Chronological Progression",
+      "plot": "Han Seo-jin completes her two-year library diploma in 2010, rejecting the four-year university path. She begins night shifts sorting books at a convenience store while working toward municipal employment. By late 2014, she navigates commute cycles through rain-slicked alleyways on her bicycle. The timeline culminates with her friend moving away in September 2006; by the end of this stage, correspondence ceases entirely.",
+      "memoryIds": [
+        "mem-a-06",
+        "mem-a-07",
+        "mem-a-08"
+      ],
+      "id": "ch-1"
+    },
+    {
+      "lifeStageId": "thirties",
+      "genre": "Atmospheric Drama",
+      "structure": "Fragmented Recollection",
+      "plot": "Seo-jin's thirties are defined by solitary existence and routine. She works the return desk at a municipal library during rainy afternoons, serving patrons without personal connection. In November 2019, she encounters a sterile hospital corridor; this image remains disconnected from her life, appearing only as an unexplained visual fragment within her synthetic memory.",
+      "memoryIds": [
+        "mem-a-09",
+        "mem-a-10"
+      ],
+      "id": "ch-2"
+    }
+  ],
+  "foreshadow": {
+    "plantMemoryId": "mem-a-06",
+    "plantDetail": "Seo-jin finds a library catalog book with faded pages, noting that some entries lack dates entirely.",
+    "payoffTarget": "chapter-2",
+    "payoffDetail": "The sterile corridor's emptiness mirrors the missing dates in the catalog she studied during night shifts."
+  },
+  "hidden": {
+    "premise": "The hospital corridor is a synthetic narrative placeholder inserted to test consistency, devoid of illness or death context.",
+    "reveal": "mem-a-09 reveals the sterile emptiness mirrors missing dates in her catalog; mem-a-10 confirms she worked there since 2018.",
+    "memoryIds": [
+      "mem-a-05",
+      "mem-a-06",
+      "mem-a-07",
+      "mem-a-09"
+    ]
+  },
+  "structureNotes": []
+}

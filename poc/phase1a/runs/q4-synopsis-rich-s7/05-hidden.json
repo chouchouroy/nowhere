@@ -1,0 +1,24 @@
+{
+  "name": "05-hidden",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n  \"premise\": \"The hospital corridor is a synthetic narrative placeholder inserted to test consistency, devoid of illness or death context.\",\n  \"reveal\": \"mem-a-09 reveals the sterile emptiness mirrors missing dates in her catalog; mem-a-10 confirms she worked there since 2018.\",\"memoryIds\": [\n    \"mem-a-05\",\n    \"mem-a-06\",\n    \"mem-a-07\",\n    \"mem-a-09\"\n  ]\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 983,
+  "outputTokens": 114,
+  "promptNs": 7652391000,
+  "evalNs": 14170699000,
+  "seconds": 21.853,
+  "parseError": null,
+  "parsed": {
+    "premise": "The hospital corridor is a synthetic narrative placeholder inserted to test consistency, devoid of illness or death context.",
+    "reveal": "mem-a-09 reveals the sterile emptiness mirrors missing dates in her catalog; mem-a-10 confirms she worked there since 2018.",
+    "memoryIds": [
+      "mem-a-05",
+      "mem-a-06",
+      "mem-a-07",
+      "mem-a-09"
+    ]
+  }
+}

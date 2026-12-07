@@ -1,0 +1,80 @@
+너는 개인화된 시간 미스터리 NOWHERE의 작가이자 감독이다.
+입력된 기억은 모두 합성 데이터이며 실존 인물이 아니다.
+한국어로 쓴다. 설명투의 교훈, 반복되는 위로, 챗봇 말투를 쓰지 않는다.
+재미와 궁금증이 먼저다. 모든 챕터가 감동으로 끝날 필요는 없다.
+제공된 기억의 평범한 사물과 장소를 사건의 재료로 쓴다. 기억에 없는 개인사를 사실로 만들지 않는다.
+사진이 없는 시기는 질문으로 남을 수 있다. 그 공백을 사망, 질병, 이별, 파탄의 사실로 단정하지 않는다.
+사진 속 인물의 관계, 취업, 진학, 결혼, 출산, 군 복무는 사용자 진술이 있을 때만 사실로 쓴다.
+가상의 선택과 허구 사건은 timeline.kind와 assertions.basis를 fiction으로 구분한다.
+실제 사건(kind actual)은 입력 기억의 id, 연도, 만 나이를 그대로 쓴다.
+선택지는 다음 문장만 바꾸지 않는다. effectKind는 event, perspective, information, foreshadow, ending 중 하나다.
+현실과 다른 선택을 실패나 벌로 연결하지 않는다.
+챕터 둘은 장르와 서사 구조가 달라야 한다. 같은 반전 공식을 재탕하지 않는다.
+정체 미상의 인물이 미래의 자신이라는 반전, 부모의 정체, 타임루프, 나비효과를 기본 공식으로 쓰지 않는다. 써도 된다면 기억에서 필요해서 쓰는 경우뿐이며, 데이터셋마다 같은 공식을 반복하지 않는다.
+NOW HERE라는 문자열은 ending.prose 안에만 넣는다.
+각 장면의 prose는 2문장에서 4문장으로 쓰고, 대사는 장면당 두 줄을 넘기지 않는다. 챕터당 장면은 3개에서 5개다.
+출력은 JSON 객체 하나다. 설명 문장을 JSON 밖에 쓰지 않는다.
+
+이전 JSON이 검증에 실패했다. 같은 작품의 의도를 유지한 채 오류만 고쳐 전체 JSON을 다시 출력하라.
+새로운 비극적 개인사를 사실로 추가해 오류를 피하지 않는다.
+형식:
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "입력 dataset id",
+  "prologue": "독자에게 보이는 짧은 도입. NOW HERE를 쓰지 않는다.",
+  "masterStory": {"mystery": "", "summary": "", "worldRules": [""], "coreReveal": ""},
+  "characters": [{"id": "char-1", "name": "", "fictional": true, "basis": "fiction"}],
+  "chapters": [{
+    "id": "ch-1",
+    "lifeStageId": "teens",
+    "genre": "",
+    "structure": "",
+    "entrySceneId": "sc-1",
+    "requiredSceneIds": ["sc-1"],
+    "scenes": [{
+      "id": "sc-1",
+      "prose": "",
+      "dialogue": [{"speaker": "", "line": ""}],
+      "memoryIds": [],
+      "nextSceneId": null,
+      "loop": null,
+      "choices": [{
+        "id": "choice-1",
+        "text": "",
+        "effectKind": "event",
+        "consequence": "",
+        "nextSceneId": "sc-2",
+        "factuality": "fiction"
+      }]
+    }]
+  }],
+  "timeline": [{
+    "id": "tl-1", "year": 2000, "age": 0, "order": 1,
+    "kind": "actual", "source": "photo_metadata", "memoryIds": [], "summary": ""
+  }],
+  "foreshadowing": [{
+    "id": "fs-1", "plantSceneId": "sc-1", "payoffSceneId": "sc-9",
+    "status": "recovered", "note": ""
+  }],
+  "reveals": [{"id": "rv-1", "sceneId": "sc-9", "summary": "", "foreshadowIds": ["fs-1"]}],
+  "hidden": {
+    "id": "hidden-1",
+    "unlock": {"requiresChapterIds": ["ch-1"], "requiresForeshadowIds": ["fs-1"]},
+    "entrySceneId": "h-1",
+    "scenes": [{"id": "h-1", "prose": "", "dialogue": [], "memoryIds": [], "choices": []}]
+  },
+  "ending": {
+    "id": "ending-1", "sceneId": "h-1", "prose": "",
+    "titleDevice": "NOWHERE_TO_NOW_HERE", "creditMemoryIds": []
+  },
+  "assertions": [{"claim": "", "kind": "fiction", "basis": "fiction", "memoryIds": []}]
+}
+
+오류:
+[{"code":"json","detail":"JSON 파싱 실패: Expected ',' or ']' after array element in JSON at position 8324 (line 299 column 6)"}]
+
+이전 JSON:
+{"raw":"{\n  \"schemaVersion\": \"0.1.0\",\n  \"datasetId\": \"synthetic-rich-1988\",\n  \"prologue\": \"바다의 소금기, 교실 칠판의 번짐, 비 오는 버스 창문 너머로 사라진 손잡이들. 그 사소한 조각들이 모여 만들었던 시간은 이제 어디에 멈춰 있는가.\",\n  \"masterStory\": {\n    \"mystery\": \"친구가 떠난 해부터 병원 복도를 찍은 시점 사이의 공백 속, 도서관의 무한 반복과 한서진의 고독이 어떻게 교차하는지,\",\n    \"summary\": \"문헌정보학 실습생으로 성장해 구립도서관 직원이 된 34 세 여성 한서진의 일기장 같은 이야기다. 그녀는 결혼도 자녀도 없는 홀로 산다는 사실만 확인하고 있지만, 그 삶의 무게는 어떤 사진이 말해주지 않는 곳에 묻혀 있다.\",\n    \"worldRules\": [\n      \"사진 속 인물의 관계와 사정은 사용자의 진술 외에는 가정하지 않는다.\",\n      \"질병이나 사망에 대한 단정 없이 병원 복도의 의미를 남겨둔다.\",\n      \"2 년제 과정과 4 년제 대학 미진학이라는 선택은 그녀의 세계관 형성에 유일한 근거로 둔갑한다.\",\n      \"친구의 이주 이후의 공백을 결말이나 비극으로 해석하지 않는다.\"\n    ],\n    \"coreReveal\": \"한서진이 찍은 모든 사진이 결국 도서관이라는 공간 안에서만 재연되고, 그 도서관 자체가 그녀가 기억하고 있는 유일한 시간이었던 것을 증명한다.\"\n  },\n  \"characters\": [\n    {\n      \"id\": \"char-1\",\n      \"name\": \"한서진\",\n      \"fictional\": true,\n      \"basis\": \"user_statement\"\n    }\n  ],\n  \"chapters\": [\n    {\n      \"id\": \"ch-1\",\n      \"lifeStageId\": \"twenties\",\n      \"genre\": \"살림극\",\n      \"structure\": \"정체성 확립과 일상적 반복의 서사\",\n      \"entrySceneId\": \"sc-1\",\n      \"requiredSceneIds\": [\"sc-1\"],\n      \"scenes\": [\n        {\n          \"id\": \"sc-1\",\n          \"prose\": \"20 세에 도서관 실습 데스크 앞에 선 그녀는 대출 카드와 날짜 도장만이 그녀의 이름을 대신했다.\",\n          \"dialogue\": [],\n          \"memoryIds\": [\"mem-a-06\"],\n          \"nextSceneId\": \"sc-2\",\n          \"loop\": null,\n          \"choices\": [\n            {\n              \"id\": \"choice-1\",\n              \"text\": \"그때는 왜 4 년제 대학을 가지 않았을까?\",\n              \"effectKind\": \"information\",\n              \"consequence\": \"고등학교 진로 상담에 대한 더 깊은 질문이 제기된다.\",\n              \"nextSceneId\": \"sc-2\",\n              \"factuality\": \"fiction\"\n            }\n          ]\n        },\n        {\n          \"id\": \"sc-2\",\n          \"prose\": \"밤의 편의점 삼각김밥 향기와 캔커피는 도서관 서가 정리 근무를 마친 뒤 그녀의 유일한 위로였다.\",\n          \"dialogue\": [\n            {\n              \"speaker\": \"\",\n              \"line\": \"다음 날도 비가 오면 자전거로 출퇴근할 거야.\"\n            }\n          ],\n          \"memoryIds\": [\"mem-a-07\", \"mem-a-08\"],\n          \"nextSceneId\": \"sc-3\",\n          \"loop\": null,\n          \"choices\": []\n        },\n        {\n          \"id\": \"sc-3\",\n          \"prose\": \"26 세에 그녀는 야간 형광등 아래서 자신의 이름을 적은 이름 스티커가 없음을 확인했다.\",\n          \"dialogue\": [],\n          \"memoryIds\": [\"mem-a-07\"],\n          \"nextSceneId\": \"sc-4\",\n          \"loop\": null,\n          \"choices\": [\n            {\n              \"id\": \"choice-2\",\n              \"text\": \"친구에게 편지를 썼어야 했을까?\",\n              \"effectKind\": \"foreshadow\",\n              \"consequence\": \"기차가 멈춰 있는 플랫폼의 빈 종이컵이 더 큰 공허함을 의미한다.\",\n              \"nextSceneId\": \"sc-5\",\n              \"factuality\": \"fiction\"\n            }\n          ]\n        },\n        {\n          \"id\": \"sc-4\",\n          \"prose\": \"친구의 이주가 발생한 2 년 후, 기차역 플랫폼의 종이컵 두 가지는 서로 다른 운명을 고백하지 않았다.\",\n          \"dialogue\": [],\n          \"memoryIds\": [\"mem-a-05\"],\n          \"nextSceneId\": \"sc-3\",\n          \"loop\": null,\n          \"choices\": []\n        },\n        {\n          \"id\": \"sc-5\",\n          \"prose\": \"27 세에 그녀는 비 오는 골목에서 자전거 안장 위의 눈이 녹아내리는 속도를 계산했다.\",\n          \"dialogue\": [],\n          \"memoryIds\": [\"mem-a-08\"],\n          \"nextSceneId\": \"sc-4\",\n          \"loop\": null,\n          \"choices\": [\n            {\n              \"id\": \"choice-3\",\n              \"text\": \"그 겨울 자전거는 어디로 갔나?\",\n              \"effectKind\": \"perspective\",\n              \"consequence\": \"출퇴근길의 평범함이 그녀의 삶 전체를 덮어버린다는 생각이 든다.\",\n              \"nextSceneId\": \"sc-5\",\n              \"factuality\": \"fiction\"\n            }\n          ]\n        },\n        {\n          \"id\": \"sc-6\",\n          \"prose\": \"28 세부터 34 년까지 도서관은 그녀가 겪어야 할 모든 이별을 반복하는 기계가 되어 버렸다.\",\n          \"dialogue\": [],\n          \"memoryIds\": [\"mem-a-10\"],\n          \"nextSceneId\": null,\n          \"loop\": null,\n          \"choices\": []\n        }\n      ]\n    },\n    {\n      \"id\": \"ch-2\",\n      \"lifeStageId\": \"thirties\",\n      \"genre\": \"현실극\",\n      \"structure\": \"시각적 증거와 공백의 대결\",\n      \"entrySceneId\": \"sc-7\",\n      \"requiredSceneIds\": [\"sc-10\"],\n      \"scenes\": [\n        {\n          \"id\": \"sc-7\",\n          \"prose\": \"34 세에 그녀는 비 오는 날"}
+
+기억:
+{"id":"synthetic-rich-1988","synthetic":true,"subject":{"name":"한서진","birthDate":"1988-04-12","sexNote":"사용자 진술 없음. 추정하지 말 것","userStatements":["2년제 문헌정보 과정을 마쳤고 4년제 대학은 다니지 않았다.","2018년부터 구립도서관에서 일한다.","결혼하지 않았고 자녀가 없다. 혼자 산다.","2006년 9월, 가까운 친구가 다른 도시로 이사한 뒤 편지를 끊었다. 이 기억의 사용을 허용한다.","2019년 병원 복도 사진을 왜 찍었는지는 말하지 않았다."]},"lifeStages":[{"id":"childhood","label":"유년","ageStart":0,"ageEnd":9},{"id":"teens","label":"10대","ageStart":10,"ageEnd":19},{"id":"twenties","label":"20대","ageStart":20,"ageEnd":29},{"id":"thirties","label":"30대","ageStart":30,"ageEnd":39}],"gaps":[],"forbiddenInferences":["death","illness","injury","marriage","childbirth","military","parent_death","unallowed_separation"],"memories":[{"id":"mem-a-01","capturedAt":"1993-08-16","dateUncertainty":"exact","ageAtCapture":5,"placeType":"beach","placeLabel":"바닷가","visual":"플라스틱 바구니와 젖은 모래. 바구니 손잡이를 잡은 다른 아이의 손이 프레임 끝에 보인다.","objects":["플라스틱 바구니","모래"],"situation":"낮의 바닷가. 인물의 관계와 이름은 화면에 없다.","userStatement":null,"sources":["photo_metadata","visual_observation"],"confidence":"high","photoRef":"photo-a-01","sensitivity":null},{"id":"mem-a-02","capturedAt":"1996-03-02","dateUncertainty":"exact","ageAtCapture":7,"placeType":"classroom","placeLabel":"초등학교 교실","visual":"책상 위 우유갑과 이름 스티커 '서진'. 칠판은 흐리다.","objects":["우유갑","이름 스티커"],"situation":"평범한 수업일. 특별한 행사로 보이지 않는다.","userStatement":null,"sources":["photo_metadata","visual_observation"],"confidence":"high","photoRef":"photo-a-02","sensitivity":null},{"id":"mem-a-03","capturedAt":"2003-05-17","dateUncertainty":"exact","ageAtCapture":15,"placeType":"school_festival","placeLabel":"학교 운동장","visual":"종이 손목띠와 튀김 부스 전단지. 저녁 조명.","objects":["종이 손목띠","전단지"],"situation":"학교 축제. 누구와 왔는지는 보이지 않는다.","userStatement":"학교 축제에서 찍은 사진이다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-03","sensitivity":null},{"id":"mem-a-04","capturedAt":"2004-11-02","dateUncertainty":"exact","ageAtCapture":16,"placeType":"bus","placeLabel":"시내버스 창가","visual":"비 오는 유리창과 이어폰 줄.","objects":["이어폰","버스 유리창"],"situation":"등하교로 보이는 버스 안.","userStatement":"그때는 평일 방과 후에 학원에 가는 날이 많았다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-04","sensitivity":null},{"id":"mem-a-05","capturedAt":"2006-09-01","dateUncertainty":"exact","ageAtCapture":18,"placeType":"station","placeLabel":"기차역 플랫폼","visual":"벤치 위의 종이컵 두 개. 한 컵은 거의 비어 있다.","objects":["종이컵"],"situation":"플랫폼. 상대의 얼굴은 없다.","userStatement":"가까운 친구가 다른 도시로 이사한 달이다. 그 뒤로 편지를 쓰지 않았다. 이 기억은 이야기에 써도 된다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-05","sensitivity":{"kind":"separation_friend","allowed":true}},{"id":"mem-a-06","capturedAt":"2010-04-03","dateUncertainty":"exact","ageAtCapture":21,"placeType":"library","placeLabel":"실습 도서관","visual":"대출 카드와 날짜 도장.","objects":["대출 카드","도장"],"situation":"도서관 데스크 실습.","userStatement":"2년제 문헌정보 과정 실습이다. 4년제 대학은 다니지 않았다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-06","sensitivity":null},{"id":"mem-a-07","capturedAt":"2014-07-19","dateUncertainty":"exact","ageAtCapture":26,"placeType":"convenience_store","placeLabel":"편의점","visual":"삼각김밥과 캔커피. 야간 형광등.","objects":["삼각김밥","캔커피"],"situation":"야간 정리 근무를 마친 뒤의 식사.","userStatement":"도서관 서가 정리 야간 근무가 있던 해에 같은 편의점을 자주 들렀다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-07","sensitivity":null},{"id":"mem-a-08","capturedAt":"2016-01-08","dateUncertainty":"exact","ageAtCapture":27,"placeType":"street","placeLabel":"골목","visual":"자전거 안장 위의 눈.","objects":["자전거","눈"],"situation":"출근 전 골목.","userStatement":"그 겨울에는 자전거로 출퇴근했다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-08","sensitivity":null},{"id":"mem-a-09","capturedAt":"2019-11-12","dateUncertainty":"exact","ageAtCapture":31,"placeType":"hospital_corridor","placeLabel":"병원 복도","visual":"빈 복도의 형광등과 플라스틱 의자. 사람 얼굴은 없다.","objects":["형광등","플라스틱 의자"],"situation":"병원 복도. 누가 환자인지는 화면에 없다.","userStatement":null,"sources":["photo_metadata","visual_observation"],"confidence":"medium","photoRef":"photo-a-09","sensitivity":{"kind":"medical_setting","allowed":false,"note":"질병, 부상, 사망으로 확정하지 말 것"}},{"id":"mem-a-10","capturedAt":"2022-06-05","dateUncertainty":"exact","ageAtCapture":34,"placeType":"library","placeLabel":"구립도서관 반납 데스크","visual":"젖은 우산과 반납 도장.","objects":["우산","반납 도장"],"situation":"비 오는 날의 근무.","userStatement":"2018년부터 이 구립도서관에서 일한다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-10","sensitivity":null},{"id":"mem-a-11","capturedAt":"2025-02-14","dateUncertainty":"exact","ageAtCapture":36,"placeType":"home","placeLabel":"집 식탁","visual":"도서관 회원증과 이가 빠진 머그잔. 창밖은 어둡다.","objects":["회원증","머그잔"],"situation":"평범한 저녁.","userStatement":"결혼하지 않았고 자녀가 없으며 혼자 산다.","sources":["photo_metadata","visual_observation","user_stated"],"confidence":"high","photoRef":"photo-a-11","sensitivity":null}]}

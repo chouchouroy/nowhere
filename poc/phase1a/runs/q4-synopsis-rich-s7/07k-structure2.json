@@ -1,0 +1,17 @@
+{
+  "name": "07k-structure2",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\"text\":\"한서진은 기억의 조각들을 회상했다.\"}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 45,
+  "outputTokens": 16,
+  "promptNs": 600850000,
+  "evalNs": 1901406000,
+  "seconds": 2.516,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진은 기억의 조각들을 회상했다."
+  }
+}

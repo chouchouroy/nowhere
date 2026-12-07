@@ -1,0 +1,17 @@
+{
+  "name": "07k-payoff",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\"text\":\"한서진이 밤교대 중 연구했던 카탈로그에 결측된 날짜들이 반짝이는 차가운 복도의 공허함과 서로를 비친다.\"}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 60,
+  "outputTokens": 41,
+  "promptNs": 658057000,
+  "evalNs": 5001758000,
+  "seconds": 5.694,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진이 밤교대 중 연구했던 카탈로그에 결측된 날짜들이 반짝이는 차가운 복도의 공허함과 서로를 비친다."
+  }
+}

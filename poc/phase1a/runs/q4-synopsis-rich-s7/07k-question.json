@@ -1,0 +1,17 @@
+{
+  "name": "07k-question",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n  \"text\": \"2019 년의 병원 통로 기억이 한서진의 도서관 중심 생활과 어떻게 단절되어 느껴지는가?\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 70,
+  "outputTokens": 36,
+  "promptNs": 740053000,
+  "evalNs": 4276118999,
+  "seconds": 5.077,
+  "parseError": null,
+  "parsed": {
+    "text": "2019 년의 병원 통로 기억이 한서진의 도서관 중심 생활과 어떻게 단절되어 느껴지는가?"
+  }
+}

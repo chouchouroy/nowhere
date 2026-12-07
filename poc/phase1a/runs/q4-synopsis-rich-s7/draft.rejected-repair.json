@@ -1,0 +1,49 @@
+{
+  "mystery": {
+    "question": "What is the function of the 2019 hospital corridor in Han Seo-jin's synthetic memories?",
+    "twist": "The corridor image serves only as an atmospheric setting within her constructed past, with no connection to illness, death, or real-world events.",
+    "hospitalPhoto": "setting_only"
+  },
+  "summary": "Han Seo-jin (b. 1988) holds a two-year library diploma and works at a municipal library since 2018. She lives alone, unmarried, without children. A friend moved away in September 2006 and ceased correspondence. Her synthetic memories include daily life scenes like bicycle commuting and evening shifts, alongside an unexplained hospital corridor from November 2019 that appears disconnected from her actual experiences.",
+  "chapters": [
+    {
+      "lifeStageId": "twenties",
+      "genre": "Routine Chronicle",
+      "structure": "Linear Sequence",
+      "plot": "Seo-jin completes her library diploma in 2010, avoiding a four-year university. She performs night shifts and commutes by bicycle during rainy seasons. The timeline anchors on the friendship ending when she moved away in September 2006.",
+      "memoryIds": [
+        "mem-a-03",
+        "mem-a-04",
+        "mem-a-05",
+        "mem-a-06"
+      ],
+      "id": "ch-1"
+    },
+    {
+      "lifeStageId": "thirties",
+      "genre": "Solitary Present",
+      "structure": "Fragmented View",
+      "plot": "In her thirties, Seo-jin works the return desk at the municipal library. Her routine includes evening meals and bicycle rides home. A visual fragment from November 2019 shows a sterile hospital corridor; this image remains unexplained and isolated within her memory structure.",
+      "memoryIds": [
+        "mem-a-07",
+        "mem-a-08",
+        "mem-a-09",
+        "mem-a-10"
+      ],
+      "id": "ch-2"
+    }
+  ],
+  "foreshadow": {
+    "plantMemoryId": "mem-a-05",
+    "plantDetail": "A lonely train platform where a friend moved away in September 2006 and stopped writing.",
+    "payoffTarget": "The hospital corridor memory lacks narrative consequence or personal stakes.",
+    "payoffDetail": "Like the cut-off friendship, the corridor image is inserted into her life without explanation or resolution."
+  },
+  "hidden": {
+    "premise": "The hospital corridor photo acts strictly as a setting-only placeholder within synthetic memories, rejecting any interpretation of illness or death.",
+    "reveal": "mem-a-09 confirms the location is merely a background detail with no narrative weight attached to it.",
+    "memoryIds": [
+      "mem-a-09"
+    ]
+  }
+}

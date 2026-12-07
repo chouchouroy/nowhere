@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.5:4b",
+  "dataset": "synthetic-rich-1988",
+  "seed": 7,
+  "wallMs": 960000,
+  "callMs": 240000,
+  "options": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "repeat_penalty": 1.05,
+    "num_ctx": 4096,
+    "seed": 7
+  },
+  "thinkPlan": "probe first; reasoning only for the mystery stage if a separate thinking channel finishes inside the budget",
+  "gpu": "Radeon 780M was detected by Vulkan and dropped because OLLAMA_IGPU_ENABLE is unset. This run stays on CPU."
+}

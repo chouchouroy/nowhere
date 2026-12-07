@@ -1,0 +1,17 @@
+{
+  "name": "02-summary",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n\"summary\": \"Han Seo-jin (b. 1988) holds a library diploma and has worked as a municipal librarian since 2018, living alone without family or children. A friend stopped writing to her in September 2006 after moving away. Among her synthetic memories, a 2019 hospital corridor appears disconnected from her life of quiet study; this image serves only as an atmospheric placeholder within her constructed past, holding no meaning regarding health or mortality.\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 299,
+  "outputTokens": 107,
+  "promptNs": 2474326000,
+  "evalNs": 13476711000,
+  "seconds": 15.978,
+  "parseError": null,
+  "parsed": {
+    "summary": "Han Seo-jin (b. 1988) holds a library diploma and has worked as a municipal librarian since 2018, living alone without family or children. A friend stopped writing to her in September 2006 after moving away. Among her synthetic memories, a 2019 hospital corridor appears disconnected from her life of quiet study; this image serves only as an atmospheric placeholder within her constructed past, holding no meaning regarding health or mortality."
+  }
+}

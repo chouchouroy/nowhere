@@ -1,0 +1,17 @@
+{
+  "name": "07k-genre2",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\"text\": \"한서진의 공기가 차분하게 피어오르고 있다.\"}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 45,
+  "outputTokens": 20,
+  "promptNs": 612251000,
+  "evalNs": 2503753000,
+  "seconds": 3.128,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진의 공기가 차분하게 피어오르고 있다."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "07k-hiddenReveal",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\"text\":\"한서진의 카탈로그에는 공허함이 사라진 날짜들을 거울처럼 비추고, 그녀가 그곳에서 일해 온 기간이 2018 년부터임을 확인했다.\"}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 74,
+  "outputTokens": 46,
+  "promptNs": 794322000,
+  "evalNs": 5823520000,
+  "seconds": 6.642,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진의 카탈로그에는 공허함이 사라진 날짜들을 거울처럼 비추고, 그녀가 그곳에서 일해 온 기간이 2018 년부터임을 확인했다."
+  }
+}

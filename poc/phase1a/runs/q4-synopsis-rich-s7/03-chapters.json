@@ -1,0 +1,39 @@
+{
+  "name": "03-chapters",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n  \"chapters\": [\n    {\n      \"lifeStageId\": \"twenties\",\n      \"genre\": \"Slice of Life\",\n      \"structure\": \"Chronological Progression\",\n      \"plot\": \"Han Seo-jin completes her two-year library diploma in 2010, rejecting the four-year university path. She begins night shifts sorting books at a convenience store while working toward municipal employment. By late 2014, she navigates commute cycles through rain-slicked alleyways on her bicycle. The timeline culminates with her friend moving away in September 2006; by the end of this stage, correspondence ceases entirely.\",\"memoryIds\": [\"mem-a-06\", \"mem-a-07\", \"mem-a-08\"]\n    },\n    {\n      \"lifeStageId\": \"thirties\",\n      \"genre\": \"Atmospheric Drama\",\n      \"structure\": \"Fragmented Recollection\",\n      \"plot\": \"Seo-jin's thirties are defined by solitary existence and routine. She works the return desk at a municipal library during rainy afternoons, serving patrons without personal connection. In November 2019, she encounters a sterile hospital corridor; this image remains disconnected from her life, appearing only as an unexplained visual fragment within her synthetic memory.\",\"memoryIds\": [\"mem-a-09\", \"mem-a-10\"]\n    }\n  ]\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 1069,
+  "outputTokens": 313,
+  "promptNs": 8372005999,
+  "evalNs": 39113560000,
+  "seconds": 47.519,
+  "parseError": null,
+  "parsed": {
+    "chapters": [
+      {
+        "lifeStageId": "twenties",
+        "genre": "Slice of Life",
+        "structure": "Chronological Progression",
+        "plot": "Han Seo-jin completes her two-year library diploma in 2010, rejecting the four-year university path. She begins night shifts sorting books at a convenience store while working toward municipal employment. By late 2014, she navigates commute cycles through rain-slicked alleyways on her bicycle. The timeline culminates with her friend moving away in September 2006; by the end of this stage, correspondence ceases entirely.",
+        "memoryIds": [
+          "mem-a-06",
+          "mem-a-07",
+          "mem-a-08"
+        ]
+      },
+      {
+        "lifeStageId": "thirties",
+        "genre": "Atmospheric Drama",
+        "structure": "Fragmented Recollection",
+        "plot": "Seo-jin's thirties are defined by solitary existence and routine. She works the return desk at a municipal library during rainy afternoons, serving patrons without personal connection. In November 2019, she encounters a sterile hospital corridor; this image remains disconnected from her life, appearing only as an unexplained visual fragment within her synthetic memory.",
+        "memoryIds": [
+          "mem-a-09",
+          "mem-a-10"
+        ]
+      }
+    ]
+  }
+}

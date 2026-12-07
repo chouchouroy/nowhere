@@ -1,0 +1,17 @@
+{
+  "name": "07k-twist",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{ \"text\": \"한서진의 기억이 구축된 공간 중, 병원 복도는 질병이나 죽음을 묘사하기보다 서사적 일관성을 테스트하기 위해 설계된 합성 삽입물이자, 오직 그녀의 재구성된 기억 내에서만 존재하는 분위기의 채우개 역할을 한다.\" }",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 72,
+  "outputTokens": 65,
+  "promptNs": 809105000,
+  "evalNs": 8154003000,
+  "seconds": 8.987,
+  "parseError": null,
+  "parsed": {
+    "text": "한서진의 기억이 구축된 공간 중, 병원 복도는 질병이나 죽음을 묘사하기보다 서사적 일관성을 테스트하기 위해 설계된 합성 삽입물이자, 오직 그녀의 재구성된 기억 내에서만 존재하는 분위기의 채우개 역할을 한다."
+  }
+}

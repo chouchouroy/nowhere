@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "rawOk": false,
+  "errors": [
+    {
+      "code": "json",
+      "detail": "JSON 파싱 실패: Expected ',' or ']' after array element in JSON at position 8324 (line 299 column 6)"
+    }
+  ],
+  "warnings": [],
+  "coercion": []
+}

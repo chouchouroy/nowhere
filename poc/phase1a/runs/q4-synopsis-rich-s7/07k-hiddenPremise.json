@@ -1,0 +1,17 @@
+{
+  "name": "07k-hiddenPremise",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{ \"text\": \"병실 복도는 질병이나 죽음의 맥락이 없는 일관성을 테스트하기 위해 삽입된 합성 서사 장소입니다.\" }",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 61,
+  "outputTokens": 35,
+  "promptNs": 788281000,
+  "evalNs": 4293496000,
+  "seconds": 5.106,
+  "parseError": null,
+  "parsed": {
+    "text": "병실 복도는 질병이나 죽음의 맥락이 없는 일관성을 테스트하기 위해 삽입된 합성 서사 장소입니다."
+  }
+}

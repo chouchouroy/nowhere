@@ -1,0 +1,15 @@
+{
+  "name": "probe-think-on",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "",
+  "thinking": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking me to return a specific JSON object: `{\"ok\":true,\"note\":\"ready\"}`. They explicitly stated \"only\", implying no additional text, explanations, or markdown formatting should be included in the output.\n\n2.  **Verify Constraints:**\n    *   Output format: JSON.\n    *   Content: `{\"ok\":true,\"note\":\"ready\"}`.\n    *   No extra content (e.g., \"Here is the response:\", ```json ... ```, etc.).\n\n3.  **Formulate Output:** Construct the exact string required.\n\n4.  **Final Check:** Does the output match exactly? Yes. `{\"ok\":true,\"note\":\"ready\"",
+  "doneReason": "length",
+  "promptTokens": 22,
+  "outputTokens": 160,
+  "promptNs": 147935000,
+  "evalNs": 20103574000,
+  "seconds": 20.275,
+  "parseError": "JSON 객체가 없다",
+  "parsed": null
+}

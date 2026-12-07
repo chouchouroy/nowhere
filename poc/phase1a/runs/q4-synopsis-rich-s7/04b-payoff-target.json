@@ -1,0 +1,17 @@
+{
+  "name": "04b-payoff-target",
+  "formatMode": "schema",
+  "requestedFormat": "schema",
+  "content": "{\n  \"payoffTarget\": \"chapter-2\"\n}",
+  "thinking": "",
+  "doneReason": "stop",
+  "promptTokens": 78,
+  "outputTokens": 16,
+  "promptNs": 832215000,
+  "evalNs": 1885765000,
+  "seconds": 2.79,
+  "parseError": null,
+  "parsed": {
+    "payoffTarget": "chapter-2"
+  }
+}

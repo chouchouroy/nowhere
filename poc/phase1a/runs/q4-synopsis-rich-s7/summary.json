@@ -1,0 +1,64 @@
+{
+  "id": "q4-synopsis-rich-s7",
+  "model": "qwen3.5:4b",
+  "dataset": "synthetic-rich-1988",
+  "seed": 7,
+  "status": "structure_pass",
+  "koreanStatus": "display_not_readable",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "thinkingUsable": false,
+  "stages": [
+    {
+      "name": "mystery",
+      "doneReason": "stop",
+      "outputTokens": 82,
+      "seconds": 17.887
+    },
+    {
+      "name": "summary",
+      "doneReason": "stop",
+      "outputTokens": 107,
+      "seconds": 15.978
+    },
+    {
+      "name": "chapters",
+      "doneReason": "stop",
+      "outputTokens": 313,
+      "seconds": 47.519
+    },
+    {
+      "name": "foreshadow",
+      "doneReason": "stop",
+      "outputTokens": 96,
+      "seconds": 15.756
+    },
+    {
+      "name": "hidden",
+      "doneReason": "stop",
+      "outputTokens": 114,
+      "seconds": 21.853
+    }
+  ],
+  "repairUsed": true,
+  "outputTokens": 712,
+  "seconds": 224.909,
+  "comparedWith": "q4-A-staged-rich-s7",
+  "scenesGenerated": false,
+  "structureNotes": [],
+  "fieldRepair": {
+    "doneReason": "stop",
+    "outputTokens": 16,
+    "seconds": 2.79,
+    "payoffTarget": "chapter-2"
+  },
+  "fullRewriteRejected": "06-repair.json",
+  "displayNotes": [
+    "장르와 구조 번역이 라벨이 아니라 새 문장이 되었다",
+    "요약이 친구의 연락 방향을 뒤집고 한자와 영어를 섞었다",
+    "복도를 병실로 바꾼 문장이 있다",
+    "반전은 병원 사진을 합성 테스트 장치라고 설명한다"
+  ]
+}

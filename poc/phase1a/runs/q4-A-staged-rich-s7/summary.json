@@ -1,0 +1,101 @@
+{
+  "id": "q4-A-staged-rich-s7",
+  "model": "qwen3.5:4b",
+  "approach": "A-staged",
+  "dataset": "A",
+  "datasetId": "synthetic-rich-1988",
+  "seed": 7,
+  "planAttempts": [
+    {
+      "index": 0,
+      "parseError": "JSON 파싱 실패: Expected ',' or '}' after property value in JSON at position 2994 (line 80 column 4)",
+      "usable": false,
+      "seconds": 217.744,
+      "promptTokens": 2365,
+      "outputTokens": 1400,
+      "peakRamMb": 160,
+      "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:4b    d8b0f5e9760c    3.5 GB    100% CPU     12288      llamacpp    4 minutes from now    \n"
+    },
+    {
+      "index": 1,
+      "parseError": "JSON 파싱 실패: Expected ',' or '}' after property value in JSON at position 3073 (line 91 column 4)",
+      "usable": false,
+      "seconds": 205.259,
+      "promptTokens": 1481,
+      "outputTokens": 1400,
+      "peakRamMb": 160,
+      "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:4b    d8b0f5e9760c    3.5 GB    100% CPU     12288      llamacpp    4 minutes from now    \n"
+    }
+  ],
+  "rawFirstPassOk": false,
+  "firstPassOk": false,
+  "repairedOk": false,
+  "repairCount": 2,
+  "attempts": [
+    {
+      "index": 0,
+      "label": "A-staged",
+      "parseError": "JSON 파싱 실패: Expected ',' or ']' after array element in JSON at position 8808 (line 311 column 6)",
+      "rawOk": false,
+      "coerced": [],
+      "ok": false,
+      "errorCount": 1,
+      "warningCount": 0,
+      "seconds": 470.52,
+      "promptTokens": 2988,
+      "outputTokens": 3200,
+      "peakRamMb": 132,
+      "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:4b    d8b0f5e9760c    3.5 GB    100% CPU     12288      llamacpp    4 minutes from now    \n",
+      "totalNs": 470520146800,
+      "loadNs": 8644100,
+      "promptNs": 24430670000,
+      "evalNs": 446031686000,
+      "hadThinking": false
+    },
+    {
+      "index": 1,
+      "label": "A-staged",
+      "parseError": "JSON 파싱 실패: Expected ',' or ']' after array element in JSON at position 8324 (line 299 column 6)",
+      "rawOk": false,
+      "coerced": [],
+      "ok": false,
+      "errorCount": 1,
+      "warningCount": 0,
+      "seconds": 519.432,
+      "promptTokens": 4573,
+      "outputTokens": 3200,
+      "peakRamMb": 154,
+      "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:4b    d8b0f5e9760c    3.5 GB    100% CPU     12288      llamacpp    4 minutes from now    \n",
+      "totalNs": 519432408600,
+      "loadNs": 7633200,
+      "promptNs": 38062536000,
+      "evalNs": 481279218000,
+      "hadThinking": false
+    },
+    {
+      "index": 2,
+      "label": "A-staged",
+      "parseError": "JSON 파싱 실패: Expected ',' or ']' after array element in JSON at position 8709 (line 313 column 6)",
+      "rawOk": false,
+      "coerced": [],
+      "ok": false,
+      "errorCount": 1,
+      "warningCount": 0,
+      "seconds": 522.617,
+      "promptTokens": 4566,
+      "outputTokens": 3200,
+      "peakRamMb": 130,
+      "processor": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:4b    d8b0f5e9760c    3.5 GB    100% CPU     12288      llamacpp    4 minutes from now    \n",
+      "totalNs": 522617224400,
+      "loadNs": 7504700,
+      "promptNs": 38132446000,
+      "evalNs": 484381864000,
+      "hadThinking": false
+    }
+  ],
+  "finalErrorCodes": [
+    "json"
+  ],
+  "finalWarnings": [],
+  "status": "schema_fail"
+}

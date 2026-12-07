@@ -1,0 +1,10 @@
+{
+  "schemaAccepted": "schema",
+  "thinkOffDone": "stop",
+  "thinkOffThinkingChars": 0,
+  "thinkOnDone": "length",
+  "thinkOnThinkingChars": 599,
+  "thinkOnOutputTokens": 160,
+  "thinkingUsable": false,
+  "note": "eval_count is the runtime output count. Thinking characters are whatever arrived on the thinking channel."
+}
