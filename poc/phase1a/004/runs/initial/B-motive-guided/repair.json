@@ -1,0 +1,170 @@
+{
+  "key": "628b4c7c82d17f5ad7074fdb77eabbcf72e29572e5beaece388e04cdf0ef0d03",
+  "started": "2026-12-07T14:22:58.892Z",
+  "seconds": 2.345,
+  "request": {
+    "model": "gemma4:e4b",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "required": [
+        "action",
+        "rival",
+        "early",
+        "decisive",
+        "choices"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "move",
+            "conceal",
+            "duplicate",
+            "forward",
+            "split"
+          ]
+        },
+        "rival": {
+          "type": "string",
+          "enum": [
+            "move",
+            "conceal",
+            "duplicate",
+            "forward",
+            "split"
+          ]
+        },
+        "early": {
+          "type": "string",
+          "enum": [
+            "absent",
+            "arrived"
+          ]
+        },
+        "decisive": {
+          "type": "string",
+          "enum": [
+            "original",
+            "via",
+            "received",
+            "piece"
+          ]
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "entrust",
+              "hold"
+            ]
+          }
+        }
+      }
+    },
+    "keep_alive": "10m",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Review only causal labels and choices. Preserve correct labels. {\"candidate\":{\"anchor\":0,\"goal\":\"Inherit family business; discredit rival.\",\"cause\":\"forward transfers original via relay\",\"falseBelief\":\"Rival possesses vital ledger.\",\"truth\":\"Original ledger was never moved.\",\"action\":\"forward\",\"rival\":\"conceal\",\"early\":\"absent\",\"decisive\":\"original\",\"choices\":[\"publish\",\"entrust\"]},\"feedback\":[],\"vocabulary\":{\"move\":{\"requires\":{\"origin\":true},\"set\":{\"origin\":false,\"recipient\":true,\"visible\":false}},\"conceal\":{\"requires\":{\"origin\":true},\"set\":{\"visible\":false}},\"duplicate\":{\"requires\":{\"origin\":true},\"set\":{\"recipient\":true}},\"forward\":{\"requires\":{\"origin\":true},\"set\":{\"origin\":false,\"recipient\":true,\"visible\":false,\"relay\":true}},\"split\":{\"requires\":{\"origin\":true},\"set\":{\"origin\":false,\"recipient\":true,\"visible\":false,\"fragment\":true}}}}"
+      }
+    ],
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.7,
+      "seed": 7,
+      "num_predict": 192
+    }
+  },
+  "raw": {
+    "model": "gemma4:e4b",
+    "created_at": "2026-12-07T14:23:01.2358739Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"action\": \"forward\", \"rival\": \"conceal\", \"early\": \"absent\", \"decisive\": \"original\", \"choices\": [\"publish\", \"entrust\"]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2341044500,
+    "load_duration": 5786000,
+    "prompt_eval_count": 205,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 579454000,
+    "eval_count": 38,
+    "eval_duration": 1736513000
+  },
+  "before": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:32:58.5622691+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "after": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:33:01.2374453+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "Id": 35104,
+      "ProcessName": "llama-server",
+      "WorkingSet64": 9308672000,
+      "PeakWorkingSet64": 9338040320
+    },
+    {
+      "Id": 20992,
+      "ProcessName": "ollama",
+      "WorkingSet64": 36564992,
+      "PeakWorkingSet64": 56909824
+    },
+    {
+      "Id": 35020,
+      "ProcessName": "ollama",
+      "WorkingSet64": 43069440,
+      "PeakWorkingSet64": 59244544
+    }
+  ]
+}

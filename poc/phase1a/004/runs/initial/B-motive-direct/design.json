@@ -1,0 +1,211 @@
+{
+  "key": "c34d159572c21bbaa2d2eee861a24dd058b8e34b9211a1f6806e1171498360d2",
+  "started": "2026-12-07T14:22:07.985Z",
+  "seconds": 13.987,
+  "request": {
+    "model": "gemma4:e4b",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidates"
+      ],
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "anchor",
+              "goal",
+              "cause",
+              "falseBelief",
+              "truth",
+              "action",
+              "rival",
+              "early",
+              "decisive",
+              "choices"
+            ],
+            "properties": {
+              "anchor": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1
+              },
+              "falseBelief": {
+                "type": "string",
+                "minLength": 1
+              },
+              "truth": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "move",
+                  "conceal",
+                  "duplicate",
+                  "forward",
+                  "split"
+                ]
+              },
+              "rival": {
+                "type": "string",
+                "enum": [
+                  "move",
+                  "conceal",
+                  "duplicate",
+                  "forward",
+                  "split"
+                ]
+              },
+              "early": {
+                "type": "string",
+                "enum": [
+                  "absent",
+                  "arrived"
+                ]
+              },
+              "decisive": {
+                "type": "string",
+                "enum": [
+                  "original",
+                  "via",
+                  "received",
+                  "piece"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "publish",
+                    "entrust",
+                    "hold"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "keep_alive": "10m",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Design two genuinely different fictional mystery candidates for a Korean interactive novel. Compact English, 4-8 words per text field. Invent human motives, not secret experiments. No prose outside JSON.\nThe story world is fictional. Never add attributes to photos, identify people in them, contradict a quote or invent personal history. Use a relation between two sources as a necessary opportunity in the fictional world.\nDevice: 행동 목적의 오해. Each candidate: goal of fictional actor, cause (concrete action), falseBelief, truth, one anchor index, actual action and rival action, first observation and distinguishing test, two different choices.\nVocabulary: move transfers original; conceal hides original in place; duplicate makes recipient a copy; forward transfers original via relay; split delivers part. absent observes visibility at source (false = absent); arrived and received observe recipient possession; original checks source possession; via checks relay; piece checks a surviving fragment. publish/entrust/hold alter audience and custody.\n[{\"index\":0,\"kind\":\"credential\",\"sources\":[{\"id\":\"mem-b-01.objects[0]\",\"value\":\"손목띠\",\"source\":\"visual_observation\",\"place\":\"학교 체육관\",\"date\":\"2017-10-21\",\"age\":15,\"policy\":{}},{\"id\":\"mem-b-02.objects[0]\",\"value\":\"반사 조끼\",\"source\":\"visual_observation\",\"place\":\"물류창고\",\"date\":\"2023-08-14\",\"age\":21,\"policy\":{}}]}]"
+      }
+    ],
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.7,
+      "seed": 7,
+      "num_predict": 384
+    }
+  },
+  "raw": {
+    "model": "gemma4:e4b",
+    "created_at": "2026-12-07T14:22:21.9716628Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"candidates\": [\n    {\n      \"anchor\": 0,\n      \"goal\": \"Steal sensitive company ledger.\",\n      \"cause\": \"Duplicating ledger for profit.\",\n      \"falseBelief\": \"Boss trusts duplicate copy.\",\n      \"truth\": \"Original ledger moved secretly.\",\n      \"action\": \"forward\",\n      \"rival\": \"conceal\",\n      \"early\": \"absent\",\n      \"decisive\": \"original\",\n      \"choices\": [\"publish\", \"entrust\"]\n    },\n    {\n      \"anchor\": 0,\n      \"goal\": \"Frame rival for embezzlement.\",\n      \"cause\": \"Splitting forged documents.\",\n      \"falseBelief\": \"Recipient owns all evidence.\",\n      \"truth\": \"Original documents remain hidden.\",\n      \"action\": \"split\",\n      \"rival\": \"duplicate\",\n      \"early\": \"arrived\",\n      \"decisive\": \"piece\",\n      \"choices\": [\"hold\", \"hold\"]\n    }\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 13986764800,
+    "load_duration": 8481900,
+    "prompt_eval_count": 334,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 792906000,
+    "eval_count": 242,
+    "eval_duration": 13164849000
+  },
+  "before": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:32:07.6549215+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "after": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:32:21.9721687+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "Id": 35104,
+      "ProcessName": "llama-server",
+      "WorkingSet64": 9175994368,
+      "PeakWorkingSet64": 9219579904
+    },
+    {
+      "Id": 20992,
+      "ProcessName": "ollama",
+      "WorkingSet64": 36564992,
+      "PeakWorkingSet64": 56909824
+    },
+    {
+      "Id": 35020,
+      "ProcessName": "ollama",
+      "WorkingSet64": 42819584,
+      "PeakWorkingSet64": 59244544
+    }
+  ]
+}

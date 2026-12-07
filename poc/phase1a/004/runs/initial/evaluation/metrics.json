@@ -1,0 +1,1143 @@
+{
+  "matrix": [
+    {
+      "code": "W01",
+      "id": "A-motive-direct",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/conceal/absent/original/hold+publish"
+    },
+    {
+      "code": "W02",
+      "id": "C-partial-direct",
+      "status": "FAIL",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [
+        "cause",
+        "initial_evidence",
+        "indistinguishable",
+        "non_refuting_evidence",
+        "premature_reveal",
+        "invalid_choice",
+        "incomplete_path",
+        "premature_reveal",
+        "invalid_choice",
+        "incomplete_path",
+        "identical_choices",
+        "premature_reveal",
+        "invalid_choice",
+        "incomplete_path",
+        "premature_reveal",
+        "invalid_choice",
+        "incomplete_path",
+        "identical_choices"
+      ],
+      "signature": "move/duplicate/absent/original/hold+publish"
+    },
+    {
+      "code": "W03",
+      "id": "A-motive-guided",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "conceal/move/absent/original/hold+publish"
+    },
+    {
+      "code": "W04",
+      "id": "A-partial-guided",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/duplicate/arrived/original/entrust+publish"
+    },
+    {
+      "code": "W05",
+      "id": "B-motive-direct",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/conceal/absent/original/entrust+publish"
+    },
+    {
+      "code": "W06",
+      "id": "C-motive-guided",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/move/absent/via/entrust+publish"
+    },
+    {
+      "code": "W07",
+      "id": "B-partial-direct",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/conceal/absent/original/hold+publish"
+    },
+    {
+      "code": "W08",
+      "id": "A-partial-direct",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/conceal/absent/original/hold+publish"
+    },
+    {
+      "code": "W09",
+      "id": "C-partial-guided",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "split/move/absent/piece/hold+publish"
+    },
+    {
+      "code": "W10",
+      "id": "C-motive-direct",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/conceal/absent/original/hold+publish"
+    },
+    {
+      "code": "W11",
+      "id": "B-partial-guided",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "duplicate/move/arrived/original/entrust+publish"
+    },
+    {
+      "code": "W12",
+      "id": "B-motive-guided",
+      "status": "STRUCTURE_PASS",
+      "displayComplete": true,
+      "fields": 12,
+      "reasons": [],
+      "signature": "forward/conceal/absent/original/entrust+publish"
+    }
+  ],
+  "calls": [
+    {
+      "code": "W01",
+      "id": "A-motive-direct",
+      "stage": "design",
+      "seconds": 14.758,
+      "tokens": 263,
+      "prompt": 735,
+      "end": "stop",
+      "tokPerSec": 18.93923573054609,
+      "loadSeconds": 0.0070029,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8897449984,
+          "PeakWorkingSet64": 8926814208
+        }
+      ]
+    },
+    {
+      "code": "W01",
+      "id": "A-motive-direct",
+      "stage": "repair",
+      "seconds": 2.115,
+      "tokens": 27,
+      "prompt": 208,
+      "end": "stop",
+      "tokPerSec": 18.579123670904544,
+      "loadSeconds": 0.0063192,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8938430464,
+          "PeakWorkingSet64": 8972587008
+        }
+      ]
+    },
+    {
+      "code": "W01",
+      "id": "A-motive-direct",
+      "stage": "display",
+      "seconds": 16.199,
+      "tokens": 250,
+      "prompt": 826,
+      "end": "stop",
+      "tokPerSec": 16.73779336163047,
+      "loadSeconds": 0.0074937,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8913842176,
+          "PeakWorkingSet64": 8972587008
+        }
+      ]
+    },
+    {
+      "code": "W02",
+      "id": "C-partial-direct",
+      "stage": "design",
+      "seconds": 14.947,
+      "tokens": 264,
+      "prompt": 533,
+      "end": "stop",
+      "tokPerSec": 19.393687222579366,
+      "loadSeconds": 0.0079222,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9509298176,
+          "PeakWorkingSet64": 9539043328
+        }
+      ]
+    },
+    {
+      "code": "W02",
+      "id": "C-partial-direct",
+      "stage": "repair",
+      "seconds": 1.998,
+      "tokens": 26,
+      "prompt": 210,
+      "end": "stop",
+      "tokPerSec": 18.242426411104304,
+      "loadSeconds": 0.0067101,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9551781888,
+          "PeakWorkingSet64": 9581154304
+        }
+      ]
+    },
+    {
+      "code": "W02",
+      "id": "C-partial-direct",
+      "stage": "display",
+      "seconds": 18.095,
+      "tokens": 284,
+      "prompt": 626,
+      "end": "stop",
+      "tokPerSec": 16.998830193178538,
+      "loadSeconds": 0.0068346,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9541890048,
+          "PeakWorkingSet64": 9581154304
+        }
+      ]
+    },
+    {
+      "code": "W03",
+      "id": "A-motive-guided",
+      "stage": "design",
+      "seconds": 29.1,
+      "tokens": 251,
+      "prompt": 938,
+      "end": "stop",
+      "tokPerSec": 16.836568436357705,
+      "loadSeconds": 10.874027,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8778981376,
+          "PeakWorkingSet64": 8850464768
+        }
+      ]
+    },
+    {
+      "code": "W03",
+      "id": "A-motive-guided",
+      "stage": "repair",
+      "seconds": 2.496,
+      "tokens": 27,
+      "prompt": 200,
+      "end": "stop",
+      "tokPerSec": 18.251370035711847,
+      "loadSeconds": 0.0068451,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8827998208,
+          "PeakWorkingSet64": 8857362432
+        }
+      ]
+    },
+    {
+      "code": "W03",
+      "id": "A-motive-guided",
+      "stage": "display",
+      "seconds": 21.466,
+      "tokens": 302,
+      "prompt": 860,
+      "end": "stop",
+      "tokPerSec": 15.448670309415382,
+      "loadSeconds": 0.0057817,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8879779840,
+          "PeakWorkingSet64": 8908845056
+        }
+      ]
+    },
+    {
+      "code": "W04",
+      "id": "A-partial-guided",
+      "stage": "design",
+      "seconds": 13.456,
+      "tokens": 242,
+      "prompt": 950,
+      "end": "stop",
+      "tokPerSec": 18.977504599300186,
+      "loadSeconds": 0.0073853,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9099743232,
+          "PeakWorkingSet64": 9129107456
+        }
+      ]
+    },
+    {
+      "code": "W04",
+      "id": "A-partial-guided",
+      "stage": "repair",
+      "seconds": 1.909,
+      "tokens": 27,
+      "prompt": 200,
+      "end": "stop",
+      "tokPerSec": 20.725468146106873,
+      "loadSeconds": 0.0060417,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9148317696,
+          "PeakWorkingSet64": 9177686016
+        }
+      ]
+    },
+    {
+      "code": "W04",
+      "id": "A-partial-guided",
+      "stage": "display",
+      "seconds": 17.079,
+      "tokens": 259,
+      "prompt": 861,
+      "end": "stop",
+      "tokPerSec": 16.468254927060254,
+      "loadSeconds": 0.0062908,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9137221632,
+          "PeakWorkingSet64": 9177686016
+        }
+      ]
+    },
+    {
+      "code": "W05",
+      "id": "B-motive-direct",
+      "stage": "design",
+      "seconds": 13.987,
+      "tokens": 242,
+      "prompt": 334,
+      "end": "stop",
+      "tokPerSec": 18.38228452145558,
+      "loadSeconds": 0.0084819,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9175994368,
+          "PeakWorkingSet64": 9219579904
+        }
+      ]
+    },
+    {
+      "code": "W05",
+      "id": "B-motive-direct",
+      "stage": "repair",
+      "seconds": 1.863,
+      "tokens": 28,
+      "prompt": 209,
+      "end": "stop",
+      "tokPerSec": 21.60393808928599,
+      "loadSeconds": 0.0060322,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9214783488,
+          "PeakWorkingSet64": 9244180480
+        }
+      ]
+    },
+    {
+      "code": "W05",
+      "id": "B-motive-direct",
+      "stage": "display",
+      "seconds": 19.426,
+      "tokens": 318,
+      "prompt": 426,
+      "end": "stop",
+      "tokPerSec": 17.222752143799365,
+      "loadSeconds": 0.0074999,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9246572544,
+          "PeakWorkingSet64": 9275805696
+        }
+      ]
+    },
+    {
+      "code": "W06",
+      "id": "C-motive-guided",
+      "stage": "design",
+      "seconds": 15.867,
+      "tokens": 265,
+      "prompt": 681,
+      "end": "stop",
+      "tokPerSec": 18.41760650901844,
+      "loadSeconds": 0.0069595,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9427820544,
+          "PeakWorkingSet64": 9481437184
+        }
+      ]
+    },
+    {
+      "code": "W06",
+      "id": "C-motive-guided",
+      "stage": "repair",
+      "seconds": 2.35,
+      "tokens": 37,
+      "prompt": 206,
+      "end": "stop",
+      "tokPerSec": 21.215632825056463,
+      "loadSeconds": 0.0055608,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9472602112,
+          "PeakWorkingSet64": 9501970432
+        }
+      ]
+    },
+    {
+      "code": "W06",
+      "id": "C-motive-guided",
+      "stage": "display",
+      "seconds": 16.051,
+      "tokens": 261,
+      "prompt": 663,
+      "end": "stop",
+      "tokPerSec": 17.86019531800112,
+      "loadSeconds": 0.0066005,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9456328704,
+          "PeakWorkingSet64": 9501970432
+        }
+      ]
+    },
+    {
+      "code": "W07",
+      "id": "B-partial-direct",
+      "stage": "design",
+      "seconds": 13.917,
+      "tokens": 241,
+      "prompt": 335,
+      "end": "stop",
+      "tokPerSec": 18.41865949301914,
+      "loadSeconds": 0.0086277,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9413357568,
+          "PeakWorkingSet64": 9450967040
+        }
+      ]
+    },
+    {
+      "code": "W07",
+      "id": "B-partial-direct",
+      "stage": "repair",
+      "seconds": 1.918,
+      "tokens": 27,
+      "prompt": 206,
+      "end": "stop",
+      "tokPerSec": 19.953840116530426,
+      "loadSeconds": 0.0060351,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9452068864,
+          "PeakWorkingSet64": 9481437184
+        }
+      ]
+    },
+    {
+      "code": "W07",
+      "id": "B-partial-direct",
+      "stage": "display",
+      "seconds": 14.667,
+      "tokens": 254,
+      "prompt": 424,
+      "end": "stop",
+      "tokPerSec": 18.537434378212122,
+      "loadSeconds": 0.0056192,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9430736896,
+          "PeakWorkingSet64": 9481437184
+        }
+      ]
+    },
+    {
+      "code": "W08",
+      "id": "A-partial-direct",
+      "stage": "design",
+      "seconds": 15.762,
+      "tokens": 255,
+      "prompt": 736,
+      "end": "stop",
+      "tokPerSec": 18.22910467430702,
+      "loadSeconds": 0.0079177,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 8983465984,
+          "PeakWorkingSet64": 9012830208
+        }
+      ]
+    },
+    {
+      "code": "W08",
+      "id": "A-partial-direct",
+      "stage": "repair",
+      "seconds": 1.883,
+      "tokens": 27,
+      "prompt": 205,
+      "end": "stop",
+      "tokPerSec": 20.56252989182586,
+      "loadSeconds": 0.0103649,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9028952064,
+          "PeakWorkingSet64": 9058328576
+        }
+      ]
+    },
+    {
+      "code": "W08",
+      "id": "A-partial-direct",
+      "stage": "display",
+      "seconds": 17.327,
+      "tokens": 271,
+      "prompt": 824,
+      "end": "stop",
+      "tokPerSec": 17.402748337058227,
+      "loadSeconds": 0.0067636,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9076604928,
+          "PeakWorkingSet64": 9105833984
+        }
+      ]
+    },
+    {
+      "code": "W09",
+      "id": "C-partial-guided",
+      "stage": "design",
+      "seconds": 14.527,
+      "tokens": 248,
+      "prompt": 693,
+      "end": "stop",
+      "tokPerSec": 17.792316459880013,
+      "loadSeconds": 0.0078485,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9564999680,
+          "PeakWorkingSet64": 9594363904
+        }
+      ]
+    },
+    {
+      "code": "W09",
+      "id": "C-partial-guided",
+      "stage": "repair",
+      "seconds": 1.735,
+      "tokens": 26,
+      "prompt": 204,
+      "end": "stop",
+      "tokPerSec": 22.91425222422477,
+      "loadSeconds": 0.0063212,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9609588736,
+          "PeakWorkingSet64": 9638961152
+        }
+      ]
+    },
+    {
+      "code": "W09",
+      "id": "C-partial-guided",
+      "stage": "display",
+      "seconds": 17.983,
+      "tokens": 291,
+      "prompt": 662,
+      "end": "stop",
+      "tokPerSec": 17.424392210100592,
+      "loadSeconds": 0.0066384,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9593311232,
+          "PeakWorkingSet64": 9638961152
+        }
+      ]
+    },
+    {
+      "code": "W10",
+      "id": "C-motive-direct",
+      "stage": "design",
+      "seconds": 13.757,
+      "tokens": 254,
+      "prompt": 532,
+      "end": "stop",
+      "tokPerSec": 19.753378294303563,
+      "loadSeconds": 0.0062913,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9467342848,
+          "PeakWorkingSet64": 9501970432
+        }
+      ]
+    },
+    {
+      "code": "W10",
+      "id": "C-motive-direct",
+      "stage": "repair",
+      "seconds": 2.066,
+      "tokens": 27,
+      "prompt": 208,
+      "end": "stop",
+      "tokPerSec": 18.040012748275675,
+      "loadSeconds": 0.0067253,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9509670912,
+          "PeakWorkingSet64": 9539043328
+        }
+      ]
+    },
+    {
+      "code": "W10",
+      "id": "C-motive-direct",
+      "stage": "display",
+      "seconds": 20.08,
+      "tokens": 310,
+      "prompt": 623,
+      "end": "stop",
+      "tokPerSec": 16.33424803365951,
+      "loadSeconds": 0.005724,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9493381120,
+          "PeakWorkingSet64": 9539043328
+        }
+      ]
+    },
+    {
+      "code": "W11",
+      "id": "B-partial-guided",
+      "stage": "design",
+      "seconds": 14.79,
+      "tokens": 261,
+      "prompt": 459,
+      "end": "stop",
+      "tokPerSec": 19.000482874340634,
+      "loadSeconds": 0.006787,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9344065536,
+          "PeakWorkingSet64": 9373429760
+        }
+      ]
+    },
+    {
+      "code": "W11",
+      "id": "B-partial-guided",
+      "stage": "repair",
+      "seconds": 1.837,
+      "tokens": 27,
+      "prompt": 201,
+      "end": "stop",
+      "tokPerSec": 21.96295094208858,
+      "loadSeconds": 0.0071418,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9384914944,
+          "PeakWorkingSet64": 9414279168
+        }
+      ]
+    },
+    {
+      "code": "W11",
+      "id": "B-partial-guided",
+      "stage": "display",
+      "seconds": 20.709,
+      "tokens": 308,
+      "prompt": 461,
+      "end": "stop",
+      "tokPerSec": 15.662691529799492,
+      "loadSeconds": 0.0056453,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9417379840,
+          "PeakWorkingSet64": 9446608896
+        }
+      ]
+    },
+    {
+      "code": "W12",
+      "id": "B-motive-guided",
+      "stage": "design",
+      "seconds": 14.302,
+      "tokens": 264,
+      "prompt": 447,
+      "end": "stop",
+      "tokPerSec": 19.09863140943559,
+      "loadSeconds": 0.0074605,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9267789824,
+          "PeakWorkingSet64": 9297154048
+        }
+      ]
+    },
+    {
+      "code": "W12",
+      "id": "B-motive-guided",
+      "stage": "repair",
+      "seconds": 2.345,
+      "tokens": 38,
+      "prompt": 205,
+      "end": "stop",
+      "tokPerSec": 21.88293436329011,
+      "loadSeconds": 0.005786,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9308672000,
+          "PeakWorkingSet64": 9338040320
+        }
+      ]
+    },
+    {
+      "code": "W12",
+      "id": "B-motive-guided",
+      "stage": "display",
+      "seconds": 17.818,
+      "tokens": 290,
+      "prompt": 464,
+      "end": "stop",
+      "tokPerSec": 17.322563637712236,
+      "loadSeconds": 0.0069722,
+      "models": [
+        "gemma4:e4b"
+      ],
+      "size": 409741556,
+      "sizeVram": 409741556,
+      "processes": [
+        {
+          "Id": 35104,
+          "ProcessName": "llama-server",
+          "WorkingSet64": 9291857920,
+          "PeakWorkingSet64": 9338040320
+        }
+      ]
+    }
+  ],
+  "pairings": [
+    {
+      "code": "W01",
+      "id": "A-motive-direct",
+      "cause": "Duplicate makes recipient a copy.",
+      "goal": "Secure specific academic records.",
+      "hypothesis": "Original is safe in archive.",
+      "decisive": "두 시기, 도서관에서의 역할과 경험이 달라졌다.",
+      "truth": "Original is transferred via relay.",
+      "signature": "forward/conceal/absent/original/hold+publish",
+      "anchorKind": "credential",
+      "displayTruth": "필요한 기록은 이미 다른 곳으로 옮겨진 상태였다."
+    },
+    {
+      "code": "W02",
+      "id": "C-partial-direct",
+      "cause": "Conceal hides original in place.",
+      "goal": "Steal family recipe book.",
+      "hypothesis": "He saw the book move.",
+      "decisive": "조각과 승차권의 시점 차이를 통해 사건의 단편을 맞춰보자.",
+      "truth": "She never touched the book.",
+      "signature": "move/duplicate/absent/original/hold+publish",
+      "anchorKind": "work",
+      "displayTruth": "원래 책은 건드려지지 않았으나, 누군가는 움직였다고 믿었다."
+    },
+    {
+      "code": "W03",
+      "id": "A-motive-guided",
+      "cause": "conceal hides original in place",
+      "goal": "Hide valuable loan card.",
+      "hypothesis": "Card still accessible later.",
+      "decisive": "현재의 도서관에서 특정 장소에 카드가 실제로 있는지 확인한다.",
+      "truth": "Card is permanently misplaced.",
+      "signature": "conceal/move/absent/original/hold+publish",
+      "anchorKind": "credential",
+      "displayTruth": "그것은 영원히 잊히기를 바란 기억의 조각이었고, 숨김은 영구적인 상실을 의미했다."
+    },
+    {
+      "code": "W04",
+      "id": "A-partial-guided",
+      "cause": "Forward original via relay.",
+      "goal": "Frame rival for missing documents.",
+      "hypothesis": "Recipient received true file.",
+      "decisive": "그가 보관하던 물건들의 출처를 추적하는 것이 중요해졌다.",
+      "truth": "Original remains at source.",
+      "signature": "forward/duplicate/arrived/original/entrust+publish",
+      "anchorKind": "credential",
+      "displayTruth": "그의 행동은 중요한 원본 자료를 안전하게 지키기 위한 조치였다."
+    },
+    {
+      "code": "W05",
+      "id": "B-motive-direct",
+      "cause": "Duplicating ledger for profit.",
+      "goal": "Steal sensitive company ledger.",
+      "hypothesis": "Boss trusts duplicate copy.",
+      "decisive": "그는 조각을 특정 장소에 다시 두고, 그 장소의 변화를 면밀히 살폈다.",
+      "truth": "Original ledger moved secretly.",
+      "signature": "forward/conceal/absent/original/entrust+publish",
+      "anchorKind": "credential",
+      "displayTruth": "그의 행동은 정보를 훔치기 위함이었으나, 실제로는 기록을 숨기려는 것이었다."
+    },
+    {
+      "code": "W06",
+      "id": "C-motive-guided",
+      "cause": "Forward original bus ticket copy.",
+      "goal": "Ensure proof of timely transit survives.",
+      "hypothesis": "Relay agent lost the original.",
+      "decisive": "그 조각이 내가 기억하는 시간대와 일치하는지 확인했다.",
+      "truth": "Relay agent kept the original.",
+      "signature": "forward/move/absent/via/entrust+publish",
+      "anchorKind": "medium",
+      "displayTruth": "그것은 누군가 중요한 이동을 증명하기 위해 남긴 흔적이었다."
+    },
+    {
+      "code": "W07",
+      "id": "B-partial-direct",
+      "cause": "Unauthorized sale of artifact.",
+      "goal": "Reclaim ancestral family heirloom.",
+      "hypothesis": "Original is secretly held.",
+      "decisive": "조끼 주머니 속에서 작은 종이 조각을 발견한다.",
+      "truth": "Original was sold legally.",
+      "signature": "forward/conceal/absent/original/hold+publish",
+      "anchorKind": "credential",
+      "displayTruth": "유산은 몰래 숨겨진 것이 아니라 정당하게 팔렸다."
+    },
+    {
+      "code": "W08",
+      "id": "A-partial-direct",
+      "cause": "Original transfers via relay.",
+      "goal": "Reclaim lost family archive.",
+      "hypothesis": "Archive vanished permanently.",
+      "decisive": "관련 문서들을 대조하며 기억의 일관성을 확인한다.",
+      "truth": "Archive is misplaced locally.",
+      "signature": "forward/conceal/absent/original/hold+publish",
+      "anchorKind": "revisit",
+      "displayTruth": "찾으려던 기록은 멀리 사라진 것이 아니라 근처에 잘못 보관되어 있었다."
+    },
+    {
+      "code": "W09",
+      "id": "C-partial-guided",
+      "cause": "Split official travel itinerary.",
+      "goal": "Ensure vital schedule change remains secret.",
+      "hypothesis": "Split pieces cannot be reassembled.",
+      "decisive": "현재 남아있는 모든 조각들을 모아보려는 시도를 해본다.",
+      "truth": "Rival possesses one key piece.",
+      "signature": "split/move/absent/piece/hold+publish",
+      "anchorKind": "medium",
+      "displayTruth": "경쟁자가 핵심 조각 하나를 가지고 있어 완전한 그림은 불가능하다."
+    },
+    {
+      "code": "W10",
+      "id": "C-motive-direct",
+      "cause": "Move transfers original document.",
+      "goal": "Silencing rival's damaging secret.",
+      "hypothesis": "Original is kept safe.",
+      "decisive": "관찰된 물건들의 시점 차이가 어떤 의도를 암시하는지 확인해야 한다.",
+      "truth": "Original was already lost.",
+      "signature": "forward/conceal/absent/original/hold+publish",
+      "anchorKind": "medium",
+      "displayTruth": "기록된 사실들은 누군가의 치명적인 비밀을 덮으려는 시도였으나, 이미 원본은 사라진 상태였다."
+    },
+    {
+      "code": "W11",
+      "id": "B-partial-guided",
+      "cause": "Duplicate incriminating letter.",
+      "goal": "Sabotage rival's reputation.",
+      "hypothesis": "Recipient won't read copy.",
+      "decisive": "수신자가 복사본을 읽었는지, 아니면 원본을 확인했는지 관찰해야 한다.",
+      "truth": "Recipient checks original.",
+      "signature": "duplicate/move/arrived/original/entrust+publish",
+      "anchorKind": "credential",
+      "displayTruth": "수신자는 원본을 확인했고, 이는 의도된 파괴 행위의 반전을 가져왔다."
+    },
+    {
+      "code": "W12",
+      "id": "B-motive-guided",
+      "cause": "forward transfers original via relay",
+      "goal": "Inherit family business; discredit rival.",
+      "hypothesis": "Rival possesses vital ledger.",
+      "decisive": "주인공은 장부의 실제 위치에 대해 의문을 품기 시작했다.",
+      "truth": "Original ledger was never moved.",
+      "signature": "forward/conceal/absent/original/entrust+publish",
+      "anchorKind": "credential",
+      "displayTruth": "진짜 장부는 애초에 옮겨진 적이 없었다는 사실이 드러났다."
+    }
+  ]
+}

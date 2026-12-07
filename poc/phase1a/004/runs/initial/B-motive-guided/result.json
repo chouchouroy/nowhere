@@ -1,0 +1,517 @@
+{
+  "spec": {
+    "dataset": "B",
+    "device": "motive",
+    "arm": "guided"
+  },
+  "status": "STRUCTURE_PASS",
+  "art": "REVIEW REQUIRED",
+  "calls": [
+    "design",
+    "repair",
+    "display"
+  ],
+  "memories": [
+    {
+      "index": 0,
+      "kind": "credential",
+      "sources": [
+        {
+          "id": "mem-b-01.objects[0]",
+          "value": "손목띠",
+          "source": "visual_observation",
+          "place": "학교 체육관",
+          "date": "2017-10-21",
+          "age": 15,
+          "policy": {}
+        },
+        {
+          "id": "mem-b-02.objects[0]",
+          "value": "반사 조끼",
+          "source": "visual_observation",
+          "place": "물류창고",
+          "date": "2023-08-14",
+          "age": 21,
+          "policy": {}
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected": {
+      "plan": {
+        "version": 1,
+        "anchor": {
+          "key": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+          "kind": "credential",
+          "factIds": [
+            "mem-b-01.objects[0]",
+            "mem-b-02.objects[0]"
+          ]
+        },
+        "candidate": {
+          "anchor": 0,
+          "goal": "Inherit family business; discredit rival.",
+          "cause": "forward transfers original via relay",
+          "falseBelief": "Rival possesses vital ledger.",
+          "truth": "Original ledger was never moved.",
+          "action": "forward",
+          "rival": "conceal",
+          "early": "absent",
+          "decisive": "original",
+          "choices": [
+            "publish",
+            "entrust"
+          ]
+        },
+        "early": "absent",
+        "decisive": "original",
+        "chapters": [
+          {
+            "id": "first",
+            "observe": "absent",
+            "actor": "player"
+          },
+          {
+            "id": "second",
+            "observe": "original",
+            "actor": "witness"
+          }
+        ],
+        "paths": [
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "original"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "publish"
+            }
+          ],
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "original"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "entrust"
+            }
+          ]
+        ]
+      },
+      "check": {
+        "ok": true,
+        "errors": [],
+        "predictions": {
+          "truth": {
+            "performed": true,
+            "state": {
+              "origin": false,
+              "recipient": true,
+              "visible": false,
+              "relay": true,
+              "fragment": false
+            },
+            "observations": {
+              "absent": false,
+              "arrived": true,
+              "original": false,
+              "via": true,
+              "received": true,
+              "piece": false
+            }
+          },
+          "rival": {
+            "performed": true,
+            "state": {
+              "origin": true,
+              "recipient": false,
+              "visible": false,
+              "relay": false,
+              "fragment": false
+            },
+            "observations": {
+              "absent": false,
+              "arrived": false,
+              "original": true,
+              "via": false,
+              "received": false,
+              "piece": false
+            }
+          },
+          "shared": [
+            "absent"
+          ],
+          "distinguishes": [
+            "original",
+            "via",
+            "received"
+          ]
+        },
+        "endings": [
+          {
+            "audience": "public",
+            "custody": "archive"
+          },
+          {
+            "audience": "witness",
+            "custody": "witness"
+          }
+        ]
+      }
+    },
+    "evaluated": [
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+            "kind": "credential",
+            "factIds": [
+              "mem-b-01.objects[0]",
+              "mem-b-02.objects[0]"
+            ]
+          },
+          "candidate": {
+            "anchor": 0,
+            "goal": "Inherit family business; discredit rival.",
+            "cause": "forward transfers original via relay",
+            "falseBelief": "Rival possesses vital ledger.",
+            "truth": "Original ledger was never moved.",
+            "action": "forward",
+            "rival": "conceal",
+            "early": "absent",
+            "decisive": "original",
+            "choices": [
+              "publish",
+              "entrust"
+            ]
+          },
+          "early": "absent",
+          "decisive": "original",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "absent",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "original",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "entrust"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": true,
+          "errors": [],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": true,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": true,
+                "received": true,
+                "piece": false
+              }
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": true,
+                "recipient": false,
+                "visible": false,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": false,
+                "original": true,
+                "via": false,
+                "received": false,
+                "piece": false
+              }
+            },
+            "shared": [
+              "absent"
+            ],
+            "distinguishes": [
+              "original",
+              "via",
+              "received"
+            ]
+          },
+          "endings": [
+            {
+              "audience": "public",
+              "custody": "archive"
+            },
+            {
+              "audience": "witness",
+              "custody": "witness"
+            }
+          ]
+        }
+      },
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+            "kind": "credential",
+            "factIds": [
+              "mem-b-01.objects[0]",
+              "mem-b-02.objects[0]"
+            ]
+          },
+          "candidate": {
+            "anchor": 0,
+            "goal": "Prevent embarrassing secret release.",
+            "cause": "duplicate makes recipient a copy",
+            "falseBelief": "Copy is useless without source.",
+            "truth": "Copy is identical and functional.",
+            "action": "duplicate",
+            "rival": "move",
+            "early": "arrived",
+            "decisive": "piece",
+            "choices": [
+              "hold",
+              "hold"
+            ]
+          },
+          "early": "arrived",
+          "decisive": "original",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "arrived",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "original",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "hold"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "hold"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "identical_choices",
+              "path": []
+            },
+            {
+              "code": "identical_choices",
+              "path": []
+            }
+          ],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": true,
+                "recipient": true,
+                "visible": true,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": true,
+                "arrived": true,
+                "original": true,
+                "via": false,
+                "received": true,
+                "piece": false
+              }
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": false,
+                "received": true,
+                "piece": false
+              }
+            },
+            "shared": [
+              "arrived"
+            ],
+            "distinguishes": [
+              "original"
+            ]
+          },
+          "endings": [
+            {
+              "audience": "private",
+              "custody": "player"
+            },
+            {
+              "audience": "private",
+              "custody": "player"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "display": {
+    "title": "기억의 잔상",
+    "hook": "낡은 손목띠와 반사 조끼가 다른 시간의 흔적을 남겼다.",
+    "chapter1": "열다섯 살, 체육관에서 손목띠를 찬 주인공은 작은 경쟁심을 느꼈다.",
+    "initialClue": "창고에서 발견된 반사 조끼는 낯선 무게감을 지니고 있었다.",
+    "hypothesis": "상대방이 중요한 장부를 숨겼다고 생각하며 갈등이 시작되었다.",
+    "chapter2": "스물한 살, 주인공은 가업을 물려받기 위해 맞서 싸우고 있었다.",
+    "test": "주인공은 장부의 실제 위치에 대해 의문을 품기 시작했다.",
+    "truth": "진짜 장부는 애초에 옮겨진 적이 없었다는 사실이 드러났다.",
+    "choice1": "대중에게 사실을 공개할 것인가?",
+    "outcome1": "진실이 공개되자, 경쟁자는 기록 보관소로 이동했다.",
+    "choice2": "믿을 만한 이에게 맡길 것인가?",
+    "outcome2": "믿는 이에게 맡기자, 증인들이 상황을 목격하게 되었다."
+  },
+  "korean": true,
+  "reasons": [],
+  "perturbations": [
+    {
+      "id": "mem-b-01.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-b-01.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": true,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-b-02.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": true,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-b-02.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": true,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    }
+  ]
+}

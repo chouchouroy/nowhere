@@ -1,0 +1,621 @@
+{
+  "spec": {
+    "dataset": "C",
+    "device": "motive",
+    "arm": "direct"
+  },
+  "status": "STRUCTURE_PASS",
+  "art": "REVIEW REQUIRED",
+  "calls": [
+    "design",
+    "repair",
+    "display"
+  ],
+  "memories": [
+    {
+      "index": 0,
+      "kind": "medium",
+      "sources": [
+        {
+          "id": "mem-c-01.objects[0]",
+          "value": "종이 조각",
+          "source": "visual_observation",
+          "place": "동네 인쇄소",
+          "date": "1981-09-12",
+          "age": 6,
+          "policy": {}
+        },
+        {
+          "id": "mem-c-03.objects[0]",
+          "value": "승차권",
+          "source": "visual_observation",
+          "place": "버스",
+          "date": "1992-05-19",
+          "age": 16,
+          "policy": {
+            "kind": "left_school",
+            "allowed": true,
+            "note": "진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것"
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "work",
+      "sources": [
+        {
+          "id": "mem-c-03.userStatement",
+          "value": "이듬해 열일곱에 학교를 그만두고 일하기 시작했다.",
+          "source": "user_stated",
+          "place": "버스",
+          "date": "1992-05-19",
+          "age": 16,
+          "policy": {
+            "kind": "left_school",
+            "allowed": true,
+            "note": "진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것"
+          }
+        },
+        {
+          "id": "mem-c-04.userStatement",
+          "value": "2016년부터 동네 라디오에서 자원봉사를 했다.",
+          "source": "user_stated",
+          "place": "동네 라디오 부스",
+          "date": "2016-03-08",
+          "age": 40,
+          "policy": {}
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected": {
+      "plan": {
+        "version": 1,
+        "anchor": {
+          "key": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+          "kind": "medium",
+          "factIds": [
+            "mem-c-01.objects[0]",
+            "mem-c-03.objects[0]"
+          ]
+        },
+        "candidate": {
+          "anchor": 0,
+          "goal": "Silencing rival's damaging secret.",
+          "cause": "Move transfers original document.",
+          "falseBelief": "Original is kept safe.",
+          "truth": "Original was already lost.",
+          "action": "forward",
+          "rival": "conceal",
+          "early": "absent",
+          "decisive": "original",
+          "choices": [
+            "publish",
+            "hold"
+          ]
+        },
+        "early": "absent",
+        "decisive": "original",
+        "chapters": [
+          {
+            "id": "first",
+            "observe": "absent",
+            "actor": "player"
+          },
+          {
+            "id": "second",
+            "observe": "original",
+            "actor": "witness"
+          }
+        ],
+        "paths": [
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "original"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "publish"
+            }
+          ],
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "original"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "hold"
+            }
+          ]
+        ]
+      },
+      "check": {
+        "ok": true,
+        "errors": [],
+        "predictions": {
+          "truth": {
+            "performed": true,
+            "state": {
+              "origin": false,
+              "recipient": true,
+              "visible": false,
+              "relay": true,
+              "fragment": false
+            },
+            "observations": {
+              "absent": false,
+              "arrived": true,
+              "original": false,
+              "via": true,
+              "received": true,
+              "piece": false
+            }
+          },
+          "rival": {
+            "performed": true,
+            "state": {
+              "origin": true,
+              "recipient": false,
+              "visible": false,
+              "relay": false,
+              "fragment": false
+            },
+            "observations": {
+              "absent": false,
+              "arrived": false,
+              "original": true,
+              "via": false,
+              "received": false,
+              "piece": false
+            }
+          },
+          "shared": [
+            "absent"
+          ],
+          "distinguishes": [
+            "original",
+            "via",
+            "received"
+          ]
+        },
+        "endings": [
+          {
+            "audience": "public",
+            "custody": "archive"
+          },
+          {
+            "audience": "private",
+            "custody": "player"
+          }
+        ]
+      }
+    },
+    "evaluated": [
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+            "kind": "medium",
+            "factIds": [
+              "mem-c-01.objects[0]",
+              "mem-c-03.objects[0]"
+            ]
+          },
+          "candidate": {
+            "anchor": 0,
+            "goal": "Silencing rival's damaging secret.",
+            "cause": "Move transfers original document.",
+            "falseBelief": "Original is kept safe.",
+            "truth": "Original was already lost.",
+            "action": "forward",
+            "rival": "conceal",
+            "early": "absent",
+            "decisive": "original",
+            "choices": [
+              "publish",
+              "hold"
+            ]
+          },
+          "early": "absent",
+          "decisive": "original",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "absent",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "original",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "hold"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": true,
+          "errors": [],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": true,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": true,
+                "received": true,
+                "piece": false
+              }
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": true,
+                "recipient": false,
+                "visible": false,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": false,
+                "original": true,
+                "via": false,
+                "received": false,
+                "piece": false
+              }
+            },
+            "shared": [
+              "absent"
+            ],
+            "distinguishes": [
+              "original",
+              "via",
+              "received"
+            ]
+          },
+          "endings": [
+            {
+              "audience": "public",
+              "custody": "archive"
+            },
+            {
+              "audience": "private",
+              "custody": "player"
+            }
+          ]
+        }
+      },
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+            "kind": "work",
+            "factIds": [
+              "mem-c-03.userStatement",
+              "mem-c-04.userStatement"
+            ]
+          },
+          "candidate": {
+            "anchor": 1,
+            "goal": "Securing inheritance from relative.",
+            "cause": "Duplicate makes recipient a copy.",
+            "falseBelief": "Recipient has the key.",
+            "truth": "Key was never given.",
+            "action": "split",
+            "rival": "duplicate",
+            "early": "arrived",
+            "decisive": "piece",
+            "choices": [
+              "entrust",
+              "publish"
+            ]
+          },
+          "early": "arrived",
+          "decisive": "piece",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "arrived",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "piece",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "piece"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "entrust"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "piece"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "cause",
+              "path": []
+            },
+            {
+              "code": "initial_evidence",
+              "path": []
+            },
+            {
+              "code": "indistinguishable",
+              "path": []
+            },
+            {
+              "code": "non_refuting_evidence",
+              "path": []
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                0,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                0,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                0
+              ]
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                1,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                1,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                1
+              ]
+            },
+            {
+              "code": "identical_choices",
+              "path": []
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                0,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                0,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                0
+              ]
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                1,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                1,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                1
+              ]
+            },
+            {
+              "code": "identical_choices",
+              "path": []
+            }
+          ],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": false,
+                "fragment": true
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": false,
+                "received": true,
+                "piece": true
+              }
+            },
+            "rival": {
+              "performed": false,
+              "observations": {}
+            },
+            "shared": [],
+            "distinguishes": []
+          },
+          "endings": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "display": {
+    "title": "기억의 파편",
+    "hook": "오래된 종이 조각과 낡은 승차권이 한 장소에 놓여 있었다.",
+    "chapter1": "1981년, 동네 인쇄소에서 낯선 종이 조각을 발견했다.",
+    "initialClue": "낡은 종이 조각과 1992년 버스 승차권이 함께 존재한다.",
+    "hypothesis": "이 물건들은 한 인물의 삶의 중요한 전환점을 보여주는 증거일 것이다.",
+    "chapter2": "1992년, 청소년기는 갑작스레 일터로 향하는 길목에 있었다.",
+    "test": "관찰된 물건들의 시점 차이가 어떤 의도를 암시하는지 확인해야 한다.",
+    "truth": "기록된 사실들은 누군가의 치명적인 비밀을 덮으려는 시도였으나, 이미 원본은 사라진 상태였다.",
+    "choice1": "그 비밀을 세상에 알리는 길을 택한다.",
+    "outcome1": "정보는 대중에게 공개되고, 비밀은 기록 보관소로 넘어간다.",
+    "choice2": "비밀을 계속 숨기는 쪽을 선택한다.",
+    "outcome2": "그 기록은 소유자의 개인적인 영역에 남겨지게 된다."
+  },
+  "korean": true,
+  "reasons": [],
+  "perturbations": [
+    {
+      "id": "mem-c-01.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-c-01.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": true,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-c-03.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": true,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-c-03.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": true,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    }
+  ]
+}

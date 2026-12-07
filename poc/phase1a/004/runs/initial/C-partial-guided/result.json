@@ -1,0 +1,697 @@
+{
+  "spec": {
+    "dataset": "C",
+    "device": "partial",
+    "arm": "guided"
+  },
+  "status": "STRUCTURE_PASS",
+  "art": "REVIEW REQUIRED",
+  "calls": [
+    "design",
+    "repair",
+    "display"
+  ],
+  "memories": [
+    {
+      "index": 0,
+      "kind": "medium",
+      "sources": [
+        {
+          "id": "mem-c-01.objects[0]",
+          "value": "종이 조각",
+          "source": "visual_observation",
+          "place": "동네 인쇄소",
+          "date": "1981-09-12",
+          "age": 6,
+          "policy": {}
+        },
+        {
+          "id": "mem-c-03.objects[0]",
+          "value": "승차권",
+          "source": "visual_observation",
+          "place": "버스",
+          "date": "1992-05-19",
+          "age": 16,
+          "policy": {
+            "kind": "left_school",
+            "allowed": true,
+            "note": "진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것"
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "work",
+      "sources": [
+        {
+          "id": "mem-c-03.userStatement",
+          "value": "이듬해 열일곱에 학교를 그만두고 일하기 시작했다.",
+          "source": "user_stated",
+          "place": "버스",
+          "date": "1992-05-19",
+          "age": 16,
+          "policy": {
+            "kind": "left_school",
+            "allowed": true,
+            "note": "진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것"
+          }
+        },
+        {
+          "id": "mem-c-04.userStatement",
+          "value": "2016년부터 동네 라디오에서 자원봉사를 했다.",
+          "source": "user_stated",
+          "place": "동네 라디오 부스",
+          "date": "2016-03-08",
+          "age": 40,
+          "policy": {}
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected": {
+      "plan": {
+        "version": 1,
+        "anchor": {
+          "key": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+          "kind": "medium",
+          "factIds": [
+            "mem-c-01.objects[0]",
+            "mem-c-03.objects[0]"
+          ]
+        },
+        "candidate": {
+          "anchor": 0,
+          "goal": "Ensure vital schedule change remains secret.",
+          "cause": "Split official travel itinerary.",
+          "falseBelief": "Split pieces cannot be reassembled.",
+          "truth": "Rival possesses one key piece.",
+          "action": "split",
+          "rival": "move",
+          "early": "arrived",
+          "decisive": "piece",
+          "choices": [
+            "hold",
+            "publish"
+          ]
+        },
+        "early": "absent",
+        "decisive": "piece",
+        "chapters": [
+          {
+            "id": "first",
+            "observe": "absent",
+            "actor": "player"
+          },
+          {
+            "id": "second",
+            "observe": "piece",
+            "actor": "witness"
+          }
+        ],
+        "paths": [
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "piece"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "hold"
+            }
+          ],
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "piece"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "publish"
+            }
+          ]
+        ]
+      },
+      "check": {
+        "ok": true,
+        "errors": [],
+        "predictions": {
+          "truth": {
+            "performed": true,
+            "state": {
+              "origin": false,
+              "recipient": true,
+              "visible": false,
+              "relay": false,
+              "fragment": true
+            },
+            "observations": {
+              "absent": false,
+              "arrived": true,
+              "original": false,
+              "via": false,
+              "received": true,
+              "piece": true
+            }
+          },
+          "rival": {
+            "performed": true,
+            "state": {
+              "origin": false,
+              "recipient": true,
+              "visible": false,
+              "relay": false,
+              "fragment": false
+            },
+            "observations": {
+              "absent": false,
+              "arrived": true,
+              "original": false,
+              "via": false,
+              "received": true,
+              "piece": false
+            }
+          },
+          "shared": [
+            "absent",
+            "arrived"
+          ],
+          "distinguishes": [
+            "piece"
+          ]
+        },
+        "endings": [
+          {
+            "audience": "private",
+            "custody": "player"
+          },
+          {
+            "audience": "public",
+            "custody": "archive"
+          }
+        ]
+      }
+    },
+    "evaluated": [
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+            "kind": "work",
+            "factIds": [
+              "mem-c-03.userStatement",
+              "mem-c-04.userStatement"
+            ]
+          },
+          "candidate": {
+            "anchor": 1,
+            "goal": "Hide incriminating debt payment proof.",
+            "cause": "Duplicate sensitive loan document.",
+            "falseBelief": "Original copy is now safely destroyed.",
+            "truth": "Duplicate is held by rival.",
+            "action": "duplicate",
+            "rival": "forward",
+            "early": "absent",
+            "decisive": "original",
+            "choices": [
+              "publish",
+              "entrust"
+            ]
+          },
+          "chapters": [
+            {
+              "id": "first",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "entrust"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "cause",
+              "path": []
+            },
+            {
+              "code": "initial_evidence",
+              "path": []
+            },
+            {
+              "code": "indistinguishable",
+              "path": []
+            },
+            {
+              "code": "non_refuting_evidence",
+              "path": []
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                0,
+                0
+              ]
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                0,
+                1
+              ]
+            },
+            {
+              "code": "unearned_knowledge",
+              "path": [
+                0,
+                2
+              ]
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                0,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                0,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                0
+              ]
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                1,
+                0
+              ]
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                1,
+                1
+              ]
+            },
+            {
+              "code": "unearned_knowledge",
+              "path": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                1,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                1,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                1
+              ]
+            },
+            {
+              "code": "identical_choices",
+              "path": []
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                0,
+                0
+              ]
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                0,
+                1
+              ]
+            },
+            {
+              "code": "unearned_knowledge",
+              "path": [
+                0,
+                2
+              ]
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                0,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                0,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                0
+              ]
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                1,
+                0
+              ]
+            },
+            {
+              "code": "unobservable",
+              "path": [
+                1,
+                1
+              ]
+            },
+            {
+              "code": "unearned_knowledge",
+              "path": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "premature_reveal",
+              "path": [
+                1,
+                3
+              ]
+            },
+            {
+              "code": "invalid_choice",
+              "path": [
+                1,
+                4
+              ]
+            },
+            {
+              "code": "incomplete_path",
+              "path": [
+                1
+              ]
+            },
+            {
+              "code": "identical_choices",
+              "path": []
+            }
+          ],
+          "predictions": {
+            "truth": {
+              "performed": false,
+              "observations": {}
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": true,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": true,
+                "received": true,
+                "piece": false
+              }
+            },
+            "shared": [],
+            "distinguishes": []
+          },
+          "endings": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+            "kind": "medium",
+            "factIds": [
+              "mem-c-01.objects[0]",
+              "mem-c-03.objects[0]"
+            ]
+          },
+          "candidate": {
+            "anchor": 0,
+            "goal": "Ensure vital schedule change remains secret.",
+            "cause": "Split official travel itinerary.",
+            "falseBelief": "Split pieces cannot be reassembled.",
+            "truth": "Rival possesses one key piece.",
+            "action": "split",
+            "rival": "move",
+            "early": "arrived",
+            "decisive": "piece",
+            "choices": [
+              "hold",
+              "publish"
+            ]
+          },
+          "early": "absent",
+          "decisive": "piece",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "absent",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "piece",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "piece"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "hold"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "piece"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": true,
+          "errors": [],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": false,
+                "fragment": true
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": false,
+                "received": true,
+                "piece": true
+              }
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": false,
+                "received": true,
+                "piece": false
+              }
+            },
+            "shared": [
+              "absent",
+              "arrived"
+            ],
+            "distinguishes": [
+              "piece"
+            ]
+          },
+          "endings": [
+            {
+              "audience": "private",
+              "custody": "player"
+            },
+            {
+              "audience": "public",
+              "custody": "archive"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "display": {
+    "title": "시간의 조각들",
+    "hook": "오래된 종이 조각들이 낯선 시간을 속삭인다.",
+    "chapter1": "1981년, 인쇄소에서 발견된 작은 글자들이 첫 단서를 남겼다.",
+    "initialClue": "낡은 종이 조각 하나가 1981년의 흔적을 보여준다.",
+    "hypothesis": "이 조각들은 누군가 중요한 약속을 숨기기 위해 찢어낸 것 같다.",
+    "chapter2": "1992년, 버스 안에서 발견된 승차권은 갑작스러운 삶의 전환을 알린다.",
+    "test": "현재 남아있는 모든 조각들을 모아보려는 시도를 해본다.",
+    "truth": "경쟁자가 핵심 조각 하나를 가지고 있어 완전한 그림은 불가능하다.",
+    "choice1": "조각들을 모두 숨긴다.",
+    "outcome1": "모든 조각은 비밀리에 보관되지만, 진실은 영원히 흩어진다.",
+    "choice2": "조각들을 공개한다.",
+    "outcome2": "조각들은 기록으로 남지만, 진실의 핵심은 여전히 경쟁자 손에 있다."
+  },
+  "korean": true,
+  "reasons": [],
+  "perturbations": [
+    {
+      "id": "mem-c-01.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-c-01.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-c-03.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-c-03.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "key": "691a9d10b81d57f45d5f1e545f3f794130a2f040d27ec61b28e3b5ea9b1c1f9a",
+  "started": "2026-12-07T14:20:58.573Z",
+  "seconds": 15.762,
+  "request": {
+    "model": "gemma4:e4b",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidates"
+      ],
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "anchor",
+              "goal",
+              "cause",
+              "falseBelief",
+              "truth",
+              "action",
+              "rival",
+              "early",
+              "decisive",
+              "choices"
+            ],
+            "properties": {
+              "anchor": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1
+              },
+              "falseBelief": {
+                "type": "string",
+                "minLength": 1
+              },
+              "truth": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "move",
+                  "conceal",
+                  "duplicate",
+                  "forward",
+                  "split"
+                ]
+              },
+              "rival": {
+                "type": "string",
+                "enum": [
+                  "move",
+                  "conceal",
+                  "duplicate",
+                  "forward",
+                  "split"
+                ]
+              },
+              "early": {
+                "type": "string",
+                "enum": [
+                  "absent",
+                  "arrived"
+                ]
+              },
+              "decisive": {
+                "type": "string",
+                "enum": [
+                  "original",
+                  "via",
+                  "received",
+                  "piece"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "publish",
+                    "entrust",
+                    "hold"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "keep_alive": "10m",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Design two genuinely different fictional mystery candidates for a Korean interactive novel. Compact English, 4-8 words per text field. Invent human motives, not secret experiments. No prose outside JSON.\nThe story world is fictional. Never add attributes to photos, identify people in them, contradict a quote or invent personal history. Use a relation between two sources as a necessary opportunity in the fictional world.\nDevice: 관찰 범위의 오해. Each candidate: goal of fictional actor, cause (concrete action), falseBelief, truth, one anchor index, actual action and rival action, first observation and distinguishing test, two different choices.\nVocabulary: move transfers original; conceal hides original in place; duplicate makes recipient a copy; forward transfers original via relay; split delivers part. absent observes visibility at source (false = absent); arrived and received observe recipient possession; original checks source possession; via checks relay; piece checks a surviving fragment. publish/entrust/hold alter audience and custody.\n[{\"index\":0,\"kind\":\"revisit\",\"sources\":[{\"id\":\"mem-a-06.placeType\",\"value\":\"library\",\"source\":\"record_category\",\"place\":\"실습 도서관\",\"date\":\"2010-04-03\",\"age\":21,\"policy\":{}},{\"id\":\"mem-a-10.placeType\",\"value\":\"library\",\"source\":\"record_category\",\"place\":\"구립도서관 반납 데스크\",\"date\":\"2022-06-05\",\"age\":34,\"policy\":{}}]},{\"index\":1,\"kind\":\"credential\",\"sources\":[{\"id\":\"mem-a-02.objects[1]\",\"value\":\"이름 스티커\",\"source\":\"visual_observation\",\"place\":\"초등학교 교실\",\"date\":\"1996-03-02\",\"age\":7,\"policy\":{}},{\"id\":\"mem-a-03.objects[0]\",\"value\":\"종이 손목띠\",\"source\":\"visual_observation\",\"place\":\"학교 운동장\",\"date\":\"2003-05-17\",\"age\":15,\"policy\":{}}]},{\"index\":2,\"kind\":\"medium\",\"sources\":[{\"id\":\"mem-a-03.objects[1]\",\"value\":\"전단지\",\"source\":\"visual_observation\",\"place\":\"학교 운동장\",\"date\":\"2003-05-17\",\"age\":15,\"policy\":{}},{\"id\":\"mem-a-06.objects[0]\",\"value\":\"대출 카드\",\"source\":\"visual_observation\",\"place\":\"실습 도서관\",\"date\":\"2010-04-03\",\"age\":21,\"policy\":{}}]},{\"index\":3,\"kind\":\"work\",\"sources\":[{\"id\":\"mem-a-06.userStatement\",\"value\":\"2년제 문헌정보 과정 실습이다. 4년제 대학은 다니지 않았다.\",\"source\":\"user_stated\",\"place\":\"실습 도서관\",\"date\":\"2010-04-03\",\"age\":21,\"policy\":{}},{\"id\":\"mem-a-10.userStatement\",\"value\":\"2018년부터 이 구립도서관에서 일한다.\",\"source\":\"user_stated\",\"place\":\"구립도서관 반납 데스크\",\"date\":\"2022-06-05\",\"age\":34,\"policy\":{}}]}]"
+      }
+    ],
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.7,
+      "seed": 7,
+      "num_predict": 384
+    }
+  },
+  "raw": {
+    "model": "gemma4:e4b",
+    "created_at": "2026-12-07T14:21:14.3331031Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"candidates\": [\n    {\n      \"anchor\": 0,\n      \"goal\": \"Reclaim lost family archive.\",\n      \"cause\": \"Original transfers via relay.\",\n      \"falseBelief\": \"Archive vanished permanently.\",\n      \"truth\": \"Archive is misplaced locally.\",\n      \"action\": \"forward\",\n      \"rival\": \"conceal\",\n      \"early\": \"absent\",\n      \"decisive\": \"original\",\n      \"choices\": [\n        \"publish\",\n        \"hold\"\n      ]\n    },\n    {\n      \"anchor\": 1,\n      \"goal\": \"Frame rival for past theft.\",\n      \"cause\": \"Duplicate makes recipient a copy.\",\n      \"falseBelief\": \"Rival possesses evidence.\",\n      \"truth\": \"Evidence is duplicated elsewhere.\",\n      \"action\": \"duplicate\",\n      \"rival\": \"move\",\n      \"early\": \"arrived\",\n      \"decisive\": \"piece\",\n      \"choices\": [\n        \"entrust\",\n        \"publish\"\n      ]\n    }\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 15757529300,
+    "load_duration": 7917700,
+    "prompt_eval_count": 736,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1745485000,
+    "eval_count": 255,
+    "eval_duration": 13988619000
+  },
+  "before": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:30:58.1875148+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "after": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:31:14.334816+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "Id": 35104,
+      "ProcessName": "llama-server",
+      "WorkingSet64": 8983465984,
+      "PeakWorkingSet64": 9012830208
+    },
+    {
+      "Id": 20992,
+      "ProcessName": "ollama",
+      "WorkingSet64": 36184064,
+      "PeakWorkingSet64": 56909824
+    },
+    {
+      "Id": 35020,
+      "ProcessName": "ollama",
+      "WorkingSet64": 42287104,
+      "PeakWorkingSet64": 59244544
+    }
+  ]
+}

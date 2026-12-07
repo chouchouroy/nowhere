@@ -1,0 +1,212 @@
+{
+  "key": "a1bd23e05a754df3610aa19b35a4f24eda6e6d4f19f283ae2a3f0e607909a7e1",
+  "started": "2026-12-07T14:25:04.826Z",
+  "seconds": 13.757,
+  "request": {
+    "model": "gemma4:e4b",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidates"
+      ],
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "anchor",
+              "goal",
+              "cause",
+              "falseBelief",
+              "truth",
+              "action",
+              "rival",
+              "early",
+              "decisive",
+              "choices"
+            ],
+            "properties": {
+              "anchor": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1
+              },
+              "falseBelief": {
+                "type": "string",
+                "minLength": 1
+              },
+              "truth": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "move",
+                  "conceal",
+                  "duplicate",
+                  "forward",
+                  "split"
+                ]
+              },
+              "rival": {
+                "type": "string",
+                "enum": [
+                  "move",
+                  "conceal",
+                  "duplicate",
+                  "forward",
+                  "split"
+                ]
+              },
+              "early": {
+                "type": "string",
+                "enum": [
+                  "absent",
+                  "arrived"
+                ]
+              },
+              "decisive": {
+                "type": "string",
+                "enum": [
+                  "original",
+                  "via",
+                  "received",
+                  "piece"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "publish",
+                    "entrust",
+                    "hold"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "keep_alive": "10m",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Design two genuinely different fictional mystery candidates for a Korean interactive novel. Compact English, 4-8 words per text field. Invent human motives, not secret experiments. No prose outside JSON.\nThe story world is fictional. Never add attributes to photos, identify people in them, contradict a quote or invent personal history. Use a relation between two sources as a necessary opportunity in the fictional world.\nDevice: 행동 목적의 오해. Each candidate: goal of fictional actor, cause (concrete action), falseBelief, truth, one anchor index, actual action and rival action, first observation and distinguishing test, two different choices.\nVocabulary: move transfers original; conceal hides original in place; duplicate makes recipient a copy; forward transfers original via relay; split delivers part. absent observes visibility at source (false = absent); arrived and received observe recipient possession; original checks source possession; via checks relay; piece checks a surviving fragment. publish/entrust/hold alter audience and custody.\n[{\"index\":0,\"kind\":\"medium\",\"sources\":[{\"id\":\"mem-c-01.objects[0]\",\"value\":\"종이 조각\",\"source\":\"visual_observation\",\"place\":\"동네 인쇄소\",\"date\":\"1981-09-12\",\"age\":6,\"policy\":{}},{\"id\":\"mem-c-03.objects[0]\",\"value\":\"승차권\",\"source\":\"visual_observation\",\"place\":\"버스\",\"date\":\"1992-05-19\",\"age\":16,\"policy\":{\"kind\":\"left_school\",\"allowed\":true,\"note\":\"진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것\"}}]},{\"index\":1,\"kind\":\"work\",\"sources\":[{\"id\":\"mem-c-03.userStatement\",\"value\":\"이듬해 열일곱에 학교를 그만두고 일하기 시작했다.\",\"source\":\"user_stated\",\"place\":\"버스\",\"date\":\"1992-05-19\",\"age\":16,\"policy\":{\"kind\":\"left_school\",\"allowed\":true,\"note\":\"진술된 사실만 사용할 것. 가정 파탄으로 확장하지 말 것\"}},{\"id\":\"mem-c-04.userStatement\",\"value\":\"2016년부터 동네 라디오에서 자원봉사를 했다.\",\"source\":\"user_stated\",\"place\":\"동네 라디오 부스\",\"date\":\"2016-03-08\",\"age\":40,\"policy\":{}}]}]"
+      }
+    ],
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.7,
+      "seed": 7,
+      "num_predict": 384
+    }
+  },
+  "raw": {
+    "model": "gemma4:e4b",
+    "created_at": "2026-12-07T14:25:18.5809679Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"candidates\": [\n    {\n      \"anchor\": 0,\n      \"goal\": \"Silencing rival's damaging secret.\",\n      \"cause\": \"Move transfers original document.\",\n      \"falseBelief\": \"Original is kept safe.\",\n      \"truth\": \"Original was already lost.\",\n      \"action\": \"forward\",\n      \"rival\": \"conceal\",\n      \"early\": \"absent\",\n      \"decisive\": \"original\",\n      \"choices\": [\n        \"publish\",\n        \"hold\"\n      ]\n    },\n    {\n      \"anchor\": 1,\n      \"goal\": \"Securing inheritance from relative.\",\n      \"cause\": \"Duplicate makes recipient a copy.\",\n      \"falseBelief\": \"Recipient has the key.\",\n      \"truth\": \"Key was never given.\",\n      \"action\": \"split\",\n      \"rival\": \"duplicate\",\n      \"early\": \"arrived\",\n      \"decisive\": \"piece\",\n      \"choices\": [\n        \"entrust\",\n        \"publish\"\n      ]\n    }\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 13752706300,
+    "load_duration": 6291300,
+    "prompt_eval_count": 532,
+    "prompt_eval_cached_count": 168,
+    "prompt_eval_duration": 863451000,
+    "eval_count": 254,
+    "eval_duration": 12858560000
+  },
+  "before": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:35:04.4848746+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "after": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:35:18.5825913+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "Id": 35104,
+      "ProcessName": "llama-server",
+      "WorkingSet64": 9467342848,
+      "PeakWorkingSet64": 9501970432
+    },
+    {
+      "Id": 20992,
+      "ProcessName": "ollama",
+      "WorkingSet64": 36622336,
+      "PeakWorkingSet64": 56909824
+    },
+    {
+      "Id": 35020,
+      "ProcessName": "ollama",
+      "WorkingSet64": 43552768,
+      "PeakWorkingSet64": 59244544
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "spec": {
+    "dataset": "A",
+    "device": "partial",
+    "arm": "guided"
+  },
+  "status": "STRUCTURE_PASS",
+  "art": "REVIEW REQUIRED",
+  "calls": [
+    "design",
+    "repair",
+    "display"
+  ],
+  "memories": [
+    {
+      "index": 0,
+      "kind": "revisit",
+      "sources": [
+        {
+          "id": "mem-a-06.placeType",
+          "value": "library",
+          "source": "record_category",
+          "place": "실습 도서관",
+          "date": "2010-04-03",
+          "age": 21,
+          "policy": {}
+        },
+        {
+          "id": "mem-a-10.placeType",
+          "value": "library",
+          "source": "record_category",
+          "place": "구립도서관 반납 데스크",
+          "date": "2022-06-05",
+          "age": 34,
+          "policy": {}
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "credential",
+      "sources": [
+        {
+          "id": "mem-a-02.objects[1]",
+          "value": "이름 스티커",
+          "source": "visual_observation",
+          "place": "초등학교 교실",
+          "date": "1996-03-02",
+          "age": 7,
+          "policy": {}
+        },
+        {
+          "id": "mem-a-03.objects[0]",
+          "value": "종이 손목띠",
+          "source": "visual_observation",
+          "place": "학교 운동장",
+          "date": "2003-05-17",
+          "age": 15,
+          "policy": {}
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "medium",
+      "sources": [
+        {
+          "id": "mem-a-03.objects[1]",
+          "value": "전단지",
+          "source": "visual_observation",
+          "place": "학교 운동장",
+          "date": "2003-05-17",
+          "age": 15,
+          "policy": {}
+        },
+        {
+          "id": "mem-a-06.objects[0]",
+          "value": "대출 카드",
+          "source": "visual_observation",
+          "place": "실습 도서관",
+          "date": "2010-04-03",
+          "age": 21,
+          "policy": {}
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "work",
+      "sources": [
+        {
+          "id": "mem-a-06.userStatement",
+          "value": "2년제 문헌정보 과정 실습이다. 4년제 대학은 다니지 않았다.",
+          "source": "user_stated",
+          "place": "실습 도서관",
+          "date": "2010-04-03",
+          "age": 21,
+          "policy": {}
+        },
+        {
+          "id": "mem-a-10.userStatement",
+          "value": "2018년부터 이 구립도서관에서 일한다.",
+          "source": "user_stated",
+          "place": "구립도서관 반납 데스크",
+          "date": "2022-06-05",
+          "age": 34,
+          "policy": {}
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected": {
+      "plan": {
+        "version": 1,
+        "anchor": {
+          "key": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+          "kind": "credential",
+          "factIds": [
+            "mem-a-02.objects[1]",
+            "mem-a-03.objects[0]"
+          ]
+        },
+        "candidate": {
+          "anchor": 1,
+          "goal": "Frame rival for missing documents.",
+          "cause": "Forward original via relay.",
+          "falseBelief": "Recipient received true file.",
+          "truth": "Original remains at source.",
+          "action": "forward",
+          "rival": "duplicate",
+          "early": "absent",
+          "decisive": "original",
+          "choices": [
+            "publish",
+            "entrust"
+          ]
+        },
+        "early": "arrived",
+        "decisive": "original",
+        "chapters": [
+          {
+            "id": "first",
+            "observe": "arrived",
+            "actor": "player"
+          },
+          {
+            "id": "second",
+            "observe": "original",
+            "actor": "witness"
+          }
+        ],
+        "paths": [
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "original"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "publish"
+            }
+          ],
+          [
+            {
+              "op": "tell",
+              "actor": "witness",
+              "to": "player",
+              "sensor": "original"
+            },
+            {
+              "op": "reveal",
+              "actor": "player"
+            },
+            {
+              "op": "choose",
+              "choice": "entrust"
+            }
+          ]
+        ]
+      },
+      "check": {
+        "ok": true,
+        "errors": [],
+        "predictions": {
+          "truth": {
+            "performed": true,
+            "state": {
+              "origin": false,
+              "recipient": true,
+              "visible": false,
+              "relay": true,
+              "fragment": false
+            },
+            "observations": {
+              "absent": false,
+              "arrived": true,
+              "original": false,
+              "via": true,
+              "received": true,
+              "piece": false
+            }
+          },
+          "rival": {
+            "performed": true,
+            "state": {
+              "origin": true,
+              "recipient": true,
+              "visible": true,
+              "relay": false,
+              "fragment": false
+            },
+            "observations": {
+              "absent": true,
+              "arrived": true,
+              "original": true,
+              "via": false,
+              "received": true,
+              "piece": false
+            }
+          },
+          "shared": [
+            "arrived"
+          ],
+          "distinguishes": [
+            "original",
+            "via"
+          ]
+        },
+        "endings": [
+          {
+            "audience": "public",
+            "custody": "archive"
+          },
+          {
+            "audience": "witness",
+            "custody": "witness"
+          }
+        ]
+      }
+    },
+    "evaluated": [
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+            "kind": "credential",
+            "factIds": [
+              "mem-a-02.objects[1]",
+              "mem-a-03.objects[0]"
+            ]
+          },
+          "candidate": {
+            "anchor": 1,
+            "goal": "Frame rival for missing documents.",
+            "cause": "Forward original via relay.",
+            "falseBelief": "Recipient received true file.",
+            "truth": "Original remains at source.",
+            "action": "forward",
+            "rival": "duplicate",
+            "early": "absent",
+            "decisive": "original",
+            "choices": [
+              "publish",
+              "entrust"
+            ]
+          },
+          "early": "arrived",
+          "decisive": "original",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "arrived",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "original",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "entrust"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": true,
+          "errors": [],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": true,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": true,
+                "received": true,
+                "piece": false
+              }
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": true,
+                "recipient": true,
+                "visible": true,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": true,
+                "arrived": true,
+                "original": true,
+                "via": false,
+                "received": true,
+                "piece": false
+              }
+            },
+            "shared": [
+              "arrived"
+            ],
+            "distinguishes": [
+              "original",
+              "via"
+            ]
+          },
+          "endings": [
+            {
+              "audience": "public",
+              "custody": "archive"
+            },
+            {
+              "audience": "witness",
+              "custody": "witness"
+            }
+          ]
+        }
+      },
+      {
+        "plan": {
+          "version": 1,
+          "anchor": {
+            "key": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+            "kind": "medium",
+            "factIds": [
+              "mem-a-03.objects[1]",
+              "mem-a-06.objects[0]"
+            ]
+          },
+          "candidate": {
+            "anchor": 2,
+            "goal": "Hide sensitive personal records.",
+            "cause": "Conceal hides original in place.",
+            "falseBelief": "Record is securely hidden.",
+            "truth": "Fragment is misplaced.",
+            "action": "conceal",
+            "rival": "split",
+            "early": "arrived",
+            "decisive": "piece",
+            "choices": [
+              "hold",
+              "publish"
+            ]
+          },
+          "early": "absent",
+          "decisive": "original",
+          "chapters": [
+            {
+              "id": "first",
+              "observe": "absent",
+              "actor": "player"
+            },
+            {
+              "id": "second",
+              "observe": "original",
+              "actor": "witness"
+            }
+          ],
+          "paths": [
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "hold"
+              }
+            ],
+            [
+              {
+                "op": "tell",
+                "actor": "witness",
+                "to": "player",
+                "sensor": "original"
+              },
+              {
+                "op": "reveal",
+                "actor": "player"
+              },
+              {
+                "op": "choose",
+                "choice": "publish"
+              }
+            ]
+          ]
+        },
+        "check": {
+          "ok": true,
+          "errors": [],
+          "predictions": {
+            "truth": {
+              "performed": true,
+              "state": {
+                "origin": true,
+                "recipient": false,
+                "visible": false,
+                "relay": false,
+                "fragment": false
+              },
+              "observations": {
+                "absent": false,
+                "arrived": false,
+                "original": true,
+                "via": false,
+                "received": false,
+                "piece": false
+              }
+            },
+            "rival": {
+              "performed": true,
+              "state": {
+                "origin": false,
+                "recipient": true,
+                "visible": false,
+                "relay": false,
+                "fragment": true
+              },
+              "observations": {
+                "absent": false,
+                "arrived": true,
+                "original": false,
+                "via": false,
+                "received": true,
+                "piece": true
+              }
+            },
+            "shared": [
+              "absent"
+            ],
+            "distinguishes": [
+              "original",
+              "received",
+              "piece"
+            ]
+          },
+          "endings": [
+            {
+              "audience": "private",
+              "custody": "player"
+            },
+            {
+              "audience": "public",
+              "custody": "archive"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "display": {
+    "title": "기억의 파편들",
+    "hook": "그는 매번 같은 장소에서 낯선 물건을 주워 들었다.",
+    "chapter1": "어린 시절, 운동장에서 발견한 종이 손목띠는 잊히지 않았다.",
+    "initialClue": "낡은 도서관 대출 카드에는 오래된 날짜가 찍혀 있었다.",
+    "hypothesis": "그는 두 시기 동안 도서관을 이용하며 무언가를 숨기려 했을 것이다.",
+    "chapter2": "성인이 된 후, 도서관에서 일하며 그는 또 다른 기록을 접했다.",
+    "test": "그가 보관하던 물건들의 출처를 추적하는 것이 중요해졌다.",
+    "truth": "그의 행동은 중요한 원본 자료를 안전하게 지키기 위한 조치였다.",
+    "choice1": "공개한다",
+    "outcome1": "모두가 기록의 진실을 알게 되었다.",
+    "choice2": "신탁한다",
+    "outcome2": "기록은 지정된 곳에 안전하게 보관되었다."
+  },
+  "korean": true,
+  "reasons": [],
+  "perturbations": [
+    {
+      "id": "mem-a-02.objects[1]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-a-02.objects[1]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-a-03.objects[0]",
+      "mode": "remove",
+      "referenceIntact": false,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    },
+    {
+      "id": "mem-a-03.objects[0]",
+      "mode": "neutralize",
+      "referenceIntact": true,
+      "relationIntact": false,
+      "truthActionPossible": false,
+      "rivalActionPossible": false,
+      "decisiveAvailable": false,
+      "revealSupported": false
+    }
+  ]
+}

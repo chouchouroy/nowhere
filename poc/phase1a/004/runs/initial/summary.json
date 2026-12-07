@@ -1,0 +1,81 @@
+[
+  {
+    "id": "A-motive-guided",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "A-motive-direct",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "A-partial-direct",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "A-partial-guided",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "B-motive-direct",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "B-motive-guided",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "B-partial-guided",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "B-partial-direct",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "C-motive-guided",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "C-motive-direct",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  },
+  {
+    "id": "C-partial-direct",
+    "status": "FAIL",
+    "reasons": [
+      "cause",
+      "initial_evidence",
+      "indistinguishable",
+      "non_refuting_evidence",
+      "premature_reveal",
+      "invalid_choice",
+      "incomplete_path",
+      "premature_reveal",
+      "invalid_choice",
+      "incomplete_path",
+      "identical_choices",
+      "premature_reveal",
+      "invalid_choice",
+      "incomplete_path",
+      "premature_reveal",
+      "invalid_choice",
+      "incomplete_path",
+      "identical_choices"
+    ]
+  },
+  {
+    "id": "C-partial-guided",
+    "status": "STRUCTURE_PASS",
+    "reasons": []
+  }
+]

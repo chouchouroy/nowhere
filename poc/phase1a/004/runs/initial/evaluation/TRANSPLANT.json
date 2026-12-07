@@ -1,0 +1,744 @@
+[
+  {
+    "id": "A-motive-guided",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-motive-guided",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-motive-direct",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-motive-direct",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-partial-direct",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-partial-direct",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-partial-guided",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "A-partial-guided",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": false,
+        "rivalValue": null,
+        "errors": [
+          "cause",
+          "initial_evidence",
+          "indistinguishable",
+          "non_refuting_evidence",
+          "premature_reveal",
+          "invalid_choice",
+          "incomplete_path",
+          "identical_choices"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B-motive-direct",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "B-motive-direct",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "B-motive-guided",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "B-motive-guided",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "B-partial-guided",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": null,
+        "rivalValue": false,
+        "errors": [
+          "cause",
+          "initial_evidence",
+          "indistinguishable",
+          "non_refuting_evidence",
+          "unobservable",
+          "unearned_knowledge",
+          "premature_reveal",
+          "invalid_choice",
+          "incomplete_path",
+          "identical_choices"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B-partial-guided",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": null,
+        "rivalValue": false,
+        "errors": [
+          "cause",
+          "initial_evidence",
+          "indistinguishable",
+          "non_refuting_evidence",
+          "unobservable",
+          "unearned_knowledge",
+          "premature_reveal",
+          "invalid_choice",
+          "incomplete_path",
+          "identical_choices"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B-partial-direct",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "B-partial-direct",
+    "target": "C",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "medium/mem-c-01.objects[0]+mem-c-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-c-03.userStatement+mem-c-04.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "C-motive-guided",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "C-motive-guided",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "C-motive-direct",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "C-motive-direct",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "C-partial-direct",
+    "target": "A",
+    "sourcePass": false,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": [
+          "initial_evidence"
+        ]
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": [
+          "initial_evidence"
+        ]
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": [
+          "initial_evidence"
+        ]
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": false,
+        "rivalValue": null,
+        "errors": [
+          "cause",
+          "initial_evidence",
+          "indistinguishable",
+          "non_refuting_evidence",
+          "premature_reveal",
+          "invalid_choice",
+          "incomplete_path",
+          "identical_choices"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-partial-direct",
+    "target": "B",
+    "sourcePass": false,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": false,
+        "rivalValue": true,
+        "errors": [
+          "initial_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-partial-guided",
+    "target": "A",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "revisit/mem-a-06.placeType+mem-a-10.placeType",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "credential/mem-a-02.objects[1]+mem-a-03.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": null,
+        "rivalValue": false,
+        "errors": [
+          "cause",
+          "initial_evidence",
+          "indistinguishable",
+          "non_refuting_evidence",
+          "unobservable",
+          "unearned_knowledge",
+          "premature_reveal",
+          "invalid_choice",
+          "incomplete_path",
+          "identical_choices"
+        ]
+      },
+      {
+        "targetAnchor": "medium/mem-a-03.objects[1]+mem-a-06.objects[0]",
+        "sameRelationKind": true,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      },
+      {
+        "targetAnchor": "work/mem-a-06.userStatement+mem-a-10.userStatement",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": true,
+        "decisiveValue": true,
+        "rivalValue": false,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "id": "C-partial-guided",
+    "target": "B",
+    "sourcePass": true,
+    "alternatives": [
+      {
+        "targetAnchor": "credential/mem-b-01.objects[0]+mem-b-02.objects[0]",
+        "sameRelationKind": false,
+        "validReferences": true,
+        "ok": false,
+        "decisiveValue": null,
+        "rivalValue": false,
+        "errors": [
+          "cause",
+          "initial_evidence",
+          "indistinguishable",
+          "non_refuting_evidence",
+          "unobservable",
+          "unearned_knowledge",
+          "premature_reveal",
+          "invalid_choice",
+          "incomplete_path",
+          "identical_choices"
+        ]
+      }
+    ]
+  }
+]

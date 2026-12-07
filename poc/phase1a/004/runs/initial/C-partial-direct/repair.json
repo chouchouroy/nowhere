@@ -1,0 +1,170 @@
+{
+  "key": "b6cace81dbe9d5486ff697264812e63508fc04ce1c82f3e66c4d0779032e81d5",
+  "started": "2026-12-07T14:25:57.005Z",
+  "seconds": 1.998,
+  "request": {
+    "model": "gemma4:e4b",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "required": [
+        "action",
+        "rival",
+        "early",
+        "decisive",
+        "choices"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "move",
+            "conceal",
+            "duplicate",
+            "forward",
+            "split"
+          ]
+        },
+        "rival": {
+          "type": "string",
+          "enum": [
+            "move",
+            "conceal",
+            "duplicate",
+            "forward",
+            "split"
+          ]
+        },
+        "early": {
+          "type": "string",
+          "enum": [
+            "absent",
+            "arrived"
+          ]
+        },
+        "decisive": {
+          "type": "string",
+          "enum": [
+            "original",
+            "via",
+            "received",
+            "piece"
+          ]
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "entrust",
+              "hold"
+            ]
+          }
+        }
+      }
+    },
+    "keep_alive": "10m",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Review only causal labels and choices. Preserve correct labels. {\"candidate\":{\"anchor\":1,\"goal\":\"Steal family recipe book.\",\"cause\":\"Conceal hides original in place.\",\"falseBelief\":\"He saw the book move.\",\"truth\":\"She never touched the book.\",\"action\":\"move\",\"rival\":\"duplicate\",\"early\":\"absent\",\"decisive\":\"original\",\"choices\":[\"publish\",\"hold\"]},\"feedback\":\"Review your own hypothesis pair.\",\"vocabulary\":{\"move\":{\"requires\":{\"origin\":true},\"set\":{\"origin\":false,\"recipient\":true,\"visible\":false}},\"conceal\":{\"requires\":{\"origin\":true},\"set\":{\"visible\":false}},\"duplicate\":{\"requires\":{\"origin\":true},\"set\":{\"recipient\":true}},\"forward\":{\"requires\":{\"origin\":true},\"set\":{\"origin\":false,\"recipient\":true,\"visible\":false,\"relay\":true}},\"split\":{\"requires\":{\"origin\":true},\"set\":{\"origin\":false,\"recipient\":true,\"visible\":false,\"fragment\":true}}}}"
+      }
+    ],
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.7,
+      "seed": 7,
+      "num_predict": 192
+    }
+  },
+  "raw": {
+    "model": "gemma4:e4b",
+    "created_at": "2026-12-07T14:25:59.0008168Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"action\":\"move\",\"rival\":\"duplicate\",\"early\":\"absent\",\"decisive\":\"original\",\"choices\":[\"publish\",\"hold\"]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1993829400,
+    "load_duration": 6710100,
+    "prompt_eval_count": 210,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 544655000,
+    "eval_count": 26,
+    "eval_duration": 1425249000
+  },
+  "before": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:35:56.6755935+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "after": {
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "model": "gemma4:e4b",
+        "size": 409741556,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "7.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-07T23:35:59.0023837+09:00",
+        "size_vram": 409741556,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "Id": 35104,
+      "ProcessName": "llama-server",
+      "WorkingSet64": 9551781888,
+      "PeakWorkingSet64": 9581154304
+    },
+    {
+      "Id": 20992,
+      "ProcessName": "ollama",
+      "WorkingSet64": 36716544,
+      "PeakWorkingSet64": 56909824
+    },
+    {
+      "Id": 35020,
+      "ProcessName": "ollama",
+      "WorkingSet64": 43601920,
+      "PeakWorkingSet64": 59244544
+    }
+  ]
+}

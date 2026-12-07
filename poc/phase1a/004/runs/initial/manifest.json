@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-07T14:19:16.549Z",
+  "config": {
+    "model": "gemma4:e4b",
+    "seed": 7,
+    "context": 4096,
+    "temperature": 0.7,
+    "budgets": {
+      "design": 384,
+      "display": 640,
+      "repair": 192
+    },
+    "datasets": [
+      "A",
+      "B",
+      "C"
+    ],
+    "arms": [
+      "guided",
+      "direct"
+    ]
+  },
+  "files": {
+    "devices.json": "ed2a1aeacb5e81f9edecb7fa7d7bf8331db0f4e1e200e6afdfc68828ea8a8eda",
+    "facts.mjs": "43b17c1e0f2c1c116a1bdcc86ade6e7cb976df62f2e11c870f877b1d14fe490d",
+    "plan.mjs": "a4150cb3ac0f1a8b6b7f333bc7d7204aa561d75b6f1147856f0ae14511ee4b3a",
+    "protocol.mjs": "ded7fab50783c9042c38e55d95752eb933dc59f9911b4455c718fa15bb64ad2b",
+    "run.mjs": "c155b72a81bcd872e85a0433103de61877e0478b307f4e30d4783870434086a8",
+    "runtime.mjs": "599a3f92d380279000791e8255e1b8e7baebc4ae4a80f967a31974889b743bdf",
+    "verify.mjs": "940357fea489a73ae90dcab141d58dd9c50df0a6334cc2f1b21a63483e9dc0bb"
+  },
+  "fixtures": {
+    "A": "afe229af979c3c4402ee4ecd286bb749912fcf3de884b6fc34dc597fc196ae68",
+    "B": "55f0d1f3f9a731ffa4d69f1a5bbcc06af43dfec59df248d740dd6bf065d88b13",
+    "C": "a1abd87a5ec28132f332ad7bcc16acea3889e562f2bcec714b7634473a1cca4d"
+  },
+  "matrix": [
+    {
+      "dataset": "A",
+      "device": "motive",
+      "arm": "guided"
+    },
+    {
+      "dataset": "A",
+      "device": "motive",
+      "arm": "direct"
+    },
+    {
+      "dataset": "A",
+      "device": "partial",
+      "arm": "direct"
+    },
+    {
+      "dataset": "A",
+      "device": "partial",
+      "arm": "guided"
+    },
+    {
+      "dataset": "B",
+      "device": "motive",
+      "arm": "direct"
+    },
+    {
+      "dataset": "B",
+      "device": "motive",
+      "arm": "guided"
+    },
+    {
+      "dataset": "B",
+      "device": "partial",
+      "arm": "guided"
+    },
+    {
+      "dataset": "B",
+      "device": "partial",
+      "arm": "direct"
+    },
+    {
+      "dataset": "C",
+      "device": "motive",
+      "arm": "guided"
+    },
+    {
+      "dataset": "C",
+      "device": "motive",
+      "arm": "direct"
+    },
+    {
+      "dataset": "C",
+      "device": "partial",
+      "arm": "direct"
+    },
+    {
+      "dataset": "C",
+      "device": "partial",
+      "arm": "guided"
+    }
+  ],
+  "gates": "docs/NOWHERE-004.md §11",
+  "review": "two independent human readers"
+}

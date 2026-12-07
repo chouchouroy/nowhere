@@ -1,0 +1,31 @@
+{
+  "version": "004-A.1",
+  "devices": [
+    {"id":"motive","name":"행동 목적의 오해","rule":"같은 곳에서 사라진 것을 두고 빼돌리기와 보전하기가 모두 설명이 된다. 나중에 무엇을 어디서 다시 쓸 수 있는지 시험하면 한 설명만 남는다.","actions":["move","conceal","duplicate","forward"]},
+    {"id":"partial","name":"관찰 범위의 오해","rule":"두 관찰자는 전체 과정 중 각자 접근 가능한 일부만 안다. 따로 받은 일부와 함께 받은 전체는 첫 수령자에게 같게 보일 수 있다. 다른 위치에 남은 조각과 전달 경로를 확인한다.","actions":["forward","duplicate","split","move"]}
+  ],
+  "actions": {
+    "move":{"requires":{"origin":true},"set":{"origin":false,"recipient":true,"visible":false}},
+    "conceal":{"requires":{"origin":true},"set":{"visible":false}},
+    "duplicate":{"requires":{"origin":true},"set":{"recipient":true}},
+    "forward":{"requires":{"origin":true},"set":{"origin":false,"recipient":true,"visible":false,"relay":true}},
+    "split":{"requires":{"origin":true},"set":{"origin":false,"recipient":true,"visible":false,"fragment":true}}
+  },
+  "initial":{"origin":true,"recipient":false,"visible":true,"relay":false,"fragment":false},
+  "affordances":{
+    "credential":{"opportunity":"두 표지가 각기 어떤 접근을 허용하는지 비교","actions":["move","conceal","duplicate","forward"]},
+    "medium":{"opportunity":"두 기록 매체에서 복제·분할·전달 뒤 남는 내용을 비교","actions":["move","conceal","duplicate","forward","split"]},
+    "revisit":{"opportunity":"같은 유형의 장소를 다른 시기에 다시 관찰","actions":["move","conceal","duplicate","forward","split"]},
+    "sound":{"opportunity":"서로 다른 청취 위치에서 들리는 범위를 대조","actions":["conceal","duplicate","forward","split"]},
+    "work":{"opportunity":"서로 다른 작업 단계 사이에 인계될 때의 상태를 대조","actions":["move","conceal","forward","split"]}
+  },
+  "observation":{
+    "absent":{"field":"visible","station":"first"},
+    "arrived":{"field":"recipient","station":"first"},
+    "original":{"field":"origin","station":"second"},
+    "via":{"field":"relay","station":"second"},
+    "received":{"field":"recipient","station":"second"},
+    "piece":{"field":"fragment","station":"second"}
+  },
+  "choiceEffects":{"publish":{"audience":"public","custody":"archive"},"entrust":{"audience":"witness","custody":"witness"},"hold":{"audience":"private","custody":"player"}}
+}
