@@ -10,14 +10,17 @@ function cloneLocal(local) {
 
 function viewOf(session, local, hidden = false) {
   return {
-    local: { flags: local.flags, clues: new Set([...session.prologueClues, ...local.clues]) },
+    local: {
+      flags: { ...(session.carriedFlags ?? {}), ...local.flags },
+      clues: new Set([...(session.prologueClues ?? []), ...(session.carriedClues ?? []), ...local.clues]),
+    },
     chapters: session.chapters,
     hidden,
   };
 }
 
 function knownClue(session, local, clue) {
-  if (session.prologueClues.has(clue) || local.clues.has(clue)) return true;
+  if (session.prologueClues.has(clue) || local.clues.has(clue) || session.carriedClues?.has(clue)) return true;
   return Object.values(session.chapters).some(ch => ch.clues.has(clue));
 }
 
@@ -42,6 +45,8 @@ function copySession(session) {
     withdrawn: session.withdrawn,
     prologueClues: session.prologueClues,
     hidden: session.hidden,
+    carriedClues: new Set(session.carriedClues ?? []),
+    carriedFlags: { ...(session.carriedFlags ?? {}) },
   };
 }
 
@@ -134,20 +139,45 @@ export function auditPackage(pkg, story, { maxLeaves = PLAY_LIMITS.maxLeaves } =
   let leaves = 0;
   const finaleBlocks = tagged(pkg.frame?.finale ?? []);
 
-  function playFinale(session, priorErrors, order, choices) {
-    let saw = false;
+  function finaleLeaves(session, startLocal, hiddenPlayed, order, choices) {
     const found = [];
-    explore(finaleBlocks, session, { flags: {}, clues: new Set() }, { ...blank(order), choices, errors: [] }, false, (_local, acc) => {
-      saw = saw || acc.sawTitle;
+    explore(finaleBlocks, session, startLocal, { ...blank(order), choices: [...choices], errors: [] }, hiddenPlayed, (_local, acc) => {
       found.push(acc);
     }, budget);
-    if (!saw) {
-      let sawHidden = false;
-      explore(finaleBlocks, session, { flags: {}, clues: new Set() }, blank(order), true, (_local, acc) => { sawHidden = sawHidden || acc.sawTitle; }, budget);
-      errors.push({ code: sawHidden ? "ending_requires_hidden" : "finale_unreachable_in_order", order, path: choices });
+    return found;
+  }
+
+  function playFinale(session, priorErrors, order, choices) {
+    const skip = finaleLeaves(session, { flags: {}, clues: new Set() }, false, order, choices);
+    const revealed = finaleLeaves(session, { flags: {}, clues: new Set() }, true, order, choices);
+    const revealedByPath = new Map(revealed.map(acc => [acc.choices.join("\n"), acc]));
+    const leaves = skip.length ? skip : [{ ...blank(order), choices, errors: [], sawTitle: false }];
+    for (const acc of leaves) {
+      if (!acc.sawTitle) {
+        const alt = revealedByPath.get(acc.choices.join("\n"));
+        errors.push({ code: alt?.sawTitle ? "ending_requires_hidden" : "finale_unreachable_in_order", order, path: acc.choices, hidden: false });
+      }
+      for (const error of acc.errors) errors.push({ ...error, order, path: acc.choices });
     }
-    for (const acc of found) for (const error of acc.errors) errors.push(error);
     for (const error of priorErrors) errors.push({ ...error, order, path: choices });
+    const hiddenOpen = story.hiddenUnlock ? evalCond(story.hiddenUnlock, {
+      chapters: session.chapters, local: { flags: {}, clues: session.prologueClues }, hidden: false,
+    }) : false;
+    if (!hiddenOpen) return;
+    const hiddenBlocks = tagged(pkg.frame?.hidden ?? []);
+    explore(hiddenBlocks, session, { flags: {}, clues: new Set() }, { ...blank(order), choices: [...choices], errors: [] }, true, (local, acc) => {
+      const carried = copySession(session);
+      carried.carriedClues = new Set(local.clues);
+      carried.carriedFlags = { ...local.flags };
+      const path = [...choices, ...acc.choices];
+      const ends = finaleLeaves(carried, { flags: { ...local.flags }, clues: new Set(local.clues) }, true, order, path);
+      const finaleEnds = ends.length ? ends : [{ ...blank(order), choices: path, errors: [], sawTitle: false }];
+      for (const end of finaleEnds) {
+        if (!end.sawTitle) errors.push({ code: "finale_unreachable_in_order", order, path: end.choices, hidden: true });
+        for (const error of end.errors) errors.push({ ...error, order, path: end.choices, hidden: true });
+      }
+      for (const error of acc.errors) errors.push({ ...error, order, path: acc.choices, hidden: true });
+    }, budget);
   }
 
   for (const start of starts) for (const error of start.errors) errors.push(error);
@@ -256,125 +286,254 @@ export function compareChoicePlay(pkg, story) {
   return found;
 }
 
-export function createSession(pkg, story) {
-  const session = {
-    pkg, story, phase: "map", slot: null, queue: [],
-    local: { flags: {}, clues: new Set() },
-    chapters: {}, visited: [],
-    withdrawn: new Set(pkg.chapters.filter(c => c.withdrawn).map(c => c.slot)),
-    prologueClues: new Set(), pendingChoice: null, hidden: false, ended: false, log: [],
-  };
-  const prologue = tagged(pkg.frame?.prologue ?? []);
-  session.queue = prologue;
-  pump(session);
-  session.prologueClues = new Set(session.local.clues);
-  session.local = { flags: {}, clues: new Set() };
-  session.phase = "map";
-  session.queue = [];
-  return session;
+function emptyLocal() {
+  return { flags: {}, clues: new Set(), choices: {} };
 }
 
-function pump(session) {
-  while (session.queue.length && !session.pendingChoice) {
+function playView(session) {
+  return viewOf(session, session.local, !!(session.hiddenPlayed || session.phase === "hidden"));
+}
+
+function describe(block) {
+  const scene = block.scene ?? null;
+  if (block.choice) return { kind: "choice", scene, choiceId: block.choice.id, prompt: block.choice.prompt ?? "" };
+  if (block.n != null) return { kind: "narration", scene, text: block.n };
+  if (block.t != null) return { kind: "dialogue", scene, speaker: block.s ?? "", text: block.t };
+  if (block.cue != null) return { kind: "cue", scene, text: block.cue };
+  if (block.clue) return { kind: "clue", scene, clue: block.clue };
+  if (block.record) return { kind: "record", scene, record: block.record, caption: block.caption ?? "" };
+  if (block.caselist) return { kind: "caselist", scene, cases: block.caselist };
+  if (block.credits) return { kind: "credits", scene, credits: block.credits };
+  if (block.title === true) return { kind: "title", scene };
+  return null;
+}
+
+function blankSession(pkg, story, paced = false) {
+  return {
+    pkg, story, paced, phase: "map", slot: null, queue: [],
+    local: emptyLocal(),
+    chapters: {}, visited: [],
+    withdrawn: new Set((pkg.chapters ?? []).filter(c => c.withdrawn).map(c => c.slot)),
+    prologueClues: new Set(), carriedClues: new Set(), carriedFlags: {},
+    pendingChoice: null, presented: null, hiddenPlayed: false, hiddenRecord: null,
+    ended: false, log: [],
+  };
+}
+
+function finishSection(session) {
+  if (session.phase === "prologue") {
+    for (const clue of session.local.clues) session.prologueClues.add(clue);
+    session.local = emptyLocal();
+    session.phase = "map";
+    session.slot = null;
+  } else if (session.phase === "chapter" && session.slot) {
+    const gained = [...session.local.clues].filter(clue => !session.prologueClues.has(clue) && !session.carriedClues.has(clue));
+    session.chapters[session.slot] = {
+      flags: { ...session.local.flags }, clues: new Set(gained), choices: { ...session.local.choices },
+    };
+    session.visited.push(session.slot);
+    session.local = emptyLocal();
+    session.slot = null;
+    session.phase = "map";
+  } else if (session.phase === "hidden") {
+    for (const clue of session.local.clues) session.carriedClues.add(clue);
+    session.carriedFlags = { ...session.carriedFlags, ...session.local.flags };
+    session.hiddenRecord = { flags: { ...session.local.flags }, clues: [...session.local.clues], choices: { ...session.local.choices } };
+    session.hiddenPlayed = true;
+    session.local = emptyLocal();
+    session.phase = "map";
+  } else if (session.phase === "finale") {
+    session.ended = true;
+    session.phase = "ended";
+    session.local = emptyLocal();
+  }
+}
+
+function take(session) {
+  while (session.queue.length) {
     const block = session.queue.shift();
-    if (block.choice) { session.pendingChoice = block.choice; session.phase = "choice"; break; }
+    if (block.choice) {
+      session.pendingChoice = block.choice;
+      session.presented = describe(block);
+      session.log.push(session.presented);
+      return present(session);
+    }
     if (block.if) {
-      const branch = evalCond(block.if, viewOf(session, session.local, session.hidden)) ? block.then : (block.else ?? []);
+      const branch = evalCond(block.if, playView(session)) ? block.then : (block.else ?? []);
       session.queue = [...branch.map(item => ({ ...item, scene: item.scene ?? block.scene })), ...session.queue];
       continue;
     }
+    if (block.payoff || block.readsChapter) continue;
     if (block.clue) session.local.clues.add(block.clue);
-    if (block.n || block.t || block.cue) session.log.push({ scene: block.scene ?? null, text: block.n ?? block.t ?? block.cue });
-    if (block.title) session.log.push({ scene: block.scene ?? null, title: true });
+    const shown = describe(block);
+    if (!shown) continue;
+    session.presented = shown;
+    session.log.push(shown);
+    return present(session);
   }
-  if (!session.queue.length && !session.pendingChoice && session.phase === "chapter") {
-    const gained = [...session.local.clues].filter(clue => !session.prologueClues.has(clue));
-    session.chapters[session.slot] = { flags: { ...session.local.flags }, clues: new Set(gained), choices: {} };
-    session.visited.push(session.slot);
-    session.phase = "map";
-    session.slot = null;
-    session.local = { flags: {}, clues: new Set() };
+  finishSection(session);
+  session.presented = null;
+  return present(session);
+}
+
+function pump(session) {
+  let guard = 0;
+  while (session.phase !== "map" && session.phase !== "ended" && !session.pendingChoice) {
+    if (++guard > 100000) break;
+    take(session);
+    if (session.pendingChoice) break;
+    session.presented = null;
   }
-  return view(session);
+  return present(session);
+}
+
+function resume(session) {
+  session.presented = null;
+  return session.paced ? take(session) : pump(session);
+}
+
+export function createSession(pkg, story, { paced = false } = {}) {
+  const session = blankSession(pkg, story, paced);
+  const prologue = tagged(pkg.frame?.prologue ?? []);
+  if (!prologue.length) return session;
+  session.phase = "prologue";
+  session.queue = prologue;
+  if (paced) take(session);
+  else pump(session);
+  return session;
+}
+
+export function present(session) {
+  const state = view(session);
+  return { ...state, presented: session.presented, log: session.log, hiddenPlayed: !!session.hiddenPlayed };
 }
 
 export function view(session) {
-  const hiddenAvailable = session.story.hiddenUnlock ? evalCond(session.story.hiddenUnlock, { chapters: session.chapters, local: { flags: {}, clues: session.prologueClues }, hidden: false }) : false;
+  const cluePool = new Set([...session.prologueClues, ...session.carriedClues, ...session.local.clues]);
+  const hiddenAvailable = session.story?.hiddenUnlock ? evalCond(session.story.hiddenUnlock, {
+    chapters: session.chapters,
+    local: { flags: { ...session.carriedFlags }, clues: cluePool },
+    hidden: false,
+  }) : false;
   return {
     phase: session.phase, slot: session.slot, visited: [...session.visited],
     chapters: session.pkg.chapters.filter(c => !c.withdrawn && !session.chapters[c.slot]).map(c => c.slot),
-    pendingChoice: session.pendingChoice ? { id: session.pendingChoice.id, prompt: session.pendingChoice.prompt, options: session.pendingChoice.options.map(o => ({ id: o.id, label: o.label })) } : null,
-    clues: [...new Set([...session.prologueClues, ...session.local.clues, ...Object.values(session.chapters).flatMap(ch => [...ch.clues])])],
-    hiddenAvailable, hidden: session.hidden, ended: session.ended, log: session.log.slice(-12),
+    pendingChoice: session.pendingChoice ? {
+      id: session.pendingChoice.id, prompt: session.pendingChoice.prompt,
+      options: session.pendingChoice.options.map(o => ({ id: o.id, label: o.label })),
+    } : null,
+    clues: [...new Set([...cluePool, ...Object.values(session.chapters).flatMap(ch => [...ch.clues])])],
+    hiddenAvailable, hiddenPlayed: !!session.hiddenPlayed, ended: !!session.ended,
+    log: session.log.slice(-12),
   };
+}
+
+export function advance(session) {
+  if (session.pendingChoice) return { ...present(session), error: "choice_pending" };
+  if (session.phase === "map" || session.phase === "ended") return present(session);
+  session.presented = null;
+  return take(session);
+}
+
+function atMap(session) {
+  return session.phase === "map" && !session.pendingChoice;
 }
 
 export function openChapter(session, slot) {
   const chapter = session.pkg.chapters.find(c => c.slot === slot);
-  if (!chapter || chapter.withdrawn || session.chapters[slot]) return { ...view(session), error: "chapter_unavailable" };
+  if (!chapter || chapter.withdrawn || session.chapters[slot] || !atMap(session))
+    return { ...present(session), error: "chapter_unavailable" };
   session.phase = "chapter";
   session.slot = slot;
-  session.local = { flags: {}, clues: new Set() };
+  session.local = emptyLocal();
   session.pendingChoice = null;
+  session.presented = null;
   session.queue = tagged(chapter.beats, slot);
-  return pump(session);
+  return resume(session);
 }
 
 export function choose(session, optionId) {
-  if (!session.pendingChoice) return { ...view(session), error: "no_choice" };
+  if (!session.pendingChoice) return { ...present(session), error: "no_choice" };
   const option = session.pendingChoice.options.find(item => item.id === optionId);
-  if (!option) return { ...view(session), error: "unknown_option" };
+  if (!option) return { ...present(session), error: "unknown_option" };
+  const choiceId = session.pendingChoice.id;
   session.local.flags = { ...session.local.flags, ...option.set };
-  if (session.chapters[session.slot]) session.chapters[session.slot].choices[session.pendingChoice.id] = optionId;
-  else session.local.pendingChoices = { ...(session.local.pendingChoices ?? {}), [session.pendingChoice.id]: optionId };
-  session.queue = [...option.then.map(item => ({ ...item, scene: item.scene ?? session.slot })), ...session.queue];
+  session.local.choices = { ...session.local.choices, [choiceId]: optionId };
+  session.log.push({ kind: "chosen", scene: session.presented?.scene ?? session.slot, choiceId, optionId, label: option.label ?? optionId });
+  session.queue = [...option.then.map(item => ({ ...item, scene: item.scene ?? session.presented?.scene ?? session.slot })), ...session.queue];
   session.pendingChoice = null;
-  session.phase = session.phase === "choice" ? "chapter" : session.phase;
-  return pump(session);
+  session.presented = null;
+  return resume(session);
 }
 
 export function openHidden(session) {
-  if (!view(session).hiddenAvailable) return { ...view(session), error: "hidden_locked" };
-  session.hidden = true;
+  if (!atMap(session)) return { ...present(session), error: "busy" };
+  if (session.hiddenPlayed) return { ...present(session), error: "hidden_done" };
+  if (!view(session).hiddenAvailable) return { ...present(session), error: "hidden_locked" };
   session.phase = "hidden";
-  session.queue = tagged(session.pkg.frame?.hidden ?? []);
+  session.slot = null;
+  session.local = emptyLocal();
   session.pendingChoice = null;
-  return pump(session);
+  session.presented = null;
+  session.queue = tagged(session.pkg.frame?.hidden ?? []);
+  return resume(session);
 }
 
 export function openFinale(session) {
+  if (!atMap(session)) return { ...present(session), error: "busy" };
+  if (session.ended) return { ...present(session), error: "ended" };
+  const left = session.pkg.chapters.filter(c => !c.withdrawn && !session.chapters[c.slot]);
+  if (left.length) return { ...present(session), error: "finale_locked" };
   session.phase = "finale";
-  session.hidden = false;
-  session.queue = tagged(session.pkg.frame?.finale ?? []);
+  session.slot = null;
+  session.local = emptyLocal();
   session.pendingChoice = null;
-  const result = pump(session);
-  if (!session.queue.length && !session.pendingChoice) session.ended = true;
-  return { ...result, ended: session.ended };
+  session.presented = null;
+  session.queue = tagged(session.pkg.frame?.finale ?? []);
+  return resume(session);
 }
 
 export function serialize(session) {
-  const clueSet = set => [...set];
+  const clueSet = set => [...(set ?? [])];
   return {
-    slot: session.slot, phase: session.phase, visited: session.visited, hidden: session.hidden, ended: session.ended,
+    version: 2,
+    slot: session.slot, phase: session.phase, visited: [...session.visited],
+    hiddenPlayed: !!session.hiddenPlayed, ended: !!session.ended, paced: !!session.paced,
     prologueClues: clueSet(session.prologueClues),
-    local: { flags: session.local.flags, clues: clueSet(session.local.clues) },
+    carriedClues: clueSet(session.carriedClues),
+    carriedFlags: { ...(session.carriedFlags ?? {}) },
+    hiddenRecord: session.hiddenRecord ?? null,
+    local: { flags: { ...session.local.flags }, clues: clueSet(session.local.clues), choices: { ...(session.local.choices ?? {}) } },
     chapters: Object.fromEntries(Object.entries(session.chapters).map(([id, ch]) => [id, { flags: ch.flags, clues: [...ch.clues], choices: ch.choices }])),
     log: session.log,
+    queue: session.queue,
+    pendingChoice: session.pendingChoice,
+    presented: session.presented,
   };
 }
 
 export function restore(pkg, story, data) {
-  const session = createSession(pkg, story);
-  session.slot = data.slot;
-  session.phase = data.phase;
-  session.visited = [...data.visited];
-  session.hidden = data.hidden;
-  session.ended = data.ended;
-  session.prologueClues = new Set(data.prologueClues);
-  session.local = { flags: { ...data.local.flags }, clues: new Set(data.local.clues) };
-  session.chapters = Object.fromEntries(Object.entries(data.chapters).map(([id, ch]) => [id, { flags: { ...ch.flags }, clues: new Set(ch.clues), choices: { ...ch.choices } }]));
-  session.log = [...data.log];
-  session.queue = [];
-  session.pendingChoice = null;
+  const session = blankSession(pkg, story, !!data.paced);
+  session.slot = data.slot ?? null;
+  session.phase = data.phase ?? "map";
+  session.visited = [...(data.visited ?? [])];
+  session.hiddenPlayed = !!(data.hiddenPlayed ?? data.hidden);
+  session.ended = !!data.ended;
+  session.prologueClues = new Set(data.prologueClues ?? []);
+  session.carriedClues = new Set(data.carriedClues ?? []);
+  session.carriedFlags = { ...(data.carriedFlags ?? {}) };
+  session.hiddenRecord = data.hiddenRecord ?? null;
+  session.local = {
+    flags: { ...(data.local?.flags ?? {}) },
+    clues: new Set(data.local?.clues ?? []),
+    choices: { ...(data.local?.choices ?? data.local?.pendingChoices ?? {}) },
+  };
+  session.chapters = Object.fromEntries(Object.entries(data.chapters ?? {}).map(([id, ch]) => [id, {
+    flags: { ...ch.flags }, clues: new Set(ch.clues), choices: { ...(ch.choices ?? {}) },
+  }]));
+  session.log = [...(data.log ?? [])];
+  session.queue = data.queue ?? [];
+  session.pendingChoice = data.pendingChoice ?? null;
+  session.presented = data.presented ?? null;
   return session;
 }
