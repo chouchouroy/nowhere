@@ -2,7 +2,7 @@
  "schema": "nowhere.scene-variants/0.1",
  "storyId": "MS16",
  "source": "variants/MS16.scene",
- "sourceSha256": "7f800cdbd1e7164fc10037cf9842f91dc24183f8fcdc1e92800742badaf72c2b",
+ "sourceSha256": "85945a7b51a281e9beb80e245e52d854513be92b4f5fb327d769b629a1f788df",
  "variants": [
   {
    "id": "low.drop.small",
@@ -486,7 +486,54 @@
      "cue": "카메라가 다시 올라간다. 당신의 키로."
     },
     {
-     "n": "모든 것이 작아진다. 식탁 밑의 동굴도, 개미의 한 시간도, 반짝이던 아래 칸도."
+     "when": {
+      "families": [
+       "home"
+      ]
+     },
+     "then": [
+      {
+       "n": "모든 것이 작아진다. 식탁 밑의 동굴도, 소파 밑의 오래된 것들도."
+      }
+     ],
+     "else": [
+      {
+       "when": {
+        "families": [
+         "park",
+         "leisure",
+         "school"
+        ]
+       },
+       "then": [
+        {
+         "n": "모든 것이 작아진다. 개미의 한 시간도, 개와 같던 눈높이도."
+        }
+       ],
+       "else": [
+        {
+         "when": {
+          "families": [
+           "street",
+           "market",
+           "transit",
+           "cafe"
+          ]
+         },
+         "then": [
+          {
+           "n": "모든 것이 작아진다. 다리의 숲도, 반짝이던 아래 칸도."
+          }
+         ],
+         "else": [
+          {
+           "n": "모든 것이 작아진다. 산 같던 의자도, 높기만 하던 손잡이도."
+          }
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
      "if": {

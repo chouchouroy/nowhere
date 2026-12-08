@@ -1,0 +1,753 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS25",
+ "storyVersion": "1.0.0",
+ "title": "키 재기",
+ "userId": "fc2",
+ "userLabel": "당신",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "41040f62afb49351345b75e75cde08b2726155d45f99e4d684d79b0bc5c4cdf0",
+ "match": {
+  "score": 0.8,
+  "bindings": {
+   "photo": "fc2-home"
+  },
+  "components": {
+   "quality": 1,
+   "coverage": 1,
+   "requiredStrength": 1,
+   "specificity": 0,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "photo",
+   "memoryId": "fc2-home",
+   "secondary": null,
+   "stage": "thirties",
+   "date": "2023-12-24",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "hgt.open",
+     "variant": "hgt.open.home",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "⟨2023년 12월 24일⟩. 아이는 ⟨3⟩살 무렵이다.",
+       "refs": [
+        "fc2-home.capturedAt",
+        "life.child[k1].birthYear"
+       ]
+      },
+      {
+       "cue": "집 안. 오후의 빛이 바닥에 창문 모양으로 떨어져 있다.",
+       "refs": []
+      },
+      {
+       "n": "아이가 당신 바짓단을 잡고 서 있다. 손이 작다. 바짓단을 놓으면 넘어질 것처럼 잡고 있다. 사실은 넘어지지 않는다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "first",
+        "prompt": "이 한 시간의 첫 일",
+        "options": [
+         {
+          "id": "game",
+          "label": "바닥에 같이 앉아 논다",
+          "set": {
+           "first": "game"
+          },
+          "then": [
+           {
+            "n": "바닥에 앉는다. 무릎이 소리를 낸다. 아이가 그 소리를 따라 한다. 그게 오늘의 첫 놀이가 된다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "snack",
+          "label": "간식을 하나 꺼낸다",
+          "set": {
+           "first": "snack"
+          },
+          "then": [
+           {
+            "n": "찬장에서 과자 한 봉지를 꺼낸다. 아이가 봉지 뜯는 소리를 듣고 어디선가 나타난다. 언제 왔는지 모르게.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "near",
+          "label": "아무것도 하지 않고 옆에 앉는다",
+          "set": {
+           "first": "near"
+          },
+          "then": [
+           {
+            "n": "아무것도 하지 않고 아이 옆에 앉는다. 아이는 하던 것을 계속한다. 그러다 언젠가부터 어깨가 당신 팔에 닿아 있다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "hgt.go",
+     "variant": "hgt.go.small",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "저쪽에 무언가가 있다. 바닥에 떨어진 빛 한 조각. 혹은 비둘기 한 마리. 혹은 아무것도 아닌 것.",
+       "refs": []
+      },
+      {
+       "n": "아이가 그걸 본다. 그리고 당신 손가락을 놓는다.",
+       "refs": []
+      },
+      {
+       "n": "아이가 혼자 걷기 시작한다. 한 걸음. 두 걸음. 팔을 양쪽으로 벌리고. 몸이 앞으로 쏠린다. 넘어질 것 같다. 아직 안 넘어진다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "hold",
+        "prompt": "당신은",
+        "options": [
+         {
+          "id": "hold",
+          "label": "다시 손을 잡는다",
+          "set": {
+           "hold": "hold"
+          },
+          "then": [
+           {
+            "n": "당신이 손을 뻗어 아이 손을 다시 잡는다. 아이가 당신 손을 끌고 간다. 그쪽으로. 같이 가면 된다는 듯이.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "let",
+          "label": "그 자리에 서서 본다",
+          "set": {
+           "hold": "let"
+          },
+          "then": [
+           {
+            "n": "당신은 그 자리에 선다. 손을 뻗고 싶은 걸 참는다. 아이가 간다. 여섯 걸음. 일곱 걸음. 그리고 저쪽에 닿는다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "follow",
+          "label": "허리를 숙이고 바짝 뒤따라간다",
+          "set": {
+           "hold": "follow"
+          },
+          "then": [
+           {
+            "n": "허리를 숙이고 아이 바로 뒤를 따라간다. 양손을 아이 양옆에 펼친 채. 닿지는 않게. 넘어지면 받을 수 있게. 허리가 아프다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "hgt.low",
+     "variant": "hgt.low",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "화면이 내려간다. 천천히. 당신의 무릎 아래까지.",
+       "refs": []
+      },
+      {
+       "n": "같은 순간을 한 번 더 산다. 이번에는 아래에서.",
+       "refs": []
+      },
+      {
+       "n": "당신이 ⟨3⟩살 무렵이던 해는 ⟨1994⟩년쯤이었다. 그 해의 높이는 기억나지 않는다. 그래서 오늘은 빌린다.",
+       "refs": [
+        "life.child[k1].birthYear",
+        "fc2-home.capturedAt",
+        "subject.birthDate"
+       ]
+      },
+      {
+       "n": "세상이 다리로 가득하다. 탁자 위는 보이지 않는다. 저쪽의 빛 한 조각이 아주 멀다. 가장 먼 곳이다.",
+       "refs": []
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "hold"
+       },
+       "then": [
+        {
+         "n": "머리 위에서 커다란 손이 내려와 있다. 손가락 하나가 딱 잡기 좋다. 그 손이 따라온다. 어디로 가든.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "let"
+       },
+       "then": [
+        {
+         "n": "뒤에는 아무도 없다. 아니, 있다. 아주 멀리. 처음 보는 크기로.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "follow"
+       },
+       "then": [
+        {
+         "n": "뒤에서 무언가가 바스락거린다. 아주 큰 무언가가 아주 작게 숨으려 애쓰는 소리다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "choice": {
+        "id": "look",
+        "prompt": "이 높이에서 당신은",
+        "options": [
+         {
+          "id": "up",
+          "label": "고개를 돌려 뒤를 본다",
+          "set": {
+           "look": "up"
+          },
+          "then": [
+           {
+            "if": {
+             "flag": "hold",
+             "eq": "hold"
+            },
+            "then": [
+             {
+              "n": "고개를 젖힌다. 거인의 얼굴은 턱부터 시작한다. 그 위에 눈이 있다. 눈이 당신을 보고 있다. 계속.",
+              "refs": []
+             }
+            ],
+            "else": []
+           },
+           {
+            "if": {
+             "flag": "hold",
+             "eq": "let"
+            },
+            "then": [
+             {
+              "n": "돌아본다. 아까 그 자리에 거인이 서 있다. 작아 보인다. 거인이 작아 보이는 건 처음이다. 거인이 손을 든다. 당신도 든다.",
+              "refs": []
+             }
+            ],
+            "else": []
+           },
+           {
+            "if": {
+             "flag": "hold",
+             "eq": "follow"
+            },
+            "then": [
+             {
+              "n": "돌아본다. 전봇대 뒤에, 가로수 뒤에, 무언가 뒤에 거인이 숨어 있다. 다 보인다. 거인만 모른다.",
+              "refs": []
+             }
+            ],
+            "else": []
+           }
+          ]
+         },
+         {
+          "id": "ahead",
+          "label": "앞만 본다",
+          "set": {
+           "look": "ahead"
+          },
+          "then": [
+           {
+            "n": "앞만 본다. 저기까지 가야 한다. 다른 건 나중이다.",
+            "refs": []
+           },
+           {
+            "n": "빛 한 조각에 닿는다. 그 안에 선다. 따뜻하다. 해냈다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "around",
+          "label": "딴 데를 본다",
+          "set": {
+           "look": "around"
+          },
+          "then": [
+           {
+            "n": "딴 데를 본다. 바닥에 개미가 지나간다. 이 높이에서는 개미가 크다. 한참 본다. 어른의 시간으로는 일 분, 이 높이의 시간으로는 한 시간쯤.",
+            "refs": []
+           },
+           {
+            "n": "어디로 가던 중이었는지 잊는다. 괜찮다. 이 높이에서는 자주 있는 일이다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "follow"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "look",
+          "eq": "up"
+         },
+         "then": [
+          {
+           "n": "당신은 거인을 못 본 척하기로 한다. 거인이 기뻐할 것 같아서다. 이 높이에서는 그런 것도 고를 수 있다.",
+           "refs": []
+          }
+         ],
+         "else": []
+        }
+       ],
+       "else": []
+      }
+     ]
+    },
+    {
+     "beat": "hgt.back",
+     "variant": "hgt.back",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "화면이 다시 올라간다. 어른의 높이로.",
+       "refs": []
+      },
+      {
+       "n": "모든 것이 작아진다. 가장 멀던 빛 한 조각도 두 걸음이다.",
+       "refs": []
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "hold"
+       },
+       "then": [
+        {
+         "n": "아이 손은 아직 당신 손 안에 있다. 아니, 당신 손이 아이 손 안에 있다. 어느 쪽인지 잘 모르겠다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "let"
+       },
+       "then": [
+        {
+         "n": "아이가 돌아온다. 혼자 갔던 길을 혼자 돌아온다. 당신은 그 자리에 그대로 있다. 그게 당신 몫이었다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "hold",
+        "eq": "follow"
+       },
+       "then": [
+        {
+         "n": "아이가 돌아온다. 당신은 숨어 있던 곳에서 허겁지겁 나와 원래 자리로 간다. 숨이 차다. 아이가 당신 얼굴을 빤히 본다.",
+         "refs": []
+        },
+        {
+         "if": {
+          "flag": "look",
+          "eq": "up"
+         },
+         "then": [
+          {
+           "n": "아이는 아무 말도 하지 않는다. 다 봤으면서.",
+           "refs": []
+          }
+         ],
+         "else": [
+          {
+           "n": "아이는 정말로 몰랐던 것 같다. 아마도.",
+           "refs": []
+          }
+         ]
+        }
+       ],
+       "else": []
+      },
+      {
+       "n": "아이가 당신 다리에 이마를 댄다. 다 걸었다는 뜻인지, 그냥 거기 다리가 있어서인지는 모른다.",
+       "refs": []
+      },
+      {
+       "if": {
+        "flag": "first",
+        "eq": "game"
+       },
+       "then": [
+        {
+         "n": "한 시간이 거의 다 갔다. 아이가 아까 그 놀이를 한 번 더 하자고 한다. 한 번만 더. 그 한 번이 세 번이 된다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "first",
+        "eq": "snack"
+       },
+       "then": [
+        {
+         "n": "한 시간이 거의 다 갔다. 아이가 주머니에서 아까 그 간식의 마지막 조각을 꺼낸다. 남겨 둔 것이다. 당신 몫이라고 한다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "first",
+        "eq": "near"
+       },
+       "then": [
+        {
+         "n": "한 시간이 거의 다 갔다. 아이가 당신 옆에 다시 와 앉는다. 아무것도 하지 않는다. 처음처럼.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "cue": "저녁. 어느 집 문틀 앞.",
+       "refs": []
+      },
+      {
+       "n": "그날 저녁, 문틀 앞에 아이를 세운다.",
+       "refs": []
+      },
+      {
+       "n": "아이가 가만히 서 있지 못한다. 발꿈치를 들었다 놨다 한다. 머리에 손바닥을 얹자 키득거린다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "mark",
+        "prompt": "당신은",
+        "options": [
+         {
+          "id": "date",
+          "label": "줄을 긋고 옆에 날짜를 적는다",
+          "set": {
+           "mark": "date"
+          },
+          "then": [
+           {
+            "n": "연필로 줄을 긋는다. 옆에 날짜를 적는다. 글씨가 작다. 다음 줄이 들어갈 자리를 남겨 둔다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "plain",
+          "label": "줄만 긋는다",
+          "set": {
+           "mark": "plain"
+          },
+          "then": [
+           {
+            "n": "줄만 긋는다. 날짜는 적지 않는다. 그 날짜는 사진이 기억한다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "swap",
+          "label": "아이에게 연필을 주고 당신 키를 재게 한다",
+          "set": {
+           "mark": "swap"
+          },
+          "then": [
+           {
+            "n": "아이에게 연필을 준다. 아이가 의자를 끌고 와서 올라선다. 당신 머리에 손바닥을 얹는다. 꾹 누른다. 줄을 긋는다. 삐뚤다.",
+            "refs": []
+           },
+           {
+            "n": "문틀 맨 위에 줄이 하나 생긴다. 숫자는 아이가 마음대로 적는다. 아주 큰 숫자다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "fc2-home.capturedAt",
+    "life.child[k1].birthYear",
+    "subject.birthDate"
+   ],
+   "records": [
+    "fc2-home"
+   ],
+   "hash": "8ea6a23d6a73e839f942f92051feac9b154263ec8a1dc7f74295ba8609d5602f"
+  }
+ ],
+ "frame": {
+  "prologue": [
+   {
+    "beat": "prologue.door",
+    "variant": "prologue.door",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "어둠. 문이 열린다. 경첩이 조금 운다.",
+      "refs": []
+     },
+     {
+      "n": "어느 집 문틀에 연필 줄이 몇 개 그어져 있다고 해 두자. 아이가 자랄 때마다 하나씩.",
+      "refs": []
+     },
+     {
+      "n": "줄마다 옆에 숫자가 있다. 삐뚤빼뚤한 것도 있고, 너무 반듯한 것도 있다.",
+      "refs": []
+     },
+     {
+      "n": "당신 아이의 줄이다.",
+      "refs": []
+     },
+     {
+      "n": "오늘은 그중 하나로 돌아간다. 사진 한 장이 찍힌 해로.",
+      "refs": []
+     },
+     {
+      "n": "한 시간만.",
+      "refs": []
+     }
+    ],
+    "refs": []
+   }
+  ],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.marks",
+    "variant": "finale.marks",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "문틀. 연필 줄이 위로 하나씩 올라간다. 빠르게. 한 해에 하나씩.",
+      "refs": []
+     },
+     {
+      "n": "사진이 찍힌 해부터 올해까지, ⟨3⟩년.",
+      "refs": [
+       "fc2-home.capturedAt"
+      ]
+     },
+     {
+      "n": "그 사이의 줄은 이 이야기가 긋지 않는다.",
+      "refs": []
+     },
+     {
+      "cue": "줄이 멈춘다. 소리가 빠진다.",
+      "refs": []
+     },
+     {
+      "record": "fc2-home",
+      "ref": "@photo",
+      "caption": "그 나이의 사진"
+     },
+     {
+      "n": "⟨2023년 12월 24일⟩.",
+      "refs": [
+       "fc2-home.capturedAt"
+      ]
+     },
+     {
+      "if": {
+       "of": "photo",
+       "flag": "mark",
+       "eq": "date"
+      },
+      "then": [
+       {
+        "n": "그날 저녁의 줄 옆에는 날짜가 있었다. 이 사진과 같은 해.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "photo",
+       "flag": "mark",
+       "eq": "plain"
+      },
+      "then": [
+       {
+        "n": "그날 저녁의 줄 옆에는 아무것도 없었다. 날짜는 이 사진이 기억한다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "photo",
+       "flag": "mark",
+       "eq": "swap"
+      },
+      "then": [
+       {
+        "n": "그날 저녁에는 아이가 당신 키를 쟀다. 그 줄은 문틀 맨 위에 있다. 삐뚤게, 아주 큰 숫자와 함께.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "n": "두 줄 사이에 몇 년이 있는지는 숫자로 셀 수 있다. 어떤 높이였는지는 오늘 한 번씩 서 봤다.",
+      "refs": []
+     },
+     {
+      "credits": {
+       "style": "키 재기",
+       "entries": [
+        {
+         "memoryId": "fc2-home",
+         "photoRef": "fc2-home",
+         "date": "2023-12-24",
+         "age": 32,
+         "place": "집",
+         "visual": "집",
+         "line": "문틀에 줄이 하나 생긴 해"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": [
+     "fc2-home.capturedAt"
+    ]
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "photo",
+   "beat": "hgt.open",
+   "variant": "hgt.open.home",
+   "considered": [
+    "hgt.open.home",
+    "hgt.open.other"
+   ]
+  },
+  {
+   "scope": "photo",
+   "beat": "hgt.go",
+   "variant": "hgt.go.small",
+   "considered": [
+    "hgt.go.small"
+   ]
+  },
+  {
+   "scope": "photo",
+   "beat": "hgt.low",
+   "variant": "hgt.low",
+   "considered": [
+    "hgt.low"
+   ]
+  },
+  {
+   "scope": "photo",
+   "beat": "hgt.back",
+   "variant": "hgt.back",
+   "considered": [
+    "hgt.back"
+   ]
+  },
+  {
+   "scope": "prologue",
+   "beat": "prologue.door",
+   "variant": "prologue.door",
+   "considered": [
+    "prologue.door"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.marks",
+   "variant": "finale.marks",
+   "considered": [
+    "finale.marks"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "fc2-home"
+ ],
+ "lifeRefs": [
+  "life.child[k1].birthYear",
+  "life.consent.children",
+  "subject.birthDate"
+ ],
+ "consent": [
+  "children"
+ ],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS25 1.0.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "5b0130c29d90bbbcb22ba2846de4ceb79aae377a5f2b67ed394d15c61c8c12e6"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS15", "version": "0.1.0", "title": "어린 보호자", "plan": "../../stories/MS15-small-guardian.ko.md",
+  "id": "MS15", "version": "0.1.2", "title": "어린 보호자", "plan": "../../stories/MS15-small-guardian.ko.md",
   "authoredVariants": true,
   "theme": "parents", "activation": "active", "consent": ["parents"], "requires": {"birthDate": true},
   "taxonomy": {"genre": ["everyday-fantasy", "comedy", "human-drama"], "devices": ["imagined-past", "role-reversal"], "twist": "familiar-phrase-from-a-child",

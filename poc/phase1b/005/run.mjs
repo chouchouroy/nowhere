@@ -1,6 +1,6 @@
 // NOWHERE-005 experiment run. Deterministic. No network, no model call.
 //   node run.mjs            compile scenes, match, assemble, verify, render into runs/v0.2.0/
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -30,7 +30,9 @@ export function compileLibrary(libDir = LIB) {
     const storyId = f.replace(/\.scene$/, "");
     const doc = { schema: "nowhere.scene-variants/0.1", storyId, source: "variants/" + f, sourceSha256: sha256(source),
       variants: compileScene(source, f) };
-    writeFileSync(join(dir, storyId + ".json"), JSON.stringify(doc, null, 1) + "\n");
+    const output = join(dir, storyId + ".json");
+    const compiledText = JSON.stringify(doc, null, 1) + "\n";
+    if (!existsSync(output) || readText(output) !== compiledText) writeFileSync(output, compiledText);
     compiled.push({ storyId, variants: doc.variants.length });
   }
   return compiled;

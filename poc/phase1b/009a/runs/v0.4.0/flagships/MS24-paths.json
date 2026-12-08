@@ -1,0 +1,82 @@
+{
+ "id": "MS24",
+ "paths": [
+  {
+   "user": "FB1",
+   "name": "meal-give",
+   "picks": "phrase=meal,lens=mom,wish=music,work=gave,money=give,night=friend",
+   "file": "MS24-FB1-play-meal-give.md",
+   "lineCount": 84
+  },
+  {
+   "user": "FB1",
+   "name": "none-keep",
+   "picks": "phrase=none,lens=none,wish=camera,work=firm,money=keep,night=wish",
+   "file": "MS24-FB1-play-none-keep.md",
+   "lineCount": 82
+  },
+  {
+   "user": "FB2",
+   "name": "meal-give",
+   "picks": "phrase=meal,lens=mom,wish=music,work=gave,money=give,night=friend",
+   "file": "MS24-FB2-play-meal-give.md",
+   "lineCount": 83
+  },
+  {
+   "user": "FB2",
+   "name": "slow-sea",
+   "picks": "phrase=slow,lens=dad,wish=sea,work=laugh,money=half,night=nothing",
+   "file": "MS24-FB2-play-slow-sea.md",
+   "lineCount": 83
+  },
+  {
+   "user": "P11",
+   "name": "meal-give",
+   "picks": "phrase=meal,lens=mom,wish=music,work=gave,money=give,night=friend",
+   "file": "MS24-P11-play-meal-give.md",
+   "lineCount": 83
+  }
+ ],
+ "pairs": [
+  {
+   "a": "FB1/meal-give",
+   "b": "FB1/none-keep",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 28,
+   "onlyB": 26,
+   "total": 84
+  },
+  {
+   "a": "FB1/meal-give",
+   "b": "FB2/meal-give",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 14,
+   "onlyB": 13,
+   "total": 84
+  },
+  {
+   "a": "FB1/meal-give",
+   "b": "P11/meal-give",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 14,
+   "onlyB": 13,
+   "total": 84
+  },
+  {
+   "a": "FB2/meal-give",
+   "b": "FB2/slow-sea",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 25,
+   "onlyB": 25,
+   "total": 83
+  },
+  {
+   "a": "FB2/meal-give",
+   "b": "P11/meal-give",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 8,
+   "onlyB": 8,
+   "total": 83
+  }
+ ]
+}

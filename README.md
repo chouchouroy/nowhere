@@ -8,6 +8,8 @@ NOWHERE는 사용자의 사진과 생애에서 가져온 기억을 무대로 여
 
 ## 현재 상태
 
+NOWHERE-009-A는 자기 삶 「청중 한 명」, 부모 「말버릇」, 자녀 「키 재기」, 배우자 「같은 해, 다른 곳」을 개발 단계에 저작해 웹 플레이어에 넣었다. 네 편은 새 게임의 개발용 샘플에서 재생할 수 있다. 부모·자녀·배우자 작품의 개인 사진 플레이에는 해당 주제 동의가 필요하다. 작품성과 개인화 체감은 REVIEW REQUIRED다. [009-A 보고](poc/phase1b/009a/REPORT.md) · [대표작 평가 자료](poc/phase1b/009a/review/EVALUATION.md) · [웹 재생 검증](web/evidence/009a/README.md)
+
 Phase 1 실험 단계다. NOWHERE-009는 개발 단계에 저작한 Master Story 열두 편(MS11–MS22)을 더했다. 열한 편이 활성이고 이별 주제 작품 하나는 보류다. 부모, 배우자, 자녀 작품은 사용자가 그 주제를 허락했을 때만 고른다. 사진 한두 장, 가족 정보 없음, 날짜 없는 사진으로도 할 수 있는 작품이 넷 있다. 생애 정보를 바꾸거나 지우면 그 값을 쓴 작품만 이어할 수 없게 된다. 작품성과 "내 이야기" 체감은 REVIEW REQUIRED다. [스토리 저작 규격](docs/STORY_AUTHORING.md) · [009 보고](poc/phase1b/009/REPORT.md) · [009 화면](web/evidence/009/README.md)
 
 NOWHERE-008-A는 생년월일과 사용자가 고른 사진을 이 브라우저에서 확인하고, 맞는 작품이 있을 때만 조립해 재생한다. 사진과 프로필은 기기 안에서 지울 수 있다. 맞는 작품이 없으면 그렇게 말한다. 개발용 샘플은 007의 합성 조립본 네 개와 009의 비교 조립본 아홉 개다. 작품성과 개인화 체감은 REVIEW REQUIRED다. 일반 사용자 대상 출시는 승인되지 않았다. [사진 파이프라인](docs/PHOTO_PIPELINE.md) · [008-A 화면](web/evidence/008a/README.md) · [007 검증 및 화면](web/evidence/007/README.md)
@@ -50,4 +52,4 @@ npm run dev
 
 ## 다음 단계
 
-NOWHERE-007 플레이어의 ChatGPT 독립 검토와 작품성 평가를 기다린다. 그 전에는 다음 단계를 시작하지 않는다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.
+NOWHERE-009-A의 ChatGPT 독립 검토와 사람 독자 평가를 기다린다. 검토 전에는 다음 단계와 정식 배포를 보류한다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.

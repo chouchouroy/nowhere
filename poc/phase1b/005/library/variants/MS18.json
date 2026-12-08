@@ -2,7 +2,7 @@
  "schema": "nowhere.scene-variants/0.1",
  "storyId": "MS18",
  "source": "variants/MS18.scene",
- "sourceSha256": "5b21a5c4655d1895aae88c7110b3b098c7a54139a36c5bb9c2fbdeb978c034e7",
+ "sourceSha256": "64b4a48822fcea9f0b99d32eee3ce57b0b2fd2c5b3c5d67f7e3e7afbdbedac70",
  "variants": [
   {
    "id": "prologue.before",
@@ -496,6 +496,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "far",
       "eq": "laugh"
      },
@@ -507,6 +508,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "far",
       "eq": "thing"
      },
@@ -518,6 +520,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "far",
       "eq": "brush"
      },
@@ -529,6 +532,7 @@
     },
     {
      "if": {
+      "of": "second",
       "flag": "close",
       "eq": "turn"
      },
@@ -540,6 +544,7 @@
     },
     {
      "if": {
+      "of": "second",
       "flag": "close",
       "eq": "stay"
      },
@@ -551,6 +556,7 @@
     },
     {
      "if": {
+      "of": "second",
       "flag": "close",
       "eq": "unsure"
      },

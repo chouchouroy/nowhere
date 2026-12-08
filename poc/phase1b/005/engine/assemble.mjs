@@ -20,6 +20,13 @@ export function kidFor(story, life, rec) {
   return (life?.kids ?? []).find(kid => kid.birthYear != null && inRange(rec.year - kid.birthYear, range)) ?? null;
 }
 
+// 009-A: "lifeBind.kidSlots" limits the child binding to the named slots. A slot outside it (the user's own
+// childhood photo, say) is not about a child. Without the field every slot must bind a child, as before.
+export function needsKid(story, slot) {
+  if (!story.lifeBind?.kid) return false;
+  return !story.lifeBind.kidSlots || story.lifeBind.kidSlots.includes(slot.id);
+}
+
 function lifeHolds(pred, ctx) {
   const info = ctx.life ?? {};
   for (const [field, want] of Object.entries(pred)) {
@@ -65,6 +72,8 @@ function compileBlocks(blocks, ctx, out) {
   const result = [];
   for (const b of blocks) {
     if (b.when) {
+      // 009-A: a branch chosen on the birth era depends on the stated birth date, so a change to it retires the package.
+      if (b.when.birthEra && ctx.life?.birthYear) out.refs.add("subject.birthDate");
       const branch = whenHolds(b.when, ctx) ? b.then : (b.else ?? []);
       result.push(...compileBlocks(branch, ctx, out));
     } else if (b.n != null || b.t != null || b.cue != null) {
@@ -136,8 +145,8 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
         const a = characterAge(story, name, slotRecords, rec, presentYear);
         if (a != null) ages[name] = a;
       }
-    const kid = kidFor(story, profile.lifeInfo, rec);
-    if (story.lifeBind?.kid && !kid) issues.push({ code: "kid_unbound", slot: slot.id });
+    const kid = needsKid(story, slot) ? kidFor(story, profile.lifeInfo, rec) : null;
+    if (needsKid(story, slot) && !kid) issues.push({ code: "kid_unbound", slot: slot.id });
     if (kid) storyKid ??= kid;
     const ctx = { refs: { ...slotRefs, rec, rec2, early, late }, facts: profile.facts, ages, bound, life: profile.lifeInfo, kid, presentYear, today };
     const out = { refs: new Set(), records: new Set() };
@@ -147,6 +156,7 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
       const pick = pickVariant(variants, beat, ctx, seed, slot.id);
       if (!pick) { issues.push({ code: "missing_variant", slot: slot.id, beat }); continue; }
       selections.push({ scope: slot.id, beat, variant: pick.chosen.id, considered: pick.considered });
+      if (pick.chosen.when?.birthEra) out.refs.add("subject.birthDate");
       beats.push({ beat, variant: pick.chosen.id, meta: pick.chosen.meta ?? {}, themes: pick.chosen.themes ?? [],
         blocks: compileBlocks(pick.chosen.body, ctx, out) });
     }
@@ -164,6 +174,7 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
       const pick = pickVariant(variants, beat, frameCtx, seed, part);
       if (!pick) { issues.push({ code: "missing_variant", slot: part, beat }); continue; }
       const out = { refs: new Set(), records: new Set() };
+      if (pick.chosen.when?.birthEra) out.refs.add("subject.birthDate");
       selections.push({ scope: part, beat, variant: pick.chosen.id, considered: pick.considered });
       let blocks = compileBlocks(pick.chosen.body, frameCtx, out);
       blocks = expandGenerated(blocks, chapters, profile);
@@ -224,8 +235,8 @@ export function assignmentCovers({ story, variantsDoc, profile, bindings, presen
       const age = characterAge(story, name, slotRecords, rec, presentYear);
       if (age != null) ages[name] = age;
     }
-    const kid = kidFor(story, profile.lifeInfo, rec);
-    if (story.lifeBind?.kid && !kid) return false;
+    const kid = needsKid(story, slot) ? kidFor(story, profile.lifeInfo, rec) : null;
+    if (needsKid(story, slot) && !kid) return false;
     const ctx = { refs: { ...slotRefs, rec, rec2, early: rec, late: rec2 ?? rec }, facts: profile.facts, ages, bound, life: profile.lifeInfo, kid, presentYear };
     for (const beat of slot.beats ?? []) if (!pickVariant(variants, beat, ctx, "cover", slot.id)) return false;
   }

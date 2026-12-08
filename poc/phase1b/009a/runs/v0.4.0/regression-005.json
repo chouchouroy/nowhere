@@ -1,0 +1,50 @@
+[
+ {
+  "file": "A-MS01.json",
+  "storyId": "MS01",
+  "chaptersAndFrameIdentical": true,
+  "verified": true,
+  "oldEngine": "0.2.0",
+  "newEngine": "0.3.0",
+  "newKeys": [
+   "lifeRefs",
+   "consent"
+  ]
+ },
+ {
+  "file": "A-MS07.json",
+  "storyId": "MS07",
+  "chaptersAndFrameIdentical": true,
+  "verified": true,
+  "oldEngine": "0.2.0",
+  "newEngine": "0.3.0",
+  "newKeys": [
+   "lifeRefs",
+   "consent"
+  ]
+ },
+ {
+  "file": "B-MS07.json",
+  "storyId": "MS07",
+  "chaptersAndFrameIdentical": true,
+  "verified": true,
+  "oldEngine": "0.2.0",
+  "newEngine": "0.3.0",
+  "newKeys": [
+   "lifeRefs",
+   "consent"
+  ]
+ },
+ {
+  "file": "C-MS04.json",
+  "storyId": "MS04",
+  "chaptersAndFrameIdentical": true,
+  "verified": true,
+  "oldEngine": "0.2.0",
+  "newEngine": "0.3.0",
+  "newKeys": [
+   "lifeRefs",
+   "consent"
+  ]
+ }
+]

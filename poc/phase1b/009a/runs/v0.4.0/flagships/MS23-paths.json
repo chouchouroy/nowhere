@@ -1,0 +1,82 @@
+{
+ "id": "MS23",
+ "paths": [
+  {
+   "user": "FA1",
+   "name": "lend-tell",
+   "picks": "kid=loud,dream=lend,lent=make,became=no,eraser=let,truth=tell,listen=eyes,say=well",
+   "file": "MS23-FA1-play-lend-tell.md",
+   "lineCount": 131
+  },
+  {
+   "user": "FA1",
+   "name": "admit-keep",
+   "picks": "kid=quiet,dream=admit,days=ordinary,eraser=hold,truth=keep,listen=back,say=quiet",
+   "file": "MS23-FA1-play-admit-keep.md",
+   "lineCount": 112
+  },
+  {
+   "user": "FA2",
+   "name": "lend-tell",
+   "picks": "kid=loud,dream=lend,lent=make,became=no,eraser=let,truth=tell,listen=eyes,still=fine,walk=side,say=well",
+   "file": "MS23-FA2-play-lend-tell.md",
+   "lineCount": 169
+  },
+  {
+   "user": "FA2",
+   "name": "search-half",
+   "picks": "kid=unsure,dream=search,found=one,eraser=first,truth=half,listen=look,still=same,walk=ahead,say=later",
+   "file": "MS23-FA2-play-search-half.md",
+   "lineCount": 144
+  },
+  {
+   "user": "P8",
+   "name": "lend-tell",
+   "picks": "kid=loud,dream=lend,lent=make,became=no,eraser=let,truth=tell,listen=eyes,say=well",
+   "file": "MS23-P8-play-lend-tell.md",
+   "lineCount": 132
+  }
+ ],
+ "pairs": [
+  {
+   "a": "FA1/lend-tell",
+   "b": "FA1/admit-keep",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 77,
+   "onlyB": 59,
+   "total": 131
+  },
+  {
+   "a": "FA1/lend-tell",
+   "b": "FA2/lend-tell",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 16,
+   "onlyB": 52,
+   "total": 169
+  },
+  {
+   "a": "FA1/lend-tell",
+   "b": "P8/lend-tell",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 16,
+   "onlyB": 17,
+   "total": 132
+  },
+  {
+   "a": "FA2/lend-tell",
+   "b": "FA2/search-half",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 95,
+   "onlyB": 70,
+   "total": 169
+  },
+  {
+   "a": "FA2/lend-tell",
+   "b": "P8/lend-tell",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 39,
+   "onlyB": 4,
+   "total": 169
+  }
+ ]
+}

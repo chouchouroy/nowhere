@@ -22,7 +22,14 @@ import stMS16 from "../../poc/phase1b/005/library/stories/MS16.json";
 import stMS18 from "../../poc/phase1b/005/library/stories/MS18.json";
 import stMS21 from "../../poc/phase1b/005/library/stories/MS21.json";
 import stMS22 from "../../poc/phase1b/005/library/stories/MS22.json";
-
+import s009aFA2MS23 from "../../poc/phase1b/009a/runs/v0.4.0/flagships/MS23-FA2.json";
+import s009aFB1MS24 from "../../poc/phase1b/009a/runs/v0.4.0/flagships/MS24-FB1.json";
+import s009aFC1MS25 from "../../poc/phase1b/009a/runs/v0.4.0/flagships/MS25-FC1.json";
+import s009aFD1MS26 from "../../poc/phase1b/009a/runs/v0.4.0/flagships/MS26-FD1.json";
+import stMS23 from "../../poc/phase1b/005/library/stories/MS23.json";
+import stMS24 from "../../poc/phase1b/005/library/stories/MS24.json";
+import stMS25 from "../../poc/phase1b/005/library/stories/MS25.json";
+import stMS26 from "../../poc/phase1b/005/library/stories/MS26.json";
 
 export type Entry = {
   id: string;
@@ -86,6 +93,10 @@ export const CATALOG: Entry[] = [
   { id: "009-P2-MS11", user: "P2", title: (stMS11 as Story).title, comparison: true, pkg: s009P2MS11 as Package, story: stMS11 as Story },
   { id: "009-P4-MS12", user: "P4", title: (stMS12 as Story).title, comparison: true, pkg: s009P4MS12 as Package, story: stMS12 as Story },
   { id: "009-P1-MS13", user: "P1", title: (stMS13 as Story).title, comparison: true, pkg: s009P1MS13 as Package, story: stMS13 as Story },
+  { id: "009a-FA2-MS23", user: "FA2", title: stMS23.title, comparison: true, pkg: s009aFA2MS23 as Package, story: stMS23 as Story },
+  { id: "009a-FB1-MS24", user: "FB1", title: stMS24.title, comparison: true, pkg: s009aFB1MS24 as Package, story: stMS24 as Story },
+  { id: "009a-FC1-MS25", user: "FC1", title: stMS25.title, comparison: true, pkg: s009aFC1MS25 as Package, story: stMS25 as Story },
+  { id: "009a-FD1-MS26", user: "FD1", title: stMS26.title, comparison: true, pkg: s009aFD1MS26 as Package, story: stMS26 as Story },
 ];
 
 export function findEntry(id: string) {

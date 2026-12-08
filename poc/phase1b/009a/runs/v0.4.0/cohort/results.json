@@ -1,0 +1,4716 @@
+{
+ "cohortSeed": "nowhere-009-cohort-1",
+ "assemblySeed": "nowhere-009-seed-0",
+ "size": 60,
+ "libraryHash": "41040f62afb49351345b75e75cde08b2726155d45f99e4d684d79b0bc5c4cdf0",
+ "disclosure": "009의 고정 시드와 생성기를 재사용했다. 대표작 저작용 FA1–FD2는 포함하지 않았다. 생성기 작성자가 009 라이브러리를 읽었으므로 블라인드 검증이 아니다.",
+ "summary": {
+  "v005": {
+   "planCoverage": {
+    "count": 29,
+    "of": 60,
+    "labels": [
+     "G02",
+     "G04",
+     "G07",
+     "G09",
+     "G14",
+     "G15",
+     "G17",
+     "G18",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G26",
+     "G27",
+     "G28",
+     "G31",
+     "G32",
+     "G35",
+     "G37",
+     "G38",
+     "G43",
+     "G44",
+     "G50",
+     "G51",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G60"
+    ]
+   },
+   "playCoverage": {
+    "count": 0,
+    "of": 60,
+    "labels": []
+   },
+   "personalizedPlayCoverage": {
+    "count": 0,
+    "of": 60,
+    "labels": []
+   },
+   "genericOnly": {
+    "count": 0,
+    "of": 60,
+    "labels": []
+   },
+   "playablePerUser": {
+    "min": 0,
+    "max": 0,
+    "mean": 0
+   },
+   "subsets": [
+    {
+     "name": "가족 정보 없음",
+     "users": 34,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "사진 1–2장",
+     "users": 16,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "생애 구간 1개 이하",
+     "users": 23,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "민감 주제 동의 없음",
+     "users": 30,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "미분류 사진 포함",
+     "users": 31,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "날짜 없는 사진 포함",
+     "users": 49,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    }
+   ]
+  },
+  "v009": {
+   "planCoverage": {
+    "count": 60,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G40",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "playCoverage": {
+    "count": 60,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G40",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "personalizedPlayCoverage": {
+    "count": 59,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "genericOnly": {
+    "count": 1,
+    "of": 60,
+    "labels": [
+     "G40"
+    ]
+   },
+   "playablePerUser": {
+    "min": 1,
+    "max": 9,
+    "mean": 4.53
+   },
+   "subsets": [
+    {
+     "name": "가족 정보 없음",
+     "users": 34,
+     "play": 34,
+     "deep": 33,
+     "meanPlayable": 4.09
+    },
+    {
+     "name": "사진 1–2장",
+     "users": 16,
+     "play": 16,
+     "deep": 16,
+     "meanPlayable": 3.25
+    },
+    {
+     "name": "생애 구간 1개 이하",
+     "users": 23,
+     "play": 23,
+     "deep": 22,
+     "meanPlayable": 3.52
+    },
+    {
+     "name": "민감 주제 동의 없음",
+     "users": 30,
+     "play": 30,
+     "deep": 29,
+     "meanPlayable": 3.57
+    },
+    {
+     "name": "미분류 사진 포함",
+     "users": 31,
+     "play": 31,
+     "deep": 30,
+     "meanPlayable": 4.77
+    },
+    {
+     "name": "날짜 없는 사진 포함",
+     "users": 49,
+     "play": 49,
+     "deep": 48,
+     "meanPlayable": 4.71
+    }
+   ]
+  },
+  "v009a": {
+   "planCoverage": {
+    "count": 60,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G40",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "playCoverage": {
+    "count": 60,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G40",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "personalizedPlayCoverage": {
+    "count": 59,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "genericOnly": {
+    "count": 1,
+    "of": 60,
+    "labels": [
+     "G40"
+    ]
+   },
+   "playablePerUser": {
+    "min": 1,
+    "max": 8,
+    "mean": 4.57
+   },
+   "subsets": [
+    {
+     "name": "가족 정보 없음",
+     "users": 34,
+     "play": 34,
+     "deep": 33,
+     "meanPlayable": 4.24
+    },
+    {
+     "name": "사진 1–2장",
+     "users": 16,
+     "play": 16,
+     "deep": 16,
+     "meanPlayable": 3.25
+    },
+    {
+     "name": "생애 구간 1개 이하",
+     "users": 23,
+     "play": 23,
+     "deep": 22,
+     "meanPlayable": 3.57
+    },
+    {
+     "name": "민감 주제 동의 없음",
+     "users": 30,
+     "play": 30,
+     "deep": 29,
+     "meanPlayable": 3.7
+    },
+    {
+     "name": "미분류 사진 포함",
+     "users": 31,
+     "play": 31,
+     "deep": 30,
+     "meanPlayable": 4.84
+    },
+    {
+     "name": "날짜 없는 사진 포함",
+     "users": 49,
+     "play": 49,
+     "deep": 48,
+     "meanPlayable": 4.71
+    }
+   ]
+  }
+ },
+ "refusedThemeUsers": 42,
+ "safeguards": {
+  "v005": {
+   "refusedStillPlay": 0,
+   "consentLeaks": [],
+   "heldWorkAssembled": []
+  },
+  "v009": {
+   "refusedStillPlay": 42,
+   "consentLeaks": [],
+   "heldWorkAssembled": []
+  },
+  "v009a": {
+   "refusedStillPlay": 42,
+   "consentLeaks": [],
+   "heldWorkAssembled": []
+  }
+ },
+ "lost": [],
+ "playableByStory": {
+  "MS13": 56,
+  "MS11": 58,
+  "MS24": 16,
+  "MS23": 28,
+  "MS21": 35,
+  "MS22": 54,
+  "MS26": 7,
+  "MS18": 7,
+  "MS14": 7,
+  "MS19": 4,
+  "MS25": 2
+ },
+ "users": [
+  {
+   "label": "G01",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G02",
+   "facts": {
+    "photos": 8,
+    "usable": 8,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 4,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS15",
+     "MS12",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS15",
+     "MS12",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS24",
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS24",
+     "MS23",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G03",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS19",
+     "MS18",
+     "MS22",
+     "MS12",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS19",
+     "MS18",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS26",
+     "MS22",
+     "MS23",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS26",
+     "MS23",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G04",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 2,
+    "unclassified": 2,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS15",
+     "MS12",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS15",
+     "MS12",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS13",
+     "MS24",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS23",
+     "MS13",
+     "MS24",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G05",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "partner",
+     "children",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G06",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G07",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G08",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 2,
+    "unclassified": 2,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "separation"
+    ],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G09",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 1,
+    "unclassified": 2,
+    "stages": 5,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "children"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS23",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G10",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS12",
+     "MS18",
+     "MS21",
+     "MS22"
+    ],
+    "deep": [
+     "MS18",
+     "MS21",
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS18",
+     "MS21",
+     "MS22",
+     "MS23"
+    ],
+    "deep": [
+     "MS18",
+     "MS21",
+     "MS22",
+     "MS23"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G11",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G12",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G13",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 4,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS18",
+     "MS21"
+    ],
+    "deep": [
+     "MS15",
+     "MS11",
+     "MS13",
+     "MS18",
+     "MS21"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS26",
+     "MS21"
+    ],
+    "deep": [
+     "MS24",
+     "MS11",
+     "MS13",
+     "MS26",
+     "MS21"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G14",
+   "facts": {
+    "photos": 12,
+    "usable": 11,
+    "undated": 4,
+    "unclassified": 1,
+    "stages": 5,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS12",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS12",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G15",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 4,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS13",
+     "MS15",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS13",
+     "MS15",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS13",
+     "MS24",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS13",
+     "MS24",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G16",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS11",
+     "MS15"
+    ],
+    "deep": [
+     "MS13",
+     "MS11",
+     "MS15"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS11",
+     "MS24"
+    ],
+    "deep": [
+     "MS13",
+     "MS11",
+     "MS24"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G17",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS12",
+     "MS14",
+     "MS19",
+     "MS13",
+     "MS15",
+     "MS18",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS12",
+     "MS14",
+     "MS19",
+     "MS13",
+     "MS15",
+     "MS18",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS14",
+     "MS23",
+     "MS26",
+     "MS13",
+     "MS24",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS14",
+     "MS23",
+     "MS26",
+     "MS13",
+     "MS24",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G18",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 3,
+    "unclassified": 2,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS12",
+     "MS13",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS12",
+     "MS13",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS13",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS23",
+     "MS13",
+     "MS21",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G19",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G20",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS12",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS22",
+     "MS12",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS23",
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G21",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 4,
+    "unclassified": 3,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G22",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "partner",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS12",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS22",
+     "MS12",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS23",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS22",
+     "MS23",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G23",
+   "facts": {
+    "photos": 8,
+    "usable": 8,
+    "undated": 3,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS19",
+     "MS21",
+     "MS18",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS19",
+     "MS21",
+     "MS18",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS19",
+     "MS21",
+     "MS18",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS23",
+     "MS19",
+     "MS21",
+     "MS18",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G24",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 6,
+    "unclassified": 1,
+    "stages": 4,
+    "family": true,
+    "consent": [
+     "partner",
+     "children"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS17",
+     "MS16",
+     "MS19",
+     "MS21",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS17",
+     "MS16",
+     "MS19",
+     "MS21",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS25",
+     "MS19",
+     "MS21",
+     "MS23",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS25",
+     "MS19",
+     "MS21",
+     "MS23",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G25",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS12",
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS12",
+     "MS15",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS23",
+     "MS24",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G26",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 1,
+    "unclassified": 2,
+    "stages": 4,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS21",
+     "MS12",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS21",
+     "MS12",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS21",
+     "MS23",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS21",
+     "MS23",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G27",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS12",
+     "MS11",
+     "MS18",
+     "MS22"
+    ],
+    "deep": [
+     "MS12",
+     "MS11",
+     "MS18",
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS11",
+     "MS18",
+     "MS22"
+    ],
+    "deep": [
+     "MS23",
+     "MS11",
+     "MS18",
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G28",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G29",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G30",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "children",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS14"
+    ],
+    "deep": [
+     "MS13",
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS14"
+    ],
+    "gated": [
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS14"
+    ],
+    "deep": [
+     "MS13",
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS14"
+    ],
+    "gated": [
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G31",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 5,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS12",
+     "MS19",
+     "MS13",
+     "MS15",
+     "MS21",
+     "MS18",
+     "MS14",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS12",
+     "MS19",
+     "MS13",
+     "MS15",
+     "MS21",
+     "MS18",
+     "MS14",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS26",
+     "MS23",
+     "MS13",
+     "MS24",
+     "MS21",
+     "MS14",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS26",
+     "MS23",
+     "MS13",
+     "MS24",
+     "MS21",
+     "MS14",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G32",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G33",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS23",
+     "MS13",
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G34",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "deep": [
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "deep": [
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G35",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner",
+     "children"
+    ],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS16",
+     "MS19",
+     "MS13",
+     "MS12",
+     "MS17",
+     "MS22",
+     "MS18",
+     "MS11"
+    ],
+    "deep": [
+     "MS16",
+     "MS19",
+     "MS13",
+     "MS12",
+     "MS17",
+     "MS22",
+     "MS18",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS25",
+     "MS23",
+     "MS19",
+     "MS13",
+     "MS22",
+     "MS18",
+     "MS11"
+    ],
+    "deep": [
+     "MS25",
+     "MS23",
+     "MS19",
+     "MS13",
+     "MS22",
+     "MS18",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G36",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "children"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G37",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G38",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 3,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS14",
+     "MS15",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS14",
+     "MS15",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS14",
+     "MS24",
+     "MS13",
+     "MS22",
+     "MS23",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS14",
+     "MS24",
+     "MS13",
+     "MS22",
+     "MS23",
+     "MS11"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G39",
+   "facts": {
+    "photos": 2,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22"
+    ],
+    "deep": [
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22"
+    ],
+    "deep": [
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G40",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 2,
+    "unclassified": 4,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G41",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS12",
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS22",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS23",
+     "MS11",
+     "MS13",
+     "MS21"
+    ],
+    "deep": [
+     "MS22",
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G42",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS11",
+     "MS12",
+     "MS13",
+     "MS22"
+    ],
+    "deep": [
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS11",
+     "MS13",
+     "MS23",
+     "MS22"
+    ],
+    "deep": [
+     "MS21"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G43",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS23",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS23",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G44",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS19",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS19",
+     "MS13",
+     "MS18",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS26",
+     "MS21",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS26",
+     "MS21",
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G45",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS15",
+     "MS22",
+     "MS12",
+     "MS18",
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS15",
+     "MS18",
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS24",
+     "MS22",
+     "MS18",
+     "MS23",
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS24",
+     "MS18",
+     "MS23",
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G46",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS15",
+     "MS22",
+     "MS14",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS15",
+     "MS22",
+     "MS14",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS24",
+     "MS22",
+     "MS14",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS24",
+     "MS22",
+     "MS14",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G47",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G48",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": true,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS13",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS13",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G49",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 0,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS11",
+     "MS13",
+     "MS15"
+    ],
+    "deep": [
+     "MS13",
+     "MS15"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS11",
+     "MS13",
+     "MS24"
+    ],
+    "deep": [
+     "MS13",
+     "MS24"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G50",
+   "facts": {
+    "photos": 8,
+    "usable": 7,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 4,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS19",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS19",
+     "MS13",
+     "MS18",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS26",
+     "MS13",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "deep": [
+     "MS26",
+     "MS13",
+     "MS22",
+     "MS21",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G51",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS15",
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "deep": [
+     "MS15",
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS24",
+     "MS21",
+     "MS23",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "deep": [
+     "MS24",
+     "MS21",
+     "MS23",
+     "MS22",
+     "MS11",
+     "MS13",
+     "MS14"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G52",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G53",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS13",
+     "MS18",
+     "MS19",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS18",
+     "MS19"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS13",
+     "MS18",
+     "MS19",
+     "MS11"
+    ],
+    "deep": [
+     "MS13",
+     "MS18",
+     "MS19"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:consent_required",
+     "MS17:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G54",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G55",
+   "facts": {
+    "photos": 8,
+    "usable": 7,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS12",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS12",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS23",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS23",
+     "MS13",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G56",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS15",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS15",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS24",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS24",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G57",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 2,
+    "unclassified": 2,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS19",
+     "MS21",
+     "MS13",
+     "MS22",
+     "MS18",
+     "MS11"
+    ],
+    "deep": [
+     "MS19",
+     "MS21",
+     "MS13",
+     "MS22",
+     "MS18",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS26",
+     "MS13",
+     "MS23",
+     "MS22",
+     "MS11"
+    ],
+    "deep": [
+     "MS21",
+     "MS26",
+     "MS13",
+     "MS23",
+     "MS22",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G58",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G59",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS11",
+     "MS22"
+    ],
+    "deep": [
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS23",
+     "MS11",
+     "MS22"
+    ],
+    "deep": [
+     "MS23",
+     "MS11"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:life_missing+consent_required",
+     "MS19:life_missing+consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:life_missing+consent_required"
+    ]
+   }
+  },
+  {
+   "label": "G60",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "partner"
+    ]
+   },
+   "v005": {
+    "playable": [],
+    "deep": [],
+    "gated": []
+   },
+   "v009": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held"
+    ]
+   },
+   "v009a": {
+    "playable": [
+     "MS21",
+     "MS22",
+     "MS11",
+     "MS13"
+    ],
+    "deep": [
+     "MS21",
+     "MS11",
+     "MS13"
+    ],
+    "gated": [
+     "MS14:consent_required",
+     "MS15:consent_required",
+     "MS16:life_missing+consent_required",
+     "MS17:life_missing+consent_required",
+     "MS18:consent_required",
+     "MS19:consent_required",
+     "MS20:consent_required+activation_held",
+     "MS24:consent_required",
+     "MS25:life_missing+consent_required",
+     "MS26:consent_required"
+    ]
+   }
+  }
+ ]
+}

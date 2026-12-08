@@ -1,4 +1,5 @@
 # MS22 「아무 일도 없던 날 보존회」 장면 변형. 개발 단계 저작: Claude Opus 5.5, 2026-12-08. NOWHERE-009.
+# 0.1.1 (NOWHERE-009-A): 다른 장의 선택 조건을 슬롯으로 지정해 재생에서 읽는다.
 # 아무도 기록하지 않는 평범한 날을 보관하는 기관. 당신은 사진 한두 장, 많으면 세 장을 들고 진술하러 왔다.
 # '기억나지 않는다'는 정상 진술이다. 기억을 강요하지 않는다. 사진 속에 무슨 일이 있었는지 단정하지 않는다.
 # 가족 정보와 동의가 필요 없다. 생애 구간이 하나여도 된다. 날짜 없는 사진은 '날짜를 잃어버린 날' 창구로 간다.
@@ -59,11 +60,11 @@ beat: keep.second
 ---
 @record rec | 두 번째로 접수한 날
 접수원: 한 장 더 있으시네요. {{rec.date}}. 그때 {{rec.age}}살.
-@if {"flag": "first", "eq": "blank"}
+@if {"of": "first", "flag": "first", "eq": "blank"}
   접수원: 이번에도 기억나지 않으셔도 됩니다. 미리 말씀드립니다.
-@if {"flag": "first", "eq": "made"}
+@if {"of": "first", "flag": "first", "eq": "made"}
   접수원: 이번에도 지어내실 건가요. 지어냄 칸 열어 두겠습니다.
-@if {"flag": "first", "eq": "none"}
+@if {"of": "first", "flag": "first", "eq": "none"}
   접수원: 이번에도 아무 일 없었습니까. 기대하겠습니다.
 @choice second | 진술
   - detail | 아주 작은 것 하나를 말한다 | {"second": "detail"}
@@ -103,17 +104,17 @@ beat: finale.stamp
 @when {"bound": ["lost"]}
   @record @lost | 날짜 없음 보존
 . 사진마다 작은 도장이 찍힌다. 보존. 아무 일도 없음.
-@if {"flag": "first", "eq": "made"}
+@if {"of": "first", "flag": "first", "eq": "made"}
   접수원: 지어냄 칸에 하나 들어갔습니다. 지어낸 것도 그날 당신이 한 일입니다. 오늘 한 일이긴 하지만.
-@if {"flag": "first", "eq": "blank"}
+@if {"of": "first", "flag": "first", "eq": "blank"}
   접수원: 기억나지 않음 칸에 하나 들어갔습니다. 거기가 제일 조용한 방입니다.
-@if {"flag": "first", "eq": "none"}
+@if {"of": "first", "flag": "first", "eq": "none"}
   접수원: 아무 일도 없음 칸에 하나 들어갔습니다. 정식 보존입니다.
-@if {"flag": "second", "eq": "detail"}
+@if {"of": "second", "flag": "second", "eq": "detail"}
   접수원: 비닐에 넣은 작은 것도 같이 들어갔습니다.
-@if {"flag": "lost", "eq": "keep"}
+@if {"of": "lost", "flag": "lost", "eq": "keep"}
   접수원: 날짜를 잃어버린 날도 같이 들어갔습니다. 그 방은 시계가 없습니다.
-@if {"flag": "lost", "eq": "guess"}
+@if {"of": "lost", "flag": "lost", "eq": "guess"}
   접수원: 날짜를 잃어버린 날도 같이 들어갔습니다. 대충은 적지 않았습니다.
 . 접수원이 창구 너머로 서류를 내민다. 보관증이다. 빈칸이 많다.
 접수원: 또 오세요. 아무 일도 없던 날은 계속 생기니까요.

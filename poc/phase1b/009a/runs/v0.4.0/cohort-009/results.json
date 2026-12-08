@@ -1,0 +1,4551 @@
+{
+ "cohortSeed": "nowhere-009-cohort-1",
+ "size": 60,
+ "writtenAfterFreeze": {
+  "frozenAt": "2026-12-08",
+  "libraryHash": "41040f62afb49351345b75e75cde08b2726155d45f99e4d684d79b0bc5c4cdf0",
+  "sceneSourceHash": "1eab6e88c10f468427ced0152d4abed43c5cbcd37383c0bc3e2d845bc27342bb",
+  "scenes": {
+   "MS01.scene": "896709daffac028c961090df9bff07ad7e5bb27862fa4af3f1ae9f6db618da37",
+   "MS04.scene": "4339433f0b05784f998c7b4e15fc05b67f2d4802d230d1391459eb7bb8e73a25",
+   "MS07.scene": "d5db7625dbd3e1a9ea284d31aabcdc9393837d8cb7c7fa40aebd0508504fc6c3",
+   "MS11.scene": "262b0a1a09694c321d553a3efe9c04b8bdb04b42cb971a26996a42398f8734fd",
+   "MS12.scene": "3ec8b4dd2b28200badbe55b7a96bf22e9b9b8560bdd5e9657a05cce64e5c7b1c",
+   "MS13.scene": "e4010577d6a2ecac8cc5b0d7a29a365d3dcadaf6e990f95c331101469d4481cb",
+   "MS14.scene": "6312b87dffd78f5d255b5d471361299a1f8e697dd68468347f14e8e37abb9deb",
+   "MS15.scene": "44d24cd32fbcb9921c455cab3931ef30761895de574b0993963d7b3496b3c90f",
+   "MS16.scene": "85945a7b51a281e9beb80e245e52d854513be92b4f5fb327d769b629a1f788df",
+   "MS17.scene": "a489cddef40ad993c816554cda61fcdea15052b3d6a6a3b05a6672236f4e7b28",
+   "MS18.scene": "64b4a48822fcea9f0b99d32eee3ce57b0b2fd2c5b3c5d67f7e3e7afbdbedac70",
+   "MS19.scene": "711f87d1a616f21cd34585be7fcef7cf49763191c8801220c77bec37d47a3e56",
+   "MS20.scene": "c441ff683c3c5cb6f80e0b4ba76d834ca24d5846311644daee692047e4bf507e",
+   "MS21.scene": "48cfa7f8180a17d0ea791bd720885b0d439b394eada7b4d04ea8bbff444ab8d4",
+   "MS22.scene": "7053e2a8fcd2e38b18293d2ea226254653ee8599977e19b822da7a97beb13864",
+   "MS23.scene": "6ea114bc4a77475907c6c8e78b4b6fd1bf9ce08190ebdc18830cd31464871bb2",
+   "MS24.scene": "a7fb9aeff9fdca3cdca459ec5038205089ee16604c880bf926ab30dd6a32224c",
+   "MS25.scene": "7ce0418a1cf5209fa5e1de259143c85d779688f52e4527f831925ee5d0770a70",
+   "MS26.scene": "124ef8e227fd339101445eb2ce5b9d67acc48cbec884e374f2de0dbd0f9747fd"
+  },
+  "outDir": "../009a/runs/v0.4.0/cohort-009",
+  "previous": {
+   "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+   "sceneSourceHash": "30c76f1dea35bed0b2be43fdd4afec5b3084c6cfb66c95918f5685282d72951a",
+   "frozenAt": "2026-12-08",
+   "reason": "NOWHERE-009-A: 대표작 MS23–MS26 추가, MS15·MS16 문장 수정, MS14·MS17·MS18·MS22의 장 사이 선택 분기 수정.",
+   "results": "poc/phase1b/009/runs/v0.3.0/cohort"
+  },
+  "note": "cohort-009.mjs와 009a/cohort-009a.mjs는 이 해시가 맞을 때만 실행한다. 이 파일을 쓴 뒤 라이브러리를 고치면 독립 검증을 다시 해야 한다. 009의 원래 결과는 previous.results에 그대로 있다."
+ },
+ "libraryHash": "41040f62afb49351345b75e75cde08b2726155d45f99e4d684d79b0bc5c4cdf0",
+ "disclosure": "같은 저자가 라이브러리와 생성기를 썼다. 블라인드가 아니다. 분포는 결과를 보기 전에 고정했다.",
+ "summary": {
+  "old": {
+   "planCoverage": {
+    "count": 29,
+    "of": 60,
+    "labels": [
+     "G02",
+     "G04",
+     "G07",
+     "G09",
+     "G14",
+     "G15",
+     "G17",
+     "G18",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G26",
+     "G27",
+     "G28",
+     "G31",
+     "G32",
+     "G35",
+     "G37",
+     "G38",
+     "G43",
+     "G44",
+     "G50",
+     "G51",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G60"
+    ]
+   },
+   "playCoverage": {
+    "count": 0,
+    "of": 60,
+    "labels": []
+   },
+   "personalizedPlayCoverage": {
+    "count": 0,
+    "of": 60,
+    "labels": []
+   },
+   "genericOnly": {
+    "count": 0,
+    "of": 60,
+    "labels": []
+   },
+   "playablePerUser": {
+    "min": 0,
+    "max": 0,
+    "mean": 0
+   },
+   "subsets": [
+    {
+     "name": "가족 정보 없음",
+     "users": 34,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "사진 1–2장",
+     "users": 16,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "생애 구간 1개 이하",
+     "users": 23,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "민감 주제 동의 없음",
+     "users": 30,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "미분류 사진 포함",
+     "users": 31,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    },
+    {
+     "name": "날짜 없는 사진 포함",
+     "users": 49,
+     "play": 0,
+     "deep": 0,
+     "meanPlayable": 0
+    }
+   ]
+  },
+  "new": {
+   "planCoverage": {
+    "count": 60,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G40",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "playCoverage": {
+    "count": 60,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G40",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "personalizedPlayCoverage": {
+    "count": 59,
+    "of": 60,
+    "labels": [
+     "G01",
+     "G02",
+     "G03",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G09",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17",
+     "G18",
+     "G19",
+     "G20",
+     "G21",
+     "G22",
+     "G23",
+     "G24",
+     "G25",
+     "G26",
+     "G27",
+     "G28",
+     "G29",
+     "G30",
+     "G31",
+     "G32",
+     "G33",
+     "G34",
+     "G35",
+     "G36",
+     "G37",
+     "G38",
+     "G39",
+     "G41",
+     "G42",
+     "G43",
+     "G44",
+     "G45",
+     "G46",
+     "G47",
+     "G48",
+     "G49",
+     "G50",
+     "G51",
+     "G52",
+     "G53",
+     "G54",
+     "G55",
+     "G56",
+     "G57",
+     "G58",
+     "G59",
+     "G60"
+    ]
+   },
+   "genericOnly": {
+    "count": 1,
+    "of": 60,
+    "labels": [
+     "G40"
+    ]
+   },
+   "playablePerUser": {
+    "min": 1,
+    "max": 9,
+    "mean": 4.53
+   },
+   "subsets": [
+    {
+     "name": "가족 정보 없음",
+     "users": 34,
+     "play": 34,
+     "deep": 33,
+     "meanPlayable": 4.09
+    },
+    {
+     "name": "사진 1–2장",
+     "users": 16,
+     "play": 16,
+     "deep": 16,
+     "meanPlayable": 3.25
+    },
+    {
+     "name": "생애 구간 1개 이하",
+     "users": 23,
+     "play": 23,
+     "deep": 22,
+     "meanPlayable": 3.52
+    },
+    {
+     "name": "민감 주제 동의 없음",
+     "users": 30,
+     "play": 30,
+     "deep": 29,
+     "meanPlayable": 3.57
+    },
+    {
+     "name": "미분류 사진 포함",
+     "users": 31,
+     "play": 31,
+     "deep": 30,
+     "meanPlayable": 4.77
+    },
+    {
+     "name": "날짜 없는 사진 포함",
+     "users": 49,
+     "play": 49,
+     "deep": 48,
+     "meanPlayable": 4.71
+    }
+   ]
+  }
+ },
+ "refusedThemeUsers": 42,
+ "refusedThemeUsersStillPlay": 42,
+ "consentLeaks": [],
+ "heldWorkPlayed": [],
+ "playableByStory": {
+  "MS13": 56,
+  "MS11": 58,
+  "MS15": 16,
+  "MS12": 18,
+  "MS21": 35,
+  "MS22": 54,
+  "MS19": 10,
+  "MS18": 14,
+  "MS14": 7,
+  "MS17": 2,
+  "MS16": 2
+ },
+ "depth": {
+  "life": 136,
+  "conditioned": 95,
+  "name-only": 20,
+  "generic": 21
+ },
+ "users": [
+  {
+   "label": "G01",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G02",
+   "facts": {
+    "photos": 8,
+    "usable": 8,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 4,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS15",
+    "MS12",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS15",
+    "MS12",
+    "MS21",
+    "MS11"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G03",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS19",
+    "MS18",
+    "MS22",
+    "MS12",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS19",
+    "MS18",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS12",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G04",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 2,
+    "unclassified": 2,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS15",
+    "MS12",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS15",
+    "MS12",
+    "MS11"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G05",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "partner",
+     "children",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G06",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "deep": [
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G07",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G08",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 2,
+    "unclassified": 2,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "separation"
+    ],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G09",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 1,
+    "unclassified": 2,
+    "stages": 5,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "children"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.honorific"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G10",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS12",
+    "MS18",
+    "MS21",
+    "MS22"
+   ],
+   "deep": [
+    "MS18",
+    "MS21",
+    "MS22"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS12",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G11",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G12",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G13",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 4,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS18",
+    "MS21"
+   ],
+   "deep": [
+    "MS15",
+    "MS11",
+    "MS13",
+    "MS18",
+    "MS21"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G14",
+   "facts": {
+    "photos": 12,
+    "usable": 11,
+    "undated": 4,
+    "unclassified": 1,
+    "stages": 5,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS12",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS12",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G15",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 4,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS13",
+    "MS15",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS21",
+    "MS13",
+    "MS15",
+    "MS11"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G16",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS11",
+    "MS15"
+   ],
+   "deep": [
+    "MS13",
+    "MS11",
+    "MS15"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.honorific",
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G17",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS12",
+    "MS14",
+    "MS19",
+    "MS13",
+    "MS15",
+    "MS18",
+    "MS22",
+    "MS21",
+    "MS11"
+   ],
+   "deep": [
+    "MS12",
+    "MS14",
+    "MS19",
+    "MS13",
+    "MS15",
+    "MS18",
+    "MS22",
+    "MS21",
+    "MS11"
+   ],
+   "gated": [
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.honorific",
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G18",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 3,
+    "unclassified": 2,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS12",
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS12",
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS12",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G19",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "deep": [
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G20",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS12",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS22",
+    "MS12",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G21",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 4,
+    "unclassified": 3,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS21",
+    "MS13",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G22",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "partner",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS22",
+    "MS12",
+    "MS21",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS22",
+    "MS12",
+    "MS21",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G23",
+   "facts": {
+    "photos": 8,
+    "usable": 8,
+    "undated": 3,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS19",
+    "MS21",
+    "MS18",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS19",
+    "MS21",
+    "MS18",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.job[j1].label"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G24",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 6,
+    "unclassified": 1,
+    "stages": 4,
+    "family": true,
+    "consent": [
+     "partner",
+     "children"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS17",
+    "MS16",
+    "MS19",
+    "MS21",
+    "MS13",
+    "MS18",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS17",
+    "MS16",
+    "MS19",
+    "MS21",
+    "MS13",
+    "MS18",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS17",
+     "kind": "life",
+     "life": [
+      "life.child[c2].birthYear"
+     ]
+    },
+    {
+     "storyId": "MS16",
+     "kind": "life",
+     "life": [
+      "life.child[c2].birthYear"
+     ]
+    },
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G25",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS12",
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS12",
+    "MS15",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS12",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G26",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 1,
+    "unclassified": 2,
+    "stages": 4,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS21",
+    "MS12",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS21",
+    "MS12",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G27",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS12",
+    "MS11",
+    "MS18",
+    "MS22"
+   ],
+   "deep": [
+    "MS12",
+    "MS11",
+    "MS18",
+    "MS22"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS12",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.honorific"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G28",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS22",
+    "MS21",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS21",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G29",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G30",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "children",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS14"
+   ],
+   "deep": [
+    "MS13",
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS14"
+   ],
+   "gated": [
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G31",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 5,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS12",
+    "MS19",
+    "MS13",
+    "MS15",
+    "MS21",
+    "MS18",
+    "MS14",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS12",
+    "MS19",
+    "MS13",
+    "MS15",
+    "MS21",
+    "MS18",
+    "MS14",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS12",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G32",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G33",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS22"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "generic",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G34",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS14"
+   ],
+   "deep": [
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS14"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G35",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner",
+     "children"
+    ],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS16",
+    "MS19",
+    "MS13",
+    "MS12",
+    "MS17",
+    "MS22",
+    "MS18",
+    "MS11"
+   ],
+   "deep": [
+    "MS16",
+    "MS19",
+    "MS13",
+    "MS12",
+    "MS17",
+    "MS22",
+    "MS18",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS16",
+     "kind": "life",
+     "life": [
+      "life.child[c1].birthYear",
+      "life.child[c1].name"
+     ]
+    },
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS12",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS17",
+     "kind": "life",
+     "life": [
+      "life.child[c1].birthYear",
+      "life.child[c1].name"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G36",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "children"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "deep": [
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.job[j1].label",
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G37",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G38",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 3,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS14",
+    "MS15",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS21",
+    "MS14",
+    "MS15",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G39",
+   "facts": {
+    "photos": 2,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS22"
+   ],
+   "deep": [
+    "MS22"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G40",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 2,
+    "unclassified": 4,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G41",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS12",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "deep": [
+    "MS22",
+    "MS21"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G42",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS11",
+    "MS12",
+    "MS13",
+    "MS22"
+   ],
+   "deep": [
+    "MS21"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "name-only",
+     "life": [
+      "life.honorific"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G43",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G44",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS19",
+    "MS13",
+    "MS18",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS21",
+    "MS19",
+    "MS13",
+    "MS18",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G45",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "parents",
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS15",
+    "MS22",
+    "MS12",
+    "MS18",
+    "MS21",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS15",
+    "MS18",
+    "MS21",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS12",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G46",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS15",
+    "MS22",
+    "MS14",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS15",
+    "MS22",
+    "MS14",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G47",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G48",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": true,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS13",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label",
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G49",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 0,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS11",
+    "MS13",
+    "MS15"
+   ],
+   "deep": [
+    "MS13",
+    "MS15"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G50",
+   "facts": {
+    "photos": 8,
+    "usable": 7,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 4,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS19",
+    "MS13",
+    "MS18",
+    "MS22",
+    "MS21",
+    "MS11"
+   ],
+   "deep": [
+    "MS19",
+    "MS13",
+    "MS18",
+    "MS22",
+    "MS21",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.name",
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G51",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS15",
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS14"
+   ],
+   "deep": [
+    "MS15",
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS14"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label",
+      "life.place[pl1]"
+     ]
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G52",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 2,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS22"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic",
+     "life": []
+    }
+   ]
+  },
+  {
+   "label": "G53",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS13",
+    "MS18",
+    "MS19",
+    "MS11"
+   ],
+   "deep": [
+    "MS13",
+    "MS18",
+    "MS19"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:consent_required",
+    "MS17:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "name-only",
+     "life": [
+      "life.honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G54",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.honorific",
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G55",
+   "facts": {
+    "photos": 8,
+    "usable": 7,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "parents"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS12",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "deep": [
+    "MS21",
+    "MS12",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS12",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G56",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 3,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS15",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS15",
+     "kind": "life",
+     "life": [
+      "subject.birthDate"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G57",
+   "facts": {
+    "photos": 12,
+    "usable": 12,
+    "undated": 2,
+    "unclassified": 2,
+    "stages": 3,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": [
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS19",
+    "MS21",
+    "MS13",
+    "MS22",
+    "MS18",
+    "MS11"
+   ],
+   "deep": [
+    "MS19",
+    "MS21",
+    "MS13",
+    "MS22",
+    "MS18",
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS19",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.job[j1].label"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS18",
+     "kind": "life",
+     "life": [
+      "life.marriage.year"
+     ]
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G58",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "old": [],
+   "new": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life",
+     "life": [
+      "life.place[pl1]"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G59",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": [
+     "parents",
+     "separation"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS11",
+    "MS22"
+   ],
+   "deep": [
+    "MS11"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:life_missing+consent_required",
+    "MS19:life_missing+consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "life",
+     "life": [
+      "life.interest[i1]",
+      "life.name"
+     ]
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only",
+     "life": [
+      "life.name"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "G60",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 2,
+    "unclassified": 0,
+    "stages": 3,
+    "family": true,
+    "consent": [],
+    "refusedThemes": [
+     "partner"
+    ]
+   },
+   "old": [],
+   "new": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "deep": [
+    "MS21",
+    "MS11",
+    "MS13"
+   ],
+   "gated": [
+    "MS14:consent_required",
+    "MS15:consent_required",
+    "MS16:life_missing+consent_required",
+    "MS17:life_missing+consent_required",
+    "MS18:consent_required",
+    "MS19:consent_required",
+    "MS20:consent_required+activation_held"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic",
+     "life": []
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned",
+     "life": []
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned",
+     "life": []
+    }
+   ]
+  }
+ ]
+}

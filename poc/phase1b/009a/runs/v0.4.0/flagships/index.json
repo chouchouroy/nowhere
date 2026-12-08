@@ -1,0 +1,642 @@
+[
+ {
+  "id": "MS23",
+  "user": "FA1",
+  "note": "사진 한 장. 11세 공원. 생일 말고는 아무 정보 없음",
+  "assembled": true,
+  "verified": true,
+  "leaves": 1215,
+  "bindings": {
+   "day": "fa1-park"
+  },
+  "variants": [
+   "aud.meet.open",
+   "aud.problem",
+   "aud.middle",
+   "aud.eraser",
+   "aud.question",
+   "aud.stage",
+   "aud.speech",
+   "aud.last",
+   "aud.part",
+   "prologue.hour",
+   "finale.photo"
+  ],
+  "lifeRefs": [],
+  "package": "MS23-FA1.json",
+  "script": "MS23-FA1.md"
+ },
+ {
+  "id": "MS23",
+  "user": "FA2",
+  "note": "사진 여러 장. 7세 학교, 14세 거리, 30대 집. 이름, 직업, 취미, 살았던 곳",
+  "assembled": true,
+  "verified": true,
+  "leaves": 14580,
+  "bindings": {
+   "day": "fa2-yard",
+   "again": "fa2-street"
+  },
+  "variants": [
+   "aud.meet.school",
+   "aud.problem",
+   "aud.middle",
+   "aud.eraser",
+   "aud.question",
+   "aud.stage",
+   "aud.speech",
+   "aud.last",
+   "aud.part",
+   "again.meet",
+   "again.talk",
+   "again.part",
+   "prologue.hour",
+   "finale.photo"
+  ],
+  "lifeRefs": [
+   "life.interest[i1]",
+   "life.job[j1].label",
+   "life.name",
+   "life.place[pl1]"
+  ],
+  "package": "MS23-FA2.json",
+  "script": "MS23-FA2.md"
+ },
+ {
+  "id": "MS23",
+  "user": "P8",
+  "note": "1960년대생, 부모 동의, 이름 없음, 날짜 없는 시장 사진",
+  "assembled": true,
+  "verified": true,
+  "leaves": 1215,
+  "bindings": {
+   "day": "p8-yard"
+  },
+  "variants": [
+   "aud.meet.school",
+   "aud.problem",
+   "aud.middle",
+   "aud.eraser",
+   "aud.question",
+   "aud.stage",
+   "aud.speech",
+   "aud.last",
+   "aud.part",
+   "prologue.hour",
+   "finale.photo"
+  ],
+  "lifeRefs": [],
+  "package": "MS23-P8.json",
+  "script": "MS23-P8.md"
+ },
+ {
+  "id": "MS23",
+  "paths": [
+   {
+    "user": "FA1",
+    "name": "lend-tell",
+    "file": "MS23-FA1-play-lend-tell.md",
+    "lines": 131
+   },
+   {
+    "user": "FA1",
+    "name": "admit-keep",
+    "file": "MS23-FA1-play-admit-keep.md",
+    "lines": 112
+   },
+   {
+    "user": "FA2",
+    "name": "lend-tell",
+    "file": "MS23-FA2-play-lend-tell.md",
+    "lines": 169
+   },
+   {
+    "user": "FA2",
+    "name": "search-half",
+    "file": "MS23-FA2-play-search-half.md",
+    "lines": 144
+   },
+   {
+    "user": "P8",
+    "name": "lend-tell",
+    "file": "MS23-P8-play-lend-tell.md",
+    "lines": 132
+   }
+  ],
+  "pairs": [
+   {
+    "a": "FA1/lend-tell",
+    "b": "FA1/admit-keep",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 77,
+    "onlyB": 59,
+    "total": 131
+   },
+   {
+    "a": "FA1/lend-tell",
+    "b": "FA2/lend-tell",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 16,
+    "onlyB": 52,
+    "total": 169
+   },
+   {
+    "a": "FA1/lend-tell",
+    "b": "P8/lend-tell",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 16,
+    "onlyB": 17,
+    "total": 132
+   },
+   {
+    "a": "FA2/lend-tell",
+    "b": "FA2/search-half",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 95,
+    "onlyB": 70,
+    "total": 169
+   },
+   {
+    "a": "FA2/lend-tell",
+    "b": "P8/lend-tell",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 39,
+    "onlyB": 4,
+    "total": 169
+   }
+  ]
+ },
+ {
+  "id": "MS24",
+  "user": "FB1",
+  "note": "1962년생, 부모 동의, 날짜 없는 시장 사진 한 장",
+  "assembled": true,
+  "verified": true,
+  "leaves": 2160,
+  "bindings": {
+   "photo": "fb1-market"
+  },
+  "variants": [
+   "say.morning.early",
+   "say.door",
+   "say.work.market",
+   "say.friend",
+   "say.station",
+   "say.night",
+   "prologue.phrase",
+   "finale.phrase"
+  ],
+  "lifeRefs": [
+   "life.consent.parents",
+   "subject.birthDate"
+  ],
+  "package": "MS24-FB1.json",
+  "script": "MS24-FB1.md"
+ },
+ {
+  "id": "MS24",
+  "user": "FB2",
+  "note": "1994년생, 부모 동의, 1세 집 사진과 20대 바닷가 사진",
+  "assembled": true,
+  "verified": true,
+  "leaves": 2160,
+  "bindings": {
+   "photo": "fb2-home"
+  },
+  "variants": [
+   "say.morning.late",
+   "say.door",
+   "say.work.home",
+   "say.friend",
+   "say.station",
+   "say.night",
+   "prologue.phrase",
+   "finale.phrase"
+  ],
+  "lifeRefs": [
+   "life.consent.parents",
+   "subject.birthDate"
+  ],
+  "package": "MS24-FB2.json",
+  "script": "MS24-FB2.md"
+ },
+ {
+  "id": "MS24",
+  "user": "P11",
+  "note": "2000년대생, 부모 동의, 디지털카메라 시절 공원 사진",
+  "assembled": true,
+  "verified": true,
+  "leaves": 2160,
+  "bindings": {
+   "photo": "p11-park"
+  },
+  "variants": [
+   "say.morning.late",
+   "say.door",
+   "say.work.open",
+   "say.friend",
+   "say.station",
+   "say.night",
+   "prologue.phrase",
+   "finale.phrase"
+  ],
+  "lifeRefs": [
+   "life.consent.parents",
+   "subject.birthDate"
+  ],
+  "package": "MS24-P11.json",
+  "script": "MS24-P11.md"
+ },
+ {
+  "id": "MS24",
+  "paths": [
+   {
+    "user": "FB1",
+    "name": "meal-give",
+    "file": "MS24-FB1-play-meal-give.md",
+    "lines": 84
+   },
+   {
+    "user": "FB1",
+    "name": "none-keep",
+    "file": "MS24-FB1-play-none-keep.md",
+    "lines": 82
+   },
+   {
+    "user": "FB2",
+    "name": "meal-give",
+    "file": "MS24-FB2-play-meal-give.md",
+    "lines": 83
+   },
+   {
+    "user": "FB2",
+    "name": "slow-sea",
+    "file": "MS24-FB2-play-slow-sea.md",
+    "lines": 83
+   },
+   {
+    "user": "P11",
+    "name": "meal-give",
+    "file": "MS24-P11-play-meal-give.md",
+    "lines": 83
+   }
+  ],
+  "pairs": [
+   {
+    "a": "FB1/meal-give",
+    "b": "FB1/none-keep",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 28,
+    "onlyB": 26,
+    "total": 84
+   },
+   {
+    "a": "FB1/meal-give",
+    "b": "FB2/meal-give",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 14,
+    "onlyB": 13,
+    "total": 84
+   },
+   {
+    "a": "FB1/meal-give",
+    "b": "P11/meal-give",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 14,
+    "onlyB": 13,
+    "total": 84
+   },
+   {
+    "a": "FB2/meal-give",
+    "b": "FB2/slow-sea",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 25,
+    "onlyB": 25,
+    "total": 83
+   },
+   {
+    "a": "FB2/meal-give",
+    "b": "P11/meal-give",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 8,
+    "onlyB": 8,
+    "total": 83
+   }
+  ]
+ },
+ {
+  "id": "MS25",
+  "user": "FC1",
+  "note": "자녀 이름 있음(2014년생), 자녀 동의, 아이 5세 공원 사진, 본인 6세 사진",
+  "assembled": true,
+  "verified": true,
+  "leaves": 486,
+  "bindings": {
+   "photo": "fc1-park",
+   "mine": "fc1-me"
+  },
+  "variants": [
+   "hgt.open.out",
+   "hgt.go.mid",
+   "hgt.low",
+   "hgt.back",
+   "mine.wall",
+   "prologue.door",
+   "finale.marks"
+  ],
+  "lifeRefs": [
+   "life.child[k1].birthYear",
+   "life.child[k1].name",
+   "life.consent.children",
+   "subject.birthDate"
+  ],
+  "package": "MS25-FC1.json",
+  "script": "MS25-FC1.md"
+ },
+ {
+  "id": "MS25",
+  "user": "FC2",
+  "note": "자녀 이름 없음(2020년생), 자녀 동의, 아이 3세 집 사진 한 장",
+  "assembled": true,
+  "verified": true,
+  "leaves": 81,
+  "bindings": {
+   "photo": "fc2-home"
+  },
+  "variants": [
+   "hgt.open.home",
+   "hgt.go.small",
+   "hgt.low",
+   "hgt.back",
+   "prologue.door",
+   "finale.marks"
+  ],
+  "lifeRefs": [
+   "life.child[k1].birthYear",
+   "life.consent.children",
+   "subject.birthDate"
+  ],
+  "package": "MS25-FC2.json",
+  "script": "MS25-FC2.md"
+ },
+ {
+  "id": "MS25",
+  "user": "FC3",
+  "note": "자녀 이름 있음(2008년생), 자녀 동의, 아이 10세 거리 사진",
+  "assembled": true,
+  "verified": true,
+  "leaves": 81,
+  "bindings": {
+   "photo": "fc3-street"
+  },
+  "variants": [
+   "hgt.open.street",
+   "hgt.go.big",
+   "hgt.low",
+   "hgt.back",
+   "prologue.door",
+   "finale.marks"
+  ],
+  "lifeRefs": [
+   "life.child[k1].birthYear",
+   "life.child[k1].name",
+   "life.consent.children",
+   "subject.birthDate"
+  ],
+  "package": "MS25-FC3.json",
+  "script": "MS25-FC3.md"
+ },
+ {
+  "id": "MS25",
+  "paths": [
+   {
+    "user": "FC1",
+    "name": "let-up",
+    "file": "MS25-FC1-play-let-up.md",
+    "lines": 61
+   },
+   {
+    "user": "FC1",
+    "name": "hold-mine-first",
+    "file": "MS25-FC1-play-hold-mine-first.md",
+    "lines": 61
+   },
+   {
+    "user": "FC2",
+    "name": "let-up",
+    "file": "MS25-FC2-play-let-up.md",
+    "lines": 48
+   },
+   {
+    "user": "FC3",
+    "name": "let-up",
+    "file": "MS25-FC3-play-let-up.md",
+    "lines": 50
+   },
+   {
+    "user": "FC3",
+    "name": "follow-date",
+    "file": "MS25-FC3-play-follow-date.md",
+    "lines": 51
+   }
+  ],
+  "pairs": [
+   {
+    "a": "FC1/let-up",
+    "b": "FC1/hold-mine-first",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 17,
+    "onlyB": 17,
+    "total": 61
+   },
+   {
+    "a": "FC1/let-up",
+    "b": "FC2/let-up",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 33,
+    "onlyB": 20,
+    "total": 61
+   },
+   {
+    "a": "FC1/let-up",
+    "b": "FC3/let-up",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 33,
+    "onlyB": 22,
+    "total": 61
+   },
+   {
+    "a": "FC2/let-up",
+    "b": "FC3/let-up",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 20,
+    "onlyB": 22,
+    "total": 50
+   },
+   {
+    "a": "FC3/let-up",
+    "b": "FC3/follow-date",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 13,
+    "onlyB": 14,
+    "total": 51
+   }
+  ]
+ },
+ {
+  "id": "MS26",
+  "user": "FD1",
+  "note": "결혼 연도와 배우자 이름, 배우자 동의. 결혼 5년 전 20대 카페 사진 한 장",
+  "assembled": true,
+  "verified": true,
+  "leaves": 243,
+  "bindings": {
+   "year": "fd1-cafe"
+  },
+  "variants": [
+   "two.you.twenties",
+   "two.switch",
+   "two.them",
+   "two.call",
+   "two.night",
+   "prologue.two",
+   "finale.year"
+  ],
+  "lifeRefs": [
+   "life.consent.partner",
+   "life.marriage.name",
+   "life.marriage.year"
+  ],
+  "package": "MS26-FD1.json",
+  "script": "MS26-FD1.md"
+ },
+ {
+  "id": "MS26",
+  "user": "FD2",
+  "note": "결혼 연도만, 이름 없음, 배우자 동의. 결혼 2년 전 10대 학교 사진, 결혼 뒤 공원",
+  "assembled": true,
+  "verified": true,
+  "leaves": 243,
+  "bindings": {
+   "year": "fd2-yard"
+  },
+  "variants": [
+   "two.you.teens",
+   "two.switch",
+   "two.them",
+   "two.call",
+   "two.night",
+   "prologue.two",
+   "finale.year"
+  ],
+  "lifeRefs": [
+   "life.consent.partner",
+   "life.marriage.year"
+  ],
+  "package": "MS26-FD2.json",
+  "script": "MS26-FD2.md"
+ },
+ {
+  "id": "MS26",
+  "user": "P14",
+  "note": "결혼 연도만, 배우자 이름 없음, 배우자 동의. 결혼 전 역 사진 한 장, 결혼 뒤 집",
+  "assembled": true,
+  "verified": true,
+  "leaves": 243,
+  "bindings": {
+   "year": "p14-station"
+  },
+  "variants": [
+   "two.you.twenties",
+   "two.switch",
+   "two.them",
+   "two.call",
+   "two.night",
+   "prologue.two",
+   "finale.year"
+  ],
+  "lifeRefs": [
+   "life.consent.partner",
+   "life.marriage.year"
+  ],
+  "package": "MS26-P14.json",
+  "script": "MS26-P14.md"
+ },
+ {
+  "id": "MS26",
+  "paths": [
+   {
+    "user": "FD1",
+    "name": "quit-light",
+    "file": "MS26-FD1-play-quit-light.md",
+    "lines": 56
+   },
+   {
+    "user": "FD1",
+    "name": "care-bold",
+    "file": "MS26-FD1-play-care-bold.md",
+    "lines": 55
+   },
+   {
+    "user": "FD2",
+    "name": "quit-light",
+    "file": "MS26-FD2-play-quit-light.md",
+    "lines": 57
+   },
+   {
+    "user": "FD2",
+    "name": "learn-laugh",
+    "file": "MS26-FD2-play-learn-laugh.md",
+    "lines": 56
+   },
+   {
+    "user": "P14",
+    "name": "quit-light",
+    "file": "MS26-P14-play-quit-light.md",
+    "lines": 57
+   }
+  ],
+  "pairs": [
+   {
+    "a": "FD1/quit-light",
+    "b": "FD1/care-bold",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 19,
+    "onlyB": 18,
+    "total": 56
+   },
+   {
+    "a": "FD1/quit-light",
+    "b": "FD2/quit-light",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 17,
+    "onlyB": 18,
+    "total": 57
+   },
+   {
+    "a": "FD1/quit-light",
+    "b": "P14/quit-light",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 11,
+    "onlyB": 12,
+    "total": 57
+   },
+   {
+    "a": "FD2/quit-light",
+    "b": "FD2/learn-laugh",
+    "kind": "같은 사용자, 다른 선택",
+    "onlyA": 20,
+    "onlyB": 19,
+    "total": 57
+   },
+   {
+    "a": "FD2/quit-light",
+    "b": "P14/quit-light",
+    "kind": "같은 선택, 다른 사용자",
+    "onlyA": 13,
+    "onlyB": 13,
+    "total": 57
+   }
+  ]
+ }
+]

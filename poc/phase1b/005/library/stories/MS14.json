@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS14", "version": "0.1.0", "title": "카메라를 든 사람", "plan": "../../stories/MS14-behind-the-camera.ko.md",
+  "id": "MS14", "version": "0.1.1", "title": "카메라를 든 사람", "plan": "../../stories/MS14-behind-the-camera.ko.md",
   "authoredVariants": true,
   "theme": "parents", "activation": "active", "consent": ["parents"],
   "taxonomy": {"genre": ["human-drama", "imagined-portrait"], "devices": ["off-frame-person", "explicit-imagination"], "twist": "photographer-was-once-new",

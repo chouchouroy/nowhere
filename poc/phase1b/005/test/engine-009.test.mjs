@@ -10,11 +10,9 @@ import { loadLibrary } from "../engine/library.mjs";
 import { matchStory, storyGates } from "../engine/match.mjs";
 import { assemble, assignmentCovers, kidFor } from "../engine/assemble.mjs";
 import { verifyPackage } from "../engine/verify.mjs";
-import { compileLibrary } from "../run.mjs";
 
 const TODAY = "2026-12-08";
 const LIB = join(dirname(fileURLToPath(import.meta.url)), "..", "library");
-compileLibrary(LIB);
 const library = loadLibrary(LIB);
 const story = id => library.stories.find(s => s.id === id);
 

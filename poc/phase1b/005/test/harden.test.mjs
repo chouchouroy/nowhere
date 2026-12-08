@@ -8,11 +8,9 @@ import { COHORT, COHORT_META } from "../memories/cohort.mjs";
 import { matchStory, pickPlayable } from "../engine/match.mjs";
 import { auditPackage, compareChoicePlay, createSession, openChapter, choose, serialize, restore, PLAY_LIMITS } from "../engine/play.mjs";
 import { loadLibrary } from "../engine/library.mjs";
-import { compileLibrary } from "../run.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const root = join(HERE, "..", "..", "..", "..");
-compileLibrary(join(HERE, "..", "library"));
 
 function memory(id, stage, tags, extra = {}) {
   return { memoryId: id, stage: "s" + stage, stageIndex: stage, date: "200" + stage + "-01-01", year: 2000 + stage,

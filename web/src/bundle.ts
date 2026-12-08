@@ -35,6 +35,14 @@ import v19 from "../../poc/phase1b/005/library/variants/MS19.json?raw";
 import v20 from "../../poc/phase1b/005/library/variants/MS20.json?raw";
 import v21 from "../../poc/phase1b/005/library/variants/MS21.json?raw";
 import v22 from "../../poc/phase1b/005/library/variants/MS22.json?raw";
+import ms23 from "../../poc/phase1b/005/library/stories/MS23.json?raw";
+import v23 from "../../poc/phase1b/005/library/variants/MS23.json?raw";
+import ms24 from "../../poc/phase1b/005/library/stories/MS24.json?raw";
+import v24 from "../../poc/phase1b/005/library/variants/MS24.json?raw";
+import ms25 from "../../poc/phase1b/005/library/stories/MS25.json?raw";
+import v25 from "../../poc/phase1b/005/library/variants/MS25.json?raw";
+import ms26 from "../../poc/phase1b/005/library/stories/MS26.json?raw";
+import v26 from "../../poc/phase1b/005/library/variants/MS26.json?raw";
 import { libraryFromSources } from "../../poc/phase1b/005/engine/content.mjs";
 
 const text = (value: string) => value.replace(/\r\n/g, "\n");
@@ -58,4 +66,9 @@ export const library = libraryFromSources([
   ["stories/MS20.json", ms20], ["variants/MS20.json", v20],
   ["stories/MS21.json", ms21], ["variants/MS21.json", v21],
   ["stories/MS22.json", ms22], ["variants/MS22.json", v22],
+  // NOWHERE-009-A flagships. Each supersedes older works only when it can itself be assembled.
+  ["stories/MS23.json", ms23], ["variants/MS23.json", v23],
+  ["stories/MS24.json", ms24], ["variants/MS24.json", v24],
+  ["stories/MS25.json", ms25], ["variants/MS25.json", v25],
+  ["stories/MS26.json", ms26], ["variants/MS26.json", v26],
 ].map(([path, source]) => ({ path, text: text(source) })));

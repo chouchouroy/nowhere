@@ -2,7 +2,7 @@
  "schema": "nowhere.scene-variants/0.1",
  "storyId": "MS17",
  "source": "variants/MS17.scene",
- "sourceSha256": "174ee9c1eb8c8fc192ac578fbc411a1021e95e40355f1bc72e0ab42a2ecb6970",
+ "sourceSha256": "a489cddef40ad993c816554cda61fcdea15052b3d6a6a3b05a6672236f4e7b28",
  "variants": [
   {
    "id": "eve.start.home",
@@ -558,6 +558,7 @@
     },
     {
      "if": {
+      "of": "meal",
       "flag": "last",
       "eq": "nothing"
      },

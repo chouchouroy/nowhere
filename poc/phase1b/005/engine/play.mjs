@@ -127,6 +127,8 @@ export function auditPackage(pkg, story, { maxLeaves = PLAY_LIMITS.maxLeaves } =
   explore(prologue, base, { flags: {}, clues: new Set() }, blank([]), false, (local, acc) => {
     const session = copySession(base);
     session.prologueClues = new Set(local.clues);
+    // A prologue choice is read by every later section (009-A). Before this, prologue flags were dropped at the map.
+    session.carriedFlags = { ...local.flags };
     starts.push({ session, errors: acc.errors });
   }, budget);
   if (!starts.length) starts.push({ session: base, errors: [] });
@@ -249,37 +251,59 @@ function follow(blocks, session, local, pick, acc, hidden) {
 export function compareChoicePlay(pkg, story) {
   const live = pkg.chapters.filter(c => !c.withdrawn);
   const found = [];
-  const base = { chapters: {}, visited: [], withdrawn: new Set(), prologueClues: new Set(), hidden: false };
-  const opened = follow(tagged(pkg.frame?.prologue ?? []), base, { flags: {}, clues: new Set() }, () => null, blank([]), false);
-  base.prologueClues = new Set(opened.here.clues);
   const choices = [];
-  for (const chapter of live) {
-    const scan = (blocks, prefix) => blocks.forEach(block => {
-      if (block.choice) {
-        choices.push({ slot: chapter.slot, choice: block.choice, prefix });
-        block.choice.options.forEach(option => scan(option.then, [...prefix, { id: block.choice.id, option: option.id }]));
-      }
-      if (block.if) { scan(block.then, prefix); scan(block.else ?? [], prefix); }
-    });
-    chapter.beats.forEach(beat => scan(beat.blocks, []));
-  }
+  const scan = (blocks, prefix, slot) => blocks.forEach(block => {
+    if (block.choice) {
+      choices.push({ slot, choice: block.choice, prefix });
+      block.choice.options.forEach(option => scan(option.then, [...prefix, { id: block.choice.id, option: option.id }], slot));
+    }
+    if (block.if) { scan(block.then, prefix, slot); scan(block.else ?? [], prefix, slot); }
+  });
+  const prologueChoices = [];
+  scan(tagged(pkg.frame?.prologue ?? []), [], "prologue");
+  prologueChoices.push(...choices.splice(0));
+  for (const chapter of live) chapter.beats.forEach(beat => scan(beat.blocks, [], chapter.slot));
+  // One play-through with a pick function. Prologue flags are carried, as in the player (009-A).
+  const trace = (pick, target) => {
+    let reached = false;
+    const watch = choice => { if (choice.id === target) reached = true; return pick(choice); };
+    const base = { chapters: {}, visited: [], withdrawn: new Set(), prologueClues: new Set(), hidden: false };
+    const opened = follow(tagged(pkg.frame?.prologue ?? []), base, { flags: {}, clues: new Set() }, watch, blank([]), false);
+    base.prologueClues = new Set(opened.here.clues);
+    base.carriedFlags = { ...opened.here.flags };
+    let session = copySession(base);
+    const lines = [];
+    for (const chapter of live) {
+      const played = follow(tagged(chapter.beats), session, { flags: {}, clues: new Set() }, watch, blank([]), false);
+      lines.push(...played.state.lines);
+      session = commit(session, chapter, played.here, played.state);
+    }
+    const finale = follow(tagged(pkg.frame?.finale ?? []), session, { flags: {}, clues: new Set() }, watch, blank([]), false);
+    return { text: lines.concat(finale.state.lines).join("\n"), reached };
+  };
+  const all = [...prologueChoices, ...choices];
   for (const item of choices) {
     if (item.choice.options.length < 2) continue;
-    const traces = item.choice.options.map(option => {
-      const pick = choice => {
-        if (choice.id === item.choice.id) return option.id;
-        const forced = item.prefix.find(step => step.id === choice.id);
-        return forced ? forced.option : choice.options[0].id;
-      };
-      let session = copySession(base);
-      const lines = [];
-      for (const chapter of live) {
-        const played = follow(tagged(chapter.beats), session, { flags: {}, clues: new Set() }, pick, blank([]), false);
-        lines.push(...played.state.lines);
-        session = commit(session, chapter, played.here, played.state);
+    // A choice that only appears after an earlier non-first option (009-A): find one earlier deviation that reaches it.
+    const forcedBy = deviation => choice => {
+      const forced = item.prefix.find(step => step.id === choice.id);
+      if (forced) return forced.option;
+      if (deviation && choice.id === deviation.id) return deviation.option;
+      return choice.options[0].id;
+    };
+    let deviation = null;
+    if (!trace(forcedBy(null), item.choice.id).reached) {
+      outer: for (const other of all) {
+        if (other.choice.id === item.choice.id) continue;
+        for (const option of other.choice.options.slice(1)) {
+          const candidate = { id: other.choice.id, option: option.id };
+          if (trace(forcedBy(candidate), item.choice.id).reached) { deviation = candidate; break outer; }
+        }
       }
-      const finale = follow(tagged(pkg.frame?.finale ?? []), session, { flags: {}, clues: new Set() }, pick, blank([]), false);
-      return lines.concat(finale.state.lines).join("\n");
+    }
+    const traces = item.choice.options.map(option => {
+      const base = forcedBy(deviation);
+      return trace(choice => choice.id === item.choice.id ? option.id : base(choice), item.choice.id).text;
     });
     if (new Set(traces).size === 1) found.push({ code: "choice_without_play_difference", choice: item.choice.id, slot: item.slot });
   }
@@ -323,6 +347,7 @@ function blankSession(pkg, story, paced = false) {
 function finishSection(session) {
   if (session.phase === "prologue") {
     for (const clue of session.local.clues) session.prologueClues.add(clue);
+    session.carriedFlags = { ...session.carriedFlags, ...session.local.flags };
     session.local = emptyLocal();
     session.phase = "map";
     session.slot = null;

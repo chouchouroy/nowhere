@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS26", "version": "1.0.0", "title": "같은 해, 다른 곳", "plan": "../../stories/MS26-same-year-elsewhere.ko.md",
+  "authoredVariants": true,
+  "theme": "partner", "activation": "active", "consent": ["partner"], "requires": {"marriageYear": true}, "supersedes": ["MS18", "MS19"], "flagship": "D",
+  "taxonomy": {"genre": ["romance", "human-drama", "comedy"], "devices": ["split-screen", "point-of-view-switch", "wrong-number"], "twist": "they-once-spoke-for-ten-seconds",
+    "emotion": ["wonder", "fondness", "quiet-joy"], "structure": "one-evening-two-lives", "supernatural": false,
+    "protagonistRole": "both-in-turn", "mechanics": ["your-evening", "build-their-year", "their-decision", "interlocking-call"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "year", "required": true, "weight": 2, "prefer": "latest",
+     "beats": ["two.you", "two.switch", "two.them", "two.call", "two.night"],
+     "accepts": {"marriage": ["before"], "ages": {"gte": 15}, "notFamilies": ["medical"]},
+     "strong": {"families": ["cafe", "street", "transit", "school", "park"]}}
+  ],
+  "frame": {"prologue": ["prologue.two"], "hidden": [], "finale": ["finale.year"]},
+  "mandatoryBeats": ["two.you", "two.switch", "two.them", "two.call", "two.night", "finale.year"],
+  "clues": {}
+}

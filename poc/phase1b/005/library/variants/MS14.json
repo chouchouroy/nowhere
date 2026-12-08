@@ -2,7 +2,7 @@
  "schema": "nowhere.scene-variants/0.1",
  "storyId": "MS14",
  "source": "variants/MS14.scene",
- "sourceSha256": "290677eb40b99d70a1029d59de4456f4af25c44e41291a2ed80ae6718a832aba",
+ "sourceSha256": "6312b87dffd78f5d255b5d471361299a1f8e697dd68468347f14e8e37abb9deb",
  "variants": [
   {
    "id": "prologue.frame",
@@ -649,6 +649,7 @@
     },
     {
      "if": {
+      "of": "photo",
       "flag": "after",
       "eq": "hum"
      },
@@ -660,6 +661,7 @@
     },
     {
      "if": {
+      "of": "photo",
       "flag": "after",
       "eq": "tidy"
      },
@@ -671,6 +673,7 @@
     },
     {
      "if": {
+      "of": "photo",
       "flag": "after",
       "eq": "sit"
      },

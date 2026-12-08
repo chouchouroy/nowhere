@@ -1,23 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileScene } from "../engine/scene.mjs";
-import { loadLibrary } from "../engine/library.mjs";
+import { loadLibrary, readText, sha256 } from "../engine/library.mjs";
 import { buildProfile, usableRecords } from "../engine/profile.mjs";
 import { matchStory, rankStories } from "../engine/match.mjs";
 import { assemble } from "../engine/assemble.mjs";
 import { verifyPackage } from "../engine/verify.mjs";
 import { josa, fillText } from "../engine/text.mjs";
 import { similarityReport } from "../engine/similarity.mjs";
-import { compileLibrary } from "../run.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LIB = join(HERE, "..", "library");
 const DATA = join(HERE, "..", "..", "..", "phase1a", "memories");
-compileLibrary(LIB);
 const library = loadLibrary(LIB);
+test("compiled scene fixtures match the checked-in sources", () => {
+  for (const file of readdirSync(join(LIB, "variants")).filter(name => name.endsWith(".scene"))) {
+    const source = readText(join(LIB, "variants", file));
+    const doc = library.variants[file.slice(0, -6)];
+    assert.equal(doc?.sourceSha256, sha256(source), file);
+    assert.deepEqual(doc.variants, JSON.parse(JSON.stringify(compileScene(source, file))), file);
+  }
+});
 const story = id => library.stories.find(s => s.id === id);
 const dataset = k => JSON.parse(readFileSync(join(DATA, `dataset-${k}.json`), "utf8"));
 const P = { A: buildProfile(dataset("a")), B: buildProfile(dataset("b")), C: buildProfile(dataset("c")) };

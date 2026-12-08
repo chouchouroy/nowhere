@@ -2,7 +2,7 @@
  "schema": "nowhere.scene-variants/0.1",
  "storyId": "MS22",
  "source": "variants/MS22.scene",
- "sourceSha256": "31f52616bdd3f0d4fbe215bb86463b8e570e276dff2e10f7833aaa67286c5b00",
+ "sourceSha256": "7053e2a8fcd2e38b18293d2ea226254653ee8599977e19b822da7a97beb13864",
  "variants": [
   {
    "id": "prologue.desk",
@@ -234,6 +234,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "first",
       "eq": "blank"
      },
@@ -246,6 +247,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "first",
       "eq": "made"
      },
@@ -258,6 +260,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "first",
       "eq": "none"
      },
@@ -442,6 +445,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "first",
       "eq": "made"
      },
@@ -454,6 +458,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "first",
       "eq": "blank"
      },
@@ -466,6 +471,7 @@
     },
     {
      "if": {
+      "of": "first",
       "flag": "first",
       "eq": "none"
      },
@@ -478,6 +484,7 @@
     },
     {
      "if": {
+      "of": "second",
       "flag": "second",
       "eq": "detail"
      },
@@ -490,6 +497,7 @@
     },
     {
      "if": {
+      "of": "lost",
       "flag": "lost",
       "eq": "keep"
      },
@@ -502,6 +510,7 @@
     },
     {
      "if": {
+      "of": "lost",
       "flag": "lost",
       "eq": "guess"
      },

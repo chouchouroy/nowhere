@@ -1,0 +1,24 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS23", "version": "1.0.0", "title": "청중 한 명", "plan": "../../stories/MS23-audience-of-one.ko.md",
+  "authoredVariants": true,
+  "theme": "self", "activation": "active", "supersedes": ["MS12"], "flagship": "A",
+  "taxonomy": {"genre": ["everyday-fantasy", "comedy", "human-drama"], "devices": ["same-person-ages", "rehearsal", "time-loop"], "twist": "the-audience-is-the-future",
+    "emotion": ["laughter", "tenderness", "relief"], "structure": "one-afternoon-and-a-return", "supernatural": true,
+    "protagonistRole": "audience", "mechanics": ["lend-a-dream", "eraser", "tell-or-keep-the-secret", "speech-built-from-choices"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "day", "required": true, "weight": 2, "prefer": "earliest",
+     "beats": ["aud.meet", "aud.problem", "aud.middle", "aud.eraser", "aud.question", "aud.stage", "aud.speech", "aud.last", "aud.part"],
+     "accepts": {"ages": {"gte": 6, "lte": 13}, "notFamilies": ["medical"]},
+     "strong": {"families": ["school", "home", "park", "leisure", "street"]}},
+    {"id": "again", "required": false, "weight": 1, "prefer": "latest",
+     "beats": ["again.meet", "again.talk", "again.part"],
+     "accepts": {"ages": {"gte": 10, "lte": 17}, "notFamilies": ["medical"]},
+     "order": {"after": "day"}}
+  ],
+  "frame": {"prologue": ["prologue.hour"], "hidden": [], "finale": ["finale.photo"]},
+  "mandatoryBeats": ["aud.meet", "aud.problem", "aud.middle", "aud.eraser", "aud.question", "aud.stage", "aud.speech", "aud.last", "aud.part", "finale.photo"],
+  "clues": {}
+}

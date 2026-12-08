@@ -258,6 +258,30 @@ export function rankStories(stories, profile, opts = {}) {
     const covers = opts.variants ? (bindings => variantsDoc ? opts.coverStory(s, bindings) : false) : null;
     return matchStory(s, profile, { ...opts, variantsPresent: !!variantsDoc, covers });
   });
+  applySupersedes(stories, results);
   return results.sort((a, b) => (b.eligible - a.eligible) || ((b.score ?? -1) - (a.score ?? -1)) ||
     a.storyId.localeCompare(b.storyId));
+}
+
+// 009-A. A story may name earlier stories it supersedes ("supersedes": ["MS12"]). When the newer story can be
+// assembled for this user, the older one is not offered as a new story. Nothing is deleted: the older story keeps
+// its files, its version and its saves, and it is still offered to users the newer story cannot reach.
+export function applySupersedes(stories, results) {
+  const byId = new Map(results.map(r => [r.storyId, r]));
+  for (const story of stories) {
+    const newer = byId.get(story.id);
+    if (!newer?.assemblable) continue;
+    for (const old of story.supersedes ?? []) {
+      const item = byId.get(old);
+      if (!item || !item.eligible) continue;
+      item.exclusions = [...item.exclusions, { code: "superseded", by: story.id }];
+      item.gated = [...item.gated, "superseded"];
+      item.eligible = false;
+      item.assemblable = false;
+      item.score = null;
+      item.playScore = null;
+      item.status = { ...item.status, conditionsMet: false, assemblable: false };
+    }
+  }
+  return results;
 }

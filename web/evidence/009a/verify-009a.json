@@ -1,0 +1,142 @@
+{
+  "runs": [
+    {
+      "id": "MS23",
+      "persona": "FA2",
+      "catalog": {
+        "choices": 9,
+        "finales": [
+          {
+            "caption": "그날의 사진",
+            "photos": 0
+          },
+          {
+            "caption": "몇 해 뒤의 사진",
+            "photos": 0
+          }
+        ],
+        "credits": 2,
+        "creditsPhotos": 0,
+        "title": true,
+        "ended": true
+      },
+      "local": {
+        "choices": 9,
+        "finales": [
+          {
+            "caption": "그날의 사진",
+            "photos": 1
+          },
+          {
+            "caption": "몇 해 뒤의 사진",
+            "photos": 1
+          }
+        ],
+        "credits": 2,
+        "creditsPhotos": 2,
+        "title": true,
+        "ended": true
+      }
+    },
+    {
+      "id": "MS24",
+      "persona": "FB1",
+      "catalog": {
+        "choices": 6,
+        "finales": [
+          {
+            "caption": "당신의 사진",
+            "photos": 0
+          }
+        ],
+        "credits": 1,
+        "creditsPhotos": 0,
+        "title": true,
+        "ended": true
+      },
+      "local": {
+        "choices": 6,
+        "finales": [
+          {
+            "caption": "당신의 사진",
+            "photos": 1
+          }
+        ],
+        "credits": 1,
+        "creditsPhotos": 1,
+        "title": true,
+        "ended": true
+      }
+    },
+    {
+      "id": "MS25",
+      "persona": "FC1",
+      "catalog": {
+        "choices": 5,
+        "finales": [
+          {
+            "caption": "그 나이의 사진",
+            "photos": 0
+          },
+          {
+            "caption": "당신의 그 나이 무렵",
+            "photos": 0
+          }
+        ],
+        "credits": 2,
+        "creditsPhotos": 0,
+        "title": true,
+        "ended": true
+      },
+      "local": {
+        "choices": 5,
+        "finales": [
+          {
+            "caption": "그 나이의 사진",
+            "photos": 1
+          },
+          {
+            "caption": "당신의 그 나이 무렵",
+            "photos": 1
+          }
+        ],
+        "credits": 2,
+        "creditsPhotos": 2,
+        "title": true,
+        "ended": true
+      }
+    },
+    {
+      "id": "MS26",
+      "persona": "FD1",
+      "catalog": {
+        "choices": 5,
+        "finales": [
+          {
+            "caption": "그 해의 사진",
+            "photos": 0
+          }
+        ],
+        "credits": 1,
+        "creditsPhotos": 0,
+        "title": true,
+        "ended": true
+      },
+      "local": {
+        "choices": 5,
+        "finales": [
+          {
+            "caption": "그 해의 사진",
+            "photos": 1
+          }
+        ],
+        "credits": 1,
+        "creditsPhotos": 1,
+        "title": true,
+        "ended": true
+      }
+    }
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,6079 @@
+[
+ {
+  "label": "G01",
+  "life": {
+   "id": "g01",
+   "birthDate": "1969-11-16",
+   "name": "은채",
+   "honorific": "은채아",
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "전주"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g01-p1",
+    "capturedAt": "2002",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G02",
+  "life": {
+   "id": "g02",
+   "birthDate": "1974-05-12",
+   "name": "예린",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "낚시"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g02-p1",
+    "capturedAt": "2001-11-28",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p2",
+    "capturedAt": "1987-07-28",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p3",
+    "capturedAt": "2011-09-04",
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p4",
+    "capturedAt": "2018-02-17",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p5",
+    "capturedAt": "1980",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p6",
+    "capturedAt": "2000-11-16",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p7",
+    "capturedAt": "2016-03-25",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g02-p8",
+    "capturedAt": null,
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G03",
+  "life": {
+   "id": "g03",
+   "birthDate": "1967-10-07",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 1996,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "수원"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g03-p1",
+    "capturedAt": null,
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "missing",
+    "explicitTags": [
+     "rain",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g03-p2",
+    "capturedAt": "1988-11-06",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g03-p3",
+    "capturedAt": "1997-01-10",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g03-p4",
+    "capturedAt": "1980-05-19",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G04",
+  "life": {
+   "id": "g04",
+   "birthDate": "1985-03-05",
+   "name": "태오",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "정원 가꾸기"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g04-p1",
+    "capturedAt": "2006-08-16",
+    "placeType": "bus",
+    "placeLabel": "버스",
+    "visual": "버스",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p2",
+    "capturedAt": "2017-01-22",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p3",
+    "capturedAt": "2004-05-16",
+    "placeType": "school_gym",
+    "placeLabel": "체육관",
+    "visual": "체육관",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p4",
+    "capturedAt": "2017-11-21",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p5",
+    "capturedAt": null,
+    "placeType": "convenience_store",
+    "placeLabel": "편의점",
+    "visual": "편의점",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p6",
+    "capturedAt": "1997-11-23",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p7",
+    "capturedAt": "2007",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p8",
+    "capturedAt": "2023-02-22",
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p9",
+    "capturedAt": "2000-03-22",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p10",
+    "capturedAt": "2018-10-23",
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p11",
+    "capturedAt": "1997-08-10",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g04-p12",
+    "capturedAt": "2018-06-04",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G05",
+  "life": {
+   "id": "g05",
+   "birthDate": "1995-01-06",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2019,
+    "name": "현"
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "태오",
+      "birthYear": 2024
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "사진"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "refused",
+    "children": "refused",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g05-p1",
+    "capturedAt": "1997-03-18",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g05-p2",
+    "capturedAt": "2020-11-19",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G06",
+  "life": {
+   "id": "g06",
+   "birthDate": "1978-03-17",
+   "name": "태오",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2011,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "수아",
+      "birthYear": 2023
+     },
+     {
+      "id": "c2",
+      "name": null,
+      "birthYear": 2015
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g06-p1",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g06-p2",
+    "capturedAt": "1994-10-12",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G07",
+  "life": {
+   "id": "g07",
+   "birthDate": "1966-06-01",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 1990,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "서연",
+      "birthYear": 1994
+     },
+     {
+      "id": "c2",
+      "name": null,
+      "birthYear": 1998
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "회계사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "granted",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g07-p1",
+    "capturedAt": "1984-06-19",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g07-p2",
+    "capturedAt": "2019-09-08",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g07-p3",
+    "capturedAt": "1981-06-27",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g07-p4",
+    "capturedAt": "1977-07-07",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g07-p5",
+    "capturedAt": "1969-12-21",
+    "placeType": "convenience_store",
+    "placeLabel": "편의점",
+    "visual": "편의점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G08",
+  "life": {
+   "id": "g08",
+   "birthDate": "1968-06-10",
+   "name": "수아",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "granted"
+   }
+  },
+  "photos": [
+   {
+    "id": "g08-p1",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g08-p2",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g08-p3",
+    "capturedAt": "2020-06-11",
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g08-p4",
+    "capturedAt": "2026-04-28",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G09",
+  "life": {
+   "id": "g09",
+   "birthDate": "1970-09-24",
+   "name": null,
+   "honorific": "당신아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2004,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": null,
+      "birthYear": 2005
+     },
+     {
+      "id": "c2",
+      "name": "보람",
+      "birthYear": 2007
+     },
+     {
+      "id": "c3",
+      "name": "보람",
+      "birthYear": 2013
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "학생",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "refused",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g09-p1",
+    "capturedAt": "1993-11-11",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p2",
+    "capturedAt": "2026-09-14",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p3",
+    "capturedAt": "2008-02-05",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p4",
+    "capturedAt": "2014-10-26",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p5",
+    "capturedAt": "2009-07-24",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p6",
+    "capturedAt": "1991-08-23",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p7",
+    "capturedAt": "2014-08-12",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p8",
+    "capturedAt": "2020",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal",
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p9",
+    "capturedAt": "2004-02-16",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p10",
+    "capturedAt": "1978-02-02",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p11",
+    "capturedAt": "2011-10-27",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g09-p12",
+    "capturedAt": "1978-08-13",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G10",
+  "life": {
+   "id": "g10",
+   "birthDate": "1995-11-23",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2026,
+    "name": "서연"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "대구"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g10-p1",
+    "capturedAt": "2003-03-10",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G11",
+  "life": {
+   "id": "g11",
+   "birthDate": "1985-09-25",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g11-p1",
+    "capturedAt": "1985-06-14",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g11-p2",
+    "capturedAt": null,
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g11-p3",
+    "capturedAt": "2003-11-19",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G12",
+  "life": {
+   "id": "g12",
+   "birthDate": "1951-12-23",
+   "name": "도윤",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "제주"
+    }
+   ],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "피아노"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g12-p1",
+    "capturedAt": "2003",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g12-p2",
+    "capturedAt": "1975-04-04",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g12-p3",
+    "capturedAt": "1975-02-13",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G13",
+  "life": {
+   "id": "g13",
+   "birthDate": "1963-08-24",
+   "name": "민준",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 1999,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "독서"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g13-p1",
+    "capturedAt": "1992-09-25",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g13-p2",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g13-p3",
+    "capturedAt": null,
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "missing",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g13-p4",
+    "capturedAt": null,
+    "placeType": "convenience_store",
+    "placeLabel": "편의점",
+    "visual": "편의점",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g13-p5",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G14",
+  "life": {
+   "id": "g14",
+   "birthDate": "1951-07-28",
+   "name": "현",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "춘천"
+    }
+   ],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "자전거"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g14-p1",
+    "capturedAt": "1975-05-24",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p2",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p3",
+    "capturedAt": null,
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p4",
+    "capturedAt": "1984-04-05",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p5",
+    "capturedAt": null,
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p6",
+    "capturedAt": "1951-03-06",
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p7",
+    "capturedAt": "1992-04-05",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p8",
+    "capturedAt": "2020-10-03",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p9",
+    "capturedAt": "1994-02-13",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p10",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p11",
+    "capturedAt": "1992-02-12",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g14-p12",
+    "capturedAt": "1958-07-20",
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G15",
+  "life": {
+   "id": "g15",
+   "birthDate": "1970-09-21",
+   "name": "민준",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "춘천"
+    }
+   ],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "자전거"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g15-p1",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g15-p2",
+    "capturedAt": "2017-08-13",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g15-p3",
+    "capturedAt": "2002-08-22",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g15-p4",
+    "capturedAt": "2021-05-07",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g15-p5",
+    "capturedAt": "1996-09-18",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G16",
+  "life": {
+   "id": "g16",
+   "birthDate": "1955-09-21",
+   "name": null,
+   "honorific": "당신아",
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g16-p1",
+    "capturedAt": "1963",
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g16-p2",
+    "capturedAt": "1974",
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G17",
+  "life": {
+   "id": "g17",
+   "birthDate": "1984-11-19",
+   "name": "민준",
+   "honorific": "민준아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2019,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "지호",
+      "birthYear": 2022
+     },
+     {
+      "id": "c2",
+      "name": null,
+      "birthYear": 2020
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g17-p1",
+    "capturedAt": "1997",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g17-p2",
+    "capturedAt": "2021-10-16",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g17-p3",
+    "capturedAt": "1991-03-08",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g17-p4",
+    "capturedAt": "2016-08-07",
+    "placeType": "bus",
+    "placeLabel": "버스",
+    "visual": "버스",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g17-p5",
+    "capturedAt": "2020-11-20",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g17-p6",
+    "capturedAt": "2016-02-17",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G18",
+  "life": {
+   "id": "g18",
+   "birthDate": "1998-11-22",
+   "name": "은채",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g18-p1",
+    "capturedAt": "2024-09-27",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p2",
+    "capturedAt": "2022-05-03",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p3",
+    "capturedAt": "2020-12-01",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p4",
+    "capturedAt": null,
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p5",
+    "capturedAt": "2016-09-14",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p6",
+    "capturedAt": "2008-03-06",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p7",
+    "capturedAt": "2005-08-22",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p8",
+    "capturedAt": null,
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p9",
+    "capturedAt": "2014-02-16",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p10",
+    "capturedAt": "2013-05-18",
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p11",
+    "capturedAt": "2020-03-23",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g18-p12",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [
+     "snow"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G19",
+  "life": {
+   "id": "g19",
+   "birthDate": "2006-06-20",
+   "name": "도윤",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "목포"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g19-p1",
+    "capturedAt": null,
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G20",
+  "life": {
+   "id": "g20",
+   "birthDate": "2008-02-10",
+   "name": "민준",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g20-p1",
+    "capturedAt": null,
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "missing",
+    "explicitTags": [
+     "rain",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g20-p2",
+    "capturedAt": "2011-12-26",
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g20-p3",
+    "capturedAt": "2015-03-03",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g20-p4",
+    "capturedAt": "2015-04-19",
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G21",
+  "life": {
+   "id": "g21",
+   "birthDate": "1983-02-15",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2016,
+    "name": "지호"
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "은채",
+      "birthYear": 2017
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "granted",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g21-p1",
+    "capturedAt": "2013",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p2",
+    "capturedAt": "2001",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p3",
+    "capturedAt": "2001-07-08",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p4",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p5",
+    "capturedAt": "2004-10-12",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p6",
+    "capturedAt": "2009",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p7",
+    "capturedAt": "2008-08-15",
+    "placeType": "library",
+    "placeLabel": "도서관",
+    "visual": "도서관",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p8",
+    "capturedAt": "2006-04-27",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p9",
+    "capturedAt": "2011-03-08",
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p10",
+    "capturedAt": "2014-08-26",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal",
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p11",
+    "capturedAt": "2003-09-06",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g21-p12",
+    "capturedAt": "2002-03-08",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G22",
+  "life": {
+   "id": "g22",
+   "birthDate": "2000-03-09",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2026,
+    "name": "서연"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "요리"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "refused",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g22-p1",
+    "capturedAt": null,
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g22-p2",
+    "capturedAt": "2009-06-26",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g22-p3",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g22-p4",
+    "capturedAt": "2025-10-09",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g22-p5",
+    "capturedAt": "2025-11-07",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G23",
+  "life": {
+   "id": "g23",
+   "birthDate": "1989-05-12",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2017,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "자영업",
+     "year": null
+    }
+   ],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g23-p1",
+    "capturedAt": "1990",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p2",
+    "capturedAt": "2010",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p3",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p4",
+    "capturedAt": "1998-01-14",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p5",
+    "capturedAt": "2001-08-02",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p6",
+    "capturedAt": "2024-10-05",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p7",
+    "capturedAt": "2023-10-27",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g23-p8",
+    "capturedAt": "1993-08-05",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G24",
+  "life": {
+   "id": "g24",
+   "birthDate": "1974-03-13",
+   "name": null,
+   "honorific": "당신아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2005,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "서연",
+      "birthYear": 2017
+     },
+     {
+      "id": "c2",
+      "name": null,
+      "birthYear": 2009
+     },
+     {
+      "id": "c3",
+      "name": "민준",
+      "birthYear": 2016
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "버스 기사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "granted",
+    "children": "granted",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g24-p1",
+    "capturedAt": "2013-05-21",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p2",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal",
+     "rain",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p3",
+    "capturedAt": "1987-07-26",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p4",
+    "capturedAt": "1975-03-02",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p5",
+    "capturedAt": "2017-01-05",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p6",
+    "capturedAt": "2014",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p7",
+    "capturedAt": null,
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "missing",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p8",
+    "capturedAt": "1984-10-05",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p9",
+    "capturedAt": "1978-02-24",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p10",
+    "capturedAt": "2014",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p11",
+    "capturedAt": null,
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g24-p12",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G25",
+  "life": {
+   "id": "g25",
+   "birthDate": "1991-07-24",
+   "name": "태오",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "강릉"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g25-p1",
+    "capturedAt": "2003-04-23",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g25-p2",
+    "capturedAt": null,
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "missing",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G26",
+  "life": {
+   "id": "g26",
+   "birthDate": "1981-04-10",
+   "name": "보람",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "사진"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g26-p1",
+    "capturedAt": null,
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g26-p2",
+    "capturedAt": "1993-02-22",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g26-p3",
+    "capturedAt": "1985-10-01",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g26-p4",
+    "capturedAt": "2025-05-20",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g26-p5",
+    "capturedAt": "2020-10-19",
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G27",
+  "life": {
+   "id": "g27",
+   "birthDate": "1989-04-06",
+   "name": "민준",
+   "honorific": "민준아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2012,
+    "name": "민준"
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "현",
+      "birthYear": 2013
+     },
+     {
+      "id": "c2",
+      "name": null,
+      "birthYear": 2015
+     }
+    ]
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "인천"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g27-p1",
+    "capturedAt": "1989-09-07",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g27-p2",
+    "capturedAt": "2003-07-20",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g27-p3",
+    "capturedAt": "1996-06-12",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G28",
+  "life": {
+   "id": "g28",
+   "birthDate": "1964-04-07",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "공무원",
+     "year": null
+    }
+   ],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "자전거"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g28-p1",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g28-p2",
+    "capturedAt": "2018-05-26",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g28-p3",
+    "capturedAt": "1980-12-15",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G29",
+  "life": {
+   "id": "g29",
+   "birthDate": "1978-05-23",
+   "name": "예린",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g29-p1",
+    "capturedAt": null,
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "missing",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g29-p2",
+    "capturedAt": "2012-10-09",
+    "placeType": "warehouse",
+    "placeLabel": "창고",
+    "visual": "창고",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G30",
+  "life": {
+   "id": "g30",
+   "birthDate": "1972-04-04",
+   "name": "도윤",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "지호",
+      "birthYear": 2009
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "교사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "refused",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g30-p1",
+    "capturedAt": "2026-07-07",
+    "placeType": "hospital_corridor",
+    "placeLabel": "병원 복도",
+    "visual": "병원 복도",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": "sensitive"
+   },
+   {
+    "id": "g30-p2",
+    "capturedAt": "1977-10-11",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g30-p3",
+    "capturedAt": "2025-05-13",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G31",
+  "life": {
+   "id": "g31",
+   "birthDate": "1971-01-16",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2002,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g31-p1",
+    "capturedAt": "1977-03-02",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p2",
+    "capturedAt": "1972-02-05",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p3",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal",
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p4",
+    "capturedAt": "1991-05-12",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p5",
+    "capturedAt": "1978-02-10",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p6",
+    "capturedAt": "2026-08-03",
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p7",
+    "capturedAt": "2003-03-05",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p8",
+    "capturedAt": "1980-08-14",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p9",
+    "capturedAt": "2004-02-21",
+    "placeType": "school_gym",
+    "placeLabel": "체육관",
+    "visual": "체육관",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p10",
+    "capturedAt": null,
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p11",
+    "capturedAt": "1987-07-12",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g31-p12",
+    "capturedAt": "2002-12-19",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G32",
+  "life": {
+   "id": "g32",
+   "birthDate": "1975-08-03",
+   "name": "수아",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g32-p1",
+    "capturedAt": "2008-09-08",
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g32-p2",
+    "capturedAt": "1979-10-11",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g32-p3",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g32-p4",
+    "capturedAt": "1996-08-12",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g32-p5",
+    "capturedAt": "2010",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G33",
+  "life": {
+   "id": "g33",
+   "birthDate": "1978-04-25",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "요리사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g33-p1",
+    "capturedAt": "2011-08-25",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g33-p2",
+    "capturedAt": "1985-04-27",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g33-p3",
+    "capturedAt": null,
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G34",
+  "life": {
+   "id": "g34",
+   "birthDate": "1975-11-11",
+   "name": "도윤",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "공무원",
+     "year": null
+    }
+   ],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g34-p1",
+    "capturedAt": "2004-10-25",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g34-p2",
+    "capturedAt": "1978-10-16",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G35",
+  "life": {
+   "id": "g35",
+   "birthDate": "1961-10-08",
+   "name": "현",
+   "honorific": "현아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 1990,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "수아",
+      "birthYear": 1994
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "granted",
+    "children": "granted",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g35-p1",
+    "capturedAt": "1997-10-23",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g35-p2",
+    "capturedAt": "1969-02-17",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g35-p3",
+    "capturedAt": "1963-02-15",
+    "placeType": "radio_booth",
+    "placeLabel": "방송 부스",
+    "visual": "방송 부스",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g35-p4",
+    "capturedAt": "2018",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g35-p5",
+    "capturedAt": "1991-07-21",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g35-p6",
+    "capturedAt": "2017",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G36",
+  "life": {
+   "id": "g36",
+   "birthDate": "1995-07-22",
+   "name": "예린",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2017,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": null,
+      "birthYear": 2025
+     }
+    ]
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "강릉"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "요리사",
+     "year": null
+    }
+   ],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "요리"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "granted",
+    "children": "refused",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g36-p1",
+    "capturedAt": null,
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G37",
+  "life": {
+   "id": "g37",
+   "birthDate": "1995-05-12",
+   "name": null,
+   "honorific": "당신아",
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "간호사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g37-p1",
+    "capturedAt": "2026-06-24",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g37-p2",
+    "capturedAt": "2009-06-25",
+    "placeType": "convenience_store",
+    "placeLabel": "편의점",
+    "visual": "편의점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g37-p3",
+    "capturedAt": "2015-11-04",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G38",
+  "life": {
+   "id": "g38",
+   "birthDate": "2003-10-24",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "요리사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g38-p1",
+    "capturedAt": "2026-07-06",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p2",
+    "capturedAt": "2008-04-15",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p3",
+    "capturedAt": "2004-02-25",
+    "placeType": "warehouse",
+    "placeLabel": "창고",
+    "visual": "창고",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p4",
+    "capturedAt": "2013-02-01",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p5",
+    "capturedAt": "2010-03-12",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p6",
+    "capturedAt": "2007-04-17",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p7",
+    "capturedAt": "2023-04-22",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p8",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p9",
+    "capturedAt": "2011-01-23",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p10",
+    "capturedAt": null,
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p11",
+    "capturedAt": "2025-03-22",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g38-p12",
+    "capturedAt": "2026",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G39",
+  "life": {
+   "id": "g39",
+   "birthDate": "1997-05-10",
+   "name": "예린",
+   "honorific": "예린아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2026,
+    "name": "하윤"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "목포"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g39-p1",
+    "capturedAt": "1998-02-24",
+    "placeType": "library",
+    "placeLabel": "도서관",
+    "visual": "도서관",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g39-p2",
+    "capturedAt": "2000-06-02",
+    "placeType": "hospital_corridor",
+    "placeLabel": "병원 복도",
+    "visual": "병원 복도",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": "sensitive"
+   }
+  ]
+ },
+ {
+  "label": "G40",
+  "life": {
+   "id": "g40",
+   "birthDate": "1973-11-14",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g40-p1",
+    "capturedAt": "1995-04-08",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g40-p2",
+    "capturedAt": "1999-11-13",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g40-p3",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g40-p4",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G41",
+  "life": {
+   "id": "g41",
+   "birthDate": "1969-12-20",
+   "name": "민준",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g41-p1",
+    "capturedAt": "1976-06-04",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g41-p2",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [
+     "snow"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g41-p3",
+    "capturedAt": "2010-05-06",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G42",
+  "life": {
+   "id": "g42",
+   "birthDate": "1982-04-03",
+   "name": "도윤",
+   "honorific": "도윤아",
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g42-p1",
+    "capturedAt": "1994-06-10",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g42-p2",
+    "capturedAt": "1999-01-24",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G43",
+  "life": {
+   "id": "g43",
+   "birthDate": "1991-06-08",
+   "name": "현",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "자영업",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g43-p1",
+    "capturedAt": "2002-05-15",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g43-p2",
+    "capturedAt": "1997",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g43-p3",
+    "capturedAt": "2014-10-05",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g43-p4",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G44",
+  "life": {
+   "id": "g44",
+   "birthDate": "1976-01-10",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2010,
+    "name": "민준"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "간호사",
+     "year": null
+    }
+   ],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "등산"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g44-p1",
+    "capturedAt": null,
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "missing",
+    "explicitTags": [
+     "snow"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g44-p2",
+    "capturedAt": "2017-10-06",
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g44-p3",
+    "capturedAt": "2011-03-15",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g44-p4",
+    "capturedAt": null,
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g44-p5",
+    "capturedAt": "2003-07-19",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G45",
+  "life": {
+   "id": "g45",
+   "birthDate": "1992-10-21",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2022,
+    "name": "현"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "광주"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g45-p1",
+    "capturedAt": "2005-06-10",
+    "placeType": "warehouse",
+    "placeLabel": "창고",
+    "visual": "창고",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g45-p2",
+    "capturedAt": "2017",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g45-p3",
+    "capturedAt": null,
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G46",
+  "life": {
+   "id": "g46",
+   "birthDate": "1980-12-08",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "전주"
+    }
+   ],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g46-p1",
+    "capturedAt": null,
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g46-p2",
+    "capturedAt": "1982-06-20",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g46-p3",
+    "capturedAt": "1997-06-08",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G47",
+  "life": {
+   "id": "g47",
+   "birthDate": "2001-03-13",
+   "name": "민준",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "전주"
+    }
+   ],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "그림"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g47-p1",
+    "capturedAt": "2022-03-19",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g47-p2",
+    "capturedAt": null,
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "missing",
+    "explicitTags": [
+     "snow"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G48",
+  "life": {
+   "id": "g48",
+   "birthDate": "1952-03-20",
+   "name": "예린",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 1977,
+    "name": "서연"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "목포"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "교사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g48-p1",
+    "capturedAt": "2003",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G49",
+  "life": {
+   "id": "g49",
+   "birthDate": "1985-07-11",
+   "name": "보람",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "전주"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g49-p1",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G50",
+  "life": {
+   "id": "g50",
+   "birthDate": "1979-04-02",
+   "name": "지호",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2004,
+    "name": "태오"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "사진"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g50-p1",
+    "capturedAt": "2013-04-22",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "snow"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g50-p2",
+    "capturedAt": "2014",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g50-p3",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g50-p4",
+    "capturedAt": "1984-09-27",
+    "placeType": "station",
+    "placeLabel": "역",
+    "visual": "역",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g50-p5",
+    "capturedAt": "2000-03-04",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g50-p6",
+    "capturedAt": "2000",
+    "placeType": "hospital_corridor",
+    "placeLabel": "병원 복도",
+    "visual": "병원 복도",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": "sensitive"
+   },
+   {
+    "id": "g50-p7",
+    "capturedAt": "1998-09-11",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g50-p8",
+    "capturedAt": "2004-01-18",
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G51",
+  "life": {
+   "id": "g51",
+   "birthDate": "1962-05-17",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "대구"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "회계사",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g51-p1",
+    "capturedAt": "2015-01-10",
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g51-p2",
+    "capturedAt": null,
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g51-p3",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g51-p4",
+    "capturedAt": "1964-03-24",
+    "placeType": "schoolyard",
+    "placeLabel": "학교 운동장",
+    "visual": "학교 운동장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g51-p5",
+    "capturedAt": "1973-11-26",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g51-p6",
+    "capturedAt": "1963-01-28",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G52",
+  "life": {
+   "id": "g52",
+   "birthDate": "2006-01-03",
+   "name": "민준",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "not_provided",
+    "year": null,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g52-p1",
+    "capturedAt": "2013",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g52-p2",
+    "capturedAt": null,
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g52-p3",
+    "capturedAt": "2006-08-08",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G53",
+  "life": {
+   "id": "g53",
+   "birthDate": "1991-03-21",
+   "name": null,
+   "honorific": "당신아",
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2013,
+    "name": null
+   },
+   "children": {
+    "state": "provided",
+    "people": [
+     {
+      "id": "c1",
+      "name": "지호",
+      "birthYear": 2014
+     },
+     {
+      "id": "c2",
+      "name": null,
+      "birthYear": 2025
+     },
+     {
+      "id": "c3",
+      "name": "수아",
+      "birthYear": 2023
+     }
+    ]
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "개발자",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g53-p1",
+    "capturedAt": "2014-12-15",
+    "placeType": "hospital_corridor",
+    "placeLabel": "병원 복도",
+    "visual": "병원 복도",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": "sensitive"
+   },
+   {
+    "id": "g53-p2",
+    "capturedAt": "2017-07-06",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g53-p3",
+    "capturedAt": "2005-05-04",
+    "placeType": "park",
+    "placeLabel": "공원",
+    "visual": "공원",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G54",
+  "life": {
+   "id": "g54",
+   "birthDate": "1994-11-04",
+   "name": null,
+   "honorific": "당신아",
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "강릉"
+    }
+   ],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g54-p1",
+    "capturedAt": "2023-04-20",
+    "placeType": "classroom",
+    "placeLabel": "교실",
+    "visual": "교실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g54-p2",
+    "capturedAt": "1996-08-09",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g54-p3",
+    "capturedAt": "2010-02-26",
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g54-p4",
+    "capturedAt": "1996",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g54-p5",
+    "capturedAt": "2014-02-02",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G55",
+  "life": {
+   "id": "g55",
+   "birthDate": "1997-05-20",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2026,
+    "name": null
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "바둑"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g55-p1",
+    "capturedAt": null,
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g55-p2",
+    "capturedAt": "2014-03-19",
+    "placeType": "library",
+    "placeLabel": "도서관",
+    "visual": "도서관",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g55-p3",
+    "capturedAt": "2020",
+    "placeType": "library",
+    "placeLabel": "도서관",
+    "visual": "도서관",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g55-p4",
+    "capturedAt": "1999-03-26",
+    "placeType": "hospital_corridor",
+    "placeLabel": "병원 복도",
+    "visual": "병원 복도",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": "sensitive"
+   },
+   {
+    "id": "g55-p5",
+    "capturedAt": "2009-01-28",
+    "placeType": "warehouse",
+    "placeLabel": "창고",
+    "visual": "창고",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g55-p6",
+    "capturedAt": "2023-09-15",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night",
+     "snow"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g55-p7",
+    "capturedAt": "2019-02-28",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g55-p8",
+    "capturedAt": "2006-07-03",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal",
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G56",
+  "life": {
+   "id": "g56",
+   "birthDate": "1954-02-09",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "요리"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "granted",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g56-p1",
+    "capturedAt": "2019-03-18",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g56-p2",
+    "capturedAt": "1969",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g56-p3",
+    "capturedAt": "2012-06-09",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g56-p4",
+    "capturedAt": "1971-02-27",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G57",
+  "life": {
+   "id": "g57",
+   "birthDate": "1997-03-01",
+   "name": "도윤",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 2026,
+    "name": null
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "학생",
+     "year": null
+    }
+   ],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "granted",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g57-p1",
+    "capturedAt": "1999-08-13",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p2",
+    "capturedAt": "2009-01-06",
+    "placeType": "print_shop",
+    "placeLabel": "인쇄소",
+    "visual": "인쇄소",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p3",
+    "capturedAt": "2010-03-10",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p4",
+    "capturedAt": "2004-06-06",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p5",
+    "capturedAt": "2006-04-02",
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p6",
+    "capturedAt": "2013-12-12",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p7",
+    "capturedAt": "2026-12-08",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p8",
+    "capturedAt": null,
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p9",
+    "capturedAt": "2021",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p10",
+    "capturedAt": "2024-08-03",
+    "placeType": "beach",
+    "placeLabel": "바닷가",
+    "visual": "바닷가",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p11",
+    "capturedAt": "2000-03-12",
+    "placeType": "street",
+    "placeLabel": "거리",
+    "visual": "거리",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g57-p12",
+    "capturedAt": "2016-08-08",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G58",
+  "life": {
+   "id": "g58",
+   "birthDate": "2007-03-27",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [
+    {
+     "id": "pl1",
+     "label": "대구"
+    }
+   ],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g58-p1",
+    "capturedAt": "2010-03-24",
+    "placeType": "bus",
+    "placeLabel": "버스",
+    "visual": "버스",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g58-p2",
+    "capturedAt": "2018",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "night"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G59",
+  "life": {
+   "id": "g59",
+   "birthDate": "2001-04-06",
+   "name": "보람",
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "declined"
+   },
+   "children": {
+    "state": "declined",
+    "people": []
+   },
+   "places": [],
+   "jobs": [
+    {
+     "id": "j1",
+     "label": "회계사",
+     "year": null
+    }
+   ],
+   "interests": [
+    {
+     "id": "i1",
+     "label": "정원 가꾸기"
+    }
+   ],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "refused",
+    "partner": "not_asked",
+    "children": "not_asked",
+    "separation": "refused"
+   }
+  },
+  "photos": [
+   {
+    "id": "g59-p1",
+    "capturedAt": "2014-04-24",
+    "placeType": "office",
+    "placeLabel": "사무실",
+    "visual": "사무실",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g59-p2",
+    "capturedAt": "2014-08-14",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g59-p3",
+    "capturedAt": "2012-04-03",
+    "placeType": "unspecified",
+    "placeLabel": "미분류",
+    "visual": "확인되지 않은 장면",
+    "dateSource": "photo_metadata",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ },
+ {
+  "label": "G60",
+  "life": {
+   "id": "g60",
+   "birthDate": "1953-08-27",
+   "name": null,
+   "honorific": null,
+   "address": null,
+   "marriage": {
+    "state": "provided",
+    "year": 1980,
+    "name": "예린"
+   },
+   "children": {
+    "state": "not_provided",
+    "people": []
+   },
+   "places": [],
+   "jobs": [],
+   "interests": [],
+   "declined": {
+    "honorific": false,
+    "marriage": false,
+    "children": false,
+    "places": false,
+    "jobs": false,
+    "interests": false
+   },
+   "consent": {
+    "parents": "not_asked",
+    "partner": "refused",
+    "children": "not_asked",
+    "separation": "not_asked"
+   }
+  },
+  "photos": [
+   {
+    "id": "g60-p1",
+    "capturedAt": "1979-10-04",
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g60-p2",
+    "capturedAt": null,
+    "placeType": "market",
+    "placeLabel": "시장",
+    "visual": "시장",
+    "dateSource": "missing",
+    "explicitTags": [],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g60-p3",
+    "capturedAt": "1986-09-24",
+    "placeType": "restaurant",
+    "placeLabel": "음식점",
+    "visual": "음식점",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g60-p4",
+    "capturedAt": "2004-08-23",
+    "placeType": "cafe",
+    "placeLabel": "카페",
+    "visual": "카페",
+    "dateSource": "photo_metadata",
+    "explicitTags": [
+     "rain"
+    ],
+    "objects": [],
+    "sensitivity": null
+   },
+   {
+    "id": "g60-p5",
+    "capturedAt": null,
+    "placeType": "home",
+    "placeLabel": "집",
+    "visual": "집",
+    "dateSource": "missing",
+    "explicitTags": [
+     "meal"
+    ],
+    "objects": [],
+    "sensitivity": null
+   }
+  ]
+ }
+]

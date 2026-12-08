@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS24", "version": "1.0.0", "title": "말버릇", "plan": "../../stories/MS24-habit-of-speech.ko.md",
+  "authoredVariants": true,
+  "theme": "parents", "activation": "active", "consent": ["parents"], "requires": {"birthDate": true}, "supersedes": ["MS15"], "flagship": "B",
+  "taxonomy": {"genre": ["human-drama", "comedy", "period"], "devices": ["point-of-view-switch", "phrase-passed-on"], "twist": "the-phrase-had-a-first-time",
+    "emotion": ["fondness", "laughter", "quiet-ache"], "structure": "single-day", "supernatural": false,
+    "protagonistRole": "young-adult-before-parenthood", "mechanics": ["pick-a-phrase", "choose-their-wish", "spend-or-keep", "phrase-returns"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "photo", "required": true, "weight": 2, "undated": true, "prefer": "earliest",
+     "beats": ["say.morning", "say.door", "say.work", "say.friend", "say.station", "say.night"],
+     "accepts": {"notFamilies": ["medical", "office"]},
+     "strong": {"families": ["street", "market", "home", "park"]}}
+  ],
+  "frame": {"prologue": ["prologue.phrase"], "hidden": [], "finale": ["finale.phrase"]},
+  "mandatoryBeats": ["say.morning", "say.door", "say.work", "say.friend", "say.station", "say.night", "finale.phrase"],
+  "clues": {}
+}

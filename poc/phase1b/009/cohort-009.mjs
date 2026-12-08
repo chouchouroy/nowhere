@@ -7,7 +7,7 @@
 // Users pass through datasetFrom, the same path the web player uses. Photos never carry slot-shaped hints.
 //   node cohort-009.mjs            refuses to run if the library differs from FREEZE.json
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadLibrary } from "../005/engine/library.mjs";
 import { blankLife, datasetFrom } from "../005/engine/life.mjs";
@@ -100,7 +100,7 @@ function main() {
   if (library.hash !== freeze.libraryHash || scenes.hash !== freeze.sceneSourceHash) {
     console.error("Library differs from FREEZE.json. Refusing to run the independent cohort."); process.exit(1);
   }
-  const views = libraryViews(library);
+  const views = libraryViews({ ...library, stories: library.stories.filter(story => !story.flagship) });
   const users = makeCohort().map(u => {
     const dataset = datasetFrom({ life: u.life, photos: u.photos, today: TODAY });
     const profile = buildProfile(dataset);
@@ -110,7 +110,8 @@ function main() {
     row.new = evaluate(profile, views.new);
     return row;
   });
-  const out = join(HERE, "runs", "v0.3.0", "cohort");
+  const out = join(HERE, freeze.outDir ?? "runs/v0.3.0/cohort");
+  const generatorLink = relative(out, fileURLToPath(import.meta.url)).replaceAll("\\", "/");
   mkdirSync(out, { recursive: true });
   const s = { old: summarize(users, "old"), new: summarize(users, "new") };
   const refusedAndHasInfo = users.filter(u => u.facts.refusedThemes.length);
@@ -132,9 +133,10 @@ function main() {
   const pct = x => `${x.count}/${x.of}`;
   const md = ["# 009 독립 코호트 G01–G60", "",
     "> 라이브러리 해시를 고정한 뒤 작성한 생성기다. 같은 저자가 라이브러리와 생성기를 썼고 라이브러리를 읽었다. 블라인드 검증이 아니다.",
-    "> 분포는 [cohort-009.mjs](../../../cohort-009.mjs)에 고정돼 있고 결과를 본 뒤 바꾸지 않았다. 시드를 바꿔 다시 돌릴 수 있다.",
+    `> 분포는 [cohort-009.mjs](${generatorLink})에 고정돼 있고 결과를 본 뒤 바꾸지 않았다. 시드를 바꿔 다시 돌릴 수 있다.`,
     "> 모든 사용자는 웹 플레이어와 같은 datasetFrom 경로를 지난다. 연도만 있는 사진과 날짜 없는 사진은 날짜 없는 기록이 된다.", "",
     `시드 \`${COHORT_SEED}\`, 사용자 ${COHORT_SIZE}명, 라이브러리 \`${library.hash}\` (FREEZE.json과 일치).`, "",
+    ...(freeze.outDir ? ["> 009 열은 현재 엔진으로 MS01–MS22를 평가한다. 009-A에서 수정한 기존 작품 버전을 포함한다.", ""] : []),
     ...(freeze.previous ? [`> 다시 고정함: ${freeze.previous.reason} 이전 해시 \`${freeze.previous.libraryHash}\`. 시드와 생성기는 그대로다.`, ""] : []),
     "| 지표 | 005 라이브러리 | 009 라이브러리 |", "|---|---|---|",
     `| 계획 커버리지 | ${pct(s.old.planCoverage)} | ${pct(s.new.planCoverage)} |`,
@@ -157,4 +159,4 @@ function main() {
   console.log(JSON.stringify({ old: pct(s.old.playCoverage), new: pct(s.new.playCoverage), deep: pct(s.new.personalizedPlayCoverage), refused: refusedAndHasInfo.length, refusedStillPlay: refusedStillPlay.length, leaks: leaked.length, held: heldPlayed.length, byStory, depth }));
 }
 
-main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

@@ -1,0 +1,3473 @@
+{
+ "libraryHash": "41040f62afb49351345b75e75cde08b2726155d45f99e4d684d79b0bc5c4cdf0",
+ "seed": "nowhere-009-seed-0",
+ "today": "2026-12-08",
+ "summary": {
+  "A/B/C (005 기준)": {
+   "v005": {
+    "planCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "playCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 3,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 1,
+     "max": 2,
+     "mean": 1.33
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 1.33
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 1.33
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 1
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     }
+    ]
+   },
+   "v009": {
+    "planCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "playCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 3,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 5,
+     "max": 7,
+     "mean": 6
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 6
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 6
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 5
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     }
+    ]
+   },
+   "v009a": {
+    "planCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "playCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 3,
+     "of": 3,
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 3,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 5,
+     "max": 7,
+     "mean": 6
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 6
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 6
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 5
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     }
+    ]
+   }
+  },
+  "D01–D20 (005-A)": {
+   "v005": {
+    "planCoverage": {
+     "count": 13,
+     "of": 20,
+     "labels": [
+      "D02",
+      "D04",
+      "D05",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D19",
+      "D20"
+     ]
+    },
+    "playCoverage": {
+     "count": 0,
+     "of": 20,
+     "labels": []
+    },
+    "personalizedPlayCoverage": {
+     "count": 0,
+     "of": 20,
+     "labels": []
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 20,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 0,
+     "max": 0,
+     "mean": 0
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 20,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 1,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 5,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 20,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 14,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 1,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     }
+    ]
+   },
+   "v009": {
+    "planCoverage": {
+     "count": 20,
+     "of": 20,
+     "labels": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20"
+     ]
+    },
+    "playCoverage": {
+     "count": 20,
+     "of": 20,
+     "labels": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 19,
+     "of": 20,
+     "labels": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20"
+     ]
+    },
+    "genericOnly": {
+     "count": 1,
+     "of": 20,
+     "labels": [
+      "D07"
+     ]
+    },
+    "playablePerUser": {
+     "min": 2,
+     "max": 5,
+     "mean": 3.2
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 20,
+      "play": 20,
+      "deep": 19,
+      "meanPlayable": 3.2
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 3
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 5,
+      "play": 5,
+      "deep": 5,
+      "meanPlayable": 2.6
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 20,
+      "play": 20,
+      "deep": 19,
+      "meanPlayable": 3.2
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 14,
+      "play": 14,
+      "deep": 13,
+      "meanPlayable": 3.07
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 3
+     }
+    ]
+   },
+   "v009a": {
+    "planCoverage": {
+     "count": 20,
+     "of": 20,
+     "labels": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20"
+     ]
+    },
+    "playCoverage": {
+     "count": 20,
+     "of": 20,
+     "labels": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 19,
+     "of": 20,
+     "labels": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20"
+     ]
+    },
+    "genericOnly": {
+     "count": 1,
+     "of": 20,
+     "labels": [
+      "D07"
+     ]
+    },
+    "playablePerUser": {
+     "min": 2,
+     "max": 5,
+     "mean": 3.2
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 20,
+      "play": 20,
+      "deep": 19,
+      "meanPlayable": 3.2
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 3
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 5,
+      "play": 5,
+      "deep": 5,
+      "meanPlayable": 2.6
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 20,
+      "play": 20,
+      "deep": 19,
+      "meanPlayable": 3.2
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 14,
+      "play": 14,
+      "deep": 13,
+      "meanPlayable": 3.07
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 3
+     }
+    ]
+   }
+  },
+  "P1–P14 (009 저작용)": {
+   "v005": {
+    "planCoverage": {
+     "count": 4,
+     "of": 14,
+     "labels": [
+      "P4",
+      "P5",
+      "P6",
+      "P14"
+     ]
+    },
+    "playCoverage": {
+     "count": 0,
+     "of": 14,
+     "labels": []
+    },
+    "personalizedPlayCoverage": {
+     "count": 0,
+     "of": 14,
+     "labels": []
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 14,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 0,
+     "max": 0,
+     "mean": 0
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 9,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 12,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 10,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 5,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 1,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 3,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     }
+    ]
+   },
+   "v009": {
+    "planCoverage": {
+     "count": 14,
+     "of": 14,
+     "labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+     ]
+    },
+    "playCoverage": {
+     "count": 14,
+     "of": 14,
+     "labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 14,
+     "of": 14,
+     "labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 14,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 2,
+     "max": 8,
+     "mean": 4.36
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 9,
+      "play": 9,
+      "deep": 9,
+      "meanPlayable": 4.11
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 12,
+      "play": 12,
+      "deep": 12,
+      "meanPlayable": 4
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 10,
+      "play": 10,
+      "deep": 10,
+      "meanPlayable": 3.7
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 5,
+      "play": 5,
+      "deep": 5,
+      "meanPlayable": 3.4
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 3
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 4.33
+     }
+    ]
+   },
+   "v009a": {
+    "planCoverage": {
+     "count": 14,
+     "of": 14,
+     "labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+     ]
+    },
+    "playCoverage": {
+     "count": 14,
+     "of": 14,
+     "labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 14,
+     "of": 14,
+     "labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 14,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 2,
+     "max": 7,
+     "mean": 4.14
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 9,
+      "play": 9,
+      "deep": 9,
+      "meanPlayable": 4.11
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 12,
+      "play": 12,
+      "deep": 12,
+      "meanPlayable": 3.92
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 10,
+      "play": 10,
+      "deep": 10,
+      "meanPlayable": 3.7
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 5,
+      "play": 5,
+      "deep": 5,
+      "meanPlayable": 3.4
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 3
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 3,
+      "play": 3,
+      "deep": 3,
+      "meanPlayable": 4.33
+     }
+    ]
+   }
+  },
+  "FA1–FD2 (009-A 저작용)": {
+   "v005": {
+    "planCoverage": {
+     "count": 4,
+     "of": 9,
+     "labels": [
+      "FA2",
+      "FB2",
+      "FC1",
+      "FD2"
+     ]
+    },
+    "playCoverage": {
+     "count": 0,
+     "of": 9,
+     "labels": []
+    },
+    "personalizedPlayCoverage": {
+     "count": 0,
+     "of": 9,
+     "labels": []
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 9,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 0,
+     "max": 0,
+     "mean": 0
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 4,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 8,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 5,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 2,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 1,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     }
+    ]
+   },
+   "v009": {
+    "planCoverage": {
+     "count": 9,
+     "of": 9,
+     "labels": [
+      "FA1",
+      "FA2",
+      "FB1",
+      "FB2",
+      "FC1",
+      "FC2",
+      "FC3",
+      "FD1",
+      "FD2"
+     ]
+    },
+    "playCoverage": {
+     "count": 9,
+     "of": 9,
+     "labels": [
+      "FA1",
+      "FA2",
+      "FB1",
+      "FB2",
+      "FC1",
+      "FC2",
+      "FC3",
+      "FD1",
+      "FD2"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 9,
+     "of": 9,
+     "labels": [
+      "FA1",
+      "FA2",
+      "FB1",
+      "FB2",
+      "FC1",
+      "FC2",
+      "FC3",
+      "FD1",
+      "FD2"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 9,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 2,
+     "max": 5,
+     "mean": 4.22
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 4,
+      "play": 4,
+      "deep": 4,
+      "meanPlayable": 3.5
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 8,
+      "play": 8,
+      "deep": 8,
+      "meanPlayable": 4.38
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 5,
+      "play": 5,
+      "deep": 5,
+      "meanPlayable": 4
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 2,
+      "play": 2,
+      "deep": 2,
+      "meanPlayable": 2.5
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 4
+     }
+    ]
+   },
+   "v009a": {
+    "planCoverage": {
+     "count": 9,
+     "of": 9,
+     "labels": [
+      "FA1",
+      "FA2",
+      "FB1",
+      "FB2",
+      "FC1",
+      "FC2",
+      "FC3",
+      "FD1",
+      "FD2"
+     ]
+    },
+    "playCoverage": {
+     "count": 9,
+     "of": 9,
+     "labels": [
+      "FA1",
+      "FA2",
+      "FB1",
+      "FB2",
+      "FC1",
+      "FC2",
+      "FC3",
+      "FD1",
+      "FD2"
+     ]
+    },
+    "personalizedPlayCoverage": {
+     "count": 9,
+     "of": 9,
+     "labels": [
+      "FA1",
+      "FA2",
+      "FB1",
+      "FB2",
+      "FC1",
+      "FC2",
+      "FC3",
+      "FD1",
+      "FD2"
+     ]
+    },
+    "genericOnly": {
+     "count": 0,
+     "of": 9,
+     "labels": []
+    },
+    "playablePerUser": {
+     "min": 2,
+     "max": 5,
+     "mean": 4.11
+    },
+    "subsets": [
+     {
+      "name": "가족 정보 없음",
+      "users": 4,
+      "play": 4,
+      "deep": 4,
+      "meanPlayable": 3.75
+     },
+     {
+      "name": "사진 1–2장",
+      "users": 8,
+      "play": 8,
+      "deep": 8,
+      "meanPlayable": 4.13
+     },
+     {
+      "name": "생애 구간 1개 이하",
+      "users": 5,
+      "play": 5,
+      "deep": 5,
+      "meanPlayable": 3.8
+     },
+     {
+      "name": "민감 주제 동의 없음",
+      "users": 2,
+      "play": 2,
+      "deep": 2,
+      "meanPlayable": 3
+     },
+     {
+      "name": "미분류 사진 포함",
+      "users": 0,
+      "play": 0,
+      "deep": 0,
+      "meanPlayable": 0
+     },
+     {
+      "name": "날짜 없는 사진 포함",
+      "users": 1,
+      "play": 1,
+      "deep": 1,
+      "meanPlayable": 4
+     }
+    ]
+   }
+  }
+ },
+ "lost": [],
+ "users": [
+  {
+   "label": "A",
+   "group": "A/B/C (005 기준)",
+   "facts": {
+    "photos": 11,
+    "usable": 9,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 4,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [
+    "MS01",
+    "MS07"
+   ],
+   "v009": [
+    "MS01",
+    "MS12",
+    "MS21",
+    "MS07",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS01",
+    "MS23",
+    "MS21",
+    "MS07",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS01",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS07",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "B",
+   "group": "A/B/C (005 기준)",
+   "facts": {
+    "photos": 3,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [
+    "MS07"
+   ],
+   "v009": [
+    "MS07",
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS07",
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS07",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "C",
+   "group": "A/B/C (005 기준)",
+   "facts": {
+    "photos": 6,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [
+    "MS04"
+   ],
+   "v009": [
+    "MS04",
+    "MS12",
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS04",
+    "MS23",
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS04",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D01",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS22"
+   ],
+   "v009a": [
+    "MS23",
+    "MS22"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D02",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D03",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D04",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D05",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS21",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS21",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D06",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D07",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 6,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D08",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D09",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D10",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS21",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D11",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D12",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 4,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D13",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS22"
+   ],
+   "v009a": [
+    "MS23",
+    "MS22"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D14",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 6,
+    "usable": 6,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 6,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS23",
+    "MS13",
+    "MS21",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D15",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 4,
+    "undated": 1,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D16",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 0,
+    "unclassified": 2,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D17",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "D18",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 4,
+    "usable": 4,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS11",
+    "MS22"
+   ],
+   "v009a": [
+    "MS13",
+    "MS11",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D19",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "D20",
+   "group": "D01–D20 (005-A)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P1",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS21",
+    "MS22"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13",
+    "MS21",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "P2",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life"
+    }
+   ]
+  },
+  {
+   "label": "P3",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 1,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "P4",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 4,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS21",
+    "MS13",
+    "MS11",
+    "MS22"
+   ],
+   "v009a": [
+    "MS23",
+    "MS21",
+    "MS13",
+    "MS11",
+    "MS22"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P5",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 5,
+    "usable": 5,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner",
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS17",
+    "MS21",
+    "MS16",
+    "MS19",
+    "MS13",
+    "MS22",
+    "MS18",
+    "MS11"
+   ],
+   "v009a": [
+    "MS21",
+    "MS26",
+    "MS25",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [
+    "MS26",
+    "MS25"
+   ],
+   "superseded": [
+    "MS16",
+    "MS17",
+    "MS18",
+    "MS19"
+   ],
+   "depth": [
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS26",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS25",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "name-only"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P6",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS14",
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "v009a": [
+    "MS14",
+    "MS24",
+    "MS22",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "flagships": [
+    "MS24"
+   ],
+   "superseded": [
+    "MS15"
+   ],
+   "depth": [
+    {
+     "storyId": "MS14",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS24",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P7",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "P8",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS15",
+    "MS22",
+    "MS14",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "v009a": [
+    "MS23",
+    "MS24",
+    "MS22",
+    "MS14",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "flagships": [
+    "MS23",
+    "MS24"
+   ],
+   "superseded": [
+    "MS12",
+    "MS15"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS24",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P9",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "separation"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS11",
+    "MS22"
+   ],
+   "v009a": [
+    "MS13",
+    "MS11",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "P10",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS17",
+    "MS22"
+   ],
+   "v009a": [
+    "MS11",
+    "MS13",
+    "MS17",
+    "MS22"
+   ],
+   "flagships": [],
+   "superseded": [],
+   "depth": [
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS17",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "P11",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS14",
+    "MS15",
+    "MS22"
+   ],
+   "v009a": [
+    "MS14",
+    "MS24",
+    "MS22"
+   ],
+   "flagships": [
+    "MS24"
+   ],
+   "superseded": [
+    "MS15"
+   ],
+   "depth": [
+    {
+     "storyId": "MS14",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS24",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P12",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS15",
+    "MS12",
+    "MS14",
+    "MS22"
+   ],
+   "v009a": [
+    "MS23",
+    "MS24",
+    "MS14",
+    "MS22"
+   ],
+   "flagships": [
+    "MS23",
+    "MS24"
+   ],
+   "superseded": [
+    "MS12",
+    "MS15"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS24",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS14",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P13",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS16",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS25",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [
+    "MS25"
+   ],
+   "superseded": [
+    "MS16"
+   ],
+   "depth": [
+    {
+     "storyId": "MS25",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "P14",
+   "group": "P1–P14 (009 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS19",
+    "MS13",
+    "MS22",
+    "MS18",
+    "MS11"
+   ],
+   "v009a": [
+    "MS26",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [
+    "MS26"
+   ],
+   "superseded": [
+    "MS18",
+    "MS19"
+   ],
+   "depth": [
+    {
+     "storyId": "MS26",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "FA1",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS22"
+   ],
+   "v009a": [
+    "MS23",
+    "MS22"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "FA2",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 3,
+    "usable": 3,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 3,
+    "family": false,
+    "consent": [],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "v009a": [
+    "MS23",
+    "MS13",
+    "MS22",
+    "MS11"
+   ],
+   "flagships": [
+    "MS23"
+   ],
+   "superseded": [
+    "MS12"
+   ],
+   "depth": [
+    {
+     "storyId": "MS23",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "life"
+    }
+   ]
+  },
+  {
+   "label": "FB1",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 1,
+    "unclassified": 0,
+    "stages": 0,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS15",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "v009a": [
+    "MS24",
+    "MS11",
+    "MS13",
+    "MS21"
+   ],
+   "flagships": [
+    "MS24"
+   ],
+   "superseded": [
+    "MS15"
+   ],
+   "depth": [
+    {
+     "storyId": "MS24",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "FB2",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": false,
+    "consent": [
+     "parents"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS14",
+    "MS15",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS14",
+    "MS24",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [
+    "MS24"
+   ],
+   "superseded": [
+    "MS15"
+   ],
+   "depth": [
+    {
+     "storyId": "MS14",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS24",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "FC1",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS12",
+    "MS16",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS25",
+    "MS23",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [
+    "MS25",
+    "MS23"
+   ],
+   "superseded": [
+    "MS12",
+    "MS16"
+   ],
+   "depth": [
+    {
+     "storyId": "MS25",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS23",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    }
+   ]
+  },
+  {
+   "label": "FC2",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS16",
+    "MS11",
+    "MS13",
+    "MS17",
+    "MS22"
+   ],
+   "v009a": [
+    "MS25",
+    "MS11",
+    "MS13",
+    "MS22"
+   ],
+   "flagships": [
+    "MS25"
+   ],
+   "superseded": [
+    "MS16",
+    "MS17"
+   ],
+   "depth": [
+    {
+     "storyId": "MS25",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "FC3",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "children"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS13",
+    "MS16",
+    "MS11",
+    "MS22"
+   ],
+   "v009a": [
+    "MS13",
+    "MS25",
+    "MS11",
+    "MS22"
+   ],
+   "flagships": [
+    "MS25"
+   ],
+   "superseded": [
+    "MS16"
+   ],
+   "depth": [
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS25",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "FD1",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 1,
+    "usable": 1,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 1,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS11",
+    "MS13",
+    "MS18",
+    "MS21",
+    "MS22"
+   ],
+   "v009a": [
+    "MS26",
+    "MS11",
+    "MS13",
+    "MS21",
+    "MS22"
+   ],
+   "flagships": [
+    "MS26"
+   ],
+   "superseded": [
+    "MS18"
+   ],
+   "depth": [
+    {
+     "storyId": "MS26",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS21",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    }
+   ]
+  },
+  {
+   "label": "FD2",
+   "group": "FA1–FD2 (009-A 저작용)",
+   "facts": {
+    "photos": 2,
+    "usable": 2,
+    "undated": 0,
+    "unclassified": 0,
+    "stages": 2,
+    "family": true,
+    "consent": [
+     "partner"
+    ],
+    "refusedThemes": []
+   },
+   "v005": [],
+   "v009": [
+    "MS19",
+    "MS22",
+    "MS18",
+    "MS11",
+    "MS13"
+   ],
+   "v009a": [
+    "MS26",
+    "MS22",
+    "MS11",
+    "MS13"
+   ],
+   "flagships": [
+    "MS26"
+   ],
+   "superseded": [
+    "MS18",
+    "MS19"
+   ],
+   "depth": [
+    {
+     "storyId": "MS26",
+     "kind": "life"
+    },
+    {
+     "storyId": "MS22",
+     "kind": "generic"
+    },
+    {
+     "storyId": "MS11",
+     "kind": "conditioned"
+    },
+    {
+     "storyId": "MS13",
+     "kind": "conditioned"
+    }
+   ]
+  }
+ ]
+}

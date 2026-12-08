@@ -1,0 +1,82 @@
+{
+ "id": "MS26",
+ "paths": [
+  {
+   "user": "FD1",
+   "name": "quit-light",
+   "picks": "you=work,them=quit,theirs=light,line=name,answer=who",
+   "file": "MS26-FD1-play-quit-light.md",
+   "lineCount": 56
+  },
+  {
+   "user": "FD1",
+   "name": "care-bold",
+   "picks": "you=wait,them=care,theirs=bold,line=sorry,answer=fine",
+   "file": "MS26-FD1-play-care-bold.md",
+   "lineCount": 55
+  },
+  {
+   "user": "FD2",
+   "name": "quit-light",
+   "picks": "you=work,them=quit,theirs=light,line=name,answer=who",
+   "file": "MS26-FD2-play-quit-light.md",
+   "lineCount": 57
+  },
+  {
+   "user": "FD2",
+   "name": "learn-laugh",
+   "picks": "you=wait,them=learn,theirs=bold,line=laugh,answer=laugh",
+   "file": "MS26-FD2-play-learn-laugh.md",
+   "lineCount": 56
+  },
+  {
+   "user": "P14",
+   "name": "quit-light",
+   "picks": "you=work,them=quit,theirs=light,line=name,answer=who",
+   "file": "MS26-P14-play-quit-light.md",
+   "lineCount": 57
+  }
+ ],
+ "pairs": [
+  {
+   "a": "FD1/quit-light",
+   "b": "FD1/care-bold",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 19,
+   "onlyB": 18,
+   "total": 56
+  },
+  {
+   "a": "FD1/quit-light",
+   "b": "FD2/quit-light",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 17,
+   "onlyB": 18,
+   "total": 57
+  },
+  {
+   "a": "FD1/quit-light",
+   "b": "P14/quit-light",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 11,
+   "onlyB": 12,
+   "total": 57
+  },
+  {
+   "a": "FD2/quit-light",
+   "b": "FD2/learn-laugh",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 20,
+   "onlyB": 19,
+   "total": 57
+  },
+  {
+   "a": "FD2/quit-light",
+   "b": "P14/quit-light",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 13,
+   "onlyB": 13,
+   "total": 57
+  }
+ ]
+}

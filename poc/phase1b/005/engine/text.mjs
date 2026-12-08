@@ -59,6 +59,14 @@ function resolveLife(path, ctx) {
   }
   if (head === "spouse" && field === "name") return value(info.spouseName, path);
   if (head === "marriage" && field === "year") return { ...value(info.marriageYear, path), derived: true };
+  // 009-A: years from a dated record to the stated marriage year. Only for records before the marriage year.
+  if (head === "marriage" && field === "after") {
+    const m = need(info.marriageYear, path), rec = ctx.refs.rec;
+    if (!rec || rec.year == null) throw new Error("No dated record for " + path);
+    const gap = Number(m.value) - rec.year;
+    if (!(gap > 0)) throw new Error("Record is not before the marriage year for " + path);
+    return { value: String(gap), refs: [m.ref, rec.memoryId + ".capturedAt"], derived: true };
+  }
   if (head === "kid") {
     const kid = ctx.kid;
     if (!kid) throw new Error("No child bound for " + path);
@@ -69,6 +77,13 @@ function resolveLife(path, ctx) {
       return { value: String(rec.year - kid.birthYear), refs: [kid.birthRef, rec.memoryId + ".capturedAt"], derived: true };
     }
     if (field === "birthYear") return { value: String(need({ value: kid.birthYear, ref: kid.birthRef }, path).value), refs: [kid.birthRef], derived: true };
+    // 009-A: the year the user was the child's age in this record. Birth year plus that age; no month is implied.
+    if (field === "myYear") {
+      const rec = ctx.refs.rec;
+      if (!rec || rec.year == null || kid.birthYear == null) throw new Error("No dated record for " + path);
+      if (!info.birthYear) throw new Error("No birth year for " + path);
+      return { value: String(info.birthYear + (rec.year - kid.birthYear)), refs: ["subject.birthDate", kid.birthRef, rec.memoryId + ".capturedAt"], derived: true };
+    }
     throw new Error("Unknown kid field " + path);
   }
   if (head === "me") {

@@ -1,4 +1,5 @@
 # MS18 「만나기 전의 당신」 장면 변형. 개발 단계 저작: Claude Opus 5.5, 2026-12-08. NOWHERE-009.
+# 0.1.1 (NOWHERE-009-A): 다른 장의 선택 조건을 슬롯으로 지정해 재생에서 읽는다.
 # 결혼한 해보다 앞선 사진 한두 장. 그때 그 사람이 생각보다 가까이 있었다고 상상한다.
 # 배우자 주제 동의와 결혼 연도가 있을 때만 고른다. 어떻게 만났는지, 지금 관계가 어떤지 말하지 않는다.
 # 성별 대명사를 쓰지 않는다. 이름을 받았으면 이름을, 아니면 '그 사람'이라고 부른다. 모든 흔적은 상상이다.
@@ -118,17 +119,17 @@ beat: finale.meet
 @when {"bound": ["second"]}
   @record @second | 조금 더 가까워진 해의 사진
 . 이 이야기 속에서 그 사람은 끝까지 사진 밖에 있었다. 실제 사진에 누가 있는지는 당신이 안다.
-@if {"flag": "far", "eq": "laugh"}
+@if {"of": "first", "flag": "far", "eq": "laugh"}
   . 숨을 들이쉬는 웃음. 당신은 그 웃음을 지어냈다. 그래도 어떤 웃음을 떠올렸는지는 당신이 안다.
-@if {"flag": "far", "eq": "thing"}
+@if {"of": "first", "flag": "far", "eq": "thing"}
   . 누군가 두고 간 것. 당신은 그 물건을 지어냈다. 그래도 그걸 그대로 두었는지, 돌려주었는지는 당신이 정했다.
-@if {"flag": "far", "eq": "brush"}
+@if {"of": "first", "flag": "far", "eq": "brush"}
   . 스쳐 간 순간. 당신은 그 순간을 지어냈다. 그래도 그게 어떤 속도였는지는 당신이 안다.
-@if {"flag": "close", "eq": "turn"}
+@if {"of": "second", "flag": "close", "eq": "turn"}
   . 돌아봤을 때는 아무도 없었다. 순서가 아직 아니었다.
-@if {"flag": "close", "eq": "stay"}
+@if {"of": "second", "flag": "close", "eq": "stay"}
   . 돌아보지 않았다. 그래도 순서는 왔다.
-@if {"flag": "close", "eq": "unsure"}
+@if {"of": "second", "flag": "close", "eq": "unsure"}
   . 기억나지 않는 날도 순서 안에 있었다.
 @when {"life": {"spouseName": true}}
   . 그리고 {{marriage.year}}년. {{spouse.name}}.

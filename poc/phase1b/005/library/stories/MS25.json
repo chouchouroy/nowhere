@@ -1,0 +1,24 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS25", "version": "1.0.0", "title": "키 재기", "plan": "../../stories/MS25-measuring-height.ko.md",
+  "authoredVariants": true,
+  "theme": "children", "activation": "active", "consent": ["children"], "requires": {"kids": true}, "supersedes": ["MS16", "MS17"], "flagship": "C",
+  "lifeBind": {"kid": {"gte": 2, "lte": 12}, "kidSlots": ["photo"]},
+  "taxonomy": {"genre": ["human-drama", "comedy", "everyday-fantasy"], "devices": ["same-moment-twice", "camera-height", "doorframe-marks"], "twist": "the-giant-was-hiding-badly",
+    "emotion": ["tenderness", "laughter", "letting-go"], "structure": "one-hour-two-heights", "supernatural": false,
+    "protagonistRole": "parent-then-child-height", "mechanics": ["hold-or-let-go", "replay-from-below", "mark-the-doorframe", "own-mark"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "photo", "required": true, "weight": 2, "prefer": "latest",
+     "beats": ["hgt.open", "hgt.go", "hgt.low", "hgt.back"],
+     "accepts": {"kidAge": {"gte": 2, "lte": 12}, "notFamilies": ["medical", "office"]},
+     "strong": {"families": ["home", "park", "street"]}},
+    {"id": "mine", "required": false, "weight": 1, "prefer": "earliest",
+     "beats": ["mine.wall"],
+     "accepts": {"ages": {"gte": 2, "lte": 12}, "notFamilies": ["medical"]}}
+  ],
+  "frame": {"prologue": ["prologue.door"], "hidden": [], "finale": ["finale.marks"]},
+  "mandatoryBeats": ["hgt.open", "hgt.go", "hgt.low", "hgt.back", "finale.marks"],
+  "clues": {}
+}

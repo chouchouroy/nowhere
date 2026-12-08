@@ -1,7 +1,7 @@
 // Regression: the 009 engine must assemble the committed 005 packages (runs/v0.2.0) with identical chapters and frames.
 //   node regress-005.mjs
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadUsers } from "../005/run.mjs";
 import { loadLibrary, hashOf } from "../005/engine/library.mjs";
@@ -27,7 +27,8 @@ for (const file of readdirSync(DIR).filter(f => f.endsWith(".json")).sort()) {
   rows.push({ file, storyId: old.storyId, chaptersAndFrameIdentical: same, verified: v.ok, oldEngine: old.engineVersion, newEngine: pkg.engineVersion,
     newKeys: Object.keys(pkg).filter(k => !(k in old)) });
 }
-mkdirSync(join(HERE, "runs", "v0.3.0"), { recursive: true });
-writeFileSync(join(HERE, "runs", "v0.3.0", "regression-005.json"), JSON.stringify(rows, null, 1) + "\n");
+const out = process.argv[2] ? resolve(process.argv[2]) : join(HERE, "runs", "v0.3.0");
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, "regression-005.json"), JSON.stringify(rows, null, 1) + "\n");
 console.log(rows.map(r => `${r.file} identical=${r.chaptersAndFrameIdentical} verified=${r.verified} new=${r.newKeys}`).join("\n"));
 if (rows.some(r => !r.chaptersAndFrameIdentical || !r.verified)) process.exit(1);

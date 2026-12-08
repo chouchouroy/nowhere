@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS22", "version": "0.1.0", "title": "아무 일도 없던 날 보존회", "plan": "../../stories/MS22-ordinary-day-archive.ko.md",
+  "id": "MS22", "version": "0.1.1", "title": "아무 일도 없던 날 보존회", "plan": "../../stories/MS22-ordinary-day-archive.ko.md",
   "authoredVariants": true,
   "theme": "free", "activation": "active",
   "taxonomy": {"genre": ["comedy", "everyday-fantasy", "human-drama"], "devices": ["bureau", "testimony"], "twist": "ordinary-is-the-archive",

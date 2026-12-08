@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS17", "version": "0.1.1", "title": "다시 한 번 그 저녁", "plan": "../../stories/MS17-that-evening-again.ko.md",
+  "id": "MS17", "version": "0.1.2", "title": "다시 한 번 그 저녁", "plan": "../../stories/MS17-that-evening-again.ko.md",
   "authoredVariants": true,
   "theme": "children", "activation": "active", "consent": ["children"], "requires": {"kids": true},
   "lifeBind": {"kid": {"gte": 0, "lte": 12}},

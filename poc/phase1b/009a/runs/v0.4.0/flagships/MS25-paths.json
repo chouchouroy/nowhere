@@ -1,0 +1,83 @@
+{
+ "id": "MS25",
+ "paths": [
+  {
+   "user": "FC1",
+   "name": "let-up",
+   "picks": "first=game,hold=let,look=up,mark=swap,tiptoe=up",
+   "file": "MS25-FC1-play-let-up.md",
+   "lineCount": 61
+  },
+  {
+   "user": "FC1",
+   "name": "hold-mine-first",
+   "picks": "first=near,hold=hold,look=around,mark=date,tiptoe=down",
+   "order": "mine,photo",
+   "file": "MS25-FC1-play-hold-mine-first.md",
+   "lineCount": 61
+  },
+  {
+   "user": "FC2",
+   "name": "let-up",
+   "picks": "first=game,hold=let,look=up,mark=swap",
+   "file": "MS25-FC2-play-let-up.md",
+   "lineCount": 48
+  },
+  {
+   "user": "FC3",
+   "name": "let-up",
+   "picks": "first=game,hold=let,look=up,mark=swap",
+   "file": "MS25-FC3-play-let-up.md",
+   "lineCount": 50
+  },
+  {
+   "user": "FC3",
+   "name": "follow-date",
+   "picks": "first=snack,hold=follow,look=ahead,mark=date",
+   "file": "MS25-FC3-play-follow-date.md",
+   "lineCount": 51
+  }
+ ],
+ "pairs": [
+  {
+   "a": "FC1/let-up",
+   "b": "FC1/hold-mine-first",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 17,
+   "onlyB": 17,
+   "total": 61
+  },
+  {
+   "a": "FC1/let-up",
+   "b": "FC2/let-up",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 33,
+   "onlyB": 20,
+   "total": 61
+  },
+  {
+   "a": "FC1/let-up",
+   "b": "FC3/let-up",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 33,
+   "onlyB": 22,
+   "total": 61
+  },
+  {
+   "a": "FC2/let-up",
+   "b": "FC3/let-up",
+   "kind": "같은 선택, 다른 사용자",
+   "onlyA": 20,
+   "onlyB": 22,
+   "total": 50
+  },
+  {
+   "a": "FC3/let-up",
+   "b": "FC3/follow-date",
+   "kind": "같은 사용자, 다른 선택",
+   "onlyA": 13,
+   "onlyB": 14,
+   "total": 51
+  }
+ ]
+}

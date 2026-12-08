@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS16", "version": "0.1.1", "title": "아이의 키 높이", "plan": "../../stories/MS16-child-height.ko.md",
+  "id": "MS16", "version": "0.1.2", "title": "아이의 키 높이", "plan": "../../stories/MS16-child-height.ko.md",
   "authoredVariants": true,
   "theme": "children", "activation": "active", "consent": ["children"], "requires": {"kids": true},
   "lifeBind": {"kid": {"gte": 2, "lte": 10}},
