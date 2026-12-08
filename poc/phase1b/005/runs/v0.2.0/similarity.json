@@ -1,0 +1,542 @@
+{
+ "version": "0.1.0",
+ "threshold": 0.35,
+ "pairs": [
+  {
+   "a": "MS01",
+   "b": "MS08",
+   "score": 0.125,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "structure:case-per-chapter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS10",
+   "score": 0.125,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS10",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "device:perspective-truth",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS06",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "emotion:suspicion",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "structure:linear-chapters",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "structure:linear-chapters",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS09",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS08",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS08",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS08",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS03",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS05",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth",
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS05",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS06",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "structure:linear-chapters",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS05",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS06",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS08",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS07",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS10",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS09",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS08",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS09",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "emotion:unease"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS08",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS10",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS02",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS04",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS06",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS04",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS04",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS10",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS03",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS05",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS06",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS07",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  }
+ ],
+ "flagged": [],
+ "distribution": {
+  "twist": {
+   "deliberate-loser": 1,
+   "identity-of-holder": 1,
+   "misidentified-benefactor": 1,
+   "hidden-replies": 1,
+   "same-place-other-hours": 1,
+   "identity-across-decades": 1,
+   "mutual-cover-for-no-fault": 1,
+   "rumor-as-request": 1,
+   "narrator-self-erasure": 1,
+   "hidden-scorekeeper": 1
+  },
+  "structure": {
+   "case-per-chapter": 2,
+   "loop-per-chapter": 1,
+   "linear-chapters": 3,
+   "reverse-chronology": 1,
+   "letters": 1,
+   "edited-reel": 1,
+   "match-per-chapter": 1
+  },
+  "devices": {
+   "perspective-truth": 4,
+   "false-hypothesis": 6,
+   "time-loop": 1,
+   "butterfly-effect": 1,
+   "cause-effect-reversal": 1,
+   "cross-perspective": 4,
+   "fake-parallel-world": 1,
+   "another-person-past-future": 1,
+   "same-person-ages": 1,
+   "no-supernatural-deduction": 1,
+   "interface-foreshadowing": 1
+  },
+  "genre": {
+   "procedural-mystery": 1,
+   "small-courtroom": 1,
+   "loop-comedy": 1,
+   "suspense": 1,
+   "thriller": 1,
+   "relationship-drama": 1,
+   "black-comedy": 1,
+   "human-drama": 2,
+   "epistolary-mystery": 1,
+   "mystery": 1,
+   "workplace-suspense": 1,
+   "deduction": 1,
+   "comedy-mystery": 1,
+   "meta-mystery": 1,
+   "rival-comedy": 1,
+   "sports-drama": 1
+  },
+  "supernatural": {
+   "false": 8,
+   "true": 2
+  },
+  "protagonistRole": {
+   "witness": 1,
+   "recruited-helper": 1,
+   "impersonated": 1,
+   "addressee-witness": 1,
+   "correspondent": 1,
+   "advisor": 1,
+   "suspect": 1,
+   "local-sidekick": 1,
+   "restorer": 1,
+   "rival": 1
+  }
+ }
+}

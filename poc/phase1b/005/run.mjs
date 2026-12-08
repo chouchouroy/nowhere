@@ -1,5 +1,5 @@
 // NOWHERE-005 experiment run. Deterministic. No network, no model call.
-//   node run.mjs            compile scenes, match, assemble, verify, render into runs/v0.1.0/
+//   node run.mjs            compile scenes, match, assemble, verify, render into runs/v0.2.0/
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,16 +7,17 @@ import { gzipSync } from "node:zlib";
 import { compileScene } from "./engine/scene.mjs";
 import { loadLibrary, sha256, hashOf, readText } from "./engine/library.mjs";
 import { buildProfile } from "./engine/profile.mjs";
-import { rankStories, matchStory, MATCH_VERSION, WEIGHTS } from "./engine/match.mjs";
-import { assemble, ENGINE_VERSION } from "./engine/assemble.mjs";
+import { rankStories, matchStory, pickPlayable, MATCH_VERSION, WEIGHTS, SCORE_KIND } from "./engine/match.mjs";
+import { assemble, assignmentCovers, ENGINE_VERSION } from "./engine/assemble.mjs";
 import { verifyPackage } from "./engine/verify.mjs";
 import { renderPackage, renderTemplate } from "./engine/render.mjs";
 import { similarityReport } from "./engine/similarity.mjs";
 import { LEXICON_VERSION } from "./engine/lexicon.mjs";
+import { runGeneralization } from "./generalize.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LIB = join(HERE, "library");
-const OUT = join(HERE, "runs", "v0.1.0");
+const OUT = join(HERE, "runs", "v0.2.0");
 const DATA = join(HERE, "..", "..", "phase1a", "memories");
 const SEED = "nowhere-005-seed-0";
 const PRESENT_YEAR = 2026;
@@ -112,37 +113,50 @@ export function run() {
   // 1. matching matrix with reasons
   const matrix = {};
   for (const u of users) {
-    const ranked = rankStories(library.stories, u.profile, { presentYear: PRESENT_YEAR });
+    const ranked = rankStories(library.stories, u.profile, { presentYear: PRESENT_YEAR, variants: library.variants,
+      coverStory: (story, bindings) => assignmentCovers({ story, variantsDoc: library.variants[story.id], profile: u.profile, bindings, presentYear: PRESENT_YEAR }) });
     matrix[u.key] = ranked.map(r => ({ ...r, authoredVariants: !!library.variants[r.storyId] }));
   }
-  files.push(write("matching.json", { matchVersion: MATCH_VERSION, weights: WEIGHTS, lexiconVersion: LEXICON_VERSION,
+  files.push(write("matching.json", { matchVersion: MATCH_VERSION, weights: WEIGHTS, scoreKind: SCORE_KIND, lexiconVersion: LEXICON_VERSION,
+    scoreMeaning: "규칙 기반 상대 적합도다. 개인화 성공 확률이나 정확도가 아니다.",
     libraryHash: library.hash, presentYear: PRESENT_YEAR, users: Object.fromEntries(users.map(u => [u.key, { userId: u.profile.userId, datasetSha256: u.sha256 }])), matrix }));
 
-  // 2. selection: top eligible story. Recorded honestly: variants exist only for MS01, MS04, MS07 in 0.1.
+  // 2. selection: a high condition score does not assemble a story that has no covering variants.
   const selection = {};
   for (const u of users) {
-    const best = matrix[u.key].find(r => r.eligible);
-    const playable = matrix[u.key].find(r => r.eligible && r.authoredVariants);
-    selection[u.key] = { best: best.storyId, score: best.score, playable: playable.storyId,
-      runnerUp: matrix[u.key].filter(r => r.eligible && r.storyId !== best.storyId)[0]?.storyId ?? null,
-      excluded: matrix[u.key].filter(r => !r.eligible).map(r => ({ storyId: r.storyId, exclusions: r.exclusions })) };
+    const picked = pickPlayable(matrix[u.key]);
+    selection[u.key] = {
+      bestConditions: picked.bestConditions?.storyId ?? null,
+      conditionScore: picked.bestConditions?.score ?? null,
+      playable: picked.chosen?.storyId ?? null,
+      playScore: picked.chosen?.score ?? null,
+      scoreKind: SCORE_KIND,
+      skippedUnassemblable: picked.skippedUnassemblable,
+      runnerUp: matrix[u.key].filter(r => r.assemblable && r.storyId !== picked.chosen?.storyId)[0]?.storyId ?? null,
+      excluded: matrix[u.key].filter(r => !r.eligible).map(r => ({ storyId: r.storyId, exclusions: r.exclusions })),
+      releasable: false, releaseBlock: "REVIEW REQUIRED",
+    };
   }
-  // repeat prevention: the next pick after the first work is played
   for (const u of users) {
-    const first = storyById[selection[u.key].best];
-    const next = rankStories(library.stories, u.profile, { presentYear: PRESENT_YEAR, history: [{ storyId: first.id, twist: first.taxonomy.twist }] });
-    selection[u.key].afterFirst = next.filter(r => r.eligible).slice(0, 3).map(r => ({ storyId: r.storyId, score: r.score, repeatPenalty: r.components.repeatPenalty }));
+    const firstId = selection[u.key].playable;
+    if (!firstId) { selection[u.key].afterFirst = []; continue; }
+    const first = storyById[firstId];
+    const next = rankStories(library.stories, u.profile, { presentYear: PRESENT_YEAR, variants: library.variants,
+      coverStory: (story, bindings) => assignmentCovers({ story, variantsDoc: library.variants[story.id], profile: u.profile, bindings, presentYear: PRESENT_YEAR }),
+      history: [{ storyId: first.id, twist: first.taxonomy.twist }] });
+    selection[u.key].afterFirst = next.filter(r => r.assemblable).slice(0, 3).map(r => ({ storyId: r.storyId, score: r.score, repeatPenalty: r.components.repeatPenalty }));
   }
   files.push(write("selection.json", selection));
 
   // 3. assemble, verify, render
-  const jobs = users.map(u => ({ user: u, storyId: selection[u.key].playable, purpose: "best" }));
+  const jobs = users.filter(u => selection[u.key].playable).map(u => ({ user: u, storyId: selection[u.key].playable, purpose: "best" }));
   jobs.push({ user: users[0], storyId: "MS07", purpose: "comparison" });
   const packages = {};
   const summary = [];
   for (const job of jobs) {
     const story = storyById[job.storyId];
-    const match = matchStory(story, job.user.profile, { presentYear: PRESENT_YEAR });
+    const match = matchStory(story, job.user.profile, { presentYear: PRESENT_YEAR, variantsPresent: true,
+      covers: bindings => assignmentCovers({ story, variantsDoc: library.variants[story.id], profile: job.user.profile, bindings, presentYear: PRESENT_YEAR }) });
     const args = { story, variantsDoc: library.variants[story.id], profile: job.user.profile, match, seed: SEED, presentYear: PRESENT_YEAR, library };
     const pkg = assemble(args);
     const again = assemble(args);
@@ -178,6 +192,10 @@ export function run() {
   const total = Object.values(size).reduce((n, x) => ({ bytes: n.bytes + x.bytes, gzip: n.gzip + x.gzip }), { bytes: 0, gzip: 0 });
   files.push(write("library-size.json", { files: size, total, variantCounts }));
 
+  const generalization = runGeneralization({ library, presentYear: PRESENT_YEAR, seed: SEED, libDir: LIB });
+  if (!generalization.sceneSourcesUnchanged) throw new Error("scene sources changed during generalization");
+  files.push(write("generalization.json", generalization));
+
   const manifest = { experiment: "NOWHERE-005", engineVersion: ENGINE_VERSION, matchVersion: MATCH_VERSION, lexiconVersion: LEXICON_VERSION,
     node: process.version, seed: SEED, presentYear: PRESENT_YEAR, libraryHash: library.hash, libraryFiles: library.files,
     datasets: Object.fromEntries(users.map(u => [u.key, u.sha256])), compiled, modelCalls: 0, network: false,
@@ -191,4 +209,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const s of m.summary) console.log(s.package, s.purpose, "score", s.score, "ok", s.ok, "errors", s.errors, "warn", s.warnings.join(",") || "-",
     "det", s.deterministic, "seedStable", s.otherSeedSameContent, s.chapters.join(" "));
   console.log("library", m.libraryHash.slice(0, 16), "outputs", m.outputs.length);
+  const g = JSON.parse(readFileSync(join(OUT, "generalization.json"), "utf8"));
+  console.log("cohort", g.cohortSize, "plan", g.planCoverage.count, "play", g.playCoverage.count, "gap", g.contentGap.count, "none", g.noSuitableStory.count,
+    "scene", g.sceneSourcesUnchanged, "matchMs", g.matchMs, "assembleMs", g.assembleMs, "verifyMs", g.verifyMs);
 }

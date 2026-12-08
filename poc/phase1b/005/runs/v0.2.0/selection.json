@@ -1,0 +1,157 @@
+{
+ "A": {
+  "bestConditions": "MS01",
+  "conditionScore": 0.871,
+  "playable": "MS01",
+  "playScore": 0.871,
+  "scoreKind": "relative-fit",
+  "skippedUnassemblable": [
+   "MS10",
+   "MS02",
+   "MS03",
+   "MS06",
+   "MS05",
+   "MS09",
+   "MS08"
+  ],
+  "runnerUp": "MS07",
+  "excluded": [
+   {
+    "storyId": "MS04",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "notice",
+       "origin"
+      ]
+     }
+    ]
+   }
+  ],
+  "releasable": false,
+  "releaseBlock": "REVIEW REQUIRED",
+  "afterFirst": [
+   {
+    "storyId": "MS07",
+    "score": 0.738,
+    "repeatPenalty": 0
+   }
+  ]
+ },
+ "B": {
+  "bestConditions": "MS07",
+  "conditionScore": 0.9,
+  "playable": "MS07",
+  "playScore": 0.9,
+  "scoreKind": "relative-fit",
+  "skippedUnassemblable": [
+   "MS09",
+   "MS05",
+   "MS08",
+   "MS10",
+   "MS03"
+  ],
+  "runnerUp": null,
+  "excluded": [
+   {
+    "storyId": "MS01",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "d1",
+       "d2"
+      ]
+     }
+    ]
+   },
+   {
+    "storyId": "MS02",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "c1",
+       "c2"
+      ]
+     }
+    ]
+   },
+   {
+    "storyId": "MS04",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "notice",
+       "origin"
+      ]
+     }
+    ]
+   },
+   {
+    "storyId": "MS06",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "late",
+       "middle",
+       "early"
+      ]
+     }
+    ]
+   }
+  ],
+  "releasable": false,
+  "releaseBlock": "REVIEW REQUIRED",
+  "afterFirst": []
+ },
+ "C": {
+  "bestConditions": "MS04",
+  "conditionScore": 0.912,
+  "playable": "MS04",
+  "playScore": 0.912,
+  "scoreKind": "relative-fit",
+  "skippedUnassemblable": [
+   "MS09",
+   "MS10",
+   "MS05",
+   "MS02",
+   "MS06",
+   "MS03",
+   "MS08"
+  ],
+  "runnerUp": null,
+  "excluded": [
+   {
+    "storyId": "MS01",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "d1",
+       "d2"
+      ]
+     }
+    ]
+   },
+   {
+    "storyId": "MS07",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "shift",
+       "before"
+      ]
+     }
+    ]
+   }
+  ],
+  "releasable": false,
+  "releaseBlock": "REVIEW REQUIRED",
+  "afterFirst": []
+ }
+}

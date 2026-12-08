@@ -1,0 +1,260 @@
+{
+ "experiment": "NOWHERE-005",
+ "engineVersion": "0.2.0",
+ "matchVersion": "0.2.0",
+ "lexiconVersion": "0.1.0",
+ "node": "v24.22.3",
+ "seed": "nowhere-005-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "99963c4e87a42403b168b5ad3be9392c68c184ef0d77fb71f8545cc805b2e298",
+ "libraryFiles": {
+  "stories/MS01.json": "2506cabcd23b77c6eaa3ce9d3978ea3ec23262e3396c1dfb9cc49910ec186567",
+  "variants/MS01.json": "942b7950ac00bfcc7ca9457541ab1cd4a4e1bd95b30ad6cdaaecfbf4351d3a6c",
+  "stories/MS02.json": "66dd9bd3967168839c758d9553bf9016b209a28073fdfdd9bdb2dffa8217ad0e",
+  "stories/MS03.json": "944ab2d2cbee37efc6df7201673749e14478d8d441ba1816529823c81b3b331f",
+  "stories/MS04.json": "eccf281d8d0200b814e459ee752bfbe326277d3299bf76661afdd2ac02644e2d",
+  "variants/MS04.json": "a3ea8d47d35d96a17a9c9290ee301ef71aba48296821ae571e51c3b5af149457",
+  "stories/MS05.json": "31ef5f50091787f912f0002bc8e0cf10df2bbd19e5107abd99469c3059bd7546",
+  "stories/MS06.json": "55ee4c9a8c8639076dc125806f2ea936fa970c854e9729d06e8ccb6093d2986d",
+  "stories/MS07.json": "3a470ee2b56fa968af62e75927f70603cd2825f1f2b57ea372a5d23171855577",
+  "variants/MS07.json": "cd89f793b1c3fd5e279ce581232c325373147bc6e5f3caa3905397d4b0a3a588",
+  "stories/MS08.json": "ea91609048da175a909233c63b037c5538f84cf464c53bc4a5d9941aa2b51460",
+  "stories/MS09.json": "f56935c06d8e9674b7fb3d523ff4ca4a3b2410ec183e7d7c9e4a51122decf29e",
+  "stories/MS10.json": "ebc24661ea04dc23f64f8add024ae7f1d1fb769f29ea7a4644803a2547739992"
+ },
+ "datasets": {
+  "A": "afe229af979c3c4402ee4ecd286bb749912fcf3de884b6fc34dc597fc196ae68",
+  "B": "55f0d1f3f9a731ffa4d69f1a5bbcc06af43dfec59df248d740dd6bf065d88b13",
+  "C": "a1abd87a5ec28132f332ad7bcc16acea3889e562f2bcec714b7634473a1cca4d"
+ },
+ "compiled": [
+  {
+   "storyId": "MS01",
+   "variants": 17
+  },
+  {
+   "storyId": "MS04",
+   "variants": 14
+  },
+  {
+   "storyId": "MS07",
+   "variants": 20
+  }
+ ],
+ "modelCalls": 0,
+ "network": false,
+ "summary": [
+  {
+   "package": "A-MS01",
+   "purpose": "best",
+   "score": 0.871,
+   "hash": "1cb963abd6998e9118c3ec0f72dd055c73f85c1befb75f6f3a069528867a9210",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 3,
+    "withdrawn": 0,
+    "hiddenReachable": true,
+    "orderings": 6,
+    "playLeaves": 384,
+    "playNodes": 19183,
+    "verificationComplete": true,
+    "records": 3,
+    "slots": [
+     "d1",
+     "d2",
+     "d4"
+    ]
+   },
+   "chapters": [
+    "d1:mem-a-04",
+    "d2:mem-a-08",
+    "d4:mem-a-10"
+   ]
+  },
+  {
+   "package": "B-MS07",
+   "purpose": "best",
+   "score": 0.9,
+   "hash": "5aac433a1f00095d44268863df22371d6a28a78dd02c3dfa376a3af2f6a1ad29",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 2,
+    "withdrawn": 0,
+    "hiddenReachable": true,
+    "orderings": 2,
+    "playLeaves": 18,
+    "playNodes": 1748,
+    "verificationComplete": true,
+    "records": 2,
+    "slots": [
+     "shift",
+     "before"
+    ]
+   },
+   "chapters": [
+    "shift:mem-b-02",
+    "before:mem-b-01"
+   ]
+  },
+  {
+   "package": "C-MS04",
+   "purpose": "best",
+   "score": 0.912,
+   "hash": "9e63b9ecf3bbd31065cafd3d4fbecbcbc9af217c8ffc2f19e3bd6caf951b396e",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 3,
+    "withdrawn": 0,
+    "hiddenReachable": true,
+    "orderings": 6,
+    "playLeaves": 96,
+    "playNodes": 6605,
+    "verificationComplete": true,
+    "records": 4,
+    "slots": [
+     "notice",
+     "origin",
+     "echo"
+    ]
+   },
+   "chapters": [
+    "notice:mem-c-04+mem-c-06",
+    "origin:mem-c-01",
+    "echo:mem-c-02"
+   ]
+  },
+  {
+   "package": "A-MS07",
+   "purpose": "comparison",
+   "score": 0.738,
+   "hash": "6e2c3969340a1618281a7dc0023bf1d1f4ed44833a9d8d698718c76b8499faea",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 3,
+    "withdrawn": 0,
+    "hiddenReachable": true,
+    "orderings": 6,
+    "playLeaves": 108,
+    "playNodes": 10816,
+    "verificationComplete": true,
+    "records": 3,
+    "slots": [
+     "shift",
+     "before",
+     "after"
+    ]
+   },
+   "chapters": [
+    "shift:mem-a-07",
+    "before:mem-a-03",
+    "after:mem-a-10"
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "path": "matching.json",
+   "sha256": "4b626cf18e188a88958cc4228e9848ed338db23bbf019030b4736578651da682"
+  },
+  {
+   "path": "selection.json",
+   "sha256": "a636e9b8f15a46bddb1ab76d735af9e610ca398f57b207b82c60fd6efb1fb982"
+  },
+  {
+   "path": "packages/A-MS01.json",
+   "sha256": "1a839b0f469022c893dc2c801f7d057badd56991a01e1bd2227f1297f8297487"
+  },
+  {
+   "path": "verification/A-MS01.json",
+   "sha256": "34bada06a271d44229ccdd23f3e046aedffb707da76d3916583ca0fcc50a1851"
+  },
+  {
+   "path": "rendered/A-MS01.play.md",
+   "sha256": "cd530c16033119abab686517ee4052958fa40d3fbdcc6d597688f893a4566eab"
+  },
+  {
+   "path": "packages/B-MS07.json",
+   "sha256": "85800d0ca61038d79f64642e9306e60fb0576d3f686ab8678e9f3b1189703c4a"
+  },
+  {
+   "path": "verification/B-MS07.json",
+   "sha256": "106ccd40b292af1a25b11acb160650dd4db6b4d68f69fd7bcc570442734a07db"
+  },
+  {
+   "path": "rendered/B-MS07.play.md",
+   "sha256": "86865f3a6e4e3a87242f1311f3bf867516202fe627b4d373d494c3e710a97d34"
+  },
+  {
+   "path": "packages/C-MS04.json",
+   "sha256": "c1ea38ba418e40712df7a00285e530ed42ea2f2d5046cc4909a41de91a894577"
+  },
+  {
+   "path": "verification/C-MS04.json",
+   "sha256": "187a71c2141bc0426f27643f28fcaa06c19ef9a59d53634552c3e33849a24d15"
+  },
+  {
+   "path": "rendered/C-MS04.play.md",
+   "sha256": "2109ff5aaecdffd4982439e4fe53d7c853f85221a154cc76f3d04ba691bdcf1d"
+  },
+  {
+   "path": "packages/A-MS07.json",
+   "sha256": "5107aee0908020f4ca7d7570e894c7f95a838b7566bcb47cc2bfa87c8735ab99"
+  },
+  {
+   "path": "verification/A-MS07.json",
+   "sha256": "aa593e295fea1828f3d779ecb7a2d3b77141af0b9862e9b4efc249870688e09c"
+  },
+  {
+   "path": "rendered/A-MS07.play.md",
+   "sha256": "b923b378c0f035cc7cb0355564e662b6893a5b35ab85a57525392d1a77c405c4"
+  },
+  {
+   "path": "rendered/MS01.template.md",
+   "sha256": "5fdcc15b093da298c23d93f9373b75908bf184015fa56ca23a28fc6c068981ef"
+  },
+  {
+   "path": "rendered/MS04.template.md",
+   "sha256": "5f4e3f43cdce16c38a930dd0b3ae5e8418002fe69f3166a697ee28d1f7b3a40d"
+  },
+  {
+   "path": "rendered/MS07.template.md",
+   "sha256": "42cf8bd2f1feac556df30fbfd14c07a269f4e207111814b31e2832b4e90b2042"
+  },
+  {
+   "path": "comparison/MS07-A-vs-B.json",
+   "sha256": "0b04a3d424bc0027acbfa23215447345e5adb9d34e4c43656460f1b50b54b3b9"
+  },
+  {
+   "path": "comparison/MS07-A-vs-B.md",
+   "sha256": "92bd0b0c6f053e006aa74564446b4a999a556ca4b4ade8d249aa13ed141f3a74"
+  },
+  {
+   "path": "similarity.json",
+   "sha256": "aaeed2528034b56d7c0c34588852d43890ff5c5f3cb09afa88bb77c7111a6965"
+  },
+  {
+   "path": "library-size.json",
+   "sha256": "6efc33ff5a706334f3d0bdac11c605c617e636f364d7417cff977e696735f835"
+  },
+  {
+   "path": "generalization.json",
+   "sha256": "0b4f6fd8474a4000d759ccaa2847d396993a4295c431a2a07fd2dc0bb3ea6b22"
+  }
+ ]
+}

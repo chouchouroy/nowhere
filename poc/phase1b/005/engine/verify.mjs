@@ -1,6 +1,7 @@
 // Package verification. Structural and policy checks only: passing says nothing about literary quality.
 import { THEME_CONFLICTS } from "./lexicon.mjs";
 import { usableRecords } from "./profile.mjs";
+import { auditPackage, compareChoicePlay } from "./play.mjs";
 
 const TITLE_WORDS = /NOW ?HERE|지금 여기|어디에도 없는/;
 
@@ -113,15 +114,8 @@ export function verifyPackage(pkg, story, profile, { frozen = null, played = [],
   // mandatory beats
   const present = new Set(allBeats.map(b => b.beat));
   for (const m of story.mandatoryBeats ?? []) if (!present.has(m)) errors.push({ code: "mandatory_missing", beat: m });
-  // clue flow per chapter
-  const preClues = new Set((pkg.frame.prologue ?? []).flatMap(b => JSON.stringify(b.blocks).match(/"clue":"[^"]+"/g) ?? [])
-    .map(s => s.slice(8, -1)));
-  const outcomes = {};
   for (const c of live) {
     const blocks = c.beats.flatMap(b => b.blocks);
-    const ends = walk(blocks, { flags: {}, clues: new Set(), guards: new Set(), path: [] }, { preClues }, errors, c.slot);
-    outcomes[c.slot] = ends.map(e => ({ flags: e.flags, clues: e.clues, path: e.path }));
-    // choices must change something later: a later condition, another chapter, the frame or the hidden unlock
     const refs = new Set([...findFlagRefs(blocks), ...findFlagRefs(Object.values(pkg.frame).flat().flatMap(b => b.blocks)),
       ...live.filter(o => o !== c).flatMap(o => findFlagRefs(o.beats.flatMap(b => b.blocks))),
       ...collectCondFlags(story.hiddenUnlock ?? { all: [] }, [])]);
@@ -136,45 +130,20 @@ export function verifyPackage(pkg, story, profile, { frozen = null, played = [],
       for (const o of b.choice.options) if (!o.then.length) warnings.push({ code: "empty_option", choice: b.choice.id, option: o.id });
     }
   }
-  // finale and hidden payoffs need guards or clues guaranteed by every path of every required chapter
-  const required = story.slots.filter(s => s.required).map(s => s.id).filter(s => outcomes[s]);
-  const guaranteed = new Set([...preClues, ...[...new Set(required.flatMap(s => outcomes[s].flatMap(o => [...o.clues])))]
-    .filter(k => required.some(s => outcomes[s].every(o => o.clues.has(k))))]);
-  for (const part of ["hidden", "finale"]) for (const b of pkg.frame[part] ?? [])
-    walk(b.blocks, { flags: {}, clues: new Set(), guards: new Set(), path: [] }, { preClues: guaranteed }, errors, part);
-  // hidden unlock: reachable by some combination, not by all
-  let reachable = false, always = true, combos = 0;
-  const slots = Object.keys(outcomes);
-  const product = (i, acc) => {
-    if (combos > 20000) return;
-    if (i === slots.length) {
-      combos++;
-      const ok = story.hiddenUnlock ? evalCond(story.hiddenUnlock, { chapters: acc }) : false;
-      reachable ||= ok; always &&= ok; return;
-    }
-    for (const o of outcomes[slots[i]]) product(i + 1, { ...acc, [slots[i]]: o });
-  };
-  product(0, {});
-  if (story.hiddenUnlock && !reachable) errors.push({ code: "hidden_unreachable" });
-  if (story.hiddenUnlock && always) warnings.push({ code: "hidden_trivial" });
-  // order independence: every permutation of required chapters reaches the finale; hidden stays reachable
-  const perms = permutations(slots);
-  for (const order of perms) {
-    const acc = {};
-    for (const s of order) acc[s] = outcomes[s][0];
-    if (!required.every(s => acc[s])) errors.push({ code: "finale_unreachable_in_order", order });
-  }
+  const audit = auditPackage(pkg, story);
+  errors.push(...audit.errors);
+  warnings.push(...audit.warnings);
+  errors.push(...compareChoicePlay(pkg, story));
+  if (story.hiddenUnlock && !audit.stats.hiddenReachable) errors.push({ code: "hidden_unreachable" });
+  if (story.hiddenUnlock && audit.stats.hiddenAlways) warnings.push({ code: "hidden_trivial" });
+  const slots = live.map(c => c.slot);
   // freeze
   if (frozen) for (const s of played) {
     const before = frozen.chapters.find(c => c.slot === s), now = pkg.chapters.find(c => c.slot === s);
     if (before && now && !now.withdrawn && now.hash !== before.hash) errors.push({ code: "frozen_changed", slot: s });
   }
   return { ok: errors.length === 0, errors, warnings,
-    stats: { chapters: live.length, withdrawn: pkg.chapters.length - live.length, pathsPerChapter: Object.fromEntries(slots.map(s => [s, outcomes[s].length])),
-      hiddenCombinations: combos, hiddenReachable: reachable, orderings: perms.length, records: pkg.records.length } };
-}
-
-function permutations(list) {
-  if (list.length <= 1) return [list];
-  return list.flatMap((x, i) => permutations([...list.slice(0, i), ...list.slice(i + 1)]).map(p => [x, ...p]));
+    stats: { chapters: live.length, withdrawn: pkg.chapters.length - live.length,
+      hiddenReachable: audit.stats.hiddenReachable, orderings: audit.stats.orders, playLeaves: audit.stats.leaves,
+      playNodes: audit.stats.nodes, verificationComplete: audit.complete, records: pkg.records.length, slots } };
 }

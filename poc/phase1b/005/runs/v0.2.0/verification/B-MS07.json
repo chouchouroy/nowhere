@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "chapters": 2,
+  "withdrawn": 0,
+  "hiddenReachable": true,
+  "orderings": 2,
+  "playLeaves": 18,
+  "playNodes": 1748,
+  "verificationComplete": true,
+  "records": 2,
+  "slots": [
+   "shift",
+   "before"
+  ]
+ }
+}

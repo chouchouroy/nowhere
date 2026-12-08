@@ -6,7 +6,7 @@ Phase 0는 기준 문서 작성까지다. Phase 1 실험, 앱 스캐폴드, 의�
 
 NOWHERE-004-A에서는 Astra가 최초 서사 아키텍처 구현과 설치된 Gemma를 사용한 합성 12조건 실험을 수행하도록 개별 승인을 받았다. 해당 실행은 완료됐다. 후속 담당자는 [아키텍처 인수인계](docs/NARRATIVE_ARCHITECTURE.md)와 [실험 결과](poc/phase1a/004/REPORT.md)를 먼저 읽는다. ChatGPT의 독립 코드·작품성 검토 및 사람 독자 평가를 기다린다. 원출력·동결 해시·실패 조건을 보존하고 Astra 기준 작품은 생성 입력에서 분리한다.
 
-NOWHERE-005에서 Claude Opus가 전략 전환의 PoC를 수행했다. 사용자별 실시간 핵심 플롯 생성은 더 이상 요구사항이 아니다. 개발 단계에 저작한 Master Story 10편과 장면 변형을, 런타임이 LLM 없이 사용자 기억에 맞춰 고르고 조립한다. 후속 담당자는 [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md)와 [005 보고](poc/phase1b/005/README.md)를 먼저 읽는다. 작품성 상태는 REVIEW REQUIRED다. ChatGPT의 독립 콘텐츠·코드 검토 전 다음 단계로 가지 않는다. 개발 단계 저작물과 런타임 조립물을 섞어 보고하지 않는다. 고성능 AI가 사용자별로 새로 쓴 글을 런타임 개인화의 성공으로 주장하지 않는다.
+NOWHERE-005에서 Claude Opus가 전략 전환의 PoC를 수행했다. 사용자별 실시간 핵심 플롯 생성은 더 이상 요구사항이 아니다. 개발 단계에 저작한 Master Story 10편과 장면 변형을, 런타임이 LLM 없이 사용자 기억에 맞춰 고르고 조립한다. NOWHERE-005-A에서 Cursor Grok이 그 저작을 유지한 채 증명 범위, 상태 실행기, 전체 배정 매칭, 합성 사용자 20종의 일반화를 보강했다. 후속 담당자는 [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md), [005 보고](poc/phase1b/005/README.md), [005-A 보고](poc/phase1b/005/REPORT-005A.md)를 먼저 읽는다. 작품성 상태는 REVIEW REQUIRED다. ChatGPT의 독립 콘텐츠·코드 검토 전 다음 단계로 가지 않는다. 개발 단계 저작물과 런타임 조립물을 섞어 보고하지 않는다. 고성능 AI가 사용자별로 새로 쓴 글을 런타임 개인화의 성공으로 주장하지 않는다. `runs/v0.1.0`은 005 기준선으로 보존한다.
 
 ## 문서 읽는 순서
 

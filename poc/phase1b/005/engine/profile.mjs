@@ -5,9 +5,23 @@ import { FAMILY, WORKPLACE_TYPES, WORK_HINTS, WORK_WORDS, TAG_RULES } from "./le
 const SEASONS = ["겨울", "겨울", "봄", "봄", "봄", "여름", "여름", "여름", "가을", "가을", "가을", "겨울"];
 
 function stageOf(dataset, age) {
-  const index = dataset.lifeStages.findIndex(s => age >= s.ageStart && age <= s.ageEnd);
-  if (index < 0) throw new Error("No life stage for age " + age);
-  return { stage: dataset.lifeStages[index].id, stageIndex: index };
+  const stages = dataset.lifeStages ?? [];
+  if (!Number.isFinite(age)) return null;
+  const index = stages.findIndex(s => age >= s.ageStart && age <= s.ageEnd);
+  if (index < 0) return null;
+  return { stage: stages[index].id, stageIndex: index };
+}
+
+function normalizeMemory(memory) {
+  return {
+    ...memory,
+    objects: Array.isArray(memory.objects) ? memory.objects : [],
+    placeType: memory.placeType || "unspecified",
+    placeLabel: memory.placeLabel ?? "",
+    visual: memory.visual ?? null,
+    situation: memory.situation ?? null,
+    userStatement: memory.userStatement ?? null,
+  };
 }
 
 function fieldFacts(facts, memoryId, field) {
@@ -16,13 +30,45 @@ function fieldFacts(facts, memoryId, field) {
 }
 
 export function buildProfile(dataset, { exclude = [] } = {}) {
-  const facts = indexFacts(dataset);
+  const subject = {
+    ...(dataset.subject ?? {}),
+    userStatements: dataset.subject?.userStatements ?? [],
+  };
+  const memories = (Array.isArray(dataset.memories) ? dataset.memories : []).map(normalizeMemory);
+  const indexable = memories.filter(m => !m.sensitivity?.photoExcluded);
+  const facts = indexFacts({
+    ...dataset,
+    subject,
+    memories: indexable,
+    lifeStages: dataset.lifeStages ?? [],
+    gaps: dataset.gaps ?? [],
+    forbiddenInferences: dataset.forbiddenInferences ?? [],
+  });
   const excluded = new Set(exclude);
   const records = [];
-  for (const m of dataset.memories) {
-    const [year, month, day] = m.capturedAt.split("-").map(Number);
+  for (const m of memories) {
+    if (m.sensitivity?.photoExcluded) {
+      records.push({
+        memoryId: m.id, photoRef: m.photoRef ?? null, date: m.capturedAt ?? "", year: null, month: null, day: null,
+        season: null, age: m.ageAtCapture ?? null, stage: null, stageIndex: -1,
+        placeType: m.placeType, family: "unknown", workFamily: null, workLabel: null, tags: {}, objects: [],
+        restricted: true, photoExcluded: true, matchable: false, dateExact: false,
+        sensitive: { kind: m.sensitivity.kind, allowed: m.sensitivity.allowed },
+        excludedByUser: excluded.has(m.id),
+        features: { family: "unknown", tags: {}, workFamily: null, dateExact: false, placeType: m.placeType },
+      });
+      continue;
+    }
     const ageFact = facts[m.id + ".ageAtCapture"];
-    const { stage, stageIndex } = stageOf(dataset, ageFact.value);
+    const placed = stageOf(dataset, ageFact?.value);
+    const rawDate = facts[m.id + ".capturedAt"]?.value ?? null;
+    const uncertainty = m.dateUncertainty ?? (rawDate ? "exact" : "missing");
+    const full = typeof rawDate === "string" ? rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/) : null;
+    const yearMatch = typeof rawDate === "string" ? rawDate.match(/^(\d{4})/) : null;
+    const year = yearMatch ? Number(yearMatch[1]) : null;
+    const dateExact = uncertainty === "exact" && !!full;
+    const month = dateExact ? Number(full[2]) : null;
+    const day = dateExact ? Number(full[3]) : null;
     const tags = {};
     const add = (tag, ids) => { tags[tag] = [...new Set([...(tags[tag] ?? []), ...ids])].sort(); };
     for (const [tag, fields, pattern] of TAG_RULES)
@@ -46,25 +92,29 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
       }
     }
     const sensitivity = m.sensitivity ?? null;
+    const family = FAMILY[m.placeType] ?? "unknown";
+    const features = { family, tags, workFamily, dateExact, placeType: m.placeType };
+    const matchable = !!placed && year != null && !excluded.has(m.id) && sensitivity?.allowed !== false && !m.sensitivity?.photoExcluded;
     records.push({
-      memoryId: m.id, photoRef: m.photoRef, date: m.capturedAt, year, month, day,
-      season: SEASONS[month - 1], age: ageFact.value, stage, stageIndex,
-      placeType: m.placeType, family: FAMILY[m.placeType] ?? "unknown",
-      workFamily, workLabel, tags,
+      memoryId: m.id, photoRef: m.photoRef ?? null, date: rawDate ?? "", year, month, day,
+      season: month >= 1 && month <= 12 ? SEASONS[month - 1] : null,
+      age: ageFact?.value ?? null, stage: placed?.stage ?? null, stageIndex: placed?.stageIndex ?? -1,
+      placeType: m.placeType, family, workFamily, workLabel, tags, features,
       objects: m.objects.map((_, i) => m.id + ".objects[" + i + "]"),
       restricted: excluded.has(m.id) || sensitivity?.allowed === false,
+      photoExcluded: false, matchable, dateExact,
       sensitive: sensitivity ? { kind: sensitivity.kind, allowed: sensitivity.allowed } : null,
       excludedByUser: excluded.has(m.id),
     });
   }
   records.sort((a, b) => a.date.localeCompare(b.date) || a.memoryId.localeCompare(b.memoryId));
   return immutable({
-    userId: dataset.id, label: dataset.label, birthDate: dataset.subject.birthDate,
-    stages: dataset.lifeStages.map(s => ({ id: s.id, label: s.label, ageStart: s.ageStart, ageEnd: s.ageEnd })),
+    userId: dataset.id, label: dataset.label, birthDate: subject.birthDate ?? null,
+    stages: (dataset.lifeStages ?? []).map(s => ({ id: s.id, label: s.label, ageStart: s.ageStart, ageEnd: s.ageEnd })),
     gaps: dataset.gaps ?? [], forbidden: dataset.forbiddenInferences ?? [], facts, records,
   });
 }
 
 export function usableRecords(profile, sensitivePolicy) {
-  return profile.records.filter(r => !r.restricted && !(r.sensitive && sensitivePolicy === "avoid"));
+  return profile.records.filter(r => r.matchable !== false && !r.restricted && !(r.sensitive && sensitivePolicy === "avoid"));
 }

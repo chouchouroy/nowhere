@@ -1,0 +1,3160 @@
+{
+ "meta": {
+  "experiment": "NOWHERE-005-A",
+  "writtenAt": "2026-12-08",
+  "author": "Cursor Grok",
+  "frozenBeforeMatching": true,
+  "principles": [
+   "합성 인물이다. 실존 인물과 무관하다.",
+   "특정 작품의 슬롯 조건을 충족시키려고 기억을 역설계하지 않았다.",
+   "기존 A, B, C의 장소와 사물 조합을 복제하지 않았다.",
+   "매칭, 조립, 검증 결과를 확인한 뒤 이 코호트를 수정하지 않는다.",
+   "한 사용자에게 특성 목록을 기계적으로 하나씩만 배정하지 않았다."
+  ]
+ },
+ "scoreKind": "relative-fit",
+ "scoreMeaning": "규칙 기반 상대 적합도다. 개인화 성공 확률이나 정확도가 아니다.",
+ "searchLimit": 10000,
+ "libraryHash": "99963c4e87a42403b168b5ad3be9392c68c184ef0d77fb71f8545cc805b2e298",
+ "sceneSourceHashBefore": "e8137342d62210ac28e714804c4a240171563fb2192bd82ec3d2dd72abd921b8",
+ "sceneSourceHashAfter": "e8137342d62210ac28e714804c4a240171563fb2192bd82ec3d2dd72abd921b8",
+ "sceneSourcesUnchanged": true,
+ "cohortSize": 20,
+ "planCoverage": {
+  "count": 13,
+  "ratio": 0.65,
+  "labels": [
+   "D02",
+   "D04",
+   "D05",
+   "D08",
+   "D09",
+   "D10",
+   "D11",
+   "D14",
+   "D15",
+   "D16",
+   "D17",
+   "D19",
+   "D20"
+  ]
+ },
+ "playCoverage": {
+  "count": 0,
+  "ratio": 0,
+  "labels": []
+ },
+ "contentGap": {
+  "count": 13,
+  "ratio": 0.65,
+  "labels": [
+   "D02",
+   "D04",
+   "D05",
+   "D08",
+   "D09",
+   "D10",
+   "D11",
+   "D14",
+   "D15",
+   "D16",
+   "D17",
+   "D19",
+   "D20"
+  ]
+ },
+ "noSuitableStory": {
+  "count": 7,
+  "ratio": 0.35,
+  "labels": [
+   "D01",
+   "D03",
+   "D06",
+   "D07",
+   "D12",
+   "D13",
+   "D18"
+  ]
+ },
+ "matchMs": 3.85,
+ "assembleMs": 0,
+ "verifyMs": 0,
+ "users": [
+  {
+   "label": "D01",
+   "userId": "synthetic-childhood-2014",
+   "name": "한유나",
+   "datasetSha256": "f476f195541bf2053952ed70733d1ec39774f818bda0157751bd1b9e8a12ccd0",
+   "memories": 6,
+   "usable": 6,
+   "stages": 2,
+   "usableStages": 1,
+   "matchMs": 0.29,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 4
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 6
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D02",
+   "userId": "synthetic-adult-1992",
+   "name": "박성민",
+   "datasetSha256": "cceeee310d8a0880cff122614e6a320785dfc611639b3dcd6330edca603013e0",
+   "memories": 6,
+   "usable": 6,
+   "stages": 4,
+   "usableStages": 2,
+   "matchMs": 0.18,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.492,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 21
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D03",
+   "userId": "synthetic-one-photo-1985",
+   "name": "최미라",
+   "datasetSha256": "9cb1e9a6c06d5e376e7ff30a5ab9581b0121f9133c4d8fe4126fd602d2942168",
+   "memories": 1,
+   "usable": 1,
+   "stages": 5,
+   "usableStages": 1,
+   "matchMs": 0.05,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D04",
+   "userId": "synthetic-travel-1988",
+   "name": "오세훈",
+   "datasetSha256": "217e712b8d45631b98fa10c71244a783935c912550a5f2794d3854731a697293",
+   "memories": 6,
+   "usable": 6,
+   "stages": 4,
+   "usableStages": 2,
+   "matchMs": 0.17,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.492,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 17
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 11
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D05",
+   "userId": "synthetic-daily-1995",
+   "name": "정하늘",
+   "datasetSha256": "c5d25d208b7f3574b445abb79a1bd587f6203e1845052c9ab97d4476854a8c41",
+   "memories": 6,
+   "usable": 6,
+   "stages": 4,
+   "usableStages": 2,
+   "matchMs": 0.16,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.612,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 27
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 4
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D06",
+   "userId": "synthetic-indoor-1998",
+   "name": "윤가은",
+   "datasetSha256": "226bc0d563cb2c174240a798852acb27ebd02c295f7c6d3b8e413e28f78f63eb",
+   "memories": 6,
+   "usable": 6,
+   "stages": 3,
+   "usableStages": 1,
+   "matchMs": 0.07,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D07",
+   "userId": "synthetic-same-place-1990",
+   "name": "장도윤",
+   "datasetSha256": "28a7a2d8134e74be7d73f077cb9d09871c722e1b9035a649f6f8108d82d77f15",
+   "memories": 6,
+   "usable": 6,
+   "stages": 4,
+   "usableStages": 2,
+   "matchMs": 0.06,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D08",
+   "userId": "synthetic-no-job-2000",
+   "name": "서예린",
+   "datasetSha256": "122bbf1b869a497d1c097e51f7e6a875e98a1360acae89d4f9a54b43e0691dfe",
+   "memories": 5,
+   "usable": 5,
+   "stages": 3,
+   "usableStages": 2,
+   "matchMs": 0.12,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 17
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D09",
+   "userId": "synthetic-no-school-1978",
+   "name": "김태호",
+   "datasetSha256": "69f9e957e0c368782af73d56758c05e0fc6166038569beee2d7bfbe72dc4fa58",
+   "memories": 5,
+   "usable": 5,
+   "stages": 5,
+   "usableStages": 2,
+   "matchMs": 0.21,
+   "stories": [
+    {
+     "storyId": "MS02",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.545,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 9
+    },
+    {
+     "storyId": "MS08",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.545,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 7
+    },
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.425,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 30
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 13
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    }
+   ],
+   "conditionsMet": [
+    "MS02",
+    "MS08",
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS02",
+    "MS08",
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D10",
+   "userId": "synthetic-gap-1972",
+   "name": "배수아",
+   "datasetSha256": "fc941317c6e280652ffa17e02378fe93b5a2efb20fe5fc24f171f8eccd1059c9",
+   "memories": 4,
+   "usable": 4,
+   "stages": 6,
+   "usableStages": 3,
+   "matchMs": 0.22,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.425,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 37
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D11",
+   "userId": "synthetic-excluded-1986",
+   "name": "조민재",
+   "datasetSha256": "7f11904aa09e0a2f677cca81886cd3e503e3656ebff377caf0dd4510a38570bc",
+   "memories": 5,
+   "usable": 3,
+   "stages": 5,
+   "usableStages": 2,
+   "matchMs": 0.13,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.425,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 12
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D12",
+   "userId": "synthetic-sensitive-1991",
+   "name": "황보람",
+   "datasetSha256": "7aa5b8c9a50f21e841d4780d7e5f84a36adc868478a6534eeaddfa01c876686f",
+   "memories": 5,
+   "usable": 4,
+   "stages": 4,
+   "usableStages": 2,
+   "matchMs": 0.06,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 3
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D13",
+   "userId": "synthetic-child-2017",
+   "name": "서하린",
+   "datasetSha256": "d496573a2fd5c323c62759560af595b15c13bb6dc530a14816a190567982b125",
+   "memories": 3,
+   "usable": 3,
+   "stages": 1,
+   "usableStages": 1,
+   "matchMs": 0.05,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D14",
+   "userId": "synthetic-elder-1946",
+   "name": "문팔순",
+   "datasetSha256": "15a7f256abb03321019d17339368116fffc1e11124559d90ccc49b116af6088a",
+   "memories": 6,
+   "usable": 6,
+   "stages": 9,
+   "usableStages": 6,
+   "matchMs": 1.06,
+   "stories": [
+    {
+     "storyId": "MS10",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.767,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 7
+    },
+    {
+     "storyId": "MS06",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.525,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 16
+    },
+    {
+     "storyId": "MS08",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.392,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 7
+    },
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.333,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 106
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS10",
+    "MS06",
+    "MS08",
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS10",
+    "MS06",
+    "MS08",
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D15",
+   "userId": "synthetic-uncertain-date-1983",
+   "name": "노은결",
+   "datasetSha256": "96d900a4032923ed46b601e48429bf4414fb0992bee5c515b110b0e3e7f7a547",
+   "memories": 5,
+   "usable": 3,
+   "stages": 3,
+   "usableStages": 2,
+   "matchMs": 0.1,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.492,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 7
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D16",
+   "userId": "synthetic-sparse-visual-1989",
+   "name": "서진우",
+   "datasetSha256": "965a48c4dd8225a3a23909d525204e2330dc37d903820de0a030587370f7bac3",
+   "memories": 4,
+   "usable": 4,
+   "stages": 4,
+   "usableStages": 2,
+   "matchMs": 0.07,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.525,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 7
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D17",
+   "userId": "synthetic-indoor-gap-1965",
+   "name": "배지호",
+   "datasetSha256": "9ef902f588edfb1fcceb3954059e1d9ef663b80b01094efe508b50a7ef7ed929",
+   "memories": 5,
+   "usable": 5,
+   "stages": 7,
+   "usableStages": 3,
+   "matchMs": 0.22,
+   "stories": [
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 37
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 2
+    }
+   ],
+   "conditionsMet": [
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D18",
+   "userId": "synthetic-two-beaches-1994",
+   "name": "강바다",
+   "datasetSha256": "43b96361c91ea7d42d1d7bff7c305b20cb6e573f497454bf00b1fefd865cf79f",
+   "memories": 4,
+   "usable": 4,
+   "stages": 4,
+   "usableStages": 1,
+   "matchMs": 0.06,
+   "stories": [
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS02",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 4
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS08",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS09",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS10",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D19",
+   "userId": "synthetic-library-repeat-1997",
+   "name": "남시우",
+   "datasetSha256": "6b9b6348e7febaadff20baf8e350d8435dbdb0cf83442f08bf863a0d62feb325",
+   "memories": 5,
+   "usable": 5,
+   "stages": 3,
+   "usableStages": 2,
+   "matchMs": 0.23,
+   "stories": [
+    {
+     "storyId": "MS02",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 23
+    },
+    {
+     "storyId": "MS08",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 17
+    },
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 17
+    },
+    {
+     "storyId": "MS10",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 17
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS05",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 11
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS02",
+    "MS08",
+    "MS09",
+    "MS10"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS02",
+    "MS08",
+    "MS09",
+    "MS10"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  },
+  {
+   "label": "D20",
+   "userId": "synthetic-day-library-1984",
+   "name": "이도경",
+   "datasetSha256": "2eca064f35dc50b4731115b4a5f26bf17b0def5c357a4c17ab990a81fb6551e3",
+   "memories": 5,
+   "usable": 5,
+   "stages": 2,
+   "usableStages": 2,
+   "matchMs": 0.34,
+   "stories": [
+    {
+     "storyId": "MS05",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.722,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 5
+    },
+    {
+     "storyId": "MS02",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.653,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 29
+    },
+    {
+     "storyId": "MS10",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.505,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 12
+    },
+    {
+     "storyId": "MS08",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.465,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 21
+    },
+    {
+     "storyId": "MS09",
+     "eligible": true,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": 0.425,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "variants_absent"
+     ],
+     "searchComplete": true,
+     "searchNodes": 30
+    },
+    {
+     "storyId": "MS01",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS03",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS04",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    },
+    {
+     "storyId": "MS06",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": false,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 13
+    },
+    {
+     "storyId": "MS07",
+     "eligible": false,
+     "assemblable": false,
+     "variantsPresent": true,
+     "score": null,
+     "scoreKind": "relative-fit",
+     "exclusions": [
+      "required_slot_unfilled"
+     ],
+     "searchComplete": true,
+     "searchNodes": 1
+    }
+   ],
+   "conditionsMet": [
+    "MS05",
+    "MS02",
+    "MS10",
+    "MS08",
+    "MS09"
+   ],
+   "assemblable": [],
+   "chosen": null,
+   "chosenScore": null,
+   "skippedUnassemblable": [
+    "MS05",
+    "MS02",
+    "MS10",
+    "MS08",
+    "MS09"
+   ],
+   "attempts": [],
+   "playableAuthored": []
+  }
+ ]
+}

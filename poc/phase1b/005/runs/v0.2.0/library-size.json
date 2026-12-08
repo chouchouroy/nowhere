@@ -1,0 +1,72 @@
+{
+ "files": {
+  "stories/MS01.json": {
+   "bytes": 3340,
+   "gzip": 1119
+  },
+  "variants/MS01.json": {
+   "bytes": 22395,
+   "gzip": 5767
+  },
+  "stories/MS02.json": {
+   "bytes": 1454,
+   "gzip": 551
+  },
+  "stories/MS03.json": {
+   "bytes": 1233,
+   "gzip": 560
+  },
+  "stories/MS04.json": {
+   "bytes": 2384,
+   "gzip": 1076
+  },
+  "variants/MS04.json": {
+   "bytes": 19602,
+   "gzip": 5259
+  },
+  "stories/MS05.json": {
+   "bytes": 966,
+   "gzip": 546
+  },
+  "stories/MS06.json": {
+   "bytes": 1459,
+   "gzip": 632
+  },
+  "stories/MS07.json": {
+   "bytes": 3103,
+   "gzip": 1336
+  },
+  "variants/MS07.json": {
+   "bytes": 31741,
+   "gzip": 7912
+  },
+  "stories/MS08.json": {
+   "bytes": 1251,
+   "gzip": 542
+  },
+  "stories/MS09.json": {
+   "bytes": 1228,
+   "gzip": 555
+  },
+  "stories/MS10.json": {
+   "bytes": 1260,
+   "gzip": 515
+  }
+ },
+ "total": {
+  "bytes": 91416,
+  "gzip": 26370
+ },
+ "variantCounts": {
+  "MS01": 17,
+  "MS02": 0,
+  "MS03": 0,
+  "MS04": 14,
+  "MS05": 0,
+  "MS06": 0,
+  "MS07": 20,
+  "MS08": 0,
+  "MS09": 0,
+  "MS10": 0
+ }
+}

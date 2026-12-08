@@ -1,0 +1,164 @@
+{
+ "storyId": "MS07",
+ "users": [
+  "A",
+  "B"
+ ],
+ "lineCount": {
+  "a": 102,
+  "b": 83
+ },
+ "sharedLines": 52,
+ "sharedLineRatio": 0.51,
+ "sameVariantBeats": 5,
+ "beats": [
+  {
+   "slot": "shift",
+   "beat": "shift.open",
+   "a": "shift.open.library",
+   "b": "shift.open.warehouse",
+   "sameVariant": false
+  },
+  {
+   "slot": "shift",
+   "beat": "shift.suspects",
+   "a": "shift.suspects",
+   "b": "shift.suspects",
+   "sameVariant": true
+  },
+  {
+   "slot": "shift",
+   "beat": "shift.evidence",
+   "a": "shift.evidence.after",
+   "b": "shift.evidence.direct",
+   "sameVariant": false
+  },
+  {
+   "slot": "shift",
+   "beat": "shift.confront",
+   "a": "shift.confront",
+   "b": "shift.confront",
+   "sameVariant": true
+  },
+  {
+   "slot": "shift",
+   "beat": "shift.close",
+   "a": "shift.close",
+   "b": "shift.close",
+   "sameVariant": true
+  },
+  {
+   "slot": "before",
+   "beat": "before.open",
+   "a": "before.open.field",
+   "b": "before.open.gym",
+   "sameVariant": false
+  },
+  {
+   "slot": "before",
+   "beat": "before.count",
+   "a": "before.count",
+   "b": "before.count",
+   "sameVariant": true
+  },
+  {
+   "slot": "before",
+   "beat": "before.evidence",
+   "a": "before.evidence.paper",
+   "b": "before.evidence.cloth",
+   "sameVariant": false
+  },
+  {
+   "slot": "before",
+   "beat": "before.choice",
+   "a": "before.choice",
+   "b": "before.choice",
+   "sameVariant": true
+  },
+  {
+   "slot": "after",
+   "beat": "after.open",
+   "a": "after.open",
+   "b": null,
+   "sameVariant": false
+  },
+  {
+   "slot": "after",
+   "beat": "after.evidence",
+   "a": "after.evidence",
+   "b": null,
+   "sameVariant": false
+  },
+  {
+   "slot": "after",
+   "beat": "after.choice",
+   "a": "after.choice",
+   "b": null,
+   "sameVariant": false
+  }
+ ],
+ "chapters": [
+  {
+   "slot": "shift",
+   "a": {
+    "memoryId": "mem-a-07",
+    "date": "2014-07-19",
+    "stage": "twenties",
+    "place": "편의점",
+    "ages": {
+     "seonwoo": 41,
+     "taehee": 59,
+     "jin": 22,
+     "mahyun": 34
+    }
+   },
+   "b": {
+    "memoryId": "mem-b-02",
+    "date": "2023-08-14",
+    "stage": "twenties",
+    "place": "물류창고",
+    "ages": {
+     "seonwoo": 41,
+     "taehee": 59,
+     "jin": 22,
+     "mahyun": 34
+    }
+   }
+  },
+  {
+   "slot": "before",
+   "a": {
+    "memoryId": "mem-a-03",
+    "date": "2003-05-17",
+    "stage": "teens",
+    "place": "학교 운동장",
+    "ages": {
+     "jin": 11
+    }
+   },
+   "b": {
+    "memoryId": "mem-b-01",
+    "date": "2017-10-21",
+    "stage": "teens",
+    "place": "학교 체육관",
+    "ages": {
+     "jin": 16
+    }
+   }
+  },
+  {
+   "slot": "after",
+   "a": {
+    "memoryId": "mem-a-10",
+    "date": "2022-06-05",
+    "stage": "thirties",
+    "place": "구립도서관 반납 데스크",
+    "ages": {
+     "jin": 30
+    }
+   },
+   "b": null
+  }
+ ],
+ "frameShared": "프롤로그, 히든, 엔딩의 저작 문장은 두 사용자에게 같다. 크레딧 항목과 사건 목록은 각자의 기록으로 채워진다."
+}

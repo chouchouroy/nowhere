@@ -1,0 +1,2384 @@
+{
+ "matchVersion": "0.2.0",
+ "weights": {
+  "quality": 0.35,
+  "coverage": 0.25,
+  "requiredStrength": 0.2,
+  "specificity": 0.2,
+  "repeatPenalty": 0.2
+ },
+ "scoreKind": "relative-fit",
+ "lexiconVersion": "0.1.0",
+ "scoreMeaning": "규칙 기반 상대 적합도다. 개인화 성공 확률이나 정확도가 아니다.",
+ "libraryHash": "99963c4e87a42403b168b5ad3be9392c68c184ef0d77fb71f8545cc805b2e298",
+ "presentYear": 2026,
+ "users": {
+  "A": {
+   "userId": "synthetic-rich-1988",
+   "datasetSha256": "afe229af979c3c4402ee4ecd286bb749912fcf3de884b6fc34dc597fc196ae68"
+  },
+  "B": {
+   "userId": "synthetic-sparse-2001",
+   "datasetSha256": "55f0d1f3f9a731ffa4d69f1a5bbcc06af43dfec59df248d740dd6bf065d88b13"
+  },
+  "C": {
+   "userId": "synthetic-gap-1975",
+   "datasetSha256": "a1abd87a5ec28132f332ad7bcc16acea3889e562f2bcec714b7634473a1cca4d"
+  }
+ },
+ "matrix": {
+  "A": [
+   {
+    "storyId": "MS01",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": true,
+    "exclusions": [],
+    "scoreKind": "relative-fit",
+    "score": 0.871,
+    "playScore": 0.871,
+    "conditionScore": 0.871,
+    "components": {
+     "quality": 1,
+     "coverage": 0.75,
+     "requiredStrength": 1,
+     "specificity": 0.667,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "d1": "mem-a-04",
+     "d2": "mem-a-08",
+     "d4": "mem-a-10"
+    },
+    "conditionBindings": {
+     "d1": "mem-a-04",
+     "d2": "mem-a-08",
+     "d4": "mem-a-10"
+    },
+    "quality": {
+     "d1": 2,
+     "d2": 2,
+     "d4": 2
+    },
+    "reasons": {
+     "d1": {
+      "acceptedShare": 0.333,
+      "tags": {
+       "rain": [
+        "mem-a-04.visual"
+       ]
+      },
+      "family": "transit",
+      "workFamily": null
+     },
+     "d2": {
+      "acceptedShare": 0.333,
+      "tags": {
+       "snow": [
+        "mem-a-08.objects[1]"
+       ]
+      },
+      "family": "street",
+      "workFamily": null
+     },
+     "d4": {
+      "acceptedShare": 0.333,
+      "tags": {
+       "rain": [
+        "mem-a-10.situation"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "search": {
+     "nodes": 40,
+     "truncated": false,
+     "complete": true,
+     "considered": 18
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": true,
+     "assemblable": true,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS10",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.814,
+    "playScore": null,
+    "conditionScore": 0.814,
+    "components": {
+     "quality": 0.9,
+     "coverage": 0.75,
+     "requiredStrength": 1,
+     "specificity": 0.556,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "match1": "mem-a-02",
+     "match2": "mem-a-03",
+     "match3": "mem-a-06"
+    },
+    "conditionBindings": {
+     "match1": "mem-a-02",
+     "match2": "mem-a-03",
+     "match3": "mem-a-06"
+    },
+    "quality": {
+     "match1": 2,
+     "match2": 2,
+     "match3": 1
+    },
+    "reasons": {
+     "match1": {
+      "acceptedShare": 0.444,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "match2": {
+      "acceptedShare": 0.444,
+      "tags": {},
+      "family": "festival",
+      "workFamily": null
+     },
+     "match3": {
+      "acceptedShare": 0.444,
+      "tags": {},
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "childhood",
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 53,
+     "truncated": false,
+     "complete": true,
+     "considered": 36
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS02",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.791,
+    "playScore": null,
+    "conditionScore": 0.791,
+    "components": {
+     "quality": 0.9,
+     "coverage": 0.75,
+     "requiredStrength": 1,
+     "specificity": 0.444,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "c1": "mem-a-06",
+     "c2": "mem-a-10",
+     "c4": "mem-a-03"
+    },
+    "conditionBindings": {
+     "c1": "mem-a-06",
+     "c2": "mem-a-10",
+     "c4": "mem-a-03"
+    },
+    "quality": {
+     "c1": 2,
+     "c2": 2,
+     "c4": 1
+    },
+    "reasons": {
+     "c1": {
+      "acceptedShare": 0.556,
+      "tags": {
+       "work_direct": [
+        "mem-a-06.placeType",
+        "mem-a-06.userStatement"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     },
+     "c2": {
+      "acceptedShare": 0.556,
+      "tags": {
+       "work_direct": [
+        "mem-a-10.placeType",
+        "mem-a-10.userStatement"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     },
+     "c4": {
+      "acceptedShare": 0.556,
+      "tags": {},
+      "family": "festival",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "twenties",
+     "thirties",
+     "teens"
+    ],
+    "search": {
+     "nodes": 126,
+     "truncated": false,
+     "complete": true,
+     "considered": 64
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS03",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.789,
+    "playScore": null,
+    "conditionScore": 0.789,
+    "components": {
+     "quality": 1,
+     "coverage": 0.75,
+     "requiredStrength": 1,
+     "specificity": 0.259,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "misidentified": "mem-a-03",
+     "standin1": "mem-a-06",
+     "standin2": "mem-a-10"
+    },
+    "conditionBindings": {
+     "misidentified": "mem-a-03",
+     "standin1": "mem-a-06",
+     "standin2": "mem-a-10"
+    },
+    "quality": {
+     "misidentified": 2,
+     "standin1": 2,
+     "standin2": 2
+    },
+    "reasons": {
+     "misidentified": {
+      "acceptedShare": 0.444,
+      "tags": {
+       "countable": [
+        "mem-a-03.objects[0]",
+        "mem-a-03.objects[1]"
+       ]
+      },
+      "family": "festival",
+      "workFamily": null
+     },
+     "standin1": {
+      "acceptedShare": 0.889,
+      "tags": {},
+      "family": "library",
+      "workFamily": "library"
+     },
+     "standin2": {
+      "acceptedShare": 0.889,
+      "tags": {},
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "search": {
+     "nodes": 145,
+     "truncated": false,
+     "complete": true,
+     "considered": 116
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS06",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.76,
+    "playScore": null,
+    "conditionScore": 0.76,
+    "components": {
+     "quality": 1,
+     "coverage": 0.75,
+     "requiredStrength": 1,
+     "specificity": 0.111,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "late": "mem-a-10",
+     "middle": "mem-a-06",
+     "early": "mem-a-03"
+    },
+    "conditionBindings": {
+     "late": "mem-a-10",
+     "middle": "mem-a-06",
+     "early": "mem-a-03"
+    },
+    "quality": {
+     "late": 2,
+     "middle": 2,
+     "early": 2
+    },
+    "reasons": {
+     "late": {
+      "acceptedShare": 0.889,
+      "tags": {},
+      "family": "library",
+      "workFamily": "library"
+     },
+     "middle": {
+      "acceptedShare": 0.889,
+      "tags": {},
+      "family": "library",
+      "workFamily": "library"
+     },
+     "early": {
+      "acceptedShare": 0.889,
+      "tags": {},
+      "family": "festival",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "thirties",
+     "twenties",
+     "teens"
+    ],
+    "search": {
+     "nodes": 223,
+     "truncated": false,
+     "complete": true,
+     "considered": 28
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS05",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.742,
+    "playScore": null,
+    "conditionScore": 0.742,
+    "components": {
+     "quality": 1,
+     "coverage": 0.5,
+     "requiredStrength": 1,
+     "specificity": 0.334,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "desk": "mem-a-06",
+     "elsewhere": "mem-a-10"
+    },
+    "conditionBindings": {
+     "desk": "mem-a-06",
+     "elsewhere": "mem-a-10"
+    },
+    "quality": {
+     "desk": 2,
+     "elsewhere": 2
+    },
+    "reasons": {
+     "desk": {
+      "acceptedShare": 0.333,
+      "tags": {
+       "work": [
+        "mem-a-06.userStatement"
+       ],
+       "work_direct": [
+        "mem-a-06.placeType",
+        "mem-a-06.userStatement"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     },
+     "elsewhere": {
+      "acceptedShare": 1,
+      "tags": {
+       "work": [
+        "mem-a-10.userStatement"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "twenties",
+     "thirties"
+    ],
+    "search": {
+     "nodes": 23,
+     "truncated": false,
+     "complete": true,
+     "considered": 19
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS07",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": true,
+    "exclusions": [],
+    "scoreKind": "relative-fit",
+    "score": 0.738,
+    "playScore": 0.738,
+    "conditionScore": 0.738,
+    "components": {
+     "quality": 0.8,
+     "coverage": 0.75,
+     "requiredStrength": 0.5,
+     "specificity": 0.852,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "shift": "mem-a-07",
+     "before": "mem-a-03",
+     "after": "mem-a-10"
+    },
+    "conditionBindings": {
+     "shift": "mem-a-07",
+     "before": "mem-a-03",
+     "after": "mem-a-10"
+    },
+    "quality": {
+     "shift": 1,
+     "before": 2,
+     "after": 2
+    },
+    "reasons": {
+     "shift": {
+      "acceptedShare": 0.111,
+      "tags": {
+       "night": [
+        "mem-a-07.situation",
+        "mem-a-07.visual"
+       ],
+       "work": [
+        "mem-a-07.userStatement"
+       ]
+      },
+      "family": "shop",
+      "workFamily": "library"
+     },
+     "before": {
+      "acceptedShare": 0.111,
+      "tags": {
+       "countable": [
+        "mem-a-03.objects[0]",
+        "mem-a-03.objects[1]"
+       ],
+       "festival": [
+        "mem-a-03.placeType",
+        "mem-a-03.userStatement"
+       ]
+      },
+      "family": "festival",
+      "workFamily": null
+     },
+     "after": {
+      "acceptedShare": 0.222,
+      "tags": {
+       "work": [
+        "mem-a-10.userStatement"
+       ],
+       "work_direct": [
+        "mem-a-10.placeType",
+        "mem-a-10.userStatement"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "twenties",
+     "teens",
+     "thirties"
+    ],
+    "search": {
+     "nodes": 5,
+     "truncated": false,
+     "complete": true,
+     "considered": 2
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": true,
+     "assemblable": true,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS09",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.738,
+    "playScore": null,
+    "conditionScore": 0.738,
+    "components": {
+     "quality": 1,
+     "coverage": 0.75,
+     "requiredStrength": 1,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "frame1": "mem-a-02",
+     "frame2": "mem-a-03",
+     "frame3": "mem-a-06"
+    },
+    "conditionBindings": {
+     "frame1": "mem-a-02",
+     "frame2": "mem-a-03",
+     "frame3": "mem-a-06"
+    },
+    "quality": {
+     "frame1": 2,
+     "frame2": 2,
+     "frame3": 2
+    },
+    "reasons": {
+     "frame1": {
+      "acceptedShare": 1,
+      "tags": {
+       "meal": [
+        "mem-a-02.objects[0]"
+       ]
+      },
+      "family": "school",
+      "workFamily": null
+     },
+     "frame2": {
+      "acceptedShare": 1,
+      "tags": {
+       "countable": [
+        "mem-a-03.objects[0]",
+        "mem-a-03.objects[1]"
+       ],
+       "printed": [
+        "mem-a-03.objects[1]"
+       ]
+      },
+      "family": "festival",
+      "workFamily": null
+     },
+     "frame3": {
+      "acceptedShare": 1,
+      "tags": {
+       "time_record": [
+        "mem-a-06.objects[0]",
+        "mem-a-06.objects[1]"
+       ]
+      },
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "childhood",
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 394,
+     "truncated": false,
+     "complete": true,
+     "considered": 324
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS08",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.451,
+    "playScore": null,
+    "conditionScore": 0.451,
+    "components": {
+     "quality": 0.5,
+     "coverage": 0.75,
+     "requiredStrength": 0,
+     "specificity": 0.444,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "rumor1": "mem-a-02",
+     "rumor2": "mem-a-03",
+     "rumor3": "mem-a-06"
+    },
+    "conditionBindings": {
+     "rumor1": "mem-a-02",
+     "rumor2": "mem-a-03",
+     "rumor3": "mem-a-06"
+    },
+    "quality": {
+     "rumor1": 1,
+     "rumor2": 1,
+     "rumor3": 1
+    },
+    "reasons": {
+     "rumor1": {
+      "acceptedShare": 0.556,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "rumor2": {
+      "acceptedShare": 0.556,
+      "tags": {},
+      "family": "festival",
+      "workFamily": null
+     },
+     "rumor3": {
+      "acceptedShare": 0.556,
+      "tags": {},
+      "family": "library",
+      "workFamily": "library"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [
+     "childhood",
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 84,
+     "truncated": false,
+     "complete": true,
+     "considered": 60
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS04",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "notice",
+       "origin"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "childhood",
+     "teens",
+     "twenties",
+     "thirties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 1,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": true,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   }
+  ],
+  "B": [
+   {
+    "storyId": "MS07",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": true,
+    "exclusions": [],
+    "scoreKind": "relative-fit",
+    "score": 0.9,
+    "playScore": 0.9,
+    "conditionScore": 0.9,
+    "components": {
+     "quality": 1,
+     "coverage": 1,
+     "requiredStrength": 1,
+     "specificity": 0.5,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "shift": "mem-b-02",
+     "before": "mem-b-01"
+    },
+    "conditionBindings": {
+     "shift": "mem-b-02",
+     "before": "mem-b-01"
+    },
+    "quality": {
+     "shift": 2,
+     "before": 2
+    },
+    "reasons": {
+     "shift": {
+      "acceptedShare": 0.5,
+      "tags": {
+       "night": [
+        "mem-b-02.situation",
+        "mem-b-02.visual"
+       ],
+       "work": [
+        "mem-b-02.userStatement"
+       ],
+       "work_direct": [
+        "mem-b-02.placeType",
+        "mem-b-02.userStatement"
+       ]
+      },
+      "family": "warehouse",
+      "workFamily": "warehouse"
+     },
+     "before": {
+      "acceptedShare": 0.5,
+      "tags": {
+       "countable": [
+        "mem-b-01.objects[0]"
+       ],
+       "festival": [
+        "mem-b-01.userStatement"
+       ]
+      },
+      "family": "school",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [
+     "twenties",
+     "teens"
+    ],
+    "search": {
+     "nodes": 4,
+     "truncated": false,
+     "complete": true,
+     "considered": 1
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": true,
+     "assemblable": true,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS09",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.8,
+    "playScore": null,
+    "conditionScore": 0.8,
+    "components": {
+     "quality": 1,
+     "coverage": 1,
+     "requiredStrength": 1,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "frame1": "mem-b-01",
+     "frame2": "mem-b-02"
+    },
+    "conditionBindings": {
+     "frame1": "mem-b-01",
+     "frame2": "mem-b-02"
+    },
+    "quality": {
+     "frame1": 2,
+     "frame2": 2
+    },
+    "reasons": {
+     "frame1": {
+      "acceptedShare": 1,
+      "tags": {
+       "countable": [
+        "mem-b-01.objects[0]"
+       ]
+      },
+      "family": "school",
+      "workFamily": null
+     },
+     "frame2": {
+      "acceptedShare": 1,
+      "tags": {
+       "meal": [
+        "mem-b-02.objects[1]"
+       ]
+      },
+      "family": "warehouse",
+      "workFamily": "warehouse"
+     }
+    },
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 7,
+     "truncated": false,
+     "complete": true,
+     "considered": 2
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS05",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.692,
+    "playScore": null,
+    "conditionScore": 0.692,
+    "components": {
+     "quality": 0.833,
+     "coverage": 1,
+     "requiredStrength": 0.5,
+     "specificity": 0.25,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "desk": "mem-b-02",
+     "elsewhere": "mem-b-01"
+    },
+    "conditionBindings": {
+     "desk": "mem-b-02",
+     "elsewhere": "mem-b-01"
+    },
+    "quality": {
+     "desk": 2,
+     "elsewhere": 1
+    },
+    "reasons": {
+     "desk": {
+      "acceptedShare": 0.5,
+      "tags": {
+       "work": [
+        "mem-b-02.userStatement"
+       ],
+       "work_direct": [
+        "mem-b-02.placeType",
+        "mem-b-02.userStatement"
+       ]
+      },
+      "family": "warehouse",
+      "workFamily": "warehouse"
+     },
+     "elsewhere": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [
+     "twenties",
+     "teens"
+    ],
+    "search": {
+     "nodes": 3,
+     "truncated": false,
+     "complete": true,
+     "considered": 1
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS08",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.612,
+    "playScore": null,
+    "conditionScore": 0.612,
+    "components": {
+     "quality": 0.75,
+     "coverage": 1,
+     "requiredStrength": 0.5,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "rumor1": "mem-b-01",
+     "rumor2": "mem-b-02"
+    },
+    "conditionBindings": {
+     "rumor1": "mem-b-01",
+     "rumor2": "mem-b-02"
+    },
+    "quality": {
+     "rumor1": 1,
+     "rumor2": 2
+    },
+    "reasons": {
+     "rumor1": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "rumor2": {
+      "acceptedShare": 1,
+      "tags": {
+       "night": [
+        "mem-b-02.situation",
+        "mem-b-02.visual"
+       ]
+      },
+      "family": "warehouse",
+      "workFamily": "warehouse"
+     }
+    },
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 7,
+     "truncated": false,
+     "complete": true,
+     "considered": 2
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS10",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.612,
+    "playScore": null,
+    "conditionScore": 0.612,
+    "components": {
+     "quality": 0.75,
+     "coverage": 1,
+     "requiredStrength": 0.5,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "match1": "mem-b-01",
+     "match2": "mem-b-02"
+    },
+    "conditionBindings": {
+     "match1": "mem-b-01",
+     "match2": "mem-b-02"
+    },
+    "quality": {
+     "match1": 2,
+     "match2": 1
+    },
+    "reasons": {
+     "match1": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "match2": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "warehouse",
+      "workFamily": "warehouse"
+     }
+    },
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 7,
+     "truncated": false,
+     "complete": true,
+     "considered": 2
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS03",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.475,
+    "playScore": null,
+    "conditionScore": 0.475,
+    "components": {
+     "quality": 0.5,
+     "coverage": 1,
+     "requiredStrength": 0,
+     "specificity": 0.25,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "misidentified": "mem-b-01",
+     "standin1": "mem-b-02"
+    },
+    "conditionBindings": {
+     "misidentified": "mem-b-01",
+     "standin1": "mem-b-02"
+    },
+    "quality": {
+     "misidentified": 1,
+     "standin1": 1
+    },
+    "reasons": {
+     "misidentified": {
+      "acceptedShare": 0.5,
+      "tags": {
+       "countable": [
+        "mem-b-01.objects[0]"
+       ]
+      },
+      "family": "school",
+      "workFamily": null
+     },
+     "standin1": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "warehouse",
+      "workFamily": "warehouse"
+     }
+    },
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [
+     "teens",
+     "twenties"
+    ],
+    "search": {
+     "nodes": 4,
+     "truncated": false,
+     "complete": true,
+     "considered": 1
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS01",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "d1",
+       "d2"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 1,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": true,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS02",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "c1",
+       "c2"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 2,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS04",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "notice",
+       "origin"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 1,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": true,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS06",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "late",
+       "middle",
+       "early"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "teens",
+     "twenties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 5,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   }
+  ],
+  "C": [
+   {
+    "storyId": "MS04",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": true,
+    "exclusions": [],
+    "scoreKind": "relative-fit",
+    "score": 0.912,
+    "playScore": 0.912,
+    "conditionScore": 0.912,
+    "components": {
+     "quality": 0.9,
+     "coverage": 1,
+     "requiredStrength": 1,
+     "specificity": 0.733,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "notice": "mem-c-04",
+     "origin": "mem-c-01",
+     "echo": "mem-c-02"
+    },
+    "conditionBindings": {
+     "notice": "mem-c-04",
+     "origin": "mem-c-01",
+     "echo": "mem-c-02"
+    },
+    "quality": {
+     "notice": 2,
+     "origin": 2,
+     "echo": 1
+    },
+    "reasons": {
+     "notice": {
+      "acceptedShare": 0.4,
+      "tags": {},
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     },
+     "origin": {
+      "acceptedShare": 0.2,
+      "tags": {
+       "printed": [
+        "mem-c-01.objects[0]",
+        "mem-c-01.objects[1]"
+       ]
+      },
+      "family": "workshop",
+      "workFamily": "workshop"
+     },
+     "echo": {
+      "acceptedShare": 0.2,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "forties",
+     "childhood",
+     "teens"
+    ],
+    "search": {
+     "nodes": 9,
+     "truncated": false,
+     "complete": true,
+     "considered": 4
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": true,
+     "assemblable": true,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS09",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.765,
+    "playScore": null,
+    "conditionScore": 0.765,
+    "components": {
+     "quality": 0.9,
+     "coverage": 1,
+     "requiredStrength": 1,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "frame1": "mem-c-01",
+     "frame2": "mem-c-04",
+     "frame3": "mem-c-02"
+    },
+    "conditionBindings": {
+     "frame1": "mem-c-01",
+     "frame2": "mem-c-04",
+     "frame3": "mem-c-02"
+    },
+    "quality": {
+     "frame1": 2,
+     "frame2": 2,
+     "frame3": 1
+    },
+    "reasons": {
+     "frame1": {
+      "acceptedShare": 1,
+      "tags": {
+       "printed": [
+        "mem-c-01.objects[0]",
+        "mem-c-01.objects[1]"
+       ]
+      },
+      "family": "workshop",
+      "workFamily": "workshop"
+     },
+     "frame2": {
+      "acceptedShare": 1,
+      "tags": {
+       "printed": [
+        "mem-c-04.objects[1]"
+       ],
+       "sound_item": [
+        "mem-c-04.objects[0]"
+       ]
+      },
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     },
+     "frame3": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "childhood",
+     "forties",
+     "teens"
+    ],
+    "search": {
+     "nodes": 52,
+     "truncated": false,
+     "complete": true,
+     "considered": 32
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS10",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.757,
+    "playScore": null,
+    "conditionScore": 0.757,
+    "components": {
+     "quality": 1,
+     "coverage": 0.667,
+     "requiredStrength": 1,
+     "specificity": 0.2,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "match1": "mem-c-02",
+     "match2": "mem-c-05"
+    },
+    "conditionBindings": {
+     "match1": "mem-c-02",
+     "match2": "mem-c-05"
+    },
+    "quality": {
+     "match1": 2,
+     "match2": 2
+    },
+    "reasons": {
+     "match1": {
+      "acceptedShare": 0.8,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "match2": {
+      "acceptedShare": 0.8,
+      "tags": {},
+      "family": "market",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "teens",
+     "forties"
+    ],
+    "search": {
+     "nodes": 17,
+     "truncated": false,
+     "complete": true,
+     "considered": 6
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS05",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.638,
+    "playScore": null,
+    "conditionScore": 0.638,
+    "components": {
+     "quality": 0.833,
+     "coverage": 0.667,
+     "requiredStrength": 0.5,
+     "specificity": 0.4,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "desk": "mem-c-04",
+     "elsewhere": "mem-c-01"
+    },
+    "conditionBindings": {
+     "desk": "mem-c-04",
+     "elsewhere": "mem-c-01"
+    },
+    "quality": {
+     "desk": 2,
+     "elsewhere": 1
+    },
+    "reasons": {
+     "desk": {
+      "acceptedShare": 0.2,
+      "tags": {
+       "work": [
+        "mem-c-04.userStatement"
+       ],
+       "work_direct": [
+        "mem-c-04.placeType",
+        "mem-c-04.userStatement"
+       ]
+      },
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     },
+     "elsewhere": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "workshop",
+      "workFamily": "workshop"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "forties",
+     "childhood"
+    ],
+    "search": {
+     "nodes": 4,
+     "truncated": false,
+     "complete": true,
+     "considered": 2
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS02",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.569,
+    "playScore": null,
+    "conditionScore": 0.569,
+    "components": {
+     "quality": 0.75,
+     "coverage": 0.667,
+     "requiredStrength": 0.5,
+     "specificity": 0.2,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "c1": "mem-c-01",
+     "c2": "mem-c-04"
+    },
+    "conditionBindings": {
+     "c1": "mem-c-01",
+     "c2": "mem-c-04"
+    },
+    "quality": {
+     "c1": 1,
+     "c2": 2
+    },
+    "reasons": {
+     "c1": {
+      "acceptedShare": 0.8,
+      "tags": {},
+      "family": "workshop",
+      "workFamily": "workshop"
+     },
+     "c2": {
+      "acceptedShare": 0.8,
+      "tags": {
+       "work_direct": [
+        "mem-c-04.placeType",
+        "mem-c-04.userStatement"
+       ]
+      },
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "childhood",
+     "forties"
+    ],
+    "search": {
+     "nodes": 23,
+     "truncated": false,
+     "complete": true,
+     "considered": 6
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS06",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.55,
+    "playScore": null,
+    "conditionScore": 0.55,
+    "components": {
+     "quality": 0.667,
+     "coverage": 1,
+     "requiredStrength": 0.333,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "late": "mem-c-04",
+     "middle": "mem-c-02",
+     "early": "mem-c-01"
+    },
+    "conditionBindings": {
+     "late": "mem-c-04",
+     "middle": "mem-c-02",
+     "early": "mem-c-01"
+    },
+    "quality": {
+     "late": 2,
+     "middle": 1,
+     "early": 1
+    },
+    "reasons": {
+     "late": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     },
+     "middle": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "early": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "workshop",
+      "workFamily": "workshop"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "forties",
+     "teens",
+     "childhood"
+    ],
+    "search": {
+     "nodes": 38,
+     "truncated": false,
+     "complete": true,
+     "considered": 3
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS03",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.452,
+    "playScore": null,
+    "conditionScore": 0.452,
+    "components": {
+     "quality": 0.5,
+     "coverage": 1,
+     "requiredStrength": 0,
+     "specificity": 0.133,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "misidentified": "mem-c-04",
+     "standin1": "mem-c-01",
+     "standin2": "mem-c-02"
+    },
+    "conditionBindings": {
+     "misidentified": "mem-c-04",
+     "standin1": "mem-c-01",
+     "standin2": "mem-c-02"
+    },
+    "quality": {
+     "misidentified": 1,
+     "standin1": 1,
+     "standin2": 1
+    },
+    "reasons": {
+     "misidentified": {
+      "acceptedShare": 0.6,
+      "tags": {
+       "sound_item": [
+        "mem-c-04.objects[0]"
+       ]
+      },
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     },
+     "standin1": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "workshop",
+      "workFamily": "workshop"
+     },
+     "standin2": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "forties",
+     "childhood",
+     "teens"
+    ],
+    "search": {
+     "nodes": 22,
+     "truncated": false,
+     "complete": true,
+     "considered": 12
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS08",
+    "storyVersion": "0.1.0",
+    "eligible": true,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "variants_absent"
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": 0.425,
+    "playScore": null,
+    "conditionScore": 0.425,
+    "components": {
+     "quality": 0.5,
+     "coverage": 1,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {
+     "rumor1": "mem-c-01",
+     "rumor2": "mem-c-02",
+     "rumor3": "mem-c-04"
+    },
+    "conditionBindings": {
+     "rumor1": "mem-c-01",
+     "rumor2": "mem-c-02",
+     "rumor3": "mem-c-04"
+    },
+    "quality": {
+     "rumor1": 1,
+     "rumor2": 1,
+     "rumor3": 1
+    },
+    "reasons": {
+     "rumor1": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "workshop",
+      "workFamily": "workshop"
+     },
+     "rumor2": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "school",
+      "workFamily": null
+     },
+     "rumor3": {
+      "acceptedShare": 1,
+      "tags": {},
+      "family": "broadcast",
+      "workFamily": "broadcast"
+     }
+    },
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "search": {
+     "nodes": 52,
+     "truncated": false,
+     "complete": true,
+     "considered": 32
+    },
+    "variantsPresent": false,
+    "status": {
+     "plan": true,
+     "conditionsMet": true,
+     "variantsPresent": false,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": false
+   },
+   {
+    "storyId": "MS01",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "d1",
+       "d2"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 1,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": true,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   },
+   {
+    "storyId": "MS07",
+    "storyVersion": "0.1.0",
+    "eligible": false,
+    "assemblable": false,
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "shift",
+       "before"
+      ]
+     }
+    ],
+    "scoreKind": "relative-fit",
+    "score": null,
+    "playScore": null,
+    "conditionScore": null,
+    "components": {
+     "quality": 0,
+     "coverage": 0,
+     "requiredStrength": 0,
+     "specificity": 0,
+     "repeatPenalty": 0
+    },
+    "bindings": {},
+    "conditionBindings": {},
+    "quality": {},
+    "reasons": {},
+    "usableStages": [
+     "childhood",
+     "teens",
+     "forties"
+    ],
+    "boundStages": [],
+    "search": {
+     "nodes": 1,
+     "truncated": false,
+     "complete": true,
+     "considered": 0
+    },
+    "variantsPresent": true,
+    "status": {
+     "plan": true,
+     "conditionsMet": false,
+     "variantsPresent": true,
+     "assemblable": false,
+     "verified": null,
+     "releasable": false,
+     "scoreKind": "relative-fit"
+    },
+    "authoredVariants": true
+   }
+  ]
+ }
+}

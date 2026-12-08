@@ -5,7 +5,7 @@ import { satisfies, characterAge } from "./match.mjs";
 import { usableRecords } from "./profile.mjs";
 import { hashOf, sha256 } from "./library.mjs";
 
-export const ENGINE_VERSION = "0.1.0";
+export const ENGINE_VERSION = "0.2.0";
 export const PACKAGE_SCHEMA = "nowhere.personalized-package/0.1";
 
 function seededRank(seed, ...parts) { return sha256([seed, ...parts].join("|")); }
@@ -148,6 +148,40 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
   };
   pkg.hash = hashOf({ ...pkg, hash: undefined });
   return pkg;
+}
+
+export function assignmentCovers({ story, variantsDoc, profile, bindings, presentYear = 2026 }) {
+  if (!variantsDoc?.variants?.length) return false;
+  const byId = Object.fromEntries(profile.records.map(r => [r.memoryId, r]));
+  const slotRecords = {};
+  for (const [slot, value] of Object.entries(bindings)) {
+    const rec = typeof value === "string" ? byId[value] : value;
+    if (!rec) return false;
+    slotRecords[slot] = rec;
+  }
+  const variants = variantsDoc.variants;
+  const taken = new Set(Object.values(slotRecords).map(r => r.memoryId));
+  const slotRefs = Object.fromEntries(Object.entries(slotRecords).map(([s, r]) => ["@" + s, r]));
+  const bound = new Set(Object.keys(slotRecords));
+  for (const slot of story.slots) {
+    const rec = slotRecords[slot.id];
+    if (!rec) continue;
+    const rec2 = secondaryOf(slot, rec, profile, story, taken);
+    if (rec2) taken.add(rec2.memoryId);
+    const ages = {};
+    for (const [name, c] of Object.entries(story.characters ?? {})) {
+      if (c.appearsIn && !c.appearsIn.includes(slot.id)) continue;
+      const age = characterAge(story, name, slotRecords, rec, presentYear);
+      if (age != null) ages[name] = age;
+    }
+    const ctx = { refs: { ...slotRefs, rec, rec2, early: rec, late: rec2 ?? rec }, facts: profile.facts, ages, bound };
+    for (const beat of slot.beats ?? []) if (!pickVariant(variants, beat, ctx, "cover", slot.id)) return false;
+  }
+  const frameCtx = { refs: slotRefs, facts: profile.facts, ages: {}, bound };
+  for (const beats of Object.values(story.frame ?? {})) {
+    for (const beat of beats) if (!pickVariant(variants, beat, frameCtx, "cover", "frame")) return false;
+  }
+  return true;
 }
 
 // Blocks whose content is generated from the bound chapters: case lists and credits.
