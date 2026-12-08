@@ -4,9 +4,11 @@ import { CATALOG, STAGE_LABEL, clueLabel, memoryIndex, type Entry, type MemoryCa
 import { assetUrl, chapterDirection, directionFor, roleFor, titleDirection } from "./direction";
 import { Projection } from "./projection";
 import { createAudio } from "./audio";
+import { Onboarding } from "./onboarding";
 import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
+import { photoUrlsFor } from "./vault";
 
-type Screen = "title" | "library" | "settings" | "play";
+type Screen = "title" | "library" | "settings" | "play" | "profile";
 type Session = ReturnType<typeof createSession>;
 type View = ReturnType<typeof present>;
 type Overlay = "log" | "pause" | null;
@@ -146,7 +148,7 @@ export function App() {
     if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
   }
 
-  function continueGame() {
+  async function continueGame() {
     audio.unlock();
     if (entry && session) {
       setResuming(true);
@@ -154,8 +156,22 @@ export function App() {
       return;
     }
     const resumed = resumeSave();
-    if (resumed.ok) begin(resumed.entry, resumed.raw, resumed.session);
-    else setNotice(readMessages[resumed.reason]);
+    if (!resumed.ok) { setNotice(readMessages[resumed.reason]); return; }
+    const photoUrls = resumed.entry.local ? await photoUrlsFor(resumed.entry.pkg.records ?? []) : resumed.entry.photoUrls;
+    begin({ ...resumed.entry, photoUrls }, resumed.raw, resumed.session);
+  }
+
+  async function eraseLocal() {
+    const read = readSave();
+    if (!read.ok || !read.raw) return;
+    try {
+      const file = JSON.parse(read.raw) as { kind?: string };
+      if (file.kind === "local" && deleteSave(read.raw)) {
+        setSession(null);
+        setEntry(null);
+        setHasSave(false);
+      }
+    } catch { /* A damaged save stays where it is. */ }
   }
 
   function startNew(item: Entry) {
@@ -223,7 +239,7 @@ export function App() {
           <div className="title-content">
             <h1><Mark /></h1>
             <nav className="title-menu" aria-label="타이틀 메뉴">
-              <MenuButton onClick={() => navigate("library")}>새 게임</MenuButton>
+              <MenuButton onClick={() => navigate("profile")}>새 게임</MenuButton>
               <MenuButton onClick={continueGame}>이어하기{hasSave && <i className="saved-dot" aria-hidden="true" />}</MenuButton>
               <MenuButton onClick={() => openSettings("title")}>설정</MenuButton>
             </nav>
@@ -232,6 +248,14 @@ export function App() {
           <span className="format-line" aria-hidden="true" />
         </section>
       )}
+      {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")} onErase={eraseLocal} onPlay={async item => {
+        const photoUrls = await photoUrlsFor(item.pkg.records ?? []);
+        const next = { ...item, photoUrls };
+        const existing = readSave();
+        if (existing.ok && existing.raw !== null) setConfirm({ item: next, raw: existing.raw });
+        else if (session) setConfirm({ item: next, raw: existing.ok ? null : undefined });
+        else begin(next, existing.ok ? null : undefined);
+      }} />}
       {screen === "library" && (
         <section className="foyer">
           <FoyerHeader onBack={() => navigate("title")} />
@@ -298,7 +322,7 @@ export function App() {
                     <button key={option.id} data-option={option.id} data-picked={choice === option.id} type="button" disabled={Boolean(choice)} onClick={() => pick(option.id)}>
                       <span className="choice-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{option.label}</span><span aria-hidden="true">↗</span>
                     </button>)}
-                </div> : beat?.kind !== "title" && <div key={tick} className="beat" aria-live="polite">{beat && <BeatView beat={beat} entry={entry} memories={memories} />}</div>}
+                </div> : beat?.kind !== "title" && <div key={tick} className="beat" aria-live="polite">{beat && <BeatView beat={beat} entry={entry} memories={memories} photos={entry.photoUrls} />}</div>}
                 {!view.pendingChoice && <button ref={progressButton} className="continue" type="button" onClick={() => run(advance)}>
                   {beat?.kind === "title" ? "마치기" : "계속"} <span aria-hidden="true">⌄</span>
                 </button>}
@@ -412,17 +436,22 @@ function RecordCard({ item, caption, scene }: { item?: MemoryCard; caption?: str
   );
 }
 
-function BeatView({ beat, entry, memories }: { beat: Beat; entry: Entry; memories: Map<string, MemoryCard> }) {
+function shown(item: MemoryCard | undefined, photos?: Record<string, string>) {
+  if (!item?.photoRef || !photos?.[item.photoRef]) return item;
+  return { ...item, photoUrl: photos[item.photoRef] };
+}
+
+function BeatView({ beat, entry, memories, photos }: { beat: Beat; entry: Entry; memories: Map<string, MemoryCard>; photos?: Record<string, string> }) {
   switch (beat.kind) {
     case "dialogue": return <><p className="speaker">{beat.speaker}</p><p className="line dialogue">{beat.text}</p></>;
     case "narration": return <p className="line narration">{beat.text}</p>;
     case "cue": return <p className="line cue">{beat.text}</p>;
     case "clue": return <><p className="speaker">발견한 단서</p><p className="line clue">{clueLabel(entry.story, beat.clue ?? "")}</p></>;
-    case "record": return <RecordCard item={memories.get(beat.record ?? "")} caption={beat.caption} />;
+    case "record": return <RecordCard item={shown(memories.get(beat.record ?? ""), photos)} caption={beat.caption} />;
     case "caselist": return <ul className="cases">{(beat.cases ?? []).map((item, i) => <li key={i}><span>{item.date} / {item.place}</span>{item.label}</li>)}</ul>;
     case "credits": return <div className="credits">{(beat.credits?.entries ?? []).map(item => {
       const chapter = entry.pkg.chapters.find(c => c.memoryId === item.memoryId && !c.withdrawn);
-      return <RecordCard key={item.memoryId} item={item} scene={chapter ? chapterDirection(entry, chapter.slot).place : undefined} />;
+      return <RecordCard key={item.memoryId} item={shown(item, photos)} scene={chapter ? chapterDirection(entry, chapter.slot).place : undefined} />;
     })}</div>;
     default: return null;
   }

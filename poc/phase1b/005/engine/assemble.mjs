@@ -3,7 +3,7 @@
 import { fillText } from "./text.mjs";
 import { satisfies, characterAge } from "./match.mjs";
 import { usableRecords } from "./profile.mjs";
-import { hashOf, sha256 } from "./library.mjs";
+import { hashOf, sha256 } from "./content.mjs";
 
 export const ENGINE_VERSION = "0.2.0";
 export const PACKAGE_SCHEMA = "nowhere.personalized-package/0.1";

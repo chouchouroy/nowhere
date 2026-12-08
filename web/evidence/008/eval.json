@@ -1,0 +1,39 @@
+{
+  "model": "Xenova/clip-vit-base-patch32",
+  "dtype": "q8",
+  "selection": {
+    "10": {
+      "budget": 10,
+      "analyzed": 10,
+      "held": 0,
+      "ms": 6
+    },
+    "100": {
+      "budget": 24,
+      "analyzed": 24,
+      "held": 76,
+      "ms": 4
+    },
+    "500": {
+      "budget": 36,
+      "analyzed": 36,
+      "held": 464,
+      "ms": 39
+    },
+    "1000": {
+      "budget": 48,
+      "analyzed": 48,
+      "held": 952,
+      "ms": 74
+    }
+  },
+  "vision": {
+    "ok": true,
+    "loadMs": 8923,
+    "inferMs": 117,
+    "progressLoaded": 155925640,
+    "placeType": "unspecified",
+    "decided": false,
+    "scoreKind": "similarity"
+  }
+}

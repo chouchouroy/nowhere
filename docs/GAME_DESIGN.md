@@ -1,6 +1,6 @@
 # GAME DESIGN
 
-상태: Phase 0 기준 문서. 플레이 규칙은 확정된 제품 요구사항이다. NOWHERE-007의 브라우저 구현은 [아트 디렉션](ART_DIRECTION.md)과 [검증 보고](../web/evidence/007/README.md)에 기록한다.
+상태: Phase 0 기준 문서. 플레이 규칙은 확정된 제품 요구사항이다. NOWHERE-007의 브라우저 구현은 [아트 디렉션](ART_DIRECTION.md)과 [검증 보고](../web/evidence/007/README.md)에 기록한다. 새 게임의 프로필과 사진 경로는 [사진 파이프라인](PHOTO_PIPELINE.md)에 있다.
 
 ## 플레이 형태
 

@@ -104,6 +104,13 @@ img { display: block; max-width: 100%; }
 .settings input[type="checkbox"] { width: 20px; height: 20px; }
 .settings input { accent-color: var(--amber); }
 .settings output { width: 43px; color: var(--muted); text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.quiet-form, .fold { border-top: 1px solid var(--rule); }
+.quiet-field, .fold summary, .photo-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--rule); }
+.quiet-field input, .photo-list input { width: min(54%, 220px); min-height: 44px; border: 0; background: transparent; color: var(--paper); color-scheme: dark; text-align: right; font: inherit; }
+.fold summary { cursor: pointer; }
+.photo-list { list-style: none; padding: 0; margin: 0 0 18px; }
+.file-pick input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.file-pick { position: relative; cursor: pointer; }
 .utility { border: 0; background: transparent; padding: 10px 11px; min-width: 48px; min-height: 44px; white-space: nowrap; color: var(--paper); font-size: 13px; }
 .utility:hover { color: var(--amber); }
 .record-delete { margin: 11px 0 0 -10px; color: var(--muted); }

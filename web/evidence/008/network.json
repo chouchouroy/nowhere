@@ -1,0 +1,125 @@
+{
+  "leaked": [
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/config.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/config.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Fconfig.json=&etag=%22e79bad158b04c235740f9b2ec320b17f4030f7a5%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/tokenizer_config.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/tokenizer_config.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22c9b2a711cbdd039529fa5a66f1965e13eb14451d%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/preprocessor_config.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/preprocessor_config.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%22e0675735fd0052745f2f7b7291e4aa7859389998%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/onnx/model_quantized.onnx",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/tokenizer.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/tokenizer.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Ftokenizer.json=&etag=%22bc1f77d20440541dd073ebae6f6c401087c7d34e%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://us.aws.cdn.hf.co/xet-bridge-us/646760a4a48c2b6f0d5edaba/01a912938a0b4f4ebf05fe3e99082c4741e213915f590b2cd6929b6e639375a5?X-Xet-Cas-Uid=public&user_id=public&xip=gGA2FfwjGQc&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27model_quantized.onnx%3B+filename%3D%22model_quantized.onnx%22%3B&Expires=1796700719&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjQ2NzYwYTRhNDhjMmI2ZjBkNWVkYWJhLzAxYTkxMjkzOGEwYjRmNGViZjA1ZmUzZTk5MDgyYzQ3NDFlMjEzOTE1ZjU5MGIyY2Q2OTI5YjZlNjM5Mzc1YTVcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZ1c2VyX2lkPXB1YmxpYyZ4aXA9Z0dBMkZmd2pHUWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN21vZGVsX3F1YW50aXplZC5vbm54JTNCK2ZpbGVuYW1lJTNEJTIybW9kZWxfcXVhbnRpemVkLm9ubnglMjIlM0IiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NjcwMDcxOX19fV19&Signature=MEUCIQCdC42ack9pDTKfiugBL0WlWB2mvbMWZ9xRp5Z-fEmcxQIgQyYliP9Phavv85Kug6f%7EklFzBWVsdbiB1fp6b331VPU_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/preprocessor_config.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/tokenizer.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/tokenizer_config.json",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/onnx/model_quantized.onnx",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/preprocessor_config.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%22e0675735fd0052745f2f7b7291e4aa7859389998%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/tokenizer.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Ftokenizer.json=&etag=%22bc1f77d20440541dd073ebae6f6c401087c7d34e%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingface.co/api/resolve-cache/models/Xenova/clip-vit-base-patch32/6b7c523703ae26e39be4b03774966f8571c7f523/tokenizer_config.json?%2FXenova%2Fclip-vit-base-patch32%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22c9b2a711cbdd039529fa5a66f1965e13eb14451d%22",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://us.aws.cdn.hf.co/xet-bridge-us/646760a4a48c2b6f0d5edaba/01a912938a0b4f4ebf05fe3e99082c4741e213915f590b2cd6929b6e639375a5?response-content-disposition=inline%3B+filename*%3DUTF-8%27%27model_quantized.onnx%3B+filename%3D%22model_quantized.onnx%22%3B&user_id=public&X-Xet-Cas-Uid=public&xip=gGA2FfwjGQc&Expires=1796700720&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjQ2NzYwYTRhNDhjMmI2ZjBkNWVkYWJhLzAxYTkxMjkzOGEwYjRmNGViZjA1ZmUzZTk5MDgyYzQ3NDFlMjEzOTE1ZjU5MGIyY2Q2OTI5YjZlNjM5Mzc1YTVcXD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3bW9kZWxfcXVhbnRpemVkLm9ubnglM0IrZmlsZW5hbWUlM0QlMjJtb2RlbF9xdWFudGl6ZWQub25ueCUyMiUzQiZ1c2VyX2lkPXB1YmxpYyZYLVhldC1DYXMtVWlkPXB1YmxpYyZ4aXA9Z0dBMkZmd2pHUWMiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NjcwMDcyMH19fV19&Signature=MEQCIG%7E8ZOVYsNqsMbyv2rTyXgV7-N9fRFgJMmOyXY8gNobHAiA9MpxhDgCCPVWNk19w7bzrtZbrW1r%7Ez0YmUwBtGFDetQ__&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:5173/ce7536b6-f4ff-4b9f-8066-0350c08009ad",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:5173/cb41bed1-9fc8-45d3-99b4-2cb4448afbc3",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:5173/cb41bed1-9fc8-45d3-99b4-2cb4448afbc3",
+      "bytes": 0
+    },
+    {
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:5173/cb41bed1-9fc8-45d3-99b4-2cb4448afbc3",
+      "bytes": 0
+    }
+  ],
+  "posted": []
+}

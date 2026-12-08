@@ -1,2 +1,7 @@
 node_modules/
 dist/
+.cache/
+*.onnx
+evidence/008/fixture.jpg
+evidence/008/note.heic
+evidence/008/eval-solid.jpg

@@ -1,5 +1,7 @@
 import { present, restore, serialize } from "../../poc/phase1b/005/engine/play.mjs";
-import { findEntry, type Entry } from "./catalog";
+import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
+import { library } from "./bundle";
+import { findEntry, localEntry, type Entry } from "./catalog";
 
 const SAVE_KEY = "nowhere.play.v1";
 const SETTINGS_KEY = "nowhere.settings.v1";
@@ -152,6 +154,7 @@ export function saveProgress(entry: Entry, session: Parameters<typeof serialize>
       entryId: entry.id, packageHash: entry.pkg.hash, storyId: entry.pkg.storyId,
       storyVersion: entry.pkg.storyVersion, engineVersion: entry.pkg.engineVersion,
       savedAt: new Date().toISOString(), session: state, checksum: checksum(state),
+      ...(entry.local ? { kind: "local", libraryHash: library.hash, pkg: entry.pkg } : {}),
     });
     localStorage.setItem(SAVE_KEY, raw);
     return { ok: true, raw };
@@ -166,6 +169,17 @@ export function deleteSave(expected: string): boolean {
   } catch { return false; }
 }
 
+function localPackage(file: Data): Entry | "mismatch" | null {
+  if (!object(file.pkg) || typeof file.pkg.hash !== "string" || typeof file.storyId !== "string") return null;
+  if (file.libraryHash !== library.hash) return "mismatch";
+  const story = library.stories.find((item: { id: string }) => item.id === file.storyId);
+  if (!story) return "mismatch";
+  try {
+    if (hashOf({ ...file.pkg, hash: undefined }) !== file.pkg.hash) return null;
+  } catch { return null; }
+  return localEntry(file.pkg as Entry["pkg"], story as Entry["story"]);
+}
+
 export function resumeSave(read = readSave()):
   { ok: true; entry: Entry; session: ReturnType<typeof restore>; raw: string }
   | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" } {
@@ -174,8 +188,9 @@ export function resumeSave(read = readSave()):
   try {
     const file: unknown = JSON.parse(read.raw);
     if (!object(file) || typeof file.entryId !== "string") return { ok: false, reason: "corrupt" };
-    const entry = findEntry(file.entryId);
-    if (!entry || file.packageHash !== entry.pkg.hash || file.storyId !== entry.pkg.storyId
+    const entry = file.kind === "local" ? localPackage(file) : findEntry(file.entryId);
+    if (entry === "mismatch" || !entry) return { ok: false, reason: file.kind === "local" && entry !== "mismatch" ? "corrupt" : "mismatch" };
+    if (file.packageHash !== entry.pkg.hash || file.storyId !== entry.pkg.storyId
         || file.storyVersion !== entry.pkg.storyVersion || file.engineVersion !== entry.pkg.engineVersion) return { ok: false, reason: "mismatch" };
     if (!validSession(file.session, entry) || (file.checksum !== undefined && file.checksum !== checksum(file.session))) {
       return { ok: false, reason: "corrupt" };

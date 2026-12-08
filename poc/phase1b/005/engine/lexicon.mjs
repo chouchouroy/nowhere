@@ -10,6 +10,7 @@ export const FAMILY = Object.freeze({
   classroom: "school", schoolyard: "school", beach: "leisure", street: "street",
   hospital_corridor: "medical", home: "home", print_shop: "workshop",
   radio_booth: "broadcast", market: "market", unspecified: "unknown",
+  park: "park", cafe: "cafe", restaurant: "cafe", office: "office",
 });
 
 // Places where a person can be staff rather than a visitor.

@@ -1,5 +1,6 @@
 // Memory profile: reuses the 004-A immutable fact index and derives matching features.
 import { indexFacts, immutable } from "../../../phase1a/004/facts.mjs";
+import { indexUserDevice } from "./userfacts.mjs";
 import { FAMILY, WORKPLACE_TYPES, WORK_HINTS, WORK_WORDS, TAG_RULES } from "./lexicon.mjs";
 
 const SEASONS = ["겨울", "겨울", "봄", "봄", "봄", "여름", "여름", "여름", "가을", "가을", "가을", "겨울"];
@@ -36,14 +37,15 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
   };
   const memories = (Array.isArray(dataset.memories) ? dataset.memories : []).map(normalizeMemory);
   const indexable = memories.filter(m => !m.sensitivity?.photoExcluded);
-  const facts = indexFacts({
+  const prepared = {
     ...dataset,
     subject,
     memories: indexable,
     lifeStages: dataset.lifeStages ?? [],
     gaps: dataset.gaps ?? [],
     forbiddenInferences: dataset.forbiddenInferences ?? [],
-  });
+  };
+  const facts = dataset.origin === "user_device" ? indexUserDevice(prepared) : indexFacts(prepared);
   const excluded = new Set(exclude);
   const records = [];
   for (const m of memories) {
@@ -75,6 +77,8 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
       for (const field of fields)
         for (const f of fieldFacts(facts, m.id, field))
           if (typeof f.value === "string" && pattern.test(f.value)) add(tag, [f.id]);
+    for (const f of Object.values(facts))
+      if (f.memoryId === m.id && f.fieldPath.startsWith("tag.") && typeof f.value === "string") add(f.value, [f.id]);
     const statement = facts[m.id + ".userStatement"];
     let workFamily = null, workLabel = null;
     if (statement) {
@@ -94,7 +98,7 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
     const sensitivity = m.sensitivity ?? null;
     const family = FAMILY[m.placeType] ?? "unknown";
     const features = { family, tags, workFamily, dateExact, placeType: m.placeType };
-    const matchable = !!placed && year != null && !excluded.has(m.id) && sensitivity?.allowed !== false && !m.sensitivity?.photoExcluded;
+    const matchable = m.matchable !== false && !!placed && year != null && !excluded.has(m.id) && sensitivity?.allowed !== false && !m.sensitivity?.photoExcluded;
     records.push({
       memoryId: m.id, photoRef: m.photoRef ?? null, date: rawDate ?? "", year, month, day,
       season: month >= 1 && month <= 12 ? SEASONS[month - 1] : null,
@@ -108,11 +112,13 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
     });
   }
   records.sort((a, b) => a.date.localeCompare(b.date) || a.memoryId.localeCompare(b.memoryId));
-  return immutable({
+  const profile = {
     userId: dataset.id, label: dataset.label, birthDate: subject.birthDate ?? null,
     stages: (dataset.lifeStages ?? []).map(s => ({ id: s.id, label: s.label, ageStart: s.ageStart, ageEnd: s.ageEnd })),
     gaps: dataset.gaps ?? [], forbidden: dataset.forbiddenInferences ?? [], facts, records,
-  });
+  };
+  if (dataset.life) profile.life = dataset.life;
+  return immutable(profile);
 }
 
 export function usableRecords(profile, sensitivePolicy) {

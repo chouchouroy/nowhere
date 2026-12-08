@@ -10,7 +10,9 @@ NOWHERE-005에서 Claude Opus가 전략 전환의 PoC를 수행했다. 사용자
 
 NOWHERE-006에서 Cursor Grok이 같은 엔진과 `runs/v0.2.0` 조립본 네 개로 첫 웹 플레이어를 만들었다. 화면은 `web/`이고 실행은 `cd web && npm install && npm run dev`, 주소는 http://localhost:5173/ 이다. 새 작품, 문장 재작성, 사진 분석, 서버, DB는 이 단계에서 하지 않았다. 작품성과 실제 사용자 개인화는 REVIEW REQUIRED다. 일반 출시는 승인되지 않았다. ChatGPT의 독립 검토 전 다음 단계로 가지 않는다.
 
-NOWHERE-007에서 사용자가 006을 승인하고 같은 패키지의 영화적 웹 플레이어와 작품 범위 확장을 승인했다. [아트 디렉션](docs/ART_DIRECTION.md), [장면 연출 저작 규격](docs/SCENE_DIRECTION.md), [웹 검증 보고](web/evidence/007/README.md)를 참고한다. 작품성 및 실제 개인화는 REVIEW REQUIRED다. 007 독립 검토 전 다음 단계와 정식 배포는 승인되지 않았다.
+NOWHERE-007에서 사용자가 006을 승인하고 같은 패키지의 영화적 웹 플레이어와 작품 범위 확장을 승인했다. [아트 디렉션](docs/ART_DIRECTION.md), [장면 연출 저작 규격](docs/SCENE_DIRECTION.md), [웹 검증 보고](web/evidence/007/README.md)를 참고한다. 작품성 및 실제 개인화는 REVIEW REQUIRED다.
+
+NOWHERE-008에서 같은 플레이어 위에 로컬 프로필, 사진 선별, 경량 이미지 분류, 브라우저 조립을 연결했다. 기준은 [사진 파이프라인](docs/PHOTO_PIPELINE.md)이다. 서사 LLM은 여전히 런타임에 없다. 새 Master Story는 없다. 합성 사용자 20명의 플레이 커버리지 0/20은 유지한다. 개인화 체감과 작품성은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 NOWHERE-009와 정식 배포는 시작하지 않는다.
 
 ## 문서 읽는 순서
 

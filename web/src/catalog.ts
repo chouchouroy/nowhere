@@ -13,6 +13,8 @@ export type Entry = {
   comparison: boolean;
   pkg: Package;
   story: Story;
+  local?: boolean;
+  photoUrls?: Record<string, string>;
 };
 
 type Package = {
@@ -26,6 +28,7 @@ type Package = {
   chapters: Chapter[];
   frame?: Record<string, unknown>;
   records?: string[];
+  libraryHash?: string | null;
 };
 
 type Chapter = {
@@ -59,6 +62,13 @@ export const CATALOG: Entry[] = [
 
 export function findEntry(id: string) {
   return CATALOG.find(item => item.id === id) ?? null;
+}
+
+export function localEntry(pkg: Package, story: Story, photoUrls: Record<string, string> = {}): Entry {
+  return {
+    id: "local:" + pkg.hash, user: pkg.userLabel || "당신", title: story.title, comparison: false,
+    pkg, story, local: true, photoUrls,
+  };
 }
 
 export function clueLabel(story: Story, id: string) {

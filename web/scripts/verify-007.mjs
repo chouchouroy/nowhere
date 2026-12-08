@@ -68,6 +68,7 @@ async function layout(page) {
 
 async function start(page, id, touch = false) {
   await click(page, "새 게임", touch);
+  await click(page, "개발용 샘플", touch);
   const entry = page.locator(`[data-entry="${id}"]`);
   if (touch) await entry.tap();
   else await entry.click();
@@ -201,6 +202,7 @@ async function resilience() {
     await click(page, "멈춤", true);
     await click(page, "타이틀로", true);
     await click(page, "새 게임", true);
+    await click(page, "개발용 샘플", true);
     const unchanged = await raw(page);
     await page.locator('[data-entry="C-MS04"]').tap();
     await click(page, "닫기", true);
@@ -242,6 +244,7 @@ async function resilience() {
 
     await page.reload();
     await click(page, "새 게임", true);
+    await click(page, "개발용 샘플", true);
     await click(page, "저장 기록 삭제", true);
     await click(page, "기록 삭제", true);
     assert.equal(await raw(page), null);
