@@ -1,0 +1,456 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS18",
+ "storyVersion": "0.1.0",
+ "title": "만나기 전의 당신",
+ "userId": "p5",
+ "userLabel": "현우",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.42,
+  "bindings": {
+   "first": "p5-cafe",
+   "second": "p5-street"
+  },
+  "components": {
+   "quality": 0.5,
+   "coverage": 0.5,
+   "requiredStrength": 0,
+   "specificity": 0.6,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "first",
+   "memoryId": "p5-cafe",
+   "secondary": null,
+   "stage": "twenties",
+   "date": "2010-03-03",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "near.far",
+     "variant": "near.far.table",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p5-cafe",
+       "ref": "rec",
+       "caption": "결혼 전의 사진"
+      },
+      {
+       "n": "⟨2010년 3월 3일⟩. 이 이야기에서는 아직 그 사람을 모르는 해.",
+       "refs": [
+        "p5-cafe.capturedAt"
+       ]
+      },
+      {
+       "cue": "상상 속의 가게. 컵 내려놓는 소리. 옆 테이블과의 거리는 팔 하나.",
+       "refs": []
+      },
+      {
+       "n": "당신은 당신의 자리에 앉아 있다. 옆 테이블에 누군가 앉았다가 일어난다. 얼굴은 못 봤다. 보려고 하지도 않았다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "far",
+        "prompt": "그 사람이 남긴 흔적이라고 상상해 볼 것",
+        "options": [
+         {
+          "id": "laugh",
+          "label": "옆 테이블의 웃음소리",
+          "set": {
+           "far": "laugh"
+          },
+          "then": [
+           {
+            "n": "옆 테이블에서 웃음이 터진다. 숨을 들이쉬는 웃음이다. 특이한 웃음이라고, 그때 당신은 잠깐 생각했을지도 모른다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "thing",
+          "label": "두고 간 물건",
+          "set": {
+           "far": "thing"
+          },
+          "then": [
+           {
+            "n": "옆 테이블에 누가 두고 간 것이 있다. 냅킨에 적힌 낙서 하나. 무엇을 그렸는지 알 수 없다. 당신은 그걸 그대로 둔다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "brush",
+          "label": "스쳐 간 어깨",
+          "set": {
+           "far": "brush"
+          },
+          "then": [
+           {
+            "n": "일어서던 누군가와 어깨가 부딪친다. 서로 고개만 꾸벅한다. 그걸로 끝이다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "p5-cafe.capturedAt"
+   ],
+   "records": [
+    "p5-cafe"
+   ],
+   "hash": "58c4c18ba6e1ef86573978f50f2a7a5e80b2677a8e202d159a404cc1a08e9f44"
+  },
+  {
+   "slot": "second",
+   "memoryId": "p5-street",
+   "secondary": null,
+   "stage": "twenties",
+   "date": "2012-11-20",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "near.close",
+     "variant": "near.close.out",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p5-street",
+       "ref": "rec",
+       "caption": "결혼에 더 가까운 사진"
+      },
+      {
+       "n": "⟨2012년 11월 20일⟩. 조금 더 가까워진 해.",
+       "refs": [
+        "p5-street.capturedAt"
+       ]
+      },
+      {
+       "cue": "상상 속의 바깥. 같은 방향으로 걷는 발소리가 하나 더 있다.",
+       "refs": []
+      },
+      {
+       "n": "이번에는 거리가 더 가깝다. 몇 걸음.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "close",
+        "prompt": "그때 당신은",
+        "options": [
+         {
+          "id": "turn",
+          "label": "고개를 돌린다",
+          "set": {
+           "close": "turn"
+          },
+          "then": [
+           {
+            "n": "고개를 돌린다. 모퉁이를 도는 뒷모습 하나. 그게 누구였는지는 영영 모른다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "stay",
+          "label": "그냥 걷는다",
+          "set": {
+           "close": "stay"
+          },
+          "then": [
+           {
+            "n": "그냥 걷는다. 발소리가 갈림길에서 다른 쪽으로 간다. 아직은 아니라는 듯이.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "unsure",
+          "label": "기억이 나지 않는다",
+          "set": {
+           "close": "unsure"
+          },
+          "then": [
+           {
+            "n": "기억나지 않는다. 그날 누가 옆에서 걸었는지. 그건 정직한 대답이다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "p5-street.capturedAt"
+   ],
+   "records": [
+    "p5-street"
+   ],
+   "hash": "2805fe627fadbef3f13d86b6510d1260a28d470d3b567e29093bd8412a8bc1a7"
+  }
+ ],
+ "frame": {
+  "prologue": [
+   {
+    "beat": "prologue.before",
+    "variant": "prologue.before",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "어둠. 라디오 주파수를 돌리는 소리.",
+      "refs": []
+     },
+     {
+      "n": "⟨2014⟩년. 당신이 알려 준 해다. 그해 당신은 결혼했다.",
+      "refs": [
+       "life.marriage.year"
+      ]
+     },
+     {
+      "n": "이 게임이 아는 건 그 해 하나다. 어떻게 만났는지, 그 뒤로 어떻게 지냈는지는 모른다. 묻지도 않는다.",
+      "refs": []
+     },
+     {
+      "n": "⟨지원⟩. 실제로는 언제 처음 들은 이름이든, 이 이야기 속의 당신은 아직 그 이름을 모른다고 해 두자.",
+      "refs": [
+       "life.marriage.name"
+      ]
+     },
+     {
+      "n": "그때 그 사람은 어디 있었을까.",
+      "refs": []
+     },
+     {
+      "n": "상상해 보자. 생각보다 가까이 있었다고. 아마 아니었을 것이다. 그래도.",
+      "refs": []
+     }
+    ],
+    "refs": [
+     "life.marriage.name",
+     "life.marriage.year"
+    ]
+   }
+  ],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.meet",
+    "variant": "finale.meet",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "상상이 끝난다. 사진이 돌아온다.",
+      "refs": []
+     },
+     {
+      "record": "p5-cafe",
+      "ref": "@first",
+      "caption": "그 사람을 알기 전의 사진"
+     },
+     {
+      "record": "p5-street",
+      "ref": "@second",
+      "caption": "조금 더 가까워진 해의 사진"
+     },
+     {
+      "n": "이 이야기 속에서 그 사람은 끝까지 사진 밖에 있었다. 실제 사진에 누가 있는지는 당신이 안다.",
+      "refs": []
+     },
+     {
+      "if": {
+       "flag": "far",
+       "eq": "laugh"
+      },
+      "then": [
+       {
+        "n": "숨을 들이쉬는 웃음. 당신은 그 웃음을 지어냈다. 그래도 어떤 웃음을 떠올렸는지는 당신이 안다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "far",
+       "eq": "thing"
+      },
+      "then": [
+       {
+        "n": "누군가 두고 간 것. 당신은 그 물건을 지어냈다. 그래도 그걸 그대로 두었는지, 돌려주었는지는 당신이 정했다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "far",
+       "eq": "brush"
+      },
+      "then": [
+       {
+        "n": "스쳐 간 순간. 당신은 그 순간을 지어냈다. 그래도 그게 어떤 속도였는지는 당신이 안다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "close",
+       "eq": "turn"
+      },
+      "then": [
+       {
+        "n": "돌아봤을 때는 아무도 없었다. 순서가 아직 아니었다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "close",
+       "eq": "stay"
+      },
+      "then": [
+       {
+        "n": "돌아보지 않았다. 그래도 순서는 왔다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "close",
+       "eq": "unsure"
+      },
+      "then": [
+       {
+        "n": "기억나지 않는 날도 순서 안에 있었다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "n": "그리고 ⟨2014⟩년. ⟨지원⟩.",
+      "refs": [
+       "life.marriage.year",
+       "life.marriage.name"
+      ]
+     },
+     {
+      "n": "그 해 이후의 일은 이 이야기가 말하지 않는다. 그건 당신의 것이다.",
+      "refs": []
+     },
+     {
+      "credits": {
+       "style": "아직",
+       "entries": [
+        {
+         "memoryId": "p5-cafe",
+         "photoRef": "p5-cafe",
+         "date": "2010-03-03",
+         "age": 23,
+         "place": "카페",
+         "visual": "카페",
+         "line": "아직 만나지 않은 날"
+        },
+        {
+         "memoryId": "p5-street",
+         "photoRef": "p5-street",
+         "date": "2012-11-20",
+         "age": 26,
+         "place": "거리",
+         "visual": "거리",
+         "line": "아직 만나지 않은 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": [
+     "life.marriage.name",
+     "life.marriage.year"
+    ]
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "first",
+   "beat": "near.far",
+   "variant": "near.far.table",
+   "considered": [
+    "near.far.table",
+    "near.far.other"
+   ]
+  },
+  {
+   "scope": "second",
+   "beat": "near.close",
+   "variant": "near.close.out",
+   "considered": [
+    "near.close.out"
+   ]
+  },
+  {
+   "scope": "prologue",
+   "beat": "prologue.before",
+   "variant": "prologue.before",
+   "considered": [
+    "prologue.before"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.meet",
+   "variant": "finale.meet",
+   "considered": [
+    "finale.meet"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p5-cafe",
+  "p5-street"
+ ],
+ "lifeRefs": [
+  "life.consent.partner",
+  "life.marriage.name",
+  "life.marriage.year"
+ ],
+ "consent": [
+  "partner"
+ ],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS18 0.1.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "6c7e61061b8b216020568c57c2dbaf2779384aab17f92f84a57c30384f613213"
+}

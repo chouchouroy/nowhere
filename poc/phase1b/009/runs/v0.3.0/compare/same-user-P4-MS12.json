@@ -1,0 +1,886 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS12",
+ "storyVersion": "0.1.0",
+ "title": "숙제",
+ "userId": "p4",
+ "userLabel": "도하",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.773,
+  "bindings": {
+   "visit": "p4-yard"
+  },
+  "components": {
+   "quality": 1,
+   "coverage": 0.25,
+   "requiredStrength": 1,
+   "specificity": 0.8,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "visit",
+   "memoryId": "p4-yard",
+   "secondary": null,
+   "stage": "childhood",
+   "date": "2001-05-04",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "hw.meet",
+     "variant": "hw.meet.school",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "수업이 끝난 학교. 멀리서 공 튀는 소리.",
+       "refs": []
+      },
+      {
+       "n": "⟨2001⟩년. 사진 속 장소는 ⟨학교 운동장⟩으로 보인다.",
+       "refs": [
+        "p4-yard.capturedAt",
+        "p4-yard.placeLabel"
+       ]
+      },
+      {
+       "n": "당신은 이곳에 서 있다. 이유는 모른다. 몸이 조금 크다. 아니, 주변이 조금 작다.",
+       "refs": []
+      },
+      {
+       "n": "공책을 든 아이가 다가온다. ⟨8⟩살쯤. 연필을 귀에 꽂았다.",
+       "refs": [
+        "p4-yard.ageAtCapture"
+       ]
+      },
+      {
+       "s": "아이",
+       "t": "저기요. 어른이세요?",
+       "refs": []
+      },
+      {
+       "n": "아이는 대답을 기다리지 않는다.",
+       "refs": []
+      },
+      {
+       "s": "아이",
+       "t": "선생님이 아무 어른이나 인터뷰해 오래요. 다른 어른들은 다 바빠서요.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "meet",
+        "prompt": "아이에게",
+        "options": [
+         {
+          "id": "kneel",
+          "label": "눈높이를 맞춰 쪼그려 앉는다",
+          "set": {
+           "meet": "kneel"
+          },
+          "then": [
+           {
+            "n": "당신이 쪼그려 앉자 아이가 한 발 물러난다. 그러고는 안심한 듯 다시 한 발 다가온다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "오, 친절한 어른이다. 그것도 써야지.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "stand",
+          "label": "선 채로 \"몇 개나 물어볼 건데?\" 하고 묻는다",
+          "set": {
+           "meet": "stand"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "다섯 개요. 아니, 네 개. 하나는 제가 까먹었어요.",
+            "refs": []
+           },
+           {
+            "n": "아이가 고개를 한참 젖히고 당신을 올려다본다. 목이 아플 것 같다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "hw.questions",
+     "variant": "hw.questions",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "아이가 공책을 편다. 첫 장 맨 위에 삐뚤빼뚤한 제목. 「우리 동네 어른 인터뷰」.",
+       "refs": []
+      },
+      {
+       "s": "아이",
+       "t": "첫 번째 질문. 아침에 뭐 먹었어요?",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "breakfast",
+        "prompt": "아침은",
+        "options": [
+         {
+          "id": "ate",
+          "label": "먹은 걸 말해 준다",
+          "set": {
+           "breakfast": "ate"
+          },
+          "then": [
+           {
+            "n": "아이가 받아 적는다. 맞춤법을 두 번 고친다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "맛있었어요?",
+            "refs": []
+           },
+           {
+            "n": "당신은 그렇다고 한다. 아이가 동그라미를 친다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "coffee",
+          "label": "\"커피만 마셨어.\"",
+          "set": {
+           "breakfast": "coffee"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "그건 밥이 아니에요.",
+            "refs": []
+           },
+           {
+            "n": "아이가 단호하게 적는다. 「아침을 안 먹음. 커피는 밥이 아님.」",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "none",
+          "label": "\"안 먹었어.\"",
+          "set": {
+           "breakfast": "none"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "왜요? 늦잠 잤어요?",
+            "refs": []
+           },
+           {
+            "n": "당신이 대답하기 전에 아이가 적는다. 「늦잠.」 확신에 찬 글씨다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "s": "아이",
+       "t": "두 번째. 무슨 일 해요?",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "work",
+        "prompt": "하는 일을",
+        "options": [
+         {
+          "id": "told",
+          "label": "하는 일을 쉬운 말로 설명해 준다",
+          "set": {
+           "work": "told"
+          },
+          "then": [
+           {
+            "n": "당신은 아이가 알아들을 수 있는 말을 고른다. 생각보다 어렵다. 아이는 끝까지 들어 준다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "그거 하면 제일 재밌는 게 뭐예요?",
+            "refs": []
+           },
+           {
+            "n": "당신은 대답한다. 아이는 그 대답이 마음에 드는지 별표를 친다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "secret",
+          "label": "\"비밀.\"",
+          "set": {
+           "work": "secret"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "비밀은 숙제에 못 써요.",
+            "refs": []
+           },
+           {
+            "n": "아이는 잠깐 고민하다가 적는다. 「비밀 요원일 수도 있음.」",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "seeking",
+          "label": "\"아직 찾는 중이야.\"",
+          "set": {
+           "work": "seeking"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "어른도 찾는 중이에요?",
+            "refs": []
+           },
+           {
+            "n": "아이가 놀란 얼굴로 당신을 본다. 그러다 조금 안심한 얼굴이 된다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "저도 찾는 중이에요. 다행이다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "s": "아이",
+       "t": "세 번째. 쉬는 날엔 뭐 해요?",
+       "refs": []
+      },
+      {
+       "n": "당신은 ⟨자전거⟩를 한다고 말한다.",
+       "refs": [
+        "life.interest[i1]"
+       ]
+      },
+      {
+       "s": "아이",
+       "t": "그거 재밌어요? 저도 해 볼래요. 나중에.",
+       "refs": []
+      },
+      {
+       "n": "아이가 「나중에 해 볼 것」이라는 칸을 따로 만들어 적는다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "hw.name",
+     "variant": "hw.name",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "s": "아이",
+       "t": "이제 이름 써야 돼요. 어른 이름이요.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "name",
+        "prompt": "이름을",
+        "options": [
+         {
+          "id": "real",
+          "label": "진짜 이름을 말한다",
+          "set": {
+           "name": "real"
+          },
+          "then": [
+           {
+            "n": "\"⟨도하⟩.\"",
+            "refs": [
+             "life.name"
+            ]
+           },
+           {
+            "n": "아이가 연필을 멈춘다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "어? 저랑 이름이 같아요.",
+            "refs": []
+           },
+           {
+            "n": "아이가 당신을 위아래로 훑어본다. 당신도 아이를 본다. 둘 다 할 말을 찾지 못한다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "이름 같은 사람 많대요. 선생님이 그랬어요.",
+            "refs": []
+           },
+           {
+            "n": "아이는 그걸로 납득한다. 당신은 조금 늦게 납득한다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "made",
+          "label": "지어낸 이름을 말한다",
+          "set": {
+           "name": "made"
+          },
+          "then": [
+           {
+            "n": "당신은 아무 이름이나 말한다. 아이는 그 이름을 정성 들여 적는다. 받침을 하나 틀린다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "이름 멋있다. 저는 제 이름 별로예요.",
+            "refs": []
+           },
+           {
+            "n": "당신은 그 이름이 꽤 괜찮은 이름이라는 걸 안다. 말해 주고 싶지만 말하지 않는다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "adult",
+          "label": "\"그냥 어른이라고 써 줘.\"",
+          "set": {
+           "name": "adult"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "그럼 '어른 1'이라고 쓸게요. 2는 아직 없어요.",
+            "refs": []
+           },
+           {
+            "n": "아이가 '어른 1'에 동그라미를 두 번 친다. 1등이라는 뜻인 것 같다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "hw.last",
+     "variant": "hw.last",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "아이가 공책을 넘긴다. 마지막 질문은 다른 것보다 글씨가 크다. 미리 적어 온 질문이다.",
+       "refs": []
+      },
+      {
+       "s": "아이",
+       "t": "마지막이요. 이건 제가 궁금한 거예요. 숙제 아니고요.",
+       "refs": []
+      },
+      {
+       "s": "아이",
+       "t": "어른이 되면 좋아요?",
+       "refs": []
+      },
+      {
+       "cue": "바람이 한 번 분다. 공책 귀퉁이가 들린다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "last",
+        "prompt": "아이에게",
+        "options": [
+         {
+          "id": "good",
+          "label": "\"응. 좋은 날이 많아.\"",
+          "set": {
+           "last": "good"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "진짜요?",
+            "refs": []
+           },
+           {
+            "n": "아이가 당신 얼굴을 오래 본다. 거짓말인지 아닌지 보는 눈이다. 그러다 고개를 끄덕인다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "그럼 빨리 될래요.",
+            "refs": []
+           },
+           {
+            "n": "당신은 너무 빨리 되지는 말라고 말할까 하다가 그만둔다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "both",
+          "label": "\"좋은 날도 있고, 아닌 날도 있어.\"",
+          "set": {
+           "last": "both"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "지금도요?",
+            "refs": []
+           },
+           {
+            "n": "당신은 생각한다. 아이는 기다려 준다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "그럼 지금이랑 똑같네요.",
+            "refs": []
+           },
+           {
+            "n": "아이는 그게 대단히 마음이 놓이는 소식이라는 듯 적는다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "see",
+          "label": "\"그건 네가 직접 봐.\"",
+          "set": {
+           "last": "see"
+          },
+          "then": [
+           {
+            "s": "아이",
+            "t": "치사해.",
+            "refs": []
+           },
+           {
+            "n": "아이가 입을 삐죽인다. 그러면서 몰래 웃는다.",
+            "refs": []
+           },
+           {
+            "s": "아이",
+            "t": "그럼 저도 나중에 아무한테도 안 알려 줄 거예요.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "hw.read",
+     "variant": "hw.read",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "아이가 공책을 들고 헛기침을 한다. 발표하는 자세다.",
+       "refs": []
+      },
+      {
+       "s": "아이",
+       "t": "다 썼어요. 들어 볼래요?",
+       "refs": []
+      },
+      {
+       "n": "「우리 동네 어른 인터뷰.」",
+       "refs": []
+      },
+      {
+       "if": {
+        "flag": "name",
+        "eq": "adult"
+       },
+       "then": [
+        {
+         "n": "「이 어른의 이름은 어른 1이다.」",
+         "refs": []
+        }
+       ],
+       "else": [
+        {
+         "n": "「이 어른은 이름이 있다.」",
+         "refs": []
+        }
+       ]
+      },
+      {
+       "if": {
+        "flag": "breakfast",
+        "eq": "ate"
+       },
+       "then": [
+        {
+         "n": "「아침을 먹었다. 맛있었다고 했다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "breakfast",
+        "eq": "coffee"
+       },
+       "then": [
+        {
+         "n": "「아침을 안 먹었다. 커피는 밥이 아니다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "breakfast",
+        "eq": "none"
+       },
+       "then": [
+        {
+         "n": "「늦잠을 잤다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "work",
+        "eq": "seeking"
+       },
+       "then": [
+        {
+         "n": "「하는 일을 아직 찾는 중이다. 나랑 같다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "work",
+        "eq": "secret"
+       },
+       "then": [
+        {
+         "n": "「비밀 요원일 수도 있다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "work",
+        "eq": "told"
+       },
+       "then": [
+        {
+         "n": "「하는 일이 있다. 제일 재밌는 부분도 있다고 했다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "meet",
+        "eq": "kneel"
+       },
+       "then": [
+        {
+         "n": "「친절하다.」",
+         "refs": []
+        }
+       ],
+       "else": [
+        {
+         "n": "「키가 크다. 목이 아팠다.」",
+         "refs": []
+        }
+       ]
+      },
+      {
+       "if": {
+        "flag": "last",
+        "eq": "good"
+       },
+       "then": [
+        {
+         "n": "「어른이 되면 좋은 날이 많다고 했다. 진짜 같았다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "last",
+        "eq": "both"
+       },
+       "then": [
+        {
+         "n": "「어른도 좋은 날이랑 아닌 날이 있다고 했다. 지금이랑 똑같다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "last",
+        "eq": "see"
+       },
+       "then": [
+        {
+         "n": "「어른이 되면 어떤지는 직접 보라고 했다. 치사하다.」",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "n": "아이가 숨을 고르고 마지막 줄을 읽는다.",
+       "refs": []
+      },
+      {
+       "n": "「이 어른은 웃을 때 눈이 먼저 웃는다. 끝.」",
+       "refs": []
+      },
+      {
+       "n": "당신은 자기가 웃고 있었다는 걸 그때 안다.",
+       "refs": []
+      },
+      {
+       "cue": "어디선가 종이 울린다.",
+       "refs": []
+      },
+      {
+       "s": "아이",
+       "t": "숙제 검사받으러 가야 돼요. 고맙습니다, 어른!",
+       "refs": []
+      },
+      {
+       "n": "아이가 뛰어간다. 공책이 팔 아래에서 퍼덕인다. 한 번도 돌아보지 않는다.",
+       "refs": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "life.interest[i1]",
+    "life.name",
+    "p4-yard.ageAtCapture",
+    "p4-yard.capturedAt",
+    "p4-yard.placeLabel"
+   ],
+   "records": [
+    "p4-yard"
+   ],
+   "hash": "9e8d40a39abdcc7a07c68f087e79476df81f65fa859466507b5235090176be6f"
+  }
+ ],
+ "frame": {
+  "prologue": [],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.photo",
+    "variant": "finale.photo",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "아이가 사라진 쪽으로 오후의 빛이 기운다.",
+      "refs": []
+     },
+     {
+      "record": "p4-yard",
+      "ref": "@visit",
+      "caption": "그날"
+     },
+     {
+      "n": "⟨2001년 5월 4일⟩. 당신은 ⟨8⟩살이었다.",
+      "refs": [
+       "p4-yard.capturedAt",
+       "p4-yard.ageAtCapture"
+      ]
+     },
+     {
+      "n": "그날 무슨 숙제가 있었는지는 기억나지 않는다.",
+      "refs": []
+     },
+     {
+      "if": {
+       "of": "visit",
+       "flag": "last",
+       "eq": "see"
+      },
+      "then": [
+       {
+        "n": "다만 어떤 질문에는 직접 와서 보는 수밖에 없었던 것 같다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "visit",
+       "flag": "last",
+       "eq": "good"
+      },
+      "then": [
+       {
+        "n": "다만 누군가 그날 좋은 날이 많다고 말해 주었다면, 그 아이는 그 말을 믿었을 것이다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "visit",
+       "flag": "last",
+       "eq": "both"
+      },
+      "then": [
+       {
+        "n": "다만 그 아이는 좋은 날과 아닌 날이 섞여 있다는 말에 오히려 안심했을 것 같다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "credits": {
+       "style": "숙제",
+       "entries": [
+        {
+         "memoryId": "p4-yard",
+         "photoRef": "p4-yard",
+         "date": "2001-05-04",
+         "age": 8,
+         "place": "학교 운동장",
+         "visual": "학교 운동장",
+         "line": "인터뷰가 있었던 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": [
+     "p4-yard.ageAtCapture",
+     "p4-yard.capturedAt"
+    ]
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "visit",
+   "beat": "hw.meet",
+   "variant": "hw.meet.school",
+   "considered": [
+    "hw.meet.school",
+    "hw.meet.other"
+   ]
+  },
+  {
+   "scope": "visit",
+   "beat": "hw.questions",
+   "variant": "hw.questions",
+   "considered": [
+    "hw.questions"
+   ]
+  },
+  {
+   "scope": "visit",
+   "beat": "hw.name",
+   "variant": "hw.name",
+   "considered": [
+    "hw.name"
+   ]
+  },
+  {
+   "scope": "visit",
+   "beat": "hw.last",
+   "variant": "hw.last",
+   "considered": [
+    "hw.last"
+   ]
+  },
+  {
+   "scope": "visit",
+   "beat": "hw.read",
+   "variant": "hw.read",
+   "considered": [
+    "hw.read"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.photo",
+   "variant": "finale.photo",
+   "considered": [
+    "finale.photo"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p4-yard"
+ ],
+ "lifeRefs": [
+  "life.interest[i1]",
+  "life.name"
+ ],
+ "consent": [],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS12 0.1.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "3854a7c472538fb2e484b96c4b25ac7438c60275eef8261df93dcad2c74aa257"
+}

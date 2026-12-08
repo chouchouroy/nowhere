@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS21", "version": "0.1.0", "title": "점심 메뉴 결정 위원회", "plan": "../../stories/MS21-lunch-committee.ko.md",
+  "authoredVariants": true,
+  "theme": "everyday", "activation": "active",
+  "taxonomy": {"genre": ["comedy", "everyday-fantasy"], "devices": ["inner-committee", "butterfly-effect"], "twist": "already-eaten",
+    "emotion": ["laughter", "lightness", "fondness"], "structure": "single-meeting", "supernatural": true,
+    "protagonistRole": "chair-of-self", "mechanics": ["vote-the-menu", "exaggerated-forecast", "late-memory"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "lunch", "required": true, "weight": 2, "undated": true, "prefer": "latest",
+     "beats": ["lunch.agenda", "lunch.vote", "lunch.extra", "lunch.minutes"],
+     "accepts": {"anyOf": [{"tagsAny": ["meal"]}, {"families": ["cafe", "market"]}]},
+     "strong": {"tagsAny": ["meal"]}}
+  ],
+  "frame": {"prologue": ["prologue.meeting"], "hidden": [], "finale": ["finale.minutes"]},
+  "mandatoryBeats": ["lunch.agenda", "lunch.vote", "lunch.minutes", "finale.minutes"],
+  "clues": {}
+}

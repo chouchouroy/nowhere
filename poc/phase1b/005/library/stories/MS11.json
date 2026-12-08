@@ -1,0 +1,83 @@
+{
+ "schema": "nowhere.story-definition/0.1",
+ "id": "MS11",
+ "version": "0.1.0",
+ "title": "오늘의 손님",
+ "plan": "../../stories/MS11-todays-guest.ko.md",
+ "authoredVariants": true,
+ "theme": "self",
+ "activation": "active",
+ "taxonomy": {
+  "genre": [
+   "everyday-fantasy",
+   "human-drama"
+  ],
+  "devices": [
+   "future-self-visit"
+  ],
+  "twist": "visitor-is-older-self",
+  "emotion": [
+   "curiosity",
+   "small-laughter",
+   "relief"
+  ],
+  "structure": "single-day",
+  "supernatural": true,
+  "protagonistRole": "host",
+  "mechanics": [
+   "small-talk",
+   "identity-optional",
+   "keepsake-note"
+  ]
+ },
+ "sensitivePolicy": "avoid",
+ "minStages": 1,
+ "gapPolicy": "skip",
+ "characters": {},
+ "slots": [
+  {
+   "id": "day",
+   "required": true,
+   "weight": 2,
+   "undated": true,
+   "prefer": "latest",
+   "beats": [
+    "guest.arrive",
+    "guest.talk",
+    "guest.ask",
+    "guest.leave"
+   ],
+   "accepts": {
+    "anyOf": [
+     {
+      "dated": false
+     },
+     {
+      "ages": {
+       "gte": 13
+      }
+     }
+    ],
+    "notFamilies": [
+     "medical"
+    ]
+   }
+  }
+ ],
+ "frame": {
+  "prologue": [
+   "prologue.door"
+  ],
+  "hidden": [],
+  "finale": [
+   "finale.left",
+   "finale.close"
+  ]
+ },
+ "mandatoryBeats": [
+  "guest.arrive",
+  "guest.ask",
+  "finale.close"
+ ],
+ "clues": {}
+}

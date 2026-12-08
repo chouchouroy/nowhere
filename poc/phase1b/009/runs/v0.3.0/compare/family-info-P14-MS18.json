@@ -1,0 +1,335 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS18",
+ "storyVersion": "0.1.0",
+ "title": "만나기 전의 당신",
+ "userId": "p14",
+ "userLabel": "당신",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.4,
+  "bindings": {
+   "first": "p14-station"
+  },
+  "components": {
+   "quality": 0.5,
+   "coverage": 0.5,
+   "requiredStrength": 0,
+   "specificity": 0.5,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "first",
+   "memoryId": "p14-station",
+   "secondary": null,
+   "stage": "twenties",
+   "date": "1998-02-14",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "near.far",
+     "variant": "near.far.walk",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p14-station",
+       "ref": "rec",
+       "caption": "결혼 전의 사진"
+      },
+      {
+       "n": "⟨1998년 2월 14일⟩. 이 이야기에서는 아직 그 사람을 모르는 해.",
+       "refs": [
+        "p14-station.capturedAt"
+       ]
+      },
+      {
+       "cue": "상상 속의 거리. 신호등의 초록 불이 깜빡인다.",
+       "refs": []
+      },
+      {
+       "n": "당신은 길을 건너는 중이다. 반대편에서도 사람들이 건너온다. 수십 명이 서로를 지나친다. 아무도 서로를 보지 않는다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "far",
+        "prompt": "그 사람이 남긴 흔적이라고 상상해 볼 것",
+        "options": [
+         {
+          "id": "laugh",
+          "label": "반대편에서 들린 웃음소리",
+          "set": {
+           "far": "laugh"
+          },
+          "then": [
+           {
+            "n": "엇갈리는 사람들 사이로 웃음소리 하나가 지나간다. 숨을 들이쉬는 웃음이다. 당신은 돌아보지 않는다. 신호가 바뀌고 있다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "thing",
+          "label": "떨어진 물건",
+          "set": {
+           "far": "thing"
+          },
+          "then": [
+           {
+            "n": "건너편 보도에 장갑 한 짝이 떨어져 있다. 누군가 흘렸다. 당신은 그걸 난간 위에 올려 둔다. 주인이 찾을 수 있게.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "brush",
+          "label": "스쳐 간 우산",
+          "set": {
+           "far": "brush"
+          },
+          "then": [
+           {
+            "n": "누군가의 우산 끝이 당신 가방을 스친다. 미안하다는 말이 들린다. 목소리만. 얼굴은 이미 사람들 사이다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "p14-station.capturedAt"
+   ],
+   "records": [
+    "p14-station"
+   ],
+   "hash": "9c061b36664d454de9d34f569b09e507d6dacb529c49922c5994fe5be53e5335"
+  }
+ ],
+ "frame": {
+  "prologue": [
+   {
+    "beat": "prologue.before",
+    "variant": "prologue.before",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "어둠. 라디오 주파수를 돌리는 소리.",
+      "refs": []
+     },
+     {
+      "n": "⟨2001⟩년. 당신이 알려 준 해다. 그해 당신은 결혼했다.",
+      "refs": [
+       "life.marriage.year"
+      ]
+     },
+     {
+      "n": "이 게임이 아는 건 그 해 하나다. 어떻게 만났는지, 그 뒤로 어떻게 지냈는지는 모른다. 묻지도 않는다.",
+      "refs": []
+     },
+     {
+      "n": "이 이야기에서는 그 사람이라고 부르자. 실제로는 언제 처음 만났든, 이 이야기 속의 당신은 아직 그 사람을 모른다고 해 두자.",
+      "refs": []
+     },
+     {
+      "n": "그때 그 사람은 어디 있었을까.",
+      "refs": []
+     },
+     {
+      "n": "상상해 보자. 생각보다 가까이 있었다고. 아마 아니었을 것이다. 그래도.",
+      "refs": []
+     }
+    ],
+    "refs": [
+     "life.marriage.year"
+    ]
+   }
+  ],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.meet",
+    "variant": "finale.meet",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "상상이 끝난다. 사진이 돌아온다.",
+      "refs": []
+     },
+     {
+      "record": "p14-station",
+      "ref": "@first",
+      "caption": "그 사람을 알기 전의 사진"
+     },
+     {
+      "n": "이 이야기 속에서 그 사람은 끝까지 사진 밖에 있었다. 실제 사진에 누가 있는지는 당신이 안다.",
+      "refs": []
+     },
+     {
+      "if": {
+       "flag": "far",
+       "eq": "laugh"
+      },
+      "then": [
+       {
+        "n": "숨을 들이쉬는 웃음. 당신은 그 웃음을 지어냈다. 그래도 어떤 웃음을 떠올렸는지는 당신이 안다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "far",
+       "eq": "thing"
+      },
+      "then": [
+       {
+        "n": "누군가 두고 간 것. 당신은 그 물건을 지어냈다. 그래도 그걸 그대로 두었는지, 돌려주었는지는 당신이 정했다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "far",
+       "eq": "brush"
+      },
+      "then": [
+       {
+        "n": "스쳐 간 순간. 당신은 그 순간을 지어냈다. 그래도 그게 어떤 속도였는지는 당신이 안다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "close",
+       "eq": "turn"
+      },
+      "then": [
+       {
+        "n": "돌아봤을 때는 아무도 없었다. 순서가 아직 아니었다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "close",
+       "eq": "stay"
+      },
+      "then": [
+       {
+        "n": "돌아보지 않았다. 그래도 순서는 왔다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "close",
+       "eq": "unsure"
+      },
+      "then": [
+       {
+        "n": "기억나지 않는 날도 순서 안에 있었다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "n": "그리고 ⟨2001⟩년. 그 사람.",
+      "refs": [
+       "life.marriage.year"
+      ]
+     },
+     {
+      "n": "그 해 이후의 일은 이 이야기가 말하지 않는다. 그건 당신의 것이다.",
+      "refs": []
+     },
+     {
+      "credits": {
+       "style": "아직",
+       "entries": [
+        {
+         "memoryId": "p14-station",
+         "photoRef": "p14-station",
+         "date": "1998-02-14",
+         "age": 22,
+         "place": "역",
+         "visual": "역",
+         "line": "아직 만나지 않은 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": [
+     "life.marriage.year"
+    ]
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "first",
+   "beat": "near.far",
+   "variant": "near.far.walk",
+   "considered": [
+    "near.far.walk",
+    "near.far.other"
+   ]
+  },
+  {
+   "scope": "prologue",
+   "beat": "prologue.before",
+   "variant": "prologue.before",
+   "considered": [
+    "prologue.before"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.meet",
+   "variant": "finale.meet",
+   "considered": [
+    "finale.meet"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p14-station"
+ ],
+ "lifeRefs": [
+  "life.consent.partner",
+  "life.marriage.year"
+ ],
+ "consent": [
+  "partner"
+ ],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS18 0.1.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "8143f52083a1ddfbc129d5e2a7736d9cef3f7cc0af45638e7ef9f620dd13b823"
+}

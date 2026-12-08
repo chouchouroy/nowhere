@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { personalize } from "../../poc/phase1b/005/engine/personalize.mjs";
-import { blankLife, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
+import { blankLife, changedLifeRefs, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
 import { analysisBudget, chooseRepresentatives } from "../../poc/phase1b/005/engine/select.mjs";
 import { buildProfile } from "../../poc/phase1b/005/engine/profile.mjs";
 import { OBJECTS, PLACES, SITUATIONS } from "../../poc/phase1b/005/engine/labels.mjs";
@@ -8,7 +8,7 @@ import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { library } from "./bundle";
 import { localEntry, type Entry } from "./catalog";
 import { inspectFile, type PhotoDraft } from "./photos";
-import { boundLifeOf, forgetPhoto, retireWhere } from "./privacy";
+import { boundLifeOf, clearRetired, forgetPhoto, retireLifeRefs, retireWhere } from "./privacy";
 import { clearVault, listPackages, listPhotoRows, readCache, readProfile, saveCache, savePackage, savePhoto, saveProfile } from "./vault";
 import { VISION_VERSION, loadVision } from "./vision";
 
@@ -21,6 +21,13 @@ type Observation = { placeType?: string; placeLabel?: string; explicitTags?: str
 const placeChoices = PLACES.filter(item => item.id !== "unspecified");
 const objectChoices = OBJECTS.filter(item => item.id !== "none");
 const tagChoices = SITUATIONS.filter(item => item.tag);
+// Themes a work may touch. Nothing is assumed from missing information; each theme is off until the user turns it on.
+// Separation stays listed but cannot be turned on: its work is held until a relationship-history field and review exist.
+const THEMES = [
+  { id: "parents", label: "부모", note: "어린 시절 사진 너머의 어른을 상상하는 이야기" },
+  { id: "partner", label: "배우자", note: "결혼한 해를 아는 경우에만" },
+  { id: "children", label: "자녀", note: "자녀의 태어난 해를 아는 경우에만" },
+] as const;
 
 function today() {
   const now = new Date();
@@ -51,6 +58,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [representatives, setRepresentatives] = useState<string[]>([]);
   const generation = useRef(0);
+  const savedLife = useRef<Life | null>(null);
   const previews = useRef(new Map<string, string>());
   const stamp = today();
   const ready = drafts.filter(item => item.status === "ready");
@@ -67,9 +75,11 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       const loaded = {
         ...freshLife(), ...raw,
         declined: { ...freshLife().declined, ...(raw.declined ?? {}) },
+        consent: { ...freshLife().consent, ...(raw.consent ?? {}) },
         interests: (raw.interests ?? []).map((item, index) => typeof item === "string" ? { id: "interest-" + index, label: item } : { id: item.id, label: item.label ?? "" }),
       };
       setLife(loaded);
+      savedLife.current = loaded;
       const rows = await listPhotoRows();
       if (token !== generation.current) return;
       setDrafts(rows.map(row => ({ ...(row.meta as PhotoDraft), id: row.id, blob: row.blob, status: "ready" as const, name: String((row.meta as { name?: string }).name ?? "사진") })));
@@ -97,14 +107,20 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       setNotice(stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
       return stored;
     }
-    if (!removed?.value) return stored;
-    const retired = await retireWhere(bound => {
+    // Every save compares the stored profile with the new one by fact id. A package that used a changed or removed fact is retired.
+    const changed = savedLife.current ? changedLifeRefs(savedLife.current, next, stamp) : [];
+    savedLife.current = next;
+    const precise = await retireLifeRefs(changed);
+    // Packages saved before NOWHERE-009 carry no fact ids. For them the 008-A value rule still runs.
+    const legacy = removed?.value ? await retireWhere((bound, _photos, row) => {
+      if (row.pkg?.lifeRefs) return false;
       const list = bound[removed.kind];
       return Array.isArray(list) ? list.includes(removed.value) : list === removed.value;
-    });
-    if (!retired.ok) setNotice("관련 작품의 일부를 지우지 못했습니다.");
-    else if (retired.retired.length) {
-      const play = await onWithdraw(retired.retired);
+    }) : { ok: true as const, retired: [] as string[] };
+    const retired = [...precise.retired, ...legacy.retired];
+    if (!precise.ok || !legacy.ok) setNotice("관련 작품의 일부를 지우지 못했습니다. 그 작품은 이어할 수 없게 막아 두었습니다.");
+    else if (retired.length) {
+      const play = await onWithdraw(retired);
       setNotice(play && "ok" in play && !play.ok ? "작품은 지웠지만 진행 기록은 남아 있습니다." : "그 정보가 들어간 작품은 이어할 수 없게 지웠습니다.");
     }
     return stored;
@@ -225,7 +241,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         return;
       }
     }
-    const profileSaved = await saveProfile(life);
+    const profileSaved = await remember(life);
     if (!alive(token)) return;
     if (!profileSaved.ok) {
       setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
@@ -253,7 +269,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       const row = item as { storyId?: string; twist?: string };
       return { storyId: row.storyId, twist: row.twist };
     }).filter(item => item.storyId);
-    const result = personalize({ library, profile, presentYear: Number(stamp.slice(0, 4)), history });
+    const result = personalize({ library, profile, presentYear: Number(stamp.slice(0, 4)), history, today: stamp });
     if (!alive(token)) return;
     if (!result.pkg || !result.story) {
       setPrepared(null);
@@ -287,6 +303,8 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     generation.current += 1;
     const cleared = await clearVault();
     const erased = await onErase();
+    clearRetired();
+    savedLife.current = null;
     for (const url of previews.current.values()) URL.revokeObjectURL(url);
     previews.current.clear();
     setDrafts([]);
@@ -360,6 +378,21 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
           </div>)}
           <button className="utility" type="button" onClick={() => update({ children: { state: "provided", people: [...life.children.people, { id: crypto.randomUUID(), name: null, birthYear: null }] } })}>한 명 더</button>
         </details>
+        <details className="fold" data-fold="themes" open={Object.values(life.consent ?? {}).some(value => value !== "not_asked")}><summary>이야기에 담아도 되는 주제</summary>
+          <p className="section-note">켜 둔 주제만 작품에 씁니다. 적어 둔 정보가 있어도 꺼 두면 쓰지 않습니다. 언제든 끌 수 있고, 끄면 그 주제의 작품은 이어할 수 없게 지웁니다. 꺼 두어도 다른 작품은 그대로 할 수 있습니다.</p>
+          {THEMES.map(theme => {
+            const on = life.consent?.[theme.id] === "granted";
+            return <div key={theme.id} className="quiet-form">
+              <span>{theme.label} · <small>{theme.note}</small></span>
+              <button className="utility" type="button" data-theme={theme.id} aria-pressed={on} onClick={() => {
+                const next = { ...life, consent: { ...life.consent, [theme.id]: on ? "refused" : "granted" } };
+                update({ consent: next.consent });
+                void remember(next);
+              }}>{on ? "쓰는 중 / 끄기" : "쓰지 않음 / 켜기"}</button>
+            </div>;
+          })}
+          <p className="section-note">헤어짐을 다루는 작품은 아직 고를 수 없습니다.</p>
+        </details>
         <ListFold title="살아온 곳" items={life.places.map(item => item.label)} onAdd={value => addText("places", value)} onRemove={index => {
           const removed = life.places[index];
           const places = life.places.filter((_, itemIndex) => itemIndex !== index);
@@ -388,7 +421,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         <label className="utility file-pick">폴더<input type="file" multiple onChange={event => { void addFiles(event.target.files); event.target.value = ""; }} {...{ webkitdirectory: "", directory: "" }} /></label>
         <p className="section-note">{ready.length}장{years.length ? ` / ${years[0]}–${years[years.length - 1]}` : ""} / 분석 후보 {Math.min(ready.length, analysisBudget(ready.length))}장</p>
         {drafts.some(item => item.status !== "ready") && <p className="section-note">열 수 없는 파일 {drafts.filter(item => item.status !== "ready").length}개는 건너뜁니다.</p>}
-        {drafts.some(item => item.dateUncertainty && item.dateUncertainty !== "exact") && <p className="section-note">날짜를 확인할 수 없는 사진이 있습니다. 비워 두면 날짜가 필요한 작품에는 쓰지 않습니다.</p>}
+        {drafts.some(item => item.dateUncertainty && item.dateUncertainty !== "exact") && <p className="section-note">날짜를 확인할 수 없는 사진이 있습니다. 비워 두면 날짜가 필요 없는 작품에만 쓰고, 날짜나 나이를 지어 넣지 않습니다.</p>}
         <ul className="photo-list">{drafts.map(item => <li key={item.id}>
           <span>{item.name}</span>
           {item.status === "ready" && <input type="date" aria-label="촬영 날짜" value={item.dateUncertainty === "exact" && item.capturedAt ? item.capturedAt : ""} onChange={event => setCapture(item.id, event.target.value)} />}

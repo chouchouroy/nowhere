@@ -1,0 +1,21 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS16", "version": "0.1.1", "title": "아이의 키 높이", "plan": "../../stories/MS16-child-height.ko.md",
+  "authoredVariants": true,
+  "theme": "children", "activation": "active", "consent": ["children"], "requires": {"kids": true},
+  "lifeBind": {"kid": {"gte": 2, "lte": 10}},
+  "taxonomy": {"genre": ["everyday-fantasy", "comedy", "human-drama"], "devices": ["camera-height", "explicit-imagination"], "twist": "the-giant-is-you",
+    "emotion": ["wonder", "laughter", "tenderness"], "structure": "single-scene", "supernatural": false,
+    "protagonistRole": "observer", "mechanics": ["lower-the-camera", "notice-small-things", "choose-the-giant"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "photo", "required": true, "weight": 2, "prefer": "latest",
+     "beats": ["low.drop", "low.look", "low.giant", "low.up"],
+     "accepts": {"kidAge": {"gte": 2, "lte": 10}, "notFamilies": ["medical", "office"]},
+     "strong": {"families": ["home", "park", "street"]}}
+  ],
+  "frame": {"prologue": [], "hidden": [], "finale": ["finale.photo"]},
+  "mandatoryBeats": ["low.drop", "low.look", "low.giant", "low.up", "finale.photo"],
+  "clues": {}
+}

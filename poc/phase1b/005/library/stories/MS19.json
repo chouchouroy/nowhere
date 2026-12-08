@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS19", "version": "0.1.0", "title": "같은 하루, 두 개의 일기", "plan": "../../stories/MS19-two-diaries.ko.md",
+  "authoredVariants": true,
+  "theme": "partner", "activation": "active", "consent": ["partner"], "requires": {"marriageYear": true},
+  "taxonomy": {"genre": ["romance", "comedy", "human-drama"], "devices": ["split-diary", "explicit-imagination"], "twist": "both-pages-in-your-hand",
+    "emotion": ["amusement", "affection", "curiosity"], "structure": "single-day", "supernatural": false,
+    "protagonistRole": "diarist", "mechanics": ["write-your-line", "guess-their-line", "compare-pages"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "day", "required": true, "weight": 2, "prefer": "latest",
+     "beats": ["day.mine", "day.guess", "day.gripe", "day.compare"],
+     "accepts": {"marriage": ["after", "same"], "notFamilies": ["medical", "office"]},
+     "strong": {"families": ["park", "leisure", "cafe", "home"]}}
+  ],
+  "frame": {"prologue": ["prologue.diary"], "hidden": [], "finale": ["finale.pages"]},
+  "mandatoryBeats": ["day.mine", "day.guess", "day.compare", "finale.pages"],
+  "clues": {}
+}

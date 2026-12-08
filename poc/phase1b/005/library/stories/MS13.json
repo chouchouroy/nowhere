@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS13", "version": "0.1.0", "title": "다른 정류장", "plan": "../../stories/MS13-other-stop.ko.md",
+  "authoredVariants": true,
+  "theme": "self", "activation": "active",
+  "taxonomy": {"genre": ["everyday-fantasy", "human-drama"], "devices": ["parallel-world", "same-person-ages"], "twist": "no-better-branch",
+    "emotion": ["wonder", "ease", "new-start"], "structure": "single-day", "supernatural": true,
+    "protagonistRole": "traveler", "mechanics": ["tiny-deviation", "mirror-conversation", "keep-one-thing"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "fork", "required": true, "weight": 2, "undated": true, "prefer": "latest",
+     "beats": ["fork.step", "fork.meet", "fork.trade", "fork.back"],
+     "accepts": {"anyOf": [{"dated": false}, {"ages": {"gte": 15}}], "notFamilies": ["medical"]},
+     "strong": {"families": ["transit", "street"]}}
+  ],
+  "frame": {"prologue": [], "hidden": [], "finale": ["finale.return"]},
+  "mandatoryBeats": ["fork.step", "fork.meet", "fork.trade", "finale.return"],
+  "clues": {}
+}

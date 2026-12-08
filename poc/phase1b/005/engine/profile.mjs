@@ -99,6 +99,9 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
     const family = FAMILY[m.placeType] ?? "unknown";
     const features = { family, tags, workFamily, dateExact, placeType: m.placeType };
     const matchable = m.matchable !== false && !!placed && year != null && !excluded.has(m.id) && sensitivity?.allowed !== false && !m.sensitivity?.photoExcluded;
+    // A photo with no capture date can still stage a story that never states a date or an age.
+    // A photo dated outside the user's own life (before birth, future) is not "undated": it stays out.
+    const undatedUsable = !matchable && year == null && UNDATED_OK.has(uncertainty) && !excluded.has(m.id) && sensitivity?.allowed !== false;
     records.push({
       memoryId: m.id, photoRef: m.photoRef ?? null, date: rawDate ?? "", year, month, day,
       season: month >= 1 && month <= 12 ? SEASONS[month - 1] : null,
@@ -107,6 +110,7 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
       objects: m.objects.map((_, i) => m.id + ".objects[" + i + "]"),
       restricted: excluded.has(m.id) || sensitivity?.allowed === false,
       photoExcluded: false, matchable, dateExact, datePolicy: m.datePolicy ?? (dateExact ? "dated" : "undated"),
+      dated: matchable, undatedUsable,
       sensitive: sensitivity ? { kind: sensitivity.kind, allowed: sensitivity.allowed } : null,
       excludedByUser: excluded.has(m.id),
     });
@@ -118,9 +122,63 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
     gaps: dataset.gaps ?? [], forbidden: dataset.forbiddenInferences ?? [], facts, records,
   };
   if (dataset.life) profile.life = dataset.life;
+  profile.lifeInfo = lifeInfoOf(facts, subject.birthDate ?? null, dataset.today ?? null);
+  for (const record of profile.records) {
+    record.kidAges = record.year == null ? [] : profile.lifeInfo.kids
+      .filter(kid => kid.birthYear != null && record.year >= kid.birthYear)
+      .map(kid => ({ key: kid.key, age: record.year - kid.birthYear }));
+    const married = profile.lifeInfo.marriageYear?.value;
+    record.marriageRel = record.year == null || married == null ? null
+      : record.year < married ? "before" : record.year > married ? "after" : "same";
+  }
   return immutable(profile);
 }
 
-export function usableRecords(profile, sensitivePolicy) {
-  return profile.records.filter(r => r.matchable !== false && !r.restricted && !(r.sensitive && sensitivePolicy === "avoid"));
+const UNDATED_OK = new Set(["missing", "year", "unknown"]);
+
+// A user-stated label is put into dialogue only when it is short and plain. Otherwise the scene uses its fallback.
+export const SAFE_LABEL_MAX = 12;
+export function safeLabel(value) {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  const length = [...text].length;
+  if (!length || length > SAFE_LABEL_MAX) return null;
+  if (/[\u0000-\u001f{}<>⟨⟩〔〕\[\]|@#\/]|https?:/i.test(text)) return null;
+  return text;
+}
+
+// Life values the scenes may use, each with the fact id it came from. Only user_stated facts are read.
+function lifeInfoOf(facts, birthDate, today) {
+  const stated = Object.values(facts).filter(fact => fact.memoryId === "life" && fact.source === "user_stated");
+  const one = path => {
+    const fact = stated.find(item => item.fieldPath === path);
+    return fact ? { value: fact.value, ref: fact.id } : null;
+  };
+  const listOf = prefix => stated.filter(item => item.fieldPath.startsWith(prefix + "[") && !item.fieldPath.includes("]."))
+    .map(item => ({ value: item.value, ref: item.id }));
+  const safe = item => item && safeLabel(item.value) ? { value: safeLabel(item.value), ref: item.ref } : null;
+  const kidKeys = [...new Set(stated.filter(item => item.fieldPath.startsWith("child[")).map(item => item.fieldPath.slice(6, item.fieldPath.indexOf("]"))))];
+  const kids = kidKeys.map(key => {
+    const name = one("child[" + key + "].name"), birth = one("child[" + key + "].birthYear");
+    return { key, name: safe(name), nameRef: name?.ref ?? null, birthYear: birth?.value ?? null, birthRef: birth?.ref ?? null };
+  });
+  const jobs = stated.filter(item => /^job\[[^\]]+\]\.label$/.test(item.fieldPath)).map(item => ({ value: item.value, ref: item.id }));
+  const consent = {};
+  for (const fact of stated) if (fact.fieldPath.startsWith("consent.")) consent[fact.fieldPath.slice(8)] = { value: fact.value, ref: fact.id };
+  const birthYear = typeof birthDate === "string" && /^\d{4}/.test(birthDate) ? Number(birthDate.slice(0, 4)) : null;
+  const name = safe(one("name")), honorific = safe(one("honorific"));
+  return {
+    name, honorific, call: honorific ?? name,
+    interest: listOf("interest").map(safe).find(Boolean) ?? null,
+    job: jobs.map(safe).find(Boolean) ?? null,
+    place: listOf("place").map(safe).find(Boolean) ?? null,
+    spouseName: safe(one("marriage.name")),
+    marriageYear: one("marriage.year"),
+    kids, consent, birthYear, birthDate, today,
+  };
+}
+
+export function usableRecords(profile, sensitivePolicy, { undated = false } = {}) {
+  return profile.records.filter(r => (r.matchable !== false || (undated && r.undatedUsable)) &&
+    !r.restricted && !(r.sensitive && sensitivePolicy === "avoid"));
 }

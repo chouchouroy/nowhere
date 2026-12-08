@@ -1,0 +1,479 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS22",
+ "storyVersion": "0.1.0",
+ "title": "아무 일도 없던 날 보존회",
+ "userId": "p8",
+ "userLabel": "당신",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.475,
+  "bindings": {
+   "first": "p8-yard",
+   "lost": "p8-market"
+  },
+  "components": {
+   "quality": 0.5,
+   "coverage": 1,
+   "requiredStrength": 0,
+   "specificity": 0.25,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "first",
+   "memoryId": "p8-yard",
+   "secondary": null,
+   "stage": "childhood",
+   "date": "1972-03-02",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "keep.first",
+     "variant": "keep.first.young",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p8-yard",
+       "ref": "rec",
+       "caption": "첫 번째로 접수한 날"
+      },
+      {
+       "s": "접수원",
+       "t": "⟨1972년 3월 2일⟩. 그때 ⟨7⟩살.",
+       "refs": [
+        "p8-yard.capturedAt",
+        "p8-yard.ageAtCapture"
+       ]
+      },
+      {
+       "s": "접수원",
+       "t": "이날 무슨 일이 있었습니까.",
+       "refs": []
+      },
+      {
+       "n": "사진을 본다. 사진은 그날의 몇 분의 일초다. 나머지 하루는 사진 밖에 있다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "first",
+        "prompt": "진술",
+        "options": [
+         {
+          "id": "made",
+          "label": "그럴듯하게 지어낸다",
+          "set": {
+           "first": "made"
+          },
+          "then": [
+           {
+            "n": "그날 해가 길었고, 누가 뭔가를 사 줬고, 그게 맛있었다고 말한다. 아마 아닐 것이다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "지어내셔도 됩니다. 지어낸 부분은 지어냄 칸에 따로 보관합니다. 칸이 제일 큽니다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "blank",
+          "label": "기억나지 않는다고 한다",
+          "set": {
+           "first": "blank"
+          },
+          "then": [
+           {
+            "n": "기억나지 않는다고 한다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "정상입니다. 가장 흔한 진술입니다. 그대로 적겠습니다. 기억나지 않음.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "none",
+          "label": "아무 일도 없었다고 한다",
+          "set": {
+           "first": "none"
+          },
+          "then": [
+           {
+            "n": "아무 일도 없었을 것이라고 한다. 그 나이의 하루는 대개 그랬다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "좋습니다. 보존 대상으로 확정합니다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "p8-yard.ageAtCapture",
+    "p8-yard.capturedAt"
+   ],
+   "records": [
+    "p8-yard"
+   ],
+   "hash": "3b734f74cea0597b37a9acd9a42b05a3418627774b092c9846c1b614c91a590f"
+  },
+  {
+   "slot": "lost",
+   "memoryId": "p8-market",
+   "secondary": null,
+   "stage": null,
+   "date": "",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "keep.lost",
+     "variant": "keep.lost",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p8-market",
+       "ref": "rec",
+       "caption": "날짜를 잃어버린 날"
+      },
+      {
+       "n": "접수원이 사진을 뒤집어 본다. 날짜가 없다.",
+       "refs": []
+      },
+      {
+       "s": "접수원",
+       "t": "아, 이건 저쪽 창구입니다. 날짜를 잃어버린 날.",
+       "refs": []
+      },
+      {
+       "n": "옆 창구로 간다. 거기도 같은 접수원이 있다. 자리를 옮겼을 뿐이다.",
+       "refs": []
+      },
+      {
+       "s": "접수원",
+       "t": "날짜를 모르셔도 됩니다. 저희가 지어내지도 않습니다. 날짜 칸은 비워 둡니다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "lost",
+        "prompt": "이 날은",
+        "options": [
+         {
+          "id": "guess",
+          "label": "대충 언제쯤인지 말해 본다",
+          "set": {
+           "lost": "guess"
+          },
+          "then": [
+           {
+            "n": "대충 이쯤이었을 거라고 말한다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "감사합니다. 그런데 그건 적지 않겠습니다. 대충은 대충으로 두는 게 원칙이라서요.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "keep",
+          "label": "모르는 채로 맡긴다",
+          "set": {
+           "lost": "keep"
+          },
+          "then": [
+           {
+            "n": "모르는 채로 맡긴다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "제일 좋은 방식입니다. 날짜를 잃어버린 날은 날짜 없이도 잘 지냅니다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [],
+   "records": [
+    "p8-market"
+   ],
+   "hash": "35be441923980ad1096a1780daa86179bb1573efc09516cf36d76ec936a024ab"
+  }
+ ],
+ "frame": {
+  "prologue": [
+   {
+    "beat": "prologue.desk",
+    "variant": "prologue.desk",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "번호표 기계가 종이를 뱉는 소리. 대기 인원 0명.",
+      "refs": []
+     },
+     {
+      "n": "간판이 작다. 아무 일도 없던 날 보존회.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "어서 오세요. 특별한 날은 저쪽 건물입니다. 여기는 아무 일도 없던 날만 받습니다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "성함.",
+      "refs": []
+     },
+     {
+      "n": "대답하기 전에 접수원이 손을 젓는다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "이름 칸은 비워 두셔도 됩니다. 날짜가 더 중요합니다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "가져오신 날 보여 주세요. 사진이면 됩니다.",
+      "refs": []
+     }
+    ],
+    "refs": []
+   }
+  ],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.stamp",
+    "variant": "finale.stamp",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "도장 찍는 소리. 쾅. 인주가 조금 번진다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "보존 처리하겠습니다.",
+      "refs": []
+     },
+     {
+      "record": "p8-yard",
+      "ref": "@first",
+      "caption": "보존 1"
+     },
+     {
+      "record": "p8-market",
+      "ref": "@lost",
+      "caption": "날짜 없음 보존"
+     },
+     {
+      "n": "사진마다 작은 도장이 찍힌다. 보존. 아무 일도 없음.",
+      "refs": []
+     },
+     {
+      "if": {
+       "flag": "first",
+       "eq": "made"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "지어냄 칸에 하나 들어갔습니다. 지어낸 것도 그날 당신이 한 일입니다. 오늘 한 일이긴 하지만.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "first",
+       "eq": "blank"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "기억나지 않음 칸에 하나 들어갔습니다. 거기가 제일 조용한 방입니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "first",
+       "eq": "none"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "아무 일도 없음 칸에 하나 들어갔습니다. 정식 보존입니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "second",
+       "eq": "detail"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "비닐에 넣은 작은 것도 같이 들어갔습니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "lost",
+       "eq": "keep"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "날짜를 잃어버린 날도 같이 들어갔습니다. 그 방은 시계가 없습니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "lost",
+       "eq": "guess"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "날짜를 잃어버린 날도 같이 들어갔습니다. 대충은 적지 않았습니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "n": "접수원이 창구 너머로 서류를 내민다. 보관증이다. 빈칸이 많다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "또 오세요. 아무 일도 없던 날은 계속 생기니까요.",
+      "refs": []
+     },
+     {
+      "n": "오늘도 하나 생기고 있다.",
+      "refs": []
+     },
+     {
+      "credits": {
+       "style": "보관증",
+       "entries": [
+        {
+         "memoryId": "p8-market",
+         "photoRef": "p8-market",
+         "date": "",
+         "age": null,
+         "place": "시장",
+         "visual": "시장",
+         "line": "아무 일도 없던 날"
+        },
+        {
+         "memoryId": "p8-yard",
+         "photoRef": "p8-yard",
+         "date": "1972-03-02",
+         "age": 7,
+         "place": "학교 운동장",
+         "visual": "학교 운동장",
+         "line": "아무 일도 없던 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": []
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "first",
+   "beat": "keep.first",
+   "variant": "keep.first.young",
+   "considered": [
+    "keep.first.young",
+    "keep.first.grown"
+   ]
+  },
+  {
+   "scope": "lost",
+   "beat": "keep.lost",
+   "variant": "keep.lost",
+   "considered": [
+    "keep.lost"
+   ]
+  },
+  {
+   "scope": "prologue",
+   "beat": "prologue.desk",
+   "variant": "prologue.desk",
+   "considered": [
+    "prologue.desk"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.stamp",
+   "variant": "finale.stamp",
+   "considered": [
+    "finale.stamp"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p8-market",
+  "p8-yard"
+ ],
+ "lifeRefs": [],
+ "consent": [],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS22 0.1.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "3c09e98201617f307979360dc0693dc9b45ef9dfcf40530b845f6e068dd07819"
+}

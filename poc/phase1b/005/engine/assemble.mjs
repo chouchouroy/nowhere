@@ -1,18 +1,47 @@
 // Runtime assembly: authored variants + one user's bound memories -> a playable package.
 // No model call. The same input, library and seed always give the same package hash.
 import { fillText } from "./text.mjs";
-import { satisfies, characterAge } from "./match.mjs";
+import { satisfies, characterAge, isDated } from "./match.mjs";
 import { usableRecords } from "./profile.mjs";
 import { hashOf, sha256 } from "./content.mjs";
 
-export const ENGINE_VERSION = "0.2.0";
+export const ENGINE_VERSION = "0.3.0";
 export const PACKAGE_SCHEMA = "nowhere.personalized-package/0.1";
 
 function seededRank(seed, ...parts) { return sha256([seed, ...parts].join("|")); }
 
 // Assembly-time predicate over a chapter context.
+const inRange = (n, r) => n != null && (r.gte == null || n >= r.gte) && (r.lte == null || n <= r.lte);
+
+// The child a chapter is about: the first listed child whose age at the record's year fits the story's range.
+export function kidFor(story, life, rec) {
+  const range = story.lifeBind?.kid;
+  if (!range || !rec || rec.year == null) return null;
+  return (life?.kids ?? []).find(kid => kid.birthYear != null && inRange(rec.year - kid.birthYear, range)) ?? null;
+}
+
+function lifeHolds(pred, ctx) {
+  const info = ctx.life ?? {};
+  for (const [field, want] of Object.entries(pred)) {
+    const have = field === "kidName" ? !!ctx.kid?.name
+      : field === "spouseName" ? !!info.spouseName
+      : field === "marriageYear" ? info.marriageYear?.value != null
+      : !!info[field];
+    if (have !== want) return false;
+  }
+  return true;
+}
+
 export function whenHolds(pred = {}, ctx) {
-  const rec = ctx.refs.rec;
+  // "of" reads a bound slot's record, so a prologue or finale can branch on the photo a chapter used.
+  const rec = pred.of ? ctx.refs["@" + pred.of] : ctx.refs.rec;
+  if (pred.of && !rec) return false;
+  if (pred.life && !lifeHolds(pred.life, ctx)) return false;
+  if (pred.dated != null && pred.dated !== !!(rec && isDated(rec))) return false;
+  if (pred.recAge && !inRange(rec?.age, pred.recAge)) return false;
+  if (pred.era && !inRange(rec?.year, pred.era)) return false;
+  if (pred.birthEra && !inRange(ctx.life?.birthYear, pred.birthEra)) return false;
+  if (pred.kidAge && !(ctx.kid && rec?.year != null && inRange(rec.year - ctx.kid.birthYear, pred.kidAge))) return false;
   if (pred.bound && !pred.bound.every(s => ctx.bound.has(s))) return false;
   if (pred.unbound && pred.unbound.some(s => ctx.bound.has(s))) return false;
   if (pred.hasSecondary != null && pred.hasSecondary !== !!ctx.refs.rec2) return false;
@@ -20,7 +49,7 @@ export function whenHolds(pred = {}, ctx) {
     const a = ctx.ages[name];
     if (a == null || (r.lte != null && a > r.lte) || (r.gte != null && a < r.gte)) return false;
   }
-  const recPred = ["families", "notFamilies", "workFamily", "tagsAll", "tagsAny", "notTags", "anyOf"];
+  const recPred = ["families", "notFamilies", "workFamily", "tagsAll", "tagsAny", "notTags", "anyOf", "stages", "marriage"];
   if (recPred.some(k => pred[k])) {
     if (!rec || !satisfies(rec, Object.fromEntries(recPred.filter(k => pred[k]).map(k => [k, pred[k]])))) return false;
   }
@@ -72,7 +101,8 @@ function secondaryOf(slot, rec, profile, story, taken) {
   return same.sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
 }
 
-export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", presentYear = 2026, library, frozen = null, played = [] }) {
+export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", presentYear = 2026, library, frozen = null, played = [], today = null }) {
+  let storyKid = null;
   if (!variantsDoc) throw new Error("No authored variants for " + story.id);
   const variants = variantsDoc.variants;
   const byId = Object.fromEntries(profile.records.map(r => [r.memoryId, r]));
@@ -87,7 +117,7 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
     const prior = frozen?.chapters.find(c => c.slot === slot.id && !c.withdrawn);
     if (prior && played.includes(slot.id)) {
       // A played chapter never changes. It is kept verbatim or, if its memory is no longer usable, withdrawn.
-      const still = usableRecords(profile, story.sensitivePolicy ?? "avoid").some(r => r.memoryId === prior.memoryId);
+      const still = usableRecords(profile, story.sensitivePolicy ?? "avoid", { undated: story.slots.some(item => item.undated) }).some(r => r.memoryId === prior.memoryId);
       if (still && prior.memoryId === rec?.memoryId) {
         chapters.push(structuredClone(prior));
         prior.records.forEach(m => allRecords.add(m));
@@ -106,8 +136,12 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
         const a = characterAge(story, name, slotRecords, rec, presentYear);
         if (a != null) ages[name] = a;
       }
-    const ctx = { refs: { ...slotRefs, rec, rec2, early, late }, facts: profile.facts, ages, bound };
+    const kid = kidFor(story, profile.lifeInfo, rec);
+    if (story.lifeBind?.kid && !kid) issues.push({ code: "kid_unbound", slot: slot.id });
+    if (kid) storyKid ??= kid;
+    const ctx = { refs: { ...slotRefs, rec, rec2, early, late }, facts: profile.facts, ages, bound, life: profile.lifeInfo, kid, presentYear, today };
     const out = { refs: new Set(), records: new Set() };
+    if (kid?.birthRef) out.refs.add(kid.birthRef);
     const beats = [];
     for (const beat of slot.beats ?? []) {
       const pick = pickVariant(variants, beat, ctx, seed, slot.id);
@@ -123,7 +157,7 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
     chapters.push(chapter);
   }
   const frame = {};
-  const frameCtx = { refs: { ...slotRefs }, facts: profile.facts, ages: {}, bound };
+  const frameCtx = { refs: { ...slotRefs }, facts: profile.facts, ages: {}, bound, life: profile.lifeInfo, kid: storyKid, presentYear, today };
   for (const [part, beatList] of Object.entries(story.frame ?? {})) {
     frame[part] = [];
     for (const beat of beatList) {
@@ -143,11 +177,27 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
     match: { score: match.score, bindings: match.bindings, components: match.components },
     hiddenUnlock: story.hiddenUnlock ?? null, chapters, frame, selections, issues,
     records: [...allRecords].sort(),
+    lifeRefs: lifeRefsOf(story, profile, chapters, frame),
+    consent: [...(story.consent ?? [])].sort(),
     authorship: { authored: "development-time library (Claude Opus 5.5, " + story.id + " " + story.version + ")",
       assembled: "runtime engine " + ENGINE_VERSION + ", deterministic, no model call" },
   };
   pkg.hash = hashOf({ ...pkg, hash: undefined });
   return pkg;
+}
+
+// Every user-stated life fact this package depends on: tokens it printed, the child it is about,
+// the marriage year it was matched on, the theme consent it needed. A change to any of them retires the package.
+function lifeRefsOf(story, profile, chapters, frame) {
+  const refs = new Set();
+  const take = list => (list ?? []).forEach(ref => { if (ref.startsWith("life.") || ref === "subject.birthDate") refs.add(ref); });
+  chapters.filter(c => !c.withdrawn).forEach(c => take(c.refs));
+  Object.values(frame).flat().forEach(piece => take(piece.refs));
+  const info = profile.lifeInfo ?? {};
+  if (story.requires?.marriageYear && info.marriageYear?.ref) refs.add(info.marriageYear.ref);
+  if (story.slots.some(slot => JSON.stringify(slot.accepts ?? {}).includes('"marriage"')) && info.marriageYear?.ref) refs.add(info.marriageYear.ref);
+  for (const theme of story.consent ?? []) if (info.consent?.[theme]?.ref) refs.add(info.consent[theme].ref);
+  return [...refs].sort();
 }
 
 export function assignmentCovers({ story, variantsDoc, profile, bindings, presentYear = 2026 }) {
@@ -174,10 +224,13 @@ export function assignmentCovers({ story, variantsDoc, profile, bindings, presen
       const age = characterAge(story, name, slotRecords, rec, presentYear);
       if (age != null) ages[name] = age;
     }
-    const ctx = { refs: { ...slotRefs, rec, rec2, early: rec, late: rec2 ?? rec }, facts: profile.facts, ages, bound };
+    const kid = kidFor(story, profile.lifeInfo, rec);
+    if (story.lifeBind?.kid && !kid) return false;
+    const ctx = { refs: { ...slotRefs, rec, rec2, early: rec, late: rec2 ?? rec }, facts: profile.facts, ages, bound, life: profile.lifeInfo, kid, presentYear };
     for (const beat of slot.beats ?? []) if (!pickVariant(variants, beat, ctx, "cover", slot.id)) return false;
   }
-  const frameCtx = { refs: slotRefs, facts: profile.facts, ages: {}, bound };
+  const firstRec = story.slots.map(slot => slotRecords[slot.id]).find(Boolean);
+  const frameCtx = { refs: slotRefs, facts: profile.facts, ages: {}, bound, life: profile.lifeInfo, kid: kidFor(story, profile.lifeInfo, firstRec), presentYear };
   for (const beats of Object.values(story.frame ?? {})) {
     for (const beat of beats) if (!pickVariant(variants, beat, frameCtx, "cover", "frame")) return false;
   }
@@ -189,7 +242,7 @@ function expandGenerated(blocks, chapters, profile) {
   return blocks.map(b => {
     if (b.caselist) return { caselist: chapters.filter(c => !c.withdrawn).map(c => ({
       slot: c.slot, memoryId: c.memoryId, date: c.date,
-      place: profile.facts[c.memoryId + ".placeLabel"].value,
+      place: profile.facts[c.memoryId + ".placeLabel"]?.value ?? null,
       label: c.beats.map(x => x.meta?.caseLabel).find(Boolean) ?? null })) };
     if (b.credits) {
       const ids = [...new Set(chapters.filter(c => !c.withdrawn).flatMap(c => c.records))];
@@ -198,8 +251,8 @@ function expandGenerated(blocks, chapters, profile) {
         const tag = Object.keys(b.credits.lines).find(t => t !== "default" && r.tags[t]);
         const line = tag ? b.credits.lines[tag] : b.credits.lines.default ?? null;
         return { memoryId: r.memoryId, photoRef: r.photoRef, date: r.date, age: r.age,
-          place: profile.facts[r.memoryId + ".placeLabel"].value, visual: profile.facts[r.memoryId + ".visual"].value,
-          line: line === "@visual" ? profile.facts[r.memoryId + ".visual"].value : line };
+          place: profile.facts[r.memoryId + ".placeLabel"]?.value ?? null, visual: profile.facts[r.memoryId + ".visual"]?.value ?? null,
+          line: line === "@visual" ? profile.facts[r.memoryId + ".visual"]?.value ?? b.credits.lines.default ?? null : line };
       }) } };
     }
     if (b.choice) return { choice: { ...b.choice, options: b.choice.options.map(o => ({ ...o, then: expandGenerated(o.then, chapters, profile) })) } };

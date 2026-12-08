@@ -217,8 +217,8 @@ test("scene compiler parses nesting and rejects bad indentation", () => {
   assert.throws(() => compileScene(["=== x", "beat: b", "---", "   . 들여쓰기 오류"].join("\n")), /unexpected indent/);
 });
 
-test("similarity screening reports no duplicate twist in the initial ten", () => {
+test("similarity screening reports no duplicate twist across the library", () => {
   const r = similarityReport(library.stories);
   assert.equal(r.pairs.filter(p => p.sameTwist).length, 0);
-  assert.equal(Object.keys(r.distribution.twist).length, 10);
+  assert.equal(Object.keys(r.distribution.twist).length, library.stories.length);
 });

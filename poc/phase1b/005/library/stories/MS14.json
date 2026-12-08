@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS14", "version": "0.1.0", "title": "카메라를 든 사람", "plan": "../../stories/MS14-behind-the-camera.ko.md",
+  "authoredVariants": true,
+  "theme": "parents", "activation": "active", "consent": ["parents"],
+  "taxonomy": {"genre": ["human-drama", "imagined-portrait"], "devices": ["off-frame-person", "explicit-imagination"], "twist": "photographer-was-once-new",
+    "emotion": ["tenderness", "curiosity", "warm-question"], "structure": "single-morning", "supernatural": false,
+    "protagonistRole": "imaginer", "mechanics": ["name-the-unseen", "build-the-moment", "show-or-keep"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "photo", "required": true, "weight": 2, "prefer": "earliest",
+     "beats": ["cam.photo", "cam.morning", "cam.shot", "cam.after"],
+     "accepts": {"ages": {"gte": 0, "lte": 9}, "notFamilies": ["medical"]},
+     "strong": {"families": ["home", "park", "leisure"]}}
+  ],
+  "frame": {"prologue": ["prologue.frame"], "hidden": [], "finale": ["finale.show"]},
+  "mandatoryBeats": ["cam.photo", "cam.morning", "cam.shot", "cam.after", "finale.show"],
+  "clues": {}
+}

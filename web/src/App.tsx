@@ -25,6 +25,7 @@ const readMessages = {
   mismatch: "저장된 작품과 현재 작품의 버전이 다릅니다. 기존 기록은 보존되어 있습니다.",
   corrupt: "저장 기록이 손상되었습니다. 기존 기록은 보존되어 있습니다.",
   access: "브라우저 저장소에 접근할 수 없습니다.",
+  retired: "지운 정보가 들어간 작품이라 이어할 수 없습니다.",
 };
 const writeMessages = {
   access: "이 브라우저에 현재 진행을 저장할 수 없습니다.",
@@ -429,7 +430,7 @@ function ChapterMap({ entry, view, onOpen, onHidden, onFinale }: { entry: Entry;
           return <li key={chapter.slot}>
             <button type="button" className="chapter-node" data-slot={chapter.slot} disabled={done} onClick={() => onOpen(chapter.slot)}>
               <img src={assetUrl(direction.asset)} alt="" />
-              <span className="chapter-year">{chapter.date?.slice(0, 4) ?? age}</span>
+              <span className="chapter-year">{chapter.date ? chapter.date.slice(0, 4) : chapter.memoryId ? "날짜 없음" : age}</span>
               <span className="chapter-place">{place ?? age}</span>
               <span className="chapter-status">{done ? "완료" : "플레이 가능"}{age && chapter.date ? ` / ${age}` : ""}</span>
             </button>

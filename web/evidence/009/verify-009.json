@@ -1,0 +1,83 @@
+{
+  "runs": [
+    {
+      "entry": "009-P1-MS21",
+      "record": true,
+      "credits": true,
+      "choices": 2,
+      "lines": [],
+      "photoShown": false
+    },
+    {
+      "entry": "009-P4-MS22",
+      "record": true,
+      "credits": true,
+      "choices": 2,
+      "lines": [],
+      "photoShown": false
+    },
+    {
+      "entry": "009-P6-MS14",
+      "record": true,
+      "credits": true,
+      "choices": 5,
+      "lines": [],
+      "photoShown": false
+    },
+    {
+      "entry": "009-P5-MS18",
+      "record": true,
+      "credits": true,
+      "choices": 2,
+      "lines": [],
+      "photoShown": false
+    },
+    {
+      "entry": "009-P13-MS16",
+      "record": true,
+      "credits": true,
+      "choices": 3,
+      "lines": [],
+      "photoShown": false
+    },
+    {
+      "entry": "009-P2-MS11",
+      "record": true,
+      "credits": true,
+      "choices": 4,
+      "lines": [],
+      "photoShown": false
+    }
+  ],
+  "local": {
+    "title": "다른 정류장",
+    "storyId": "MS13",
+    "lifeRefs": [
+      "life.interest[ea2a0bc5-f437-4eea-a2cd-ad4622c26e40]",
+      "life.place[6f7d3cbc-53ff-4e56-a5d6-a3049313c488]"
+    ],
+    "records": [
+      "sha256:5ad3cc2f4154b296b06cbd1a8c52913b59219d65a10baa4e7c734049b83d6412"
+    ],
+    "record": true,
+    "credits": true,
+    "choices": 4,
+    "lines": [],
+    "photoShown": true
+  },
+  "additionRetired": 0,
+  "withdrawal": {
+    "withdrew": "life.interest",
+    "retired": 1,
+    "resumeRefused": true
+  },
+  "tombstone": "resume refused for a retired hash",
+  "network": {
+    "attemptedExternal": 1,
+    "hosts": [
+      "huggingface.co"
+    ],
+    "personal": 0,
+    "allBlocked": true
+  }
+}

@@ -159,8 +159,14 @@ test("ordinary photos are not forced into a story, and a real match can assemble
       { id: "sha256:park", capturedAt: "2018-04-04", placeType: "park", placeLabel: "공원" },
     ],
   }));
-  const none = personalize({ library, profile: ordinary, presentYear: 2026 });
+  // The 005 library has no work for two ordinary photos, and it still forces none.
+  const baseline = { ...library, stories: library.stories.filter(s => Number(s.id.slice(2)) <= 10) };
+  const none = personalize({ library: baseline, profile: ordinary, presentYear: 2026 });
   assert.equal(none.pkg, null);
+  // NOWHERE-009 added works written for ordinary photos. One of those may play; nothing else is forced.
+  const ordinaryWorks = new Set(["MS11", "MS13", "MS22"]);
+  const some = personalize({ library, profile: ordinary, presentYear: 2026 });
+  assert.ok(some.pkg === null || ordinaryWorks.has(some.story.id), some.story?.id);
   const matched = buildProfile(datasetFrom({
     life, today, photos: [
       { id: "sha256:a", capturedAt: "2005-06-01", placeType: "library", placeLabel: "도서관", explicitTags: ["rain"], visual: "도서관" },

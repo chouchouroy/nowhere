@@ -202,3 +202,52 @@
 ### 적용 범위 관리
 
 라이브러리가 커질수록 "어떤 기억 패턴의 사용자가 맞는 작품을 못 받는가"를 본다. 합성 사용자 묶음을 늘리고, 사용자별 적격 작품 수를 기록한다. 0.1에서 희소 사용자 B는 열 편 중 여섯 편에 적격이었다. 적격 작품이 없는 사용자에게는 작품을 억지로 주지 않는다.
+
+## NOWHERE-009 확장
+
+상태: 2026-12-08. 아래 필드와 술어는 엔진이 실제로 읽고 테스트가 있는 것이다(**확정**, 엔진 동작 기준). 이 구조로 체감 개인화가 생기는지는 **미확정**이며 REVIEW REQUIRED다. 저작 기준은 [스토리 저작 규격](STORY_AUTHORING.md), 실험은 [009 보고](../poc/phase1b/009/REPORT.md)에 있다.
+
+라이브러리는 MS01–MS22다. 009가 더한 열두 편 중 열한 편이 활성이고 MS20은 `held`다. 005 라이브러리의 열 편은 바꾸지 않았다.
+
+### StoryDefinition에 더한 필드
+
+| 필드 | 동작 |
+|---|---|
+| `theme`, `consent` | `consent`의 모든 주제가 프로필에서 `granted`일 때만 매칭한다. 아니면 `consent_required` |
+| `activation` | `held`면 `activation_held`. `includeHeld`는 검증 고정 자료 전용이다. 검증기도 `includeHeld` 없이 held 패키지를 거부한다 |
+| `requires` | `kids`, `marriageYear`, `birthDate`. 없으면 `life_missing`. 매칭 결과의 `conditionsMet`은 이 조건까지 포함한다 |
+| `lifeBind.kid` | 사진 연도에 나이 범위 안인 첫 자녀를 묶는다 |
+| `stagePolicy` | `any`면 같은 생애 구간의 기록 둘을 두 슬롯에 쓸 수 있다 |
+| `slots[].undated` | 날짜 없는 기록을 받는다. 다른 슬롯은 날짜 있는 기록만 받는다. 같은 조건이면 날짜 있는 기록이 앞선다 |
+
+`storyGates(story, profile)`가 사진과 무관한 조건(생애 정보, 동의, 활성화)을 따로 본다. 매칭의 `exclusions`에 그 코드가 그대로 들어가므로, 왜 작품이 없는지를 화면이나 보고에서 구분할 수 있다.
+
+### 기록 특징과 술어
+
+`accepts`와 `@when`에 아래가 추가됐다. 날짜 없는 기록에는 `year`, `age`, `stage`가 없고 범위 술어는 거짓이 된다.
+
+| 술어 | 뜻 |
+|---|---|
+| `dated` | 날짜 유무. 009 이전 기록은 모두 날짜 있음으로 읽는다 |
+| `ages`, `years`, `stages` | 기록 당시 나이, 연도, 생애 구간 |
+| `kidAge` | 기록 연도의 자녀 나이 중 하나가 범위 안 |
+| `marriage` | 결혼 연도 대비 `before`, `same`, `after` |
+| `era` | 묶인 기록의 연도 범위(`@when`) |
+| `birthEra` | 사용자 출생 연도 범위(`@when`). 화면에 연도를 말하지 않고 시대 변형만 고른다 |
+| `life` | 생애 값의 유무(`kidName`, `spouseName`, `marriageYear`, `name`, `interest` 등) |
+| `recAge`, `kidAge` | `@when`에서 묶인 기록 기준 나이 |
+
+### 토큰
+
+`{{rec.date}}`, `{{rec.age}}`, `{{kid.name|은}}`, `{{kid.age}}`, `{{marriage.year}}`, `{{spouse.name}}`, `{{life.name}}`, `{{life.interest}}`. 날짜는 기록의 정밀도대로 쓴다(연도만, 연월, 연월일). 연도만 있는 기록에서 날이 필요한 토큰은 조립 오류다. 이름 토큰은 `@when {"life": {...}}`로 값이 있을 때만 쓰고 `@otherwise`에 이름 없는 문장을 둔다.
+
+### 패키지
+
+- `lifeRefs`: 패키지가 읽은 생애 사실 ID(`life.interest[i1]`, `life.child[k1].birthYear`, `life.marriage.year`, `life.consent.children` 형식). 동의도 사실로 기록되므로 주제 동의를 거두면 그 주제의 패키지가 폐기된다. 프로필이 바뀌면 `changedLifeRefs(before, after, today)`가 값이 바뀌거나 사라진 ID만 낸다. 그 ID를 가진 패키지만 폐기한다. 값 추가는 폐기하지 않는다.
+- `consent`: 조립 당시 허락된 주제.
+- 개인화 깊이 분류는 `life`, `conditioned`, `name-only`, `generic`이다. 앞의 둘만 개인화로 센다. 정의는 `poc/phase1b/009/run-009.mjs`의 `depthOf`다.
+- v0.2.0 조립본 네 개를 새 엔진으로 다시 조립하면 장과 프레임이 같다. 새 키는 `lifeRefs`, `consent`뿐이다(`runs/v0.3.0/regression-005.json`).
+
+### 용량
+
+009 실측(Node 24, 개발 PC). 새 작품 한 편의 컴파일 변형 JSON은 9.0–23.0 KB, gzip 2.4–5.0 KB다. 스물두 편의 정의와 변형 전체는 288 KB, gzip 55 KB다. 모바일 기기에서는 재지 않았다.

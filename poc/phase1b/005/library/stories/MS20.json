@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS20", "version": "0.1.0", "title": "두 개의 열쇠", "plan": "../../stories/MS20-two-keys.ko.md",
+  "authoredVariants": true,
+  "theme": "separation", "activation": "held", "consent": ["separation"],
+  "taxonomy": {"genre": ["human-drama"], "devices": ["cross-cut", "same-place-different-hours"], "twist": "not-meeting-is-fine",
+    "emotion": ["respect", "quiet-humor", "release"], "structure": "one-day-two-hours", "supernatural": false,
+    "protagonistRole": "both-visitors", "mechanics": ["leave-or-take", "trace-reading", "no-reunion"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "place", "required": true, "weight": 2, "prefer": "latest",
+     "beats": ["keys.morning", "keys.notice", "keys.evening"],
+     "accepts": {"families": ["home", "street"]},
+     "strong": {"families": ["home"]}}
+  ],
+  "frame": {"prologue": ["prologue.keys"], "hidden": [], "finale": ["finale.keys"]},
+  "mandatoryBeats": ["keys.morning", "keys.evening", "finale.keys"],
+  "clues": {}
+}

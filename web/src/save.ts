@@ -3,6 +3,7 @@ import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { resumeDecision } from "../../poc/phase1b/005/engine/resume.mjs";
 import { library } from "./bundle";
 import { findEntry, localEntry, type Entry } from "./catalog";
+import { retiredHashes } from "./privacy";
 
 const SAVE_KEY = "nowhere.play.v1";
 const SETTINGS_KEY = "nowhere.settings.v1";
@@ -192,12 +193,13 @@ function localPackage(file: Data): Entry | "mismatch" | null {
 
 export function resumeSave(read = readSave()):
   { ok: true; entry: Entry; session: ReturnType<typeof restore>; raw: string }
-  | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" } {
+  | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" | "retired" } {
   if (!read.ok) return read;
   if (!read.raw) return { ok: false, reason: read.raw === null ? "empty" : "corrupt" };
   try {
     const file: unknown = JSON.parse(read.raw);
     if (!object(file) || typeof file.entryId !== "string") return { ok: false, reason: "corrupt" };
+    if (file.kind === "local" && typeof file.packageHash === "string" && retiredHashes().has(file.packageHash)) return { ok: false, reason: "retired" };
     const entry = file.kind === "local" ? localPackage(file) : findEntry(file.entryId);
     if (entry === "mismatch" || !entry) return { ok: false, reason: file.kind === "local" && entry !== "mismatch" ? "corrupt" : "mismatch" };
     if (file.packageHash !== entry.pkg.hash || file.storyId !== entry.pkg.storyId

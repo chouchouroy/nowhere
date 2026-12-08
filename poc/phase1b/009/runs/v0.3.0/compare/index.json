@@ -1,0 +1,335 @@
+[
+ {
+  "name": "same-work",
+  "user": "P1",
+  "storyId": "MS11",
+  "note": "날짜 있는 카페 사진 한 장",
+  "file": "same-work-P1-MS11.md",
+  "depth": "conditioned",
+  "variants": [
+   "guest.arrive.cafe",
+   "guest.talk",
+   "guest.ask",
+   "guest.leave",
+   "prologue.door",
+   "finale.left.cafe",
+   "finale.close"
+  ],
+  "lifeRefs": []
+ },
+ {
+  "name": "same-work",
+  "user": "P2",
+  "storyId": "MS11",
+  "note": "날짜 없는 집 사진, 이름·호칭·취미",
+  "file": "same-work-P2-MS11.md",
+  "depth": "life",
+  "variants": [
+   "guest.arrive.home",
+   "guest.talk",
+   "guest.ask",
+   "guest.leave",
+   "prologue.door",
+   "finale.left.home",
+   "finale.close"
+  ],
+  "lifeRefs": [
+   "life.honorific",
+   "life.interest[i1]"
+  ]
+ },
+ {
+  "name": "same-work",
+  "user": "P3",
+  "storyId": "MS11",
+  "note": "미분류 사진, 직업·살아온 곳",
+  "file": "same-work-P3-MS11.md",
+  "depth": "generic",
+  "variants": [
+   "guest.arrive.unknown",
+   "guest.talk",
+   "guest.ask",
+   "guest.leave",
+   "prologue.door",
+   "finale.left.other",
+   "finale.close"
+  ],
+  "lifeRefs": []
+ },
+ {
+  "name": "same-work",
+  "user": "P6",
+  "storyId": "MS14",
+  "note": "필름 시대 유년 사진",
+  "file": "same-work-P6-MS14.md",
+  "depth": "conditioned",
+  "variants": [
+   "cam.photo",
+   "cam.morning.film",
+   "cam.shot.home",
+   "cam.after",
+   "prologue.frame",
+   "finale.show"
+  ],
+  "lifeRefs": [
+   "life.consent.parents"
+  ]
+ },
+ {
+  "name": "same-work",
+  "user": "P12",
+  "storyId": "MS14",
+  "note": "휴대전화 시대 유년 사진",
+  "file": "same-work-P12-MS14.md",
+  "depth": "conditioned",
+  "variants": [
+   "cam.photo",
+   "cam.morning.phone",
+   "cam.shot.walk",
+   "cam.after",
+   "prologue.frame",
+   "finale.show"
+  ],
+  "lifeRefs": [
+   "life.consent.parents"
+  ]
+ },
+ {
+  "name": "same-user",
+  "user": "P4",
+  "storyId": "MS12",
+  "note": "생애 구간 여럿, 이름·취미",
+  "file": "same-user-P4-MS12.md",
+  "depth": "life",
+  "variants": [
+   "hw.meet.school",
+   "hw.questions",
+   "hw.name",
+   "hw.last",
+   "hw.read",
+   "finale.photo"
+  ],
+  "lifeRefs": [
+   "life.interest[i1]",
+   "life.name"
+  ]
+ },
+ {
+  "name": "same-user",
+  "user": "P4",
+  "storyId": "MS13",
+  "note": "생애 구간 여럿, 이름·취미",
+  "file": "same-user-P4-MS13.md",
+  "depth": "life",
+  "variants": [
+   "fork.step.street",
+   "fork.meet",
+   "fork.trade",
+   "fork.back",
+   "finale.return"
+  ],
+  "lifeRefs": [
+   "life.interest[i1]"
+  ]
+ },
+ {
+  "name": "same-user",
+  "user": "P4",
+  "storyId": "MS21",
+  "note": "생애 구간 여럿, 이름·취미",
+  "file": "same-user-P4-MS21.md",
+  "depth": "life",
+  "variants": [
+   "lunch.agenda.dated",
+   "lunch.vote.cafe",
+   "lunch.extra",
+   "lunch.minutes",
+   "prologue.meeting",
+   "finale.minutes"
+  ],
+  "lifeRefs": [
+   "life.interest[i1]"
+  ]
+ },
+ {
+  "name": "same-user",
+  "user": "P4",
+  "storyId": "MS22",
+  "note": "생애 구간 여럿, 이름·취미",
+  "file": "same-user-P4-MS22.md",
+  "depth": "conditioned",
+  "variants": [
+   "keep.first.young",
+   "keep.second",
+   "prologue.desk",
+   "finale.stamp"
+  ],
+  "lifeRefs": [
+   "life.name"
+  ]
+ },
+ {
+  "name": "family-info",
+  "user": "P5",
+  "storyId": "MS18",
+  "note": "배우자 이름·결혼 연도 있음",
+  "file": "family-info-P5-MS18.md",
+  "depth": "life",
+  "variants": [
+   "near.far.table",
+   "near.close.out",
+   "prologue.before",
+   "finale.meet"
+  ],
+  "lifeRefs": [
+   "life.consent.partner",
+   "life.marriage.name",
+   "life.marriage.year"
+  ]
+ },
+ {
+  "name": "family-info",
+  "user": "P14",
+  "storyId": "MS18",
+  "note": "결혼 연도만 있음, 이름 없음",
+  "file": "family-info-P14-MS18.md",
+  "depth": "life",
+  "variants": [
+   "near.far.walk",
+   "prologue.before",
+   "finale.meet"
+  ],
+  "lifeRefs": [
+   "life.consent.partner",
+   "life.marriage.year"
+  ]
+ },
+ {
+  "name": "family-info",
+  "user": "P5",
+  "storyId": "MS16",
+  "note": "자녀 이름 있음",
+  "file": "family-info-P5-MS16.md",
+  "depth": "life",
+  "variants": [
+   "low.drop.mid",
+   "low.look.home",
+   "low.giant",
+   "low.up",
+   "finale.photo"
+  ],
+  "lifeRefs": [
+   "life.child[c1].birthYear",
+   "life.child[c1].name",
+   "life.consent.children"
+  ]
+ },
+ {
+  "name": "family-info",
+  "user": "P13",
+  "storyId": "MS16",
+  "note": "자녀 이름 없음",
+  "file": "family-info-P13-MS16.md",
+  "depth": "life",
+  "variants": [
+   "low.drop.tall",
+   "low.look.open",
+   "low.giant",
+   "low.up",
+   "finale.photo"
+  ],
+  "lifeRefs": [
+   "life.child[k1].birthYear",
+   "life.consent.children"
+  ]
+ },
+ {
+  "name": "theme-refused",
+  "user": "P7",
+  "storyId": "MS16",
+  "note": "자녀 정보 있음, 자녀 주제 동의 없음",
+  "missing": true,
+  "exclusions": [
+   "consent_required"
+  ]
+ },
+ {
+  "name": "theme-refused",
+  "user": "P7",
+  "storyId": "MS22",
+  "note": "같은 사용자가 할 수 있는 다른 작품",
+  "file": "theme-refused-P7-MS22.md",
+  "depth": "generic",
+  "variants": [
+   "keep.first.grown",
+   "prologue.desk",
+   "finale.stamp"
+  ],
+  "lifeRefs": []
+ },
+ {
+  "name": "no-clue-choice",
+  "user": "P1",
+  "storyId": "MS21",
+  "note": "단서 없는 선택형 코미디",
+  "file": "no-clue-choice-P1-MS21.md",
+  "depth": "conditioned",
+  "variants": [
+   "lunch.agenda.dated",
+   "lunch.vote.cafe",
+   "lunch.extra",
+   "lunch.minutes",
+   "prologue.meeting",
+   "finale.minutes"
+  ],
+  "lifeRefs": []
+ },
+ {
+  "name": "single-photo",
+  "user": "P1",
+  "storyId": "MS13",
+  "note": "사진 한 장",
+  "file": "single-photo-P1-MS13.md",
+  "depth": "conditioned",
+  "variants": [
+   "fork.step.table",
+   "fork.meet",
+   "fork.trade",
+   "fork.back",
+   "finale.return"
+  ],
+  "lifeRefs": []
+ },
+ {
+  "name": "multi-stage",
+  "user": "P4",
+  "storyId": "MS22",
+  "note": "여러 생애 구간",
+  "file": "multi-stage-P4-MS22.md",
+  "depth": "conditioned",
+  "variants": [
+   "keep.first.young",
+   "keep.second",
+   "prologue.desk",
+   "finale.stamp"
+  ],
+  "lifeRefs": [
+   "life.name"
+  ]
+ },
+ {
+  "name": "undated",
+  "user": "P8",
+  "storyId": "MS22",
+  "note": "날짜 없는 시장 사진이 날짜 없는 창구로",
+  "file": "undated-P8-MS22.md",
+  "depth": "conditioned",
+  "variants": [
+   "keep.first.young",
+   "keep.lost",
+   "prologue.desk",
+   "finale.stamp"
+  ],
+  "lifeRefs": []
+ }
+]

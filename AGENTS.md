@@ -16,6 +16,8 @@ NOWHERE-008에서 같은 플레이어 위에 로컬 프로필, 사진 선별, �
 
 NOWHERE-008-A에서 같은 구조 위에 대표 사진 확인, 개인정보 삭제, 작품 단위 이어하기를 이었다. 모델은 그대로 `Xenova/clip-vit-base-patch32` q8이다. 새 모델을 받지 않았고 새 Master Story도 없다. 눈 오는 거리 두 장은 사용자가 확인한 뒤에만 MS01로 이어졌다. 그 성공을 모델 단독 분류의 성공으로 적지 않는다. 009 저작 전에 [사진 파이프라인](docs/PHOTO_PIPELINE.md)의 인수인계를 읽는다. ChatGPT 독립 검토 전에는 009를 시작하지 않는다.
 
+NOWHERE-009에서 Claude Opus가 개발 단계 작가로 Master Story 열두 편(MS11–MS22)을 대본과 장면 변형, 연출 메타데이터까지 썼다. 런타임 서사 LLM은 여전히 없다. 부모, 배우자, 자녀, 이별 작품은 주제별 동의가 있을 때만 고르고, 이별 작품 MS20은 `held`로 보류했다. 새 작품을 쓰거나 고치는 담당자는 [스토리 저작 규격](docs/STORY_AUTHORING.md), [009 보고](poc/phase1b/009/REPORT.md), [Grok 인수인계](poc/phase1b/009/GROK-HANDOVER.md)를 먼저 읽는다. 실제 가족의 생각과 감정을 사실로 쓰지 않는다. 결혼 정보가 없다는 이유로 이혼을, 사진만으로 사망이나 가족관계를 추론하지 않는다. 라이브러리를 고치면 `poc/phase1b/009/FREEZE.json`을 다시 쓰고 코호트를 다시 돌린 뒤 그 사실을 보고한다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 다음 단계로 가지 않는다.
+
 ## 문서 읽는 순서
 
 1. `README.md`
@@ -29,6 +31,7 @@ NOWHERE-008-A에서 같은 구조 위에 대표 사진 확인, 개인정보 삭�
 9. `docs/POC_PLAN.md`
 10. `docs/ROADMAP.md`
 11. `docs/CONTENT_ARCHITECTURE.md`
+12. `docs/STORY_AUTHORING.md`
 
 ## 상태 용어
 

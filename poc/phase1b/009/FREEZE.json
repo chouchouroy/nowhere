@@ -1,0 +1,28 @@
+{
+ "frozenAt": "2026-12-08",
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "sceneSourceHash": "30c76f1dea35bed0b2be43fdd4afec5b3084c6cfb66c95918f5685282d72951a",
+ "scenes": {
+  "MS01.scene": "896709daffac028c961090df9bff07ad7e5bb27862fa4af3f1ae9f6db618da37",
+  "MS04.scene": "4339433f0b05784f998c7b4e15fc05b67f2d4802d230d1391459eb7bb8e73a25",
+  "MS07.scene": "d5db7625dbd3e1a9ea284d31aabcdc9393837d8cb7c7fa40aebd0508504fc6c3",
+  "MS11.scene": "262b0a1a09694c321d553a3efe9c04b8bdb04b42cb971a26996a42398f8734fd",
+  "MS12.scene": "3ec8b4dd2b28200badbe55b7a96bf22e9b9b8560bdd5e9657a05cce64e5c7b1c",
+  "MS13.scene": "e4010577d6a2ecac8cc5b0d7a29a365d3dcadaf6e990f95c331101469d4481cb",
+  "MS14.scene": "290677eb40b99d70a1029d59de4456f4af25c44e41291a2ed80ae6718a832aba",
+  "MS15.scene": "352b3adf1838539f0cf6be6a64bdafcdceeb16d8c7f7128b374049291ec5260f",
+  "MS16.scene": "7f800cdbd1e7164fc10037cf9842f91dc24183f8fcdc1e92800742badaf72c2b",
+  "MS17.scene": "174ee9c1eb8c8fc192ac578fbc411a1021e95e40355f1bc72e0ab42a2ecb6970",
+  "MS18.scene": "5b21a5c4655d1895aae88c7110b3b098c7a54139a36c5bb9c2fbdeb978c034e7",
+  "MS19.scene": "711f87d1a616f21cd34585be7fcef7cf49763191c8801220c77bec37d47a3e56",
+  "MS20.scene": "c441ff683c3c5cb6f80e0b4ba76d834ca24d5846311644daee692047e4bf507e",
+  "MS21.scene": "48cfa7f8180a17d0ea791bd720885b0d439b394eada7b4d04ea8bbff444ab8d4",
+  "MS22.scene": "31f52616bdd3f0d4fbe215bb86463b8e570e276dff2e10f7833aaa67286c5b00"
+ },
+ "note": "cohort-009.mjs는 이 해시가 맞을 때만 실행한다. 이 파일을 쓴 뒤 라이브러리를 고치면 독립 검증을 다시 해야 한다.",
+ "previous": {
+  "libraryHash": "b0094da5cf6d167e631c2bf84347307310ae73a0b4f81ac62a35158029f12405",
+  "sceneSourceHash": "618a5b2e61fdcbfd5a051b3e309186dfb9bdf1448f35ec70c2395162d943bb57",
+  "reason": "코호트 결과와 무관하게 보고서 작성 중 발견했다. MS16·MS17이 자녀의 출생 연도만으로 \"N살이었다\"고 단정해 한 살 틀릴 수 있었다. 열두 줄을 \"N살 무렵이었다\"로 고치고 두 작품 버전을 0.1.1로 올렸다. 매칭 조건은 바꾸지 않았다."
+ }
+}

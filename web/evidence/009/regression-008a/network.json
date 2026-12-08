@@ -1,0 +1,9 @@
+{
+  "hosts": [
+    "huggingface.co",
+    "us.aws.cdn.hf.co",
+    "cdn.jsdelivr.net"
+  ],
+  "posted": 0,
+  "personal": 0
+}

@@ -6,8 +6,18 @@ export const SEARCH_LIMIT = 10000;
 export const SCORE_KIND = "relative-fit";
 export const WEIGHTS = Object.freeze({ quality: 0.35, coverage: 0.25, requiredStrength: 0.20, specificity: 0.20, repeatPenalty: 0.2 });
 
+// Records built before 009 have no "dated" field; they were all dated.
+export const isDated = record => record.dated ?? record.matchable !== false;
+const inRange = (n, r) => n != null && (r.gte == null || n >= r.gte) && (r.lte == null || n <= r.lte);
+
 export function satisfies(record, pred = {}) {
   const has = t => Object.hasOwn(record.tags, t);
+  if (pred.dated != null && pred.dated !== isDated(record)) return false;
+  if (pred.ages && !inRange(record.age, pred.ages)) return false;
+  if (pred.stages && !pred.stages.includes(record.stage)) return false;
+  if (pred.years && !inRange(record.year, pred.years)) return false;
+  if (pred.kidAge && !(record.kidAges ?? []).some(k => inRange(k.age, pred.kidAge))) return false;
+  if (pred.marriage && !pred.marriage.includes(record.marriageRel)) return false;
   if (pred.families && !pred.families.includes(record.family)) return false;
   if (pred.notFamilies && pred.notFamilies.includes(record.family)) return false;
   if (pred.workFamily && !pred.workFamily.includes(record.workFamily)) return false;
@@ -56,10 +66,12 @@ function orderValid(slot, bindings, record) {
 function assignmentValid(story, bindings, presentYear) {
   const stages = new Set();
   const ids = new Set();
+  const distinct = (story.stagePolicy ?? "distinct") === "distinct";
   for (const slot of story.slots) {
     const record = bindings[slot.id];
     if (!record) continue;
-    if (stages.has(record.stage) || ids.has(record.memoryId)) return false;
+    if ((distinct && record.stage != null && stages.has(record.stage)) || ids.has(record.memoryId)) return false;
+    if (!isDated(record) && !slot.undated) return false;
     if (!satisfies(record, slot.accepts)) return false;
     if (!orderValid(slot, bindings, record)) return false;
     stages.add(record.stage);
@@ -100,7 +112,7 @@ function scoreOf(story, bindings, pool, history, usableStages) {
     };
   }
   const bound = story.slots.filter(s => bindings[s.id]);
-  const boundStages = new Set(bound.map(s => bindings[s.id].stage));
+  const boundStages = new Set(bound.map(s => bindings[s.id].stage).filter(stage => stage != null));
   const w = s => s.weight ?? 1;
   const components = {
     quality: bound.length ? bound.reduce((n, s) => n + w(s) * quality[s.id], 0) / bound.reduce((n, s) => n + w(s) * 2, 0) : 0,
@@ -121,24 +133,45 @@ function better(story, a, b) {
     assignmentKey(story, a.bindings).localeCompare(assignmentKey(story, b.bindings));
 }
 
-function candidatesFor(slot, pool, bindings, pins) {
-  const usedStages = new Set(Object.values(bindings).map(r => r.stage));
+function candidatesFor(slot, pool, bindings, pins, distinct = true) {
+  const usedStages = new Set(Object.values(bindings).map(r => r.stage).filter(stage => stage != null));
   const usedIds = new Set(Object.values(bindings).map(r => r.memoryId));
-  let list = pool.filter(r => satisfies(r, slot.accepts) && !usedStages.has(r.stage) && !usedIds.has(r.memoryId));
+  let list = pool.filter(r => (isDated(r) || slot.undated) && satisfies(r, slot.accepts) &&
+    !(distinct && r.stage != null && usedStages.has(r.stage)) && !usedIds.has(r.memoryId));
   if (pins[slot.id]) list = list.filter(r => r.memoryId === pins[slot.id]);
   const prefer = slot.prefer === "latest" ? -1 : slot.prefer === "earliest" ? 1 : 0;
   list.sort((a, b) => {
     const qa = satisfies(a, slot.strong) ? 2 : 1, qb = satisfies(b, slot.strong) ? 2 : 1;
-    return prefer * (a.stageIndex - b.stageIndex) || qb - qa ||
+    return prefer * (a.stageIndex - b.stageIndex) || qb - qa || (isDated(b) ? 1 : 0) - (isDated(a) ? 1 : 0) ||
       matchedTags(b, slot).length - matchedTags(a, slot).length ||
       String(a.date).localeCompare(String(b.date)) || a.memoryId.localeCompare(b.memoryId);
   });
   return list;
 }
 
-export function matchStory(story, profile, { presentYear = 2026, history = [], pins = {}, covers = null, variantsPresent = false, limit = SEARCH_LIMIT } = {}) {
-  const pool = usableRecords(profile, story.sensitivePolicy ?? "avoid");
-  const usableStages = new Set(pool.filter(r => r.family !== "medical").map(r => r.stage));
+// Story gates that do not depend on any one photo: life facts the story needs, themes the user allowed,
+// and whether the editor activated the story at all. A held story is complete text that is not offered.
+export function storyGates(story, profile, { includeHeld = false } = {}) {
+  const info = profile.lifeInfo ?? { kids: [], consent: {} };
+  const codes = [];
+  const req = story.requires ?? {};
+  const missing = [];
+  if (req.kids && !info.kids?.some(kid => kid.birthYear != null)) missing.push("kids");
+  if (req.marriageYear && info.marriageYear?.value == null) missing.push("marriageYear");
+  if (req.birthDate && !info.birthYear) missing.push("birthDate");
+  if (missing.length) codes.push({ code: "life_missing", fields: missing });
+  const themes = (story.consent ?? []).filter(theme => info.consent?.[theme]?.value !== "granted");
+  if (themes.length) codes.push({ code: "consent_required", themes });
+  if ((story.activation ?? "active") !== "active" && !includeHeld) codes.push({ code: "activation_held", activation: story.activation });
+  return { ok: codes.length === 0, conditions: missing.length === 0, codes };
+}
+
+export function matchStory(story, profile, { presentYear = 2026, history = [], pins = {}, covers = null, variantsPresent = false, limit = SEARCH_LIMIT, includeHeld = false } = {}) {
+  const undated = story.slots.some(slot => slot.undated);
+  const distinct = (story.stagePolicy ?? "distinct") === "distinct";
+  const pool = usableRecords(profile, story.sensitivePolicy ?? "avoid", { undated });
+  const gates = storyGates(story, profile, { includeHeld });
+  const usableStages = new Set(pool.filter(r => r.family !== "medical" && r.stage != null).map(r => r.stage));
   const search = { nodes: 0, truncated: false, complete: true, considered: 0 };
   const solutions = [];
   const slots = story.slots;
@@ -157,7 +190,7 @@ export function matchStory(story, profile, { presentYear = 2026, history = [], p
     }
     const slot = slots[index];
     if (waived(slot)) { visit(index + 1, bindings); return; }
-    const list = candidatesFor(slot, pool, bindings, pins);
+    const list = candidatesFor(slot, pool, bindings, pins, distinct);
     if (!slot.required && !pins[slot.id]) visit(index + 1, bindings);
     for (const record of list) visit(index + 1, { ...bindings, [slot.id]: record });
   }
@@ -170,8 +203,8 @@ export function matchStory(story, profile, { presentYear = 2026, history = [], p
   const condition = ranked[0] ?? null;
   const played = history.some(h => h.storyId === story.id);
   const unbound = slots.filter(s => s.required && !condition?.bindings[s.id]).map(s => s.id);
-  const boundStages = new Set(Object.values(condition?.bindings ?? {}).map(r => r.stage));
-  const exclusions = [];
+  const boundStages = new Set(Object.values(condition?.bindings ?? {}).map(r => r.stage ?? "undated"));
+  const exclusions = [...gates.codes];
   if (!condition && search.truncated) exclusions.push({ code: "search_truncated", nodes: search.nodes });
   else if (unbound.length) exclusions.push({ code: "required_slot_unfilled", slots: unbound });
   if (condition && boundStages.size < (story.minStages ?? 2)) exclusions.push({ code: "too_few_stages", have: boundStages.size, need: story.minStages ?? 2 });
@@ -179,12 +212,14 @@ export function matchStory(story, profile, { presentYear = 2026, history = [], p
   if (covers && condition && !playable.length)
     exclusions.push({ code: variantsPresent ? "no_playable_assignment" : "variants_absent" });
   if (search.truncated && condition) exclusions.push({ code: "search_incomplete", nodes: search.nodes });
-  const eligible = !!condition && unbound.length === 0 && boundStages.size >= (story.minStages ?? 2) && !played;
+  const conditionsMet = !!condition && unbound.length === 0 && boundStages.size >= (story.minStages ?? 2) && gates.conditions;
+  const eligible = conditionsMet && gates.ok && !played;
   const assemblable = eligible && (!covers || playable.length > 0) && !(search.truncated && !playable.length);
   const reported = (covers && playable[0]) || condition;
   const round = obj => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, Math.round(v * 1000) / 1000]));
   return {
-    storyId: story.id, storyVersion: story.version, eligible, assemblable, exclusions,
+    storyId: story.id, storyVersion: story.version, eligible, assemblable, exclusions, conditionsMet,
+    gated: gates.codes.map(item => item.code),
     scoreKind: SCORE_KIND,
     score: eligible && reported ? Math.round(reported.raw * 1000) / 1000 : null,
     playScore: assemblable && reported ? Math.round(reported.raw * 1000) / 1000 : null,

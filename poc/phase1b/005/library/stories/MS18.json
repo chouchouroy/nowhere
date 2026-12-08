@@ -1,0 +1,22 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS18", "version": "0.1.0", "title": "만나기 전의 당신", "plan": "../../stories/MS18-before-we-met.ko.md",
+  "authoredVariants": true,
+  "theme": "partner", "activation": "active", "consent": ["partner"], "requires": {"marriageYear": true},
+  "taxonomy": {"genre": ["romance", "everyday-fantasy"], "devices": ["near-miss", "explicit-imagination"], "twist": "not-yet-was-on-time",
+    "emotion": ["flutter", "wonder", "quiet-joy"], "structure": "two-moments", "supernatural": false,
+    "protagonistRole": "passerby", "mechanics": ["invent-a-trace", "turn-or-not", "year-as-fact"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip", "stagePolicy": "any",
+  "characters": {},
+  "slots": [
+    {"id": "first", "required": true, "weight": 2, "prefer": "earliest",
+     "beats": ["near.far"],
+     "accepts": {"marriage": ["before"], "notFamilies": ["medical"]}},
+    {"id": "second", "required": false, "weight": 1, "prefer": "latest",
+     "beats": ["near.close"],
+     "accepts": {"marriage": ["before"], "notFamilies": ["medical"]}}
+  ],
+  "frame": {"prologue": ["prologue.before"], "hidden": [], "finale": ["finale.meet"]},
+  "mandatoryBeats": ["near.far", "finale.meet"],
+  "clues": {}
+}

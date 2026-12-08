@@ -5,6 +5,24 @@ import aMs07 from "../../poc/phase1b/005/runs/v0.2.0/packages/A-MS07.json";
 import ms01 from "../../poc/phase1b/005/library/stories/MS01.json";
 import ms04 from "../../poc/phase1b/005/library/stories/MS04.json";
 import ms07 from "../../poc/phase1b/005/library/stories/MS07.json";
+import s009P1MS21 from "../../poc/phase1b/009/runs/v0.3.0/compare/no-clue-choice-P1-MS21.json";
+import s009P4MS22 from "../../poc/phase1b/009/runs/v0.3.0/compare/multi-stage-P4-MS22.json";
+import s009P6MS14 from "../../poc/phase1b/009/runs/v0.3.0/compare/same-work-P6-MS14.json";
+import s009P12MS14 from "../../poc/phase1b/009/runs/v0.3.0/compare/same-work-P12-MS14.json";
+import s009P5MS18 from "../../poc/phase1b/009/runs/v0.3.0/compare/family-info-P5-MS18.json";
+import s009P13MS16 from "../../poc/phase1b/009/runs/v0.3.0/compare/family-info-P13-MS16.json";
+import s009P2MS11 from "../../poc/phase1b/009/runs/v0.3.0/compare/same-work-P2-MS11.json";
+import s009P4MS12 from "../../poc/phase1b/009/runs/v0.3.0/compare/same-user-P4-MS12.json";
+import s009P1MS13 from "../../poc/phase1b/009/runs/v0.3.0/compare/single-photo-P1-MS13.json";
+import stMS11 from "../../poc/phase1b/005/library/stories/MS11.json";
+import stMS12 from "../../poc/phase1b/005/library/stories/MS12.json";
+import stMS13 from "../../poc/phase1b/005/library/stories/MS13.json";
+import stMS14 from "../../poc/phase1b/005/library/stories/MS14.json";
+import stMS16 from "../../poc/phase1b/005/library/stories/MS16.json";
+import stMS18 from "../../poc/phase1b/005/library/stories/MS18.json";
+import stMS21 from "../../poc/phase1b/005/library/stories/MS21.json";
+import stMS22 from "../../poc/phase1b/005/library/stories/MS22.json";
+
 
 export type Entry = {
   id: string;
@@ -34,7 +52,7 @@ type Package = {
 type Chapter = {
   slot: string;
   withdrawn?: boolean;
-  stage?: string;
+  stage?: string | null;
   date?: string;
   memoryId?: string;
   beats?: { variant?: string; blocks?: unknown[] }[];
@@ -58,6 +76,16 @@ export const CATALOG: Entry[] = [
   { id: "B-MS07", user: "B", title: "야간조", comparison: false, pkg: bMs07 as Package, story: ms07 as Story },
   { id: "C-MS04", user: "C", title: "사과문", comparison: false, pkg: cMs04 as Package, story: ms04 as Story },
   { id: "A-MS07", user: "A", title: "야간조", comparison: true, pkg: aMs07 as Package, story: ms07 as Story },
+  // NOWHERE-009 samples: authoring personas P1–P13, assembled by the engine from the library. Not written for these users.
+  { id: "009-P1-MS21", user: "P1", title: (stMS21 as Story).title, comparison: true, pkg: s009P1MS21 as Package, story: stMS21 as Story },
+  { id: "009-P4-MS22", user: "P4", title: (stMS22 as Story).title, comparison: true, pkg: s009P4MS22 as Package, story: stMS22 as Story },
+  { id: "009-P6-MS14", user: "P6", title: (stMS14 as Story).title, comparison: true, pkg: s009P6MS14 as Package, story: stMS14 as Story },
+  { id: "009-P12-MS14", user: "P12", title: (stMS14 as Story).title, comparison: true, pkg: s009P12MS14 as Package, story: stMS14 as Story },
+  { id: "009-P5-MS18", user: "P5", title: (stMS18 as Story).title, comparison: true, pkg: s009P5MS18 as Package, story: stMS18 as Story },
+  { id: "009-P13-MS16", user: "P13", title: (stMS16 as Story).title, comparison: true, pkg: s009P13MS16 as Package, story: stMS16 as Story },
+  { id: "009-P2-MS11", user: "P2", title: (stMS11 as Story).title, comparison: true, pkg: s009P2MS11 as Package, story: stMS11 as Story },
+  { id: "009-P4-MS12", user: "P4", title: (stMS12 as Story).title, comparison: true, pkg: s009P4MS12 as Package, story: stMS12 as Story },
+  { id: "009-P1-MS13", user: "P1", title: (stMS13 as Story).title, comparison: true, pkg: s009P1MS13 as Package, story: stMS13 as Story },
 ];
 
 export function findEntry(id: string) {

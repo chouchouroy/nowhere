@@ -284,5 +284,569 @@
       "표계순": "witness",
       "마 사장": "porter"
     }
+  },
+  "MS11": {
+    "default": {
+      "asset": "alley",
+      "tone": "warm",
+      "sound": "room",
+      "time": "그날 낮"
+    },
+    "cast": {
+      "손님": "guest"
+    },
+    "scenes": {
+      "prologue.door": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "silence",
+        "cut": "black",
+        "camera": "close"
+      },
+      "guest.arrive.cafe": {
+        "asset": "office",
+        "place": "가게 안",
+        "light": "window",
+        "time": "점심 무렵"
+      },
+      "guest.arrive.home": {
+        "asset": "office",
+        "place": "집 안",
+        "light": "practical",
+        "tone": "warm",
+        "time": "오후"
+      },
+      "guest.arrive.walk": {
+        "asset": "alley",
+        "place": "길 위",
+        "weather": "clear",
+        "sound": "air"
+      },
+      "guest.arrive.open": {
+        "asset": "yard",
+        "place": "바깥",
+        "weather": "clear",
+        "tone": "bright",
+        "sound": "air"
+      },
+      "guest.arrive.building": {
+        "asset": "office",
+        "place": "건물 안",
+        "light": "fluorescent"
+      },
+      "guest.arrive.unknown": {
+        "asset": "title",
+        "place": "어딘가",
+        "tone": "still"
+      },
+      "guest.ask": {
+        "camera": "close",
+        "sound": "silence",
+        "scope": "beat"
+      },
+      "guest.leave": {
+        "cut": "dissolve",
+        "tone": "plum",
+        "time": "해 질 무렵"
+      },
+      "finale.close": {
+        "asset": "title",
+        "tone": "still",
+        "light": "window",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
+  },
+  "MS12": {
+    "default": {
+      "asset": "yard",
+      "tone": "bright",
+      "sound": "air",
+      "time": "방과 후"
+    },
+    "cast": {
+      "아이": "witness"
+    },
+    "scenes": {
+      "hw.meet.school": {
+        "asset": "yard",
+        "place": "학교",
+        "weather": "clear"
+      },
+      "hw.meet.home": {
+        "asset": "office",
+        "place": "집 현관",
+        "light": "practical",
+        "tone": "warm",
+        "sound": "room"
+      },
+      "hw.meet.open": {
+        "asset": "yard",
+        "place": "바깥"
+      },
+      "hw.meet.walk": {
+        "asset": "alley",
+        "place": "길"
+      },
+      "hw.meet.other": {
+        "asset": "title",
+        "place": "어딘가",
+        "tone": "still"
+      },
+      "hw.read": {
+        "camera": "close",
+        "sound": "room",
+        "tone": "warm"
+      },
+      "finale.photo": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
+  },
+  "MS13": {
+    "default": {
+      "asset": "alley",
+      "tone": "night",
+      "sound": "air",
+      "time": "한 정거장 전"
+    },
+    "cast": {
+      "다른 당신": "guest"
+    },
+    "scenes": {
+      "fork.step.transit": {
+        "asset": "alley",
+        "place": "정류장",
+        "sound": "machinery"
+      },
+      "fork.step.street": {
+        "asset": "alley",
+        "place": "거리"
+      },
+      "fork.step.table": {
+        "asset": "office",
+        "place": "가게",
+        "light": "window",
+        "sound": "room"
+      },
+      "fork.step.door": {
+        "asset": "office",
+        "place": "문 앞",
+        "light": "practical"
+      },
+      "fork.step.path": {
+        "asset": "yard",
+        "place": "길",
+        "tone": "bright"
+      },
+      "fork.step.blink": {
+        "asset": "title",
+        "tone": "still",
+        "cut": "black"
+      },
+      "fork.meet": {
+        "camera": "close"
+      },
+      "finale.return": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "dissolve"
+      }
+    }
+  },
+  "MS14": {
+    "default": {
+      "asset": "title",
+      "tone": "warm",
+      "sound": "room",
+      "light": "window",
+      "time": "상상 속의 아침"
+    },
+    "scenes": {
+      "prologue.frame": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "cam.morning.film": {
+        "effect": "dust",
+        "tone": "warm"
+      },
+      "cam.morning.digital": {
+        "tone": "still"
+      },
+      "cam.morning.phone": {
+        "tone": "bright"
+      },
+      "cam.shot.home": {
+        "asset": "office",
+        "place": "집 안",
+        "light": "practical",
+        "camera": "close"
+      },
+      "cam.shot.open": {
+        "asset": "yard",
+        "place": "바깥",
+        "weather": "clear",
+        "sound": "air"
+      },
+      "cam.shot.walk": {
+        "asset": "alley",
+        "place": "거리",
+        "sound": "air"
+      },
+      "cam.shot.other": {
+        "asset": "title",
+        "place": "어딘가"
+      },
+      "cam.after": {
+        "camera": "close",
+        "sound": "silence",
+        "scope": "beat"
+      },
+      "finale.show": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
+  },
+  "MS15": {
+    "default": {
+      "asset": "alley",
+      "tone": "warm",
+      "sound": "radio",
+      "effect": "dust",
+      "time": "상상 속의 오후"
+    },
+    "cast": {
+      "아이": "witness"
+    },
+    "scenes": {
+      "prologue.word": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "kid.door.open": {
+        "asset": "yard"
+      },
+      "kid.door.home": {
+        "asset": "office",
+        "light": "practical"
+      },
+      "kid.door.ride": {
+        "asset": "alley",
+        "sound": "machinery"
+      },
+      "kid.meet.late": {
+        "asset": "print",
+        "sound": "machinery"
+      },
+      "kid.meet.recent": {
+        "asset": "alley",
+        "tone": "night",
+        "sound": "air"
+      },
+      "kid.talk": {
+        "tone": "plum",
+        "time": "해 질 무렵",
+        "sound": "air"
+      },
+      "kid.part": {
+        "camera": "close",
+        "tone": "plum"
+      },
+      "finale.back": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "dissolve"
+      }
+    }
+  },
+  "MS16": {
+    "default": {
+      "asset": "office",
+      "tone": "bright",
+      "sound": "room",
+      "camera": "close",
+      "time": "1미터 아래"
+    },
+    "scenes": {
+      "low.look.home": {
+        "asset": "office",
+        "place": "집 안",
+        "light": "practical"
+      },
+      "low.look.open": {
+        "asset": "yard",
+        "place": "바깥",
+        "sound": "air",
+        "weather": "clear"
+      },
+      "low.look.street": {
+        "asset": "alley",
+        "place": "거리",
+        "sound": "air"
+      },
+      "low.look.other": {
+        "asset": "title",
+        "place": "어딘가"
+      },
+      "low.giant": {
+        "camera": "wide",
+        "tone": "warm"
+      },
+      "low.up": {
+        "camera": "wide",
+        "cut": "dissolve"
+      },
+      "finale.photo": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
+  },
+  "MS17": {
+    "default": {
+      "asset": "office",
+      "tone": "warm",
+      "light": "practical",
+      "sound": "room",
+      "time": "저녁 여섯 시"
+    },
+    "scenes": {
+      "eve.start.out": {
+        "place": "가게",
+        "light": "window"
+      },
+      "eve.one": {
+        "cut": "hard"
+      },
+      "eve.two.baby": {
+        "cut": "hard"
+      },
+      "eve.two.small": {
+        "cut": "hard"
+      },
+      "eve.two.big": {
+        "cut": "hard"
+      },
+      "eve.three": {
+        "cut": "hard",
+        "tone": "plum",
+        "time": "네 번째 저녁"
+      },
+      "finale.table": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "dissolve"
+      }
+    }
+  },
+  "MS18": {
+    "default": {
+      "asset": "alley",
+      "tone": "plum",
+      "sound": "air",
+      "time": "아직"
+    },
+    "scenes": {
+      "prologue.before": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "radio",
+        "cut": "black"
+      },
+      "near.far.table": {
+        "asset": "office",
+        "place": "가게",
+        "light": "window",
+        "sound": "room"
+      },
+      "near.far.walk": {
+        "asset": "alley",
+        "place": "횡단보도"
+      },
+      "near.far.open": {
+        "asset": "yard",
+        "place": "벤치 근처",
+        "weather": "clear"
+      },
+      "near.far.other": {
+        "asset": "title",
+        "place": "어딘가"
+      },
+      "near.close.in": {
+        "asset": "office",
+        "light": "practical",
+        "sound": "room"
+      },
+      "near.close.out": {
+        "asset": "alley",
+        "tone": "night"
+      },
+      "finale.meet": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "dissolve"
+      }
+    }
+  },
+  "MS19": {
+    "default": {
+      "asset": "office",
+      "tone": "warm",
+      "light": "window",
+      "sound": "room",
+      "time": "같은 날"
+    },
+    "scenes": {
+      "prologue.diary": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "silence",
+        "cut": "black",
+        "camera": "close"
+      },
+      "day.mine.out": {
+        "asset": "yard",
+        "sound": "air",
+        "tone": "bright"
+      },
+      "day.mine.other": {
+        "asset": "title"
+      },
+      "day.guess": {
+        "camera": "close"
+      },
+      "day.compare": {
+        "camera": "wide"
+      },
+      "finale.pages": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
+  },
+  "MS20": {
+    "default": {
+      "asset": "warehouse",
+      "tone": "still",
+      "sound": "air",
+      "time": "곧 헐릴 집"
+    },
+    "cast": {
+      "관리인": "porter"
+    },
+    "scenes": {
+      "prologue.keys": {
+        "asset": "title",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "keys.morning.home": {
+        "light": "window",
+        "tone": "bright",
+        "time": "아침"
+      },
+      "keys.morning.other": {
+        "light": "window",
+        "tone": "bright",
+        "time": "아침"
+      },
+      "keys.notice": {
+        "asset": "alley",
+        "camera": "close",
+        "cut": "hard"
+      },
+      "keys.evening": {
+        "tone": "plum",
+        "time": "저녁",
+        "light": "window"
+      },
+      "finale.keys": {
+        "asset": "office",
+        "light": "fluorescent",
+        "sound": "room",
+        "time": "관리사무소"
+      }
+    }
+  },
+  "MS21": {
+    "default": {
+      "asset": "office",
+      "tone": "bright",
+      "light": "fluorescent",
+      "sound": "room",
+      "place": "머릿속 회의실"
+    },
+    "cast": {
+      "위원장": "clerk",
+      "서기": "clerk",
+      "배고픔 위원": "guest",
+      "예산 위원": "porter",
+      "예측 위원": "witness",
+      "기억 위원": "guest",
+      "특별 위원": "witness"
+    },
+    "scenes": {
+      "lunch.vote.market": {
+        "time": "시장 안건"
+      },
+      "lunch.vote.cafe": {
+        "time": "가게 안건"
+      },
+      "lunch.minutes": {
+        "camera": "close",
+        "cut": "hard"
+      },
+      "finale.minutes": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
+  },
+  "MS22": {
+    "default": {
+      "asset": "print",
+      "tone": "still",
+      "light": "fluorescent",
+      "sound": "machinery",
+      "place": "아무 일도 없던 날 보존회"
+    },
+    "cast": {
+      "접수원": "clerk"
+    },
+    "scenes": {
+      "keep.lost": {
+        "asset": "booth",
+        "time": "날짜를 잃어버린 날 창구",
+        "sound": "room"
+      },
+      "finale.stamp": {
+        "asset": "title",
+        "tone": "still",
+        "sound": "final",
+        "cut": "black"
+      }
+    }
   }
 }

@@ -1,0 +1,545 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS13",
+ "storyVersion": "0.1.0",
+ "title": "다른 정류장",
+ "userId": "p4",
+ "userLabel": "도하",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.693,
+  "bindings": {
+   "fork": "p4-street"
+  },
+  "components": {
+   "quality": 1,
+   "coverage": 0.25,
+   "requiredStrength": 1,
+   "specificity": 0.4,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "fork",
+   "memoryId": "p4-street",
+   "secondary": null,
+   "stage": "teens",
+   "date": "2009-09-12",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "fork.step",
+     "variant": "fork.step.street",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "바깥. 갈림길. 사람들은 늘 가는 쪽으로 간다.",
+       "refs": []
+      },
+      {
+       "n": "⟨2009년 9월 12일⟩. 사진 속 장소는 ⟨거리⟩로 보인다.",
+       "refs": [
+        "p4-street.capturedAt",
+        "p4-street.placeLabel"
+       ]
+      },
+      {
+       "n": "늘 가던 쪽이 있다. 당신은 반대쪽으로 한 걸음 디딘다. 이유는 없다. 그냥 그러고 싶었다.",
+       "refs": []
+      },
+      {
+       "n": "모퉁이를 돌자 가게 간판의 색이 하나씩 다르다. 아주 조금씩.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "fork.meet",
+     "variant": "fork.meet",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "맞은편에서 누가 걸어온다. 당신과 같은 얼굴이다. 머리 모양이 다르다. 가방이 다르다. 걷는 박자가 반 박자 느리다.",
+       "refs": []
+      },
+      {
+       "n": "그 사람이 먼저 당신을 알아본다. 놀라지 않는다. 오히려 반가워한다.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "아, 또 왔네.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "가끔 와요. 당신 같은 사람. 한 정거장 일찍 내리거나, 반대쪽으로 꺾거나.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "오래는 못 있어요. 잠깐이면 돼요. 앉을래요?",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "greet",
+        "prompt": "다른 당신에게",
+        "options": [
+         {
+          "id": "shake",
+          "label": "손을 내민다",
+          "set": {
+           "greet": "shake"
+          },
+          "then": [
+           {
+            "n": "둘이 악수를 한다. 손에 힘을 주는 방식이 같다. 둘 다 그걸 알아채고, 둘 다 모른 척한다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "stare",
+          "label": "한참 얼굴을 본다",
+          "set": {
+           "greet": "stare"
+          },
+          "then": [
+           {
+            "s": "다른 당신",
+            "t": "이상하죠. 나도 처음엔 그랬어요.",
+            "refs": []
+           },
+           {
+            "n": "그 사람이 거울 앞에서처럼 고개를 살짝 기울인다. 당신도 모르게 같은 쪽으로 기울인다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "n": "둘은 나란히 앉는다.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "⟨자전거⟩, 그건 거기서도 해요?",
+       "refs": [
+        "life.interest[i1]"
+       ]
+      },
+      {
+       "n": "당신이 고개를 끄덕이자 그 사람이 웃는다.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "그건 어디서나 똑같구나.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "여기는 거기랑 거의 같아요. 길 이름이 하나 다르고, 빵집이 하나 더 있어요.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "fork.trade",
+     "variant": "fork.trade",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "두 사람은 서로의 하루를 묻는다. 큰일은 묻지 않는다. 각자 오늘 무슨 소리를 들었는지, 무엇이 제일 맛있었는지.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "요즘 하루는 어때요? 나는 그쪽이 궁금해요. 부러워서 묻는 거 아니에요. 그냥 궁금해서.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "tell",
+        "prompt": "그 질문에",
+        "options": [
+         {
+          "id": "honest",
+          "label": "있는 그대로 말해 준다",
+          "set": {
+           "tell": "honest"
+          },
+          "then": [
+           {
+            "n": "당신은 좋은 점과 귀찮은 점을 하나씩 말한다. 그 사람은 귀찮은 점에서 더 크게 웃는다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "ask",
+          "label": "\"그쪽은요?\" 하고 되묻는다",
+          "set": {
+           "tell": "ask"
+          },
+          "then": [
+           {
+            "n": "그 사람이 자기 하루를 말한다. 들어 보니 그것도 좋은 점 하나, 귀찮은 점 하나다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "n": "그러다 둘 중 하나가 묻는다. 어느 쪽이 먼저 물었는지는 모른다.",
+       "refs": []
+      },
+      {
+       "n": "\"거기서 사는 거, 괜찮아요?\"",
+       "refs": []
+      },
+      {
+       "n": "둘은 동시에 대답한다. 같은 말이다. \"응. 대체로.\"",
+       "refs": []
+      },
+      {
+       "n": "둘 다 웃는다. 웃음소리가 반 박자 어긋난다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "trade",
+        "prompt": "헤어지기 전에, 하나를",
+        "options": [
+         {
+          "id": "habit",
+          "label": "그 사람의 작은 습관 하나를 배워 간다",
+          "set": {
+           "trade": "habit"
+          },
+          "then": [
+           {
+            "s": "다른 당신",
+            "t": "이거요? 아침에 일어나면 창문부터 여는 거. 별거 아닌데, 하루가 바람으로 시작해요.",
+            "refs": []
+           },
+           {
+            "n": "당신은 그 말을 외워 둔다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "give",
+          "label": "내 쪽 이야기를 하나 들려준다",
+          "set": {
+           "trade": "give"
+          },
+          "then": [
+           {
+            "n": "당신은 이쪽 세계의 작고 시시한 이야기를 하나 들려준다. 오늘 본 것 중에 제일 쓸데없는 것.",
+            "refs": []
+           },
+           {
+            "s": "다른 당신",
+            "t": "그거 좋다. 나도 그거 하나 가져갈게요.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "none",
+          "label": "아무것도 주고받지 않는다",
+          "set": {
+           "trade": "none"
+          },
+          "then": [
+           {
+            "s": "다른 당신",
+            "t": "그래요. 그게 제일 깔끔하지.",
+            "refs": []
+           },
+           {
+            "n": "그 사람이 손을 털듯 무릎을 턴다. 당신도 무릎을 턴다. 둘 다 털 게 없었다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "fork.back",
+     "variant": "fork.back",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "멀리서 무언가 다가오는 소리. 돌아갈 시간이다.",
+       "refs": []
+      },
+      {
+       "s": "다른 당신",
+       "t": "이제 가요. 오래 있으면 헷갈려요. 어느 쪽 하루였는지.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "back",
+        "prompt": "돌아가기 전에",
+        "options": [
+         {
+          "id": "wave",
+          "label": "손을 흔든다",
+          "set": {
+           "back": "wave"
+          },
+          "then": [
+           {
+            "n": "당신이 손을 흔든다. 그 사람도 흔든다. 같은 손이다. 거울이라면 반대 손이었을 것이다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "ask",
+          "label": "\"다시 올 수 있어요?\" 하고 묻는다",
+          "set": {
+           "back": "ask"
+          },
+          "then": [
+           {
+            "s": "다른 당신",
+            "t": "모르겠어요. 근데 굳이 안 와도 돼요.",
+            "refs": []
+           },
+           {
+            "s": "다른 당신",
+            "t": "거기 하루도 충분히 이상하고 좋잖아요.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "if": {
+        "flag": "greet",
+        "eq": "stare"
+       },
+       "then": [
+        {
+         "n": "마지막으로 그 얼굴을 한 번 더 본다. 처음 볼 때보다 덜 낯설다. 그게 조금 무섭고 조금 다행이다.",
+         "refs": []
+        }
+       ],
+       "else": [
+        {
+         "n": "악수했던 손이 아직 따뜻하다.",
+         "refs": []
+        }
+       ]
+      },
+      {
+       "n": "당신은 왔던 길을 거꾸로 걷는다. 간판의 색이, 나무의 키가, 소리가 하나씩 제자리로 돌아온다.",
+       "refs": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "life.interest[i1]",
+    "p4-street.capturedAt",
+    "p4-street.placeLabel"
+   ],
+   "records": [
+    "p4-street"
+   ],
+   "hash": "14fd4dac0379baaa7aa5997c1f88aff7be0314d558119fec26cebb8344e7b316"
+  }
+ ],
+ "frame": {
+  "prologue": [],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.return",
+    "variant": "finale.return",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "원래의 하루. 아무것도 달라지지 않았다.",
+      "refs": []
+     },
+     {
+      "record": "p4-street",
+      "ref": "@fork",
+      "caption": "그날"
+     },
+     {
+      "if": {
+       "of": "fork",
+       "flag": "trade",
+       "eq": "habit"
+      },
+      "then": [
+       {
+        "n": "다음 날 아침, 당신은 일어나자마자 창문을 연다. 왜 그랬는지 잠깐 생각하다가 그만둔다. 바람이 먼저 들어온다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "fork",
+       "flag": "trade",
+       "eq": "give"
+      },
+      "then": [
+       {
+        "n": "어딘가의 다른 당신이 오늘 당신의 쓸데없는 이야기를 누군가에게 하고 있을 것이다. 그 생각을 하면 이상하게 웃음이 난다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "fork",
+       "flag": "trade",
+       "eq": "none"
+      },
+      "then": [
+       {
+        "n": "아무것도 가져오지 않았다. 그래서 이 하루는 온전히 이쪽 것이다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "fork",
+       "flag": "back",
+       "eq": "ask"
+      },
+      "then": [
+       {
+        "n": "굳이 안 와도 된다고 했다. 당신은 그 말을 오래 믿기로 한다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "fork",
+       "flag": "tell",
+       "eq": "ask"
+      },
+      "then": [
+       {
+        "n": "그쪽 하루에도 귀찮은 점이 하나 있었다. 그 사실이 묘하게 든든하다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "credits": {
+       "style": "이쪽의 하루",
+       "entries": [
+        {
+         "memoryId": "p4-street",
+         "photoRef": "p4-street",
+         "date": "2009-09-12",
+         "age": 16,
+         "place": "거리",
+         "visual": "거리",
+         "line": "한 정거장 일찍 내릴 뻔한 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": []
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "fork",
+   "beat": "fork.step",
+   "variant": "fork.step.street",
+   "considered": [
+    "fork.step.street",
+    "fork.step.blink"
+   ]
+  },
+  {
+   "scope": "fork",
+   "beat": "fork.meet",
+   "variant": "fork.meet",
+   "considered": [
+    "fork.meet"
+   ]
+  },
+  {
+   "scope": "fork",
+   "beat": "fork.trade",
+   "variant": "fork.trade",
+   "considered": [
+    "fork.trade"
+   ]
+  },
+  {
+   "scope": "fork",
+   "beat": "fork.back",
+   "variant": "fork.back",
+   "considered": [
+    "fork.back"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.return",
+   "variant": "finale.return",
+   "considered": [
+    "finale.return"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p4-street"
+ ],
+ "lifeRefs": [
+  "life.interest[i1]"
+ ],
+ "consent": [],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS13 0.1.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "8bc96852ace636dd101f220d52bdc7ce708fa1901ff12db99c09f5188a1a2a3b"
+}

@@ -1,0 +1,533 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS22",
+ "storyVersion": "0.1.0",
+ "title": "아무 일도 없던 날 보존회",
+ "userId": "p4",
+ "userLabel": "도하",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.3,
+  "bindings": {
+   "first": "p4-home",
+   "second": "p4-park"
+  },
+  "components": {
+   "quality": 0.5,
+   "coverage": 0.5,
+   "requiredStrength": 0,
+   "specificity": 0,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "first",
+   "memoryId": "p4-home",
+   "secondary": null,
+   "stage": "childhood",
+   "date": "1997-12-24",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "keep.first",
+     "variant": "keep.first.young",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p4-home",
+       "ref": "rec",
+       "caption": "첫 번째로 접수한 날"
+      },
+      {
+       "s": "접수원",
+       "t": "⟨1997년 12월 24일⟩. 그때 ⟨4⟩살.",
+       "refs": [
+        "p4-home.capturedAt",
+        "p4-home.ageAtCapture"
+       ]
+      },
+      {
+       "s": "접수원",
+       "t": "이날 무슨 일이 있었습니까.",
+       "refs": []
+      },
+      {
+       "n": "사진을 본다. 사진은 그날의 몇 분의 일초다. 나머지 하루는 사진 밖에 있다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "first",
+        "prompt": "진술",
+        "options": [
+         {
+          "id": "made",
+          "label": "그럴듯하게 지어낸다",
+          "set": {
+           "first": "made"
+          },
+          "then": [
+           {
+            "n": "그날 해가 길었고, 누가 뭔가를 사 줬고, 그게 맛있었다고 말한다. 아마 아닐 것이다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "지어내셔도 됩니다. 지어낸 부분은 지어냄 칸에 따로 보관합니다. 칸이 제일 큽니다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "blank",
+          "label": "기억나지 않는다고 한다",
+          "set": {
+           "first": "blank"
+          },
+          "then": [
+           {
+            "n": "기억나지 않는다고 한다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "정상입니다. 가장 흔한 진술입니다. 그대로 적겠습니다. 기억나지 않음.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "none",
+          "label": "아무 일도 없었다고 한다",
+          "set": {
+           "first": "none"
+          },
+          "then": [
+           {
+            "n": "아무 일도 없었을 것이라고 한다. 그 나이의 하루는 대개 그랬다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "좋습니다. 보존 대상으로 확정합니다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "p4-home.ageAtCapture",
+    "p4-home.capturedAt"
+   ],
+   "records": [
+    "p4-home"
+   ],
+   "hash": "9d44a703fd2e62fadf8957d6474f66867442730e51950d8a22e7c5e39d44651c"
+  },
+  {
+   "slot": "second",
+   "memoryId": "p4-park",
+   "secondary": null,
+   "stage": "thirties",
+   "date": "2024-04-20",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "keep.second",
+     "variant": "keep.second",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p4-park",
+       "ref": "rec",
+       "caption": "두 번째로 접수한 날"
+      },
+      {
+       "s": "접수원",
+       "t": "한 장 더 있으시네요. ⟨2024년 4월 20일⟩. 그때 ⟨31⟩살.",
+       "refs": [
+        "p4-park.capturedAt",
+        "p4-park.ageAtCapture"
+       ]
+      },
+      {
+       "if": {
+        "flag": "first",
+        "eq": "blank"
+       },
+       "then": [
+        {
+         "s": "접수원",
+         "t": "이번에도 기억나지 않으셔도 됩니다. 미리 말씀드립니다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "first",
+        "eq": "made"
+       },
+       "then": [
+        {
+         "s": "접수원",
+         "t": "이번에도 지어내실 건가요. 지어냄 칸 열어 두겠습니다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "first",
+        "eq": "none"
+       },
+       "then": [
+        {
+         "s": "접수원",
+         "t": "이번에도 아무 일 없었습니까. 기대하겠습니다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "choice": {
+        "id": "second",
+        "prompt": "진술",
+        "options": [
+         {
+          "id": "detail",
+          "label": "아주 작은 것 하나를 말한다",
+          "set": {
+           "second": "detail"
+          },
+          "then": [
+           {
+            "n": "그날에 대해 아주 작은 것 하나를 말한다. 날씨였는지, 신발이었는지, 냄새였는지. 맞는지는 모른다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "작은 것이 제일 오래갑니다. 비닐에 따로 넣겠습니다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "blank",
+          "label": "기억나지 않는다고 한다",
+          "set": {
+           "second": "blank"
+          },
+          "then": [
+           {
+            "n": "기억나지 않는다고 한다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "정상입니다. 두 번째 기억나지 않음. 서류가 깔끔해집니다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "none",
+          "label": "아무 일도 없었다고 한다",
+          "set": {
+           "second": "none"
+          },
+          "then": [
+           {
+            "n": "아무 일도 없었다고 한다.",
+            "refs": []
+           },
+           {
+            "s": "접수원",
+            "t": "훌륭합니다. 아무 일도 없던 날이 두 장. 이쪽 업계에서는 꽤 좋은 성적입니다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "p4-park.ageAtCapture",
+    "p4-park.capturedAt"
+   ],
+   "records": [
+    "p4-park"
+   ],
+   "hash": "d7b73522e7895aefce6557b7672e9d68d96a027974c48f650f7de2efe0e4f754"
+  }
+ ],
+ "frame": {
+  "prologue": [
+   {
+    "beat": "prologue.desk",
+    "variant": "prologue.desk",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "번호표 기계가 종이를 뱉는 소리. 대기 인원 0명.",
+      "refs": []
+     },
+     {
+      "n": "간판이 작다. 아무 일도 없던 날 보존회.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "어서 오세요. 특별한 날은 저쪽 건물입니다. 여기는 아무 일도 없던 날만 받습니다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "성함.",
+      "refs": []
+     },
+     {
+      "n": "⟨도하⟩. 접수원이 받아 적는다. 철자를 묻지 않는다.",
+      "refs": [
+       "life.name"
+      ]
+     },
+     {
+      "s": "접수원",
+      "t": "가져오신 날 보여 주세요. 사진이면 됩니다.",
+      "refs": []
+     }
+    ],
+    "refs": [
+     "life.name"
+    ]
+   }
+  ],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.stamp",
+    "variant": "finale.stamp",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "도장 찍는 소리. 쾅. 인주가 조금 번진다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "보존 처리하겠습니다.",
+      "refs": []
+     },
+     {
+      "record": "p4-home",
+      "ref": "@first",
+      "caption": "보존 1"
+     },
+     {
+      "record": "p4-park",
+      "ref": "@second",
+      "caption": "보존 2"
+     },
+     {
+      "n": "사진마다 작은 도장이 찍힌다. 보존. 아무 일도 없음.",
+      "refs": []
+     },
+     {
+      "if": {
+       "flag": "first",
+       "eq": "made"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "지어냄 칸에 하나 들어갔습니다. 지어낸 것도 그날 당신이 한 일입니다. 오늘 한 일이긴 하지만.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "first",
+       "eq": "blank"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "기억나지 않음 칸에 하나 들어갔습니다. 거기가 제일 조용한 방입니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "first",
+       "eq": "none"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "아무 일도 없음 칸에 하나 들어갔습니다. 정식 보존입니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "second",
+       "eq": "detail"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "비닐에 넣은 작은 것도 같이 들어갔습니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "lost",
+       "eq": "keep"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "날짜를 잃어버린 날도 같이 들어갔습니다. 그 방은 시계가 없습니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "flag": "lost",
+       "eq": "guess"
+      },
+      "then": [
+       {
+        "s": "접수원",
+        "t": "날짜를 잃어버린 날도 같이 들어갔습니다. 대충은 적지 않았습니다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "n": "접수원이 창구 너머로 서류를 내민다. 보관증이다. 빈칸이 많다.",
+      "refs": []
+     },
+     {
+      "s": "접수원",
+      "t": "또 오세요. 아무 일도 없던 날은 계속 생기니까요.",
+      "refs": []
+     },
+     {
+      "n": "오늘도 하나 생기고 있다.",
+      "refs": []
+     },
+     {
+      "credits": {
+       "style": "보관증",
+       "entries": [
+        {
+         "memoryId": "p4-home",
+         "photoRef": "p4-home",
+         "date": "1997-12-24",
+         "age": 4,
+         "place": "집",
+         "visual": "집",
+         "line": "아무 일도 없던 날"
+        },
+        {
+         "memoryId": "p4-park",
+         "photoRef": "p4-park",
+         "date": "2024-04-20",
+         "age": 31,
+         "place": "공원",
+         "visual": "공원",
+         "line": "아무 일도 없던 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": []
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "first",
+   "beat": "keep.first",
+   "variant": "keep.first.young",
+   "considered": [
+    "keep.first.young",
+    "keep.first.grown"
+   ]
+  },
+  {
+   "scope": "second",
+   "beat": "keep.second",
+   "variant": "keep.second",
+   "considered": [
+    "keep.second"
+   ]
+  },
+  {
+   "scope": "prologue",
+   "beat": "prologue.desk",
+   "variant": "prologue.desk",
+   "considered": [
+    "prologue.desk"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.stamp",
+   "variant": "finale.stamp",
+   "considered": [
+    "finale.stamp"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p4-home",
+  "p4-park"
+ ],
+ "lifeRefs": [
+  "life.name"
+ ],
+ "consent": [],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS22 0.1.0)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "43116502540f4a85d5d8ee652d0b70afd5170a5220dcd9ed7cfbb609f68ebf36"
+}

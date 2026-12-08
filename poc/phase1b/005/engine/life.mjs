@@ -14,7 +14,7 @@ export const LIFE_STAGES = Object.freeze([
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null }[] }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean } }} */
+/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null }[] }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean }, consent: Record<string, string> }} */
 export function blankLife(id = "local-user") {
   return {
     id, birthDate: null, name: null, honorific: null, address: null,
@@ -22,7 +22,15 @@ export function blankLife(id = "local-user") {
     children: { state: "not_provided", people: [] },
     places: [], jobs: [], interests: [],
     declined: { honorific: false, marriage: false, children: false, places: false, jobs: false, interests: false },
+    consent: blankConsent(),
   };
+}
+
+// Story themes that touch real relationships. Nothing is granted by default.
+// Only "granted" lets a theme into story selection. "not_asked" and "refused" both keep it out.
+export const CONSENT_THEMES = Object.freeze(["parents", "partner", "children", "separation"]);
+export function blankConsent() {
+  return Object.fromEntries(CONSENT_THEMES.map(theme => [theme, "not_asked"]));
 }
 
 export function parseDay(value) {
@@ -150,7 +158,27 @@ function lifeStatements(life, today) {
       if (place.label) out.push({ field: "place[" + keyOf(place, index) + "]", value: place.label, source: "user_stated" });
     });
   }
+  for (const theme of CONSENT_THEMES) {
+    if (life.consent?.[theme] === "granted") out.push({ field: "consent." + theme, value: "granted", source: "user_stated" });
+  }
   return out;
+}
+
+// Every life fact the engine could reference, keyed by the fact id a package records ("life.<field>").
+/** @param {any} life @param {string} today */
+export function lifeFactMap(life, today) {
+  const map = {};
+  if (life?.birthDate) map["subject.birthDate"] = life.birthDate;
+  for (const statement of lifeStatements(life ?? blankLife(), today)) map["life." + statement.field] = statement.value;
+  return map;
+}
+
+// Fact ids whose value changed or disappeared between two saved profiles.
+// A package that recorded any of these ids is retired. Adding a new value retires nothing.
+/** @param {any} before @param {any} after @param {string} today */
+export function changedLifeRefs(before, after, today) {
+  const old = lifeFactMap(before, today), now = lifeFactMap(after, today);
+  return Object.keys(old).filter(id => now[id] !== old[id]).sort();
 }
 
 /** @param {{ life: any, photos?: any[], today: string }} input */
@@ -198,6 +226,7 @@ export function datasetFrom(input) {
     id: life.id,
     label: life.name || "당신",
     subject: { name: life.name, birthDate: life.birthDate, userStatements: life.name ? [life.name] : [] },
+    today,
     life, lifeStatements: lifeStatements(life, today),
     lifeStages: stages, gaps: [], forbiddenInferences: ["illness", "death", "crime", "family_identity"],
     memories,

@@ -82,11 +82,21 @@ function collectCondFlags(c, out) {
   return out;
 }
 
-export function verifyPackage(pkg, story, profile, { frozen = null, played = [], presentYear = 2026 } = {}) {
+export function verifyPackage(pkg, story, profile, options = {}) {
+  const { frozen = null, played = [], presentYear = 2026 } = options;
+  void presentYear;
   const errors = [], warnings = [];
-  const usable = new Set(usableRecords(profile, story.sensitivePolicy ?? "avoid").map(r => r.memoryId));
+  const usable = new Set(usableRecords(profile, story.sensitivePolicy ?? "avoid", { undated: story.slots.some(slot => slot.undated) }).map(r => r.memoryId));
   const live = pkg.chapters.filter(c => !c.withdrawn);
   for (const i of pkg.issues) errors.push(i);
+  // policy: life facts and theme consent
+  const info = profile.lifeInfo ?? { consent: {} };
+  for (const theme of story.consent ?? []) if (info.consent?.[theme]?.value !== "granted") errors.push({ code: "consent_missing", theme });
+  for (const ref of pkg.lifeRefs ?? []) {
+    const known = ref === "subject.birthDate" ? !!profile.birthDate : !!profile.facts[ref];
+    if (!known) errors.push({ code: "life_ref_missing", ref });
+  }
+  if ((story.activation ?? "active") !== "active" && !options.includeHeld) errors.push({ code: "activation_held" });
   // policy: records
   for (const id of pkg.records) if (!usable.has(id)) errors.push({ code: "restricted_memory", memoryId: id });
   const gapHit = live.filter(c => profile.gaps.some(g => c.date >= g.startDate && c.date <= g.endDate));

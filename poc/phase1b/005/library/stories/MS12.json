@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS12", "version": "0.1.0", "title": "숙제", "plan": "../../stories/MS12-homework.ko.md",
+  "authoredVariants": true,
+  "theme": "self", "activation": "active",
+  "taxonomy": {"genre": ["everyday-fantasy", "comedy", "human-drama"], "devices": ["same-person-ages", "child-interviewer"], "twist": "interviewer-is-younger-self",
+    "emotion": ["laughter", "tenderness", "longing"], "structure": "single-day", "supernatural": true,
+    "protagonistRole": "interviewee", "mechanics": ["interview-questions", "child-notebook", "answers-become-portrait"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "visit", "required": true, "weight": 2,
+     "beats": ["hw.meet", "hw.questions", "hw.name", "hw.last", "hw.read"],
+     "accepts": {"ages": {"gte": 6, "lte": 13}, "notFamilies": ["medical"]},
+     "strong": {"families": ["school", "home", "park", "leisure"]}}
+  ],
+  "frame": {"prologue": [], "hidden": [], "finale": ["finale.photo"]},
+  "mandatoryBeats": ["hw.meet", "hw.last", "hw.read", "finale.photo"],
+  "clues": {}
+}

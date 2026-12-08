@@ -19,13 +19,13 @@ await page.getByLabel("이름 또는 별명").fill("별명확인");
 await page.getByRole("button", { name: "다음", exact: true }).click();
 await page.getByLabel("선호 호칭").fill("너");
 for (const [section, value] of [["살아온 곳", "부산"], ["직업과 일상", "편집"], ["좋아하는 것", "산책"]]) {
-  const fold = page.locator("details", { hasText: section });
+  const fold = page.locator("details", { has: page.locator("summary", { hasText: new RegExp("^" + section + "$") }) });
   await fold.locator("summary").click();
   await fold.locator("input").fill(value);
   await fold.getByRole("button", { name: "등록", exact: true }).click();
   await fold.getByText(value, { exact: true }).waitFor();
 }
-const children = page.locator("details", { hasText: "자녀" });
+const children = page.locator("details", { has: page.locator("summary", { hasText: /^자녀$/ }) });
 await children.locator("summary").click();
 await children.getByRole("button", { name: "한 명 더", exact: true }).click();
 await children.getByLabel("이름 또는 별명").fill("하나");

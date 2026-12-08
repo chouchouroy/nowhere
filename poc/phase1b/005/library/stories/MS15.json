@@ -1,0 +1,20 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS15", "version": "0.1.0", "title": "어린 보호자", "plan": "../../stories/MS15-small-guardian.ko.md",
+  "authoredVariants": true,
+  "theme": "parents", "activation": "active", "consent": ["parents"], "requires": {"birthDate": true},
+  "taxonomy": {"genre": ["everyday-fantasy", "comedy", "human-drama"], "devices": ["imagined-past", "role-reversal"], "twist": "familiar-phrase-from-a-child",
+    "emotion": ["laughter", "fondness", "unexpected-tenderness"], "structure": "single-afternoon", "supernatural": true,
+    "protagonistRole": "assistant", "mechanics": ["pick-a-phrase", "fail-at-a-chore", "phrase-returns"]},
+  "sensitivePolicy": "avoid", "minStages": 1, "gapPolicy": "skip",
+  "characters": {},
+  "slots": [
+    {"id": "place", "required": true, "weight": 2, "undated": true, "prefer": "earliest",
+     "beats": ["kid.door", "kid.meet", "kid.errand", "kid.talk", "kid.part"],
+     "accepts": {"notFamilies": ["medical", "office"]},
+     "strong": {"families": ["street", "market", "home", "park"]}}
+  ],
+  "frame": {"prologue": ["prologue.word"], "hidden": [], "finale": ["finale.back"]},
+  "mandatoryBeats": ["kid.door", "kid.meet", "kid.errand", "kid.part", "finale.back"],
+  "clues": {}
+}

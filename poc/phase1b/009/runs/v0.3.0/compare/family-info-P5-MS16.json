@@ -1,0 +1,485 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.3.0",
+ "storyId": "MS16",
+ "storyVersion": "0.1.1",
+ "title": "아이의 키 높이",
+ "userId": "p5",
+ "userLabel": "현우",
+ "seed": "nowhere-009-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "7a13719a0f2906dc3457c990182a0ebe8e06def8ecd39dd5284f082f96139f39",
+ "match": {
+  "score": 0.755,
+  "bindings": {
+   "photo": "p5-home"
+  },
+  "components": {
+   "quality": 1,
+   "coverage": 0.5,
+   "requiredStrength": 1,
+   "specificity": 0.4,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": null,
+ "chapters": [
+  {
+   "slot": "photo",
+   "memoryId": "p5-home",
+   "secondary": null,
+   "stage": "thirties",
+   "date": "2022-02-05",
+   "ages": {},
+   "beats": [
+    {
+     "beat": "low.drop",
+     "variant": "low.drop.mid",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "record": "p5-home",
+       "ref": "rec",
+       "caption": "당신이 가진 사진 한 장"
+      },
+      {
+       "n": "⟨2022년 2월 5일⟩. ⟨봄⟩은 ⟨5⟩살 무렵이었다.",
+       "refs": [
+        "p5-home.capturedAt",
+        "life.child[c1].name",
+        "life.child[c1].birthYear"
+       ]
+      },
+      {
+       "n": "이건 그 아이의 기억이 아니다. 그 아이가 무엇을 보고 느꼈는지 이 게임은 모른다.",
+       "refs": []
+      },
+      {
+       "n": "다만 높이는 상상해 볼 수 있다.",
+       "refs": []
+      },
+      {
+       "cue": "카메라가 내려간다. 천천히. 당신의 허리 높이까지.",
+       "refs": []
+      },
+      {
+       "n": "탁자 위가 겨우 보인다. 까치발을 들면 조금 더.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "low.look",
+     "variant": "low.look.home",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "상상 속의 집 안. 낮은 시선.",
+       "refs": []
+      },
+      {
+       "n": "이 높이에서 보면 집이 다르다. 식탁 밑은 동굴이다. 서랍 손잡이는 딱 잡기 좋은 자리에 있다.",
+       "refs": []
+      },
+      {
+       "n": "소파 밑에서 오래전에 사라진 무언가가 보인다. 아무도 저기까지는 안 본다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "look",
+        "prompt": "이 높이에서 눈에 들어오는 것",
+        "options": [
+         {
+          "id": "under",
+          "label": "식탁 밑",
+          "set": {
+           "look": "under"
+          },
+          "then": [
+           {
+            "n": "식탁 밑으로 기어 들어간다고 상상한다. 상판 아래에 누군가 붙여 둔 스티커가 있다. 위에서는 평생 못 봤을 자리다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "floor",
+          "label": "바닥에 떨어진 것",
+          "set": {
+           "look": "floor"
+          },
+          "then": [
+           {
+            "n": "소파 밑으로 손을 넣는다고 상상한다. 단추 하나, 과자 부스러기, 그리고 한참 찾던 작은 뚜껑.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "feet",
+          "label": "어른들의 발",
+          "set": {
+           "look": "feet"
+          },
+          "then": [
+           {
+            "n": "어른들의 발만 보인다. 슬리퍼가 짝짝이다. 누구 발인지는 말하지 않겠다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "low.giant",
+     "variant": "low.giant",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "그리고 저 위에 거인이 하나 있다.",
+       "refs": []
+      },
+      {
+       "n": "당신이다.",
+       "refs": []
+      },
+      {
+       "n": "이 높이에서 보면 거인의 얼굴은 턱부터 시작한다. 콧구멍이 보인다. 말소리는 머리 위에서 떨어진다.",
+       "refs": []
+      },
+      {
+       "n": "거인은 무언가를 말하고 있다. 위에서는 평범한 목소리였을 것이다. 여기서는 천둥 같다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "giant",
+        "prompt": "상상 속의 거인은",
+        "options": [
+         {
+          "id": "crouch",
+          "label": "쪼그려 앉는다",
+          "set": {
+           "giant": "crouch"
+          },
+          "then": [
+           {
+            "n": "거인이 갑자기 접힌다. 무릎이 두 번 꺾이고 얼굴이 눈앞까지 내려온다.",
+            "refs": []
+           },
+           {
+            "n": "콧구멍이 안 보이게 된다. 대신 눈이 보인다. 생각보다 피곤한 눈이다. 그리고 웃는 눈이다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "lift",
+          "label": "번쩍 들어 올린다",
+          "set": {
+           "giant": "lift"
+          },
+          "then": [
+           {
+            "n": "바닥이 꺼진다. 세상이 아래로 쏟아진다. 순식간에 거인보다 높아진다.",
+            "refs": []
+           },
+           {
+            "n": "거인의 정수리가 보인다. 가마가 두 개다. 이건 아무도 모르는 비밀이다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "hand",
+          "label": "손을 내민다",
+          "set": {
+           "giant": "hand"
+          },
+          "then": [
+           {
+            "n": "커다란 손이 내려온다. 손가락 하나를 잡기에 딱 좋다. 손바닥 전체는 너무 크다.",
+            "refs": []
+           },
+           {
+            "n": "손가락 하나만 잡는다. 거인은 그걸로 충분하다는 듯 천천히 걷는다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "low.up",
+     "variant": "low.up",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "카메라가 다시 올라간다. 당신의 키로.",
+       "refs": []
+      },
+      {
+       "n": "모든 것이 작아진다. 식탁 밑의 동굴도, 개미의 한 시간도, 반짝이던 아래 칸도.",
+       "refs": []
+      },
+      {
+       "if": {
+        "flag": "look",
+        "eq": "under"
+       },
+       "then": [
+        {
+         "n": "위에서 보면 그 자리는 그냥 그림자다. 거기 뭐가 있었는지 아는 사람은 이제 둘이다. 상상 속에서는.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "look",
+        "eq": "floor"
+       },
+       "then": [
+        {
+         "n": "위에서 보면 바닥은 그냥 바닥이다. 그 위에서 일어난 일은 다 너무 작아서 안 보인다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "look",
+        "eq": "feet"
+       },
+       "then": [
+        {
+         "n": "위에서 보면 다시 얼굴들이 보인다. 발은 안 보인다. 아무도 발을 안 본다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "giant",
+        "eq": "crouch"
+       },
+       "then": [
+        {
+         "n": "당신은 아까 접혔던 무릎을 기억한다. 조금 쑤신다. 그래도.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "giant",
+        "eq": "lift"
+       },
+       "then": [
+        {
+         "n": "당신은 정수리의 가마 두 개를 생각한다. 그런 건 위에서 보는 사람만 안다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "giant",
+        "eq": "hand"
+       },
+       "then": [
+        {
+         "n": "당신은 손가락 하나를 생각한다. 손바닥 전체는 너무 크다는 것도.",
+         "refs": []
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "life.child[c1].birthYear",
+    "life.child[c1].name",
+    "p5-home.capturedAt"
+   ],
+   "records": [
+    "p5-home"
+   ],
+   "hash": "c4c436d5e23b30179e9c489a24ad04d6deb61791561ca0b5af534b80dc130b5f"
+  }
+ ],
+ "frame": {
+  "prologue": [],
+  "hidden": [],
+  "finale": [
+   {
+    "beat": "finale.photo",
+    "variant": "finale.photo",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "상상이 끝난다. 사진이 돌아온다.",
+      "refs": []
+     },
+     {
+      "record": "p5-home",
+      "ref": "@photo",
+      "caption": "같은 사진"
+     },
+     {
+      "n": "이 사진을 누가 찍었는지, 누가 찍혔는지는 당신이 안다. 이 게임은 날짜만 안다.",
+      "refs": []
+     },
+     {
+      "n": "사진은 어른의 키에서 찍혔을 것이다. 대부분의 사진이 그렇다.",
+      "refs": []
+     },
+     {
+      "choice": {
+       "id": "next",
+       "prompt": "다음에 사진을 찍는다면",
+       "options": [
+        {
+         "id": "low",
+         "label": "무릎을 꿇고 찍는다",
+         "set": {
+          "next": "low"
+         },
+         "then": [
+          {
+           "n": "무릎을 꿇는다. 렌즈가 그 높이로 내려간다. 사진 속 배경이 다리로 가득 찬다. 그게 맞는 배경이다.",
+           "refs": []
+          }
+         ]
+        },
+        {
+         "id": "same",
+         "label": "지금 높이에서 찍는다",
+         "set": {
+          "next": "same"
+         },
+         "then": [
+          {
+           "n": "지금 높이에서 찍는다. 그것도 맞다. 거인의 사진첩에는 거인의 높이가 남는다.",
+           "refs": []
+          }
+         ]
+        },
+        {
+         "id": "give",
+         "label": "카메라를 넘겨준다",
+         "set": {
+          "next": "give"
+         },
+         "then": [
+          {
+           "n": "카메라를 넘겨준다고 상상한다. 그러면 거인이 찍힐 것이다. 턱부터. 콧구멍까지.",
+           "refs": []
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "credits": {
+       "style": "1미터 아래",
+       "entries": [
+        {
+         "memoryId": "p5-home",
+         "photoRef": "p5-home",
+         "date": "2022-02-05",
+         "age": 35,
+         "place": "집",
+         "visual": "집",
+         "line": "높이가 달랐던 날"
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": []
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "photo",
+   "beat": "low.drop",
+   "variant": "low.drop.mid",
+   "considered": [
+    "low.drop.mid"
+   ]
+  },
+  {
+   "scope": "photo",
+   "beat": "low.look",
+   "variant": "low.look.home",
+   "considered": [
+    "low.look.home",
+    "low.look.other"
+   ]
+  },
+  {
+   "scope": "photo",
+   "beat": "low.giant",
+   "variant": "low.giant",
+   "considered": [
+    "low.giant"
+   ]
+  },
+  {
+   "scope": "photo",
+   "beat": "low.up",
+   "variant": "low.up",
+   "considered": [
+    "low.up"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.photo",
+   "variant": "finale.photo",
+   "considered": [
+    "finale.photo"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "p5-home"
+ ],
+ "lifeRefs": [
+  "life.child[c1].birthYear",
+  "life.child[c1].name",
+  "life.consent.children"
+ ],
+ "consent": [
+  "children"
+ ],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS16 0.1.1)",
+  "assembled": "runtime engine 0.3.0, deterministic, no model call"
+ },
+ "hash": "476660843c4aae48a335fac358ca40412126847c59071efed14140bebf52710d"
+}

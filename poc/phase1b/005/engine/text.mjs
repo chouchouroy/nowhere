@@ -26,7 +26,8 @@ export function josa(word, particle) {
   return word + (has ? pair[0] : pair[1]);
 }
 
-export const formatDate = (y, m, d) => `${y}년 ${m}월 ${d}일`;
+// A partial date prints only the precision the record has: "2011년", "2016년 8월". It never fills in a month or a day.
+export const formatDate = (y, m, d) => m == null ? `${y}년` : d == null ? `${y}년 ${m}월` : `${y}년 ${m}월 ${d}일`;
 
 export function dayAfter(isoDate) {
   const t = new Date(isoDate + "T00:00:00Z");
@@ -36,7 +37,54 @@ export function dayAfter(isoDate) {
 
 // ctx: { refs: {rec, rec2, early, late, "@slot": record}, facts, ages: {name: n} }
 // Returns { value, refs: [factIds], derived: bool }
+const DATE_FIELDS = new Set(["date", "dayAfter", "year", "month", "day", "season", "age", "yearsAgo"]);
+
+function ageAt(birthDate, today) {
+  const b = String(birthDate ?? "").match(/^(\d{4})-(\d{2})-(\d{2})/), t = String(today ?? "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!b || !t) return null;
+  let age = Number(t[1]) - Number(b[1]);
+  if (Number(t[2]) < Number(b[2]) || (Number(t[2]) === Number(b[2]) && Number(t[3]) < Number(b[3]))) age -= 1;
+  return age;
+}
+
+// Values the user stated in the profile. Each comes with the fact id that a withdrawal looks for.
+function resolveLife(path, ctx) {
+  const info = ctx.life ?? {};
+  const need = (item, what) => { if (!item || item.value == null) throw new Error("No life value for " + what); return item; };
+  const value = (item, what) => { const it = need(item, what); return { value: String(it.value), refs: [it.ref], derived: false }; };
+  const [head, field, extra] = path.split(".");
+  if (head === "life") {
+    if (!["name", "honorific", "call", "interest", "job", "place"].includes(field)) throw new Error("Unknown life field " + path);
+    return value(info[field], path);
+  }
+  if (head === "spouse" && field === "name") return value(info.spouseName, path);
+  if (head === "marriage" && field === "year") return { ...value(info.marriageYear, path), derived: true };
+  if (head === "kid") {
+    const kid = ctx.kid;
+    if (!kid) throw new Error("No child bound for " + path);
+    if (field === "name") return value(kid.name, path);
+    if (field === "age") {
+      const rec = ctx.refs.rec;
+      if (!rec || rec.year == null || kid.birthYear == null) throw new Error("No dated record for " + path);
+      return { value: String(rec.year - kid.birthYear), refs: [kid.birthRef, rec.memoryId + ".capturedAt"], derived: true };
+    }
+    if (field === "birthYear") return { value: String(need({ value: kid.birthYear, ref: kid.birthRef }, path).value), refs: [kid.birthRef], derived: true };
+    throw new Error("Unknown kid field " + path);
+  }
+  if (head === "me") {
+    const now = ageAt(info.birthDate, ctx.today ?? info.today);
+    if (field === "birthYear") return { value: String(need({ value: info.birthYear }, path).value), refs: ["subject.birthDate"], derived: true };
+    if (now == null) throw new Error("No birth date or today for " + path);
+    if (field === "ageNow") return { value: String(now), refs: ["subject.birthDate"], derived: true };
+    if (field === "later") return { value: String(now + Number(extra)), refs: ["subject.birthDate"], derived: true };
+    throw new Error("Unknown me field " + path);
+  }
+  return null;
+}
+
 export function resolvePath(path, ctx) {
+  const life = resolveLife(path, ctx);
+  if (life) return life;
   if (path.startsWith("age.")) {
     const v = ctx.ages?.[path.slice(4)];
     if (v == null) throw new Error("Unknown age " + path);
@@ -46,6 +94,7 @@ export function resolvePath(path, ctx) {
     const [, a, b] = path.split(":");
     const ra = ctx.refs[a], rb = ctx.refs[b];
     if (!ra || !rb) throw new Error("Unbound ref in " + path);
+    if (ra.year == null || rb.year == null) throw new Error("Undated record in " + path);
     return { value: String(Math.abs(rb.year - ra.year)), refs: [ra.memoryId + ".capturedAt", rb.memoryId + ".capturedAt"], derived: true };
   }
   const dot = path.indexOf(".");
@@ -53,6 +102,9 @@ export function resolvePath(path, ctx) {
   const r = ctx.refs[refName];
   if (!r) throw new Error("Unbound ref " + refName);
   const f = id => ctx.facts[r.memoryId + "." + id];
+  if (DATE_FIELDS.has(field) && (r.year == null || (field !== "year" && field !== "yearsAgo" && field !== "age" && field !== "date" && r.month == null)))
+    throw new Error("Undated record has no " + field + ": " + r.memoryId);
+  if ((field === "day" || field === "dayAfter") && r.day == null) throw new Error("Record has no day: " + r.memoryId);
   const derived = (value, ids) => ({ value: String(value), refs: ids, derived: true });
   switch (field) {
     case "date": return derived(formatDate(r.year, r.month, r.day), [r.memoryId + ".capturedAt"]);
@@ -62,6 +114,7 @@ export function resolvePath(path, ctx) {
     case "day": return derived(r.day, [r.memoryId + ".capturedAt"]);
     case "season": return derived(r.season, [r.memoryId + ".capturedAt"]);
     case "age": return derived(r.age, [r.memoryId + ".ageAtCapture"]);
+    case "yearsAgo": return derived((ctx.presentYear ?? 2026) - r.year, [r.memoryId + ".capturedAt"]);
     case "workLabel": {
       if (!r.workLabel) throw new Error("No work label for " + r.memoryId);
       return derived(r.workLabel, r.tags.work ?? []);

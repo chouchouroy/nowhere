@@ -1,0 +1,2490 @@
+{
+ "version": "0.1.0",
+ "threshold": 0.35,
+ "pairs": [
+  {
+   "a": "MS12",
+   "b": "MS13",
+   "score": 0.208,
+   "sameTwist": false,
+   "shared": [
+    "device:same-person-ages",
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "structure:single-day",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS21",
+   "score": 0.208,
+   "sameTwist": false,
+   "shared": [
+    "emotion:fondness",
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS21",
+   "b": "MS22",
+   "score": 0.208,
+   "sameTwist": false,
+   "shared": [
+    "emotion:fondness",
+    "emotion:lightness",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS15",
+   "score": 0.2,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS16",
+   "score": 0.2,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "emotion:tenderness",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS22",
+   "score": 0.2,
+   "sameTwist": false,
+   "shared": [
+    "emotion:fondness",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS13",
+   "score": 0.174,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "structure:single-day",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS12",
+   "score": 0.167,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "structure:single-day",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS21",
+   "score": 0.16,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS16",
+   "score": 0.16,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "emotion:tenderness",
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS19",
+   "score": 0.16,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "emotion:curiosity",
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS16",
+   "b": "MS18",
+   "score": 0.16,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "emotion:wonder",
+    "genre:everyday-fantasy",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS17",
+   "b": "MS21",
+   "score": 0.16,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS17",
+   "score": 0.154,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS22",
+   "score": 0.154,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS16",
+   "score": 0.154,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS17",
+   "score": 0.154,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS16",
+   "b": "MS17",
+   "score": 0.154,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS16",
+   "b": "MS19",
+   "score": 0.154,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "genre:comedy",
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS08",
+   "score": 0.125,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "structure:case-per-chapter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS10",
+   "score": 0.125,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS10",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "device:perspective-truth",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS06",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS15",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS17",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "role:host",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS19",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "emotion:curiosity",
+    "genre:human-drama",
+    "structure:single-day"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS22",
+   "score": 0.12,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "emotion:suspicion",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS17",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:time-loop",
+    "emotion:laughter",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "structure:linear-chapters",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS16",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS07",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "structure:linear-chapters",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS15",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS16",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "emotion:wonder",
+    "genre:everyday-fantasy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS22",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS16",
+   "b": "MS21",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:comedy",
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS18",
+   "b": "MS19",
+   "score": 0.115,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "genre:romance",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS19",
+   "score": 0.111,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy",
+    "genre:human-drama",
+    "structure:single-day"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS16",
+   "b": "MS22",
+   "score": 0.111,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS17",
+   "b": "MS22",
+   "score": 0.111,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy",
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS09",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS08",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS08",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS20",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS08",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS20",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS14",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "emotion:curiosity",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS21",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS20",
+   "score": 0.08,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS03",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS05",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth",
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS21",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS05",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS06",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "structure:linear-chapters",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS05",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS14",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS06",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS10",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS14",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "emotion:curiosity",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS14",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS08",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS16",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS16",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS18",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "emotion:wonder",
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS21",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS18",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS16",
+   "b": "MS20",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS19",
+   "b": "MS20",
+   "score": 0.077,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS12",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS15",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS07",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "device:cross-perspective",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS12",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS15",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS19",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS19",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:curiosity",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS16",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS19",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS10",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "device:false-hypothesis",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS16",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter",
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS14",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "emotion:tenderness",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS17",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy",
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS19",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama",
+    "structure:single-day"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS17",
+   "b": "MS18",
+   "score": 0.074,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS19",
+   "score": 0.071,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS17",
+   "b": "MS19",
+   "score": 0.071,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination",
+    "genre:comedy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS19",
+   "b": "MS22",
+   "score": 0.071,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy",
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS20",
+   "score": 0.04,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS11",
+   "score": 0.04,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS20",
+   "score": 0.04,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS09",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS20",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS08",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS11",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS09",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "emotion:unease"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS20",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS11",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS11",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "emotion:curiosity"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS20",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS08",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS11",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS14",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS18",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS21",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS10",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS13",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS21",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS20",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS11",
+   "b": "MS18",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS20",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS18",
+   "b": "MS20",
+   "score": 0.038,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS02",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "device:perspective-truth"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS04",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS06",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS14",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS18",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS04",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS13",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS04",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS14",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS18",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS21",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "device:butterfly-effect"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS13",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS18",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS21",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS18",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS10",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS13",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS18",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS20",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS12",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS15",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS17",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS19",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS12",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS15",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS17",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS22",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS14",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS18",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS21",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS20",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS13",
+   "b": "MS14",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS20",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS18",
+   "b": "MS21",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS20",
+   "b": "MS22",
+   "score": 0.037,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS16",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS19",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS22",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "role:witness"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS16",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS22",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:true"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS16",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS19",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS17",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS22",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS16",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS12",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS15",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS22",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS13",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "device:same-person-ages"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS14",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS18",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS12",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS15",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS17",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "emotion:laughter"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS19",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS12",
+   "b": "MS18",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS15",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS17",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "device:explicit-imagination"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS22",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:human-drama"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS15",
+   "b": "MS18",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS18",
+   "b": "MS22",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:everyday-fantasy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS19",
+   "b": "MS21",
+   "score": 0.036,
+   "sameTwist": false,
+   "shared": [
+    "genre:comedy"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS12",
+   "score": 0.034,
+   "sameTwist": false,
+   "shared": [
+    "device:same-person-ages"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS16",
+   "score": 0.034,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS19",
+   "score": 0.034,
+   "sameTwist": false,
+   "shared": [
+    "supernatural:false"
+   ],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS11",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS12",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS13",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS15",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS17",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS01",
+   "b": "MS21",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS03",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS05",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS06",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS07",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS14",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS18",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS19",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS02",
+   "b": "MS20",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS11",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS12",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS13",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS15",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS17",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS03",
+   "b": "MS22",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS04",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS12",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS13",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS15",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS17",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS21",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS05",
+   "b": "MS22",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS17",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS06",
+   "b": "MS21",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS11",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS15",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS17",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS21",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS07",
+   "b": "MS22",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS09",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS11",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS13",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS08",
+   "b": "MS22",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS14",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS16",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS18",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS19",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS09",
+   "b": "MS20",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS11",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS13",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS10",
+   "b": "MS22",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS14",
+   "b": "MS21",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS17",
+   "b": "MS20",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  },
+  {
+   "a": "MS20",
+   "b": "MS21",
+   "score": 0,
+   "sameTwist": false,
+   "shared": [],
+   "flagged": false
+  }
+ ],
+ "flagged": [],
+ "distribution": {
+  "twist": {
+   "deliberate-loser": 1,
+   "identity-of-holder": 1,
+   "misidentified-benefactor": 1,
+   "hidden-replies": 1,
+   "same-place-other-hours": 1,
+   "identity-across-decades": 1,
+   "mutual-cover-for-no-fault": 1,
+   "rumor-as-request": 1,
+   "narrator-self-erasure": 1,
+   "hidden-scorekeeper": 1,
+   "visitor-is-older-self": 1,
+   "interviewer-is-younger-self": 1,
+   "no-better-branch": 1,
+   "photographer-was-once-new": 1,
+   "familiar-phrase-from-a-child": 1,
+   "the-giant-is-you": 1,
+   "nothing-to-fix": 1,
+   "not-yet-was-on-time": 1,
+   "both-pages-in-your-hand": 1,
+   "not-meeting-is-fine": 1,
+   "already-eaten": 1,
+   "ordinary-is-the-archive": 1
+  },
+  "structure": {
+   "case-per-chapter": 2,
+   "loop-per-chapter": 1,
+   "linear-chapters": 3,
+   "reverse-chronology": 1,
+   "letters": 1,
+   "edited-reel": 1,
+   "match-per-chapter": 1,
+   "single-day": 4,
+   "single-morning": 1,
+   "single-afternoon": 1,
+   "single-scene": 1,
+   "loop": 1,
+   "two-moments": 1,
+   "one-day-two-hours": 1,
+   "single-meeting": 1,
+   "multi-day": 1
+  },
+  "devices": {
+   "perspective-truth": 4,
+   "false-hypothesis": 6,
+   "time-loop": 2,
+   "butterfly-effect": 2,
+   "cause-effect-reversal": 1,
+   "cross-perspective": 4,
+   "fake-parallel-world": 1,
+   "another-person-past-future": 1,
+   "same-person-ages": 3,
+   "no-supernatural-deduction": 1,
+   "interface-foreshadowing": 1,
+   "future-self-visit": 1,
+   "child-interviewer": 1,
+   "parallel-world": 1,
+   "off-frame-person": 1,
+   "explicit-imagination": 5,
+   "imagined-past": 1,
+   "role-reversal": 1,
+   "camera-height": 1,
+   "near-miss": 1,
+   "split-diary": 1,
+   "cross-cut": 1,
+   "same-place-different-hours": 1,
+   "inner-committee": 1,
+   "bureau": 1,
+   "testimony": 1
+  },
+  "genre": {
+   "procedural-mystery": 1,
+   "small-courtroom": 1,
+   "loop-comedy": 1,
+   "suspense": 1,
+   "thriller": 1,
+   "relationship-drama": 1,
+   "black-comedy": 1,
+   "human-drama": 11,
+   "epistolary-mystery": 1,
+   "mystery": 1,
+   "workplace-suspense": 1,
+   "deduction": 1,
+   "comedy-mystery": 1,
+   "meta-mystery": 1,
+   "rival-comedy": 1,
+   "sports-drama": 1,
+   "everyday-fantasy": 9,
+   "comedy": 7,
+   "imagined-portrait": 1,
+   "family": 1,
+   "romance": 2
+  },
+  "supernatural": {
+   "false": 13,
+   "true": 9
+  },
+  "protagonistRole": {
+   "witness": 2,
+   "recruited-helper": 1,
+   "impersonated": 1,
+   "addressee-witness": 1,
+   "correspondent": 1,
+   "advisor": 1,
+   "suspect": 1,
+   "local-sidekick": 1,
+   "restorer": 1,
+   "rival": 1,
+   "host": 2,
+   "interviewee": 1,
+   "traveler": 1,
+   "imaginer": 1,
+   "assistant": 1,
+   "observer": 1,
+   "passerby": 1,
+   "diarist": 1,
+   "both-visitors": 1,
+   "chair-of-self": 1
+  }
+ }
+}
