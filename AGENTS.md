@@ -2,13 +2,15 @@
 
 이 문서는 NOWHERE 저장소에서 일하는 개발 에이전트의 운영 기준이다. 제품의 기준 문서는 `docs/`에 있다. 문서끼리 충돌하면 `docs/DECISIONS.md`의 최신 결정을 따른다.
 
-Phase 0는 기준 문서 작성까지다. Phase 1 실험, 앱 스캐폴드, 의존성 설치, 모델 다운로드, 추론, 서버, DB, 외부 연동, MCP 구현, 유료 API, 배포는 별도 승인이 있기 전에는 시작하지 않는다. NOWHERE-006에서 승인한 웹 플레이어는 그 예외이고, 범위는 아래 006 절에 있다.
+Phase 0는 기준 문서 작성까지다. Phase 1 실험, 앱 스캐폴드, 의존성 설치, 모델 다운로드, 추론, 서버, DB, 외부 연동, MCP 구현, 유료 API, 배포는 별도 승인이 있기 전에는 시작하지 않는다. NOWHERE-006과 NOWHERE-007에서 승인한 웹 플레이어 실험은 예외이며 범위는 아래에 있다.
 
 NOWHERE-004-A에서는 Astra가 최초 서사 아키텍처 구현과 설치된 Gemma를 사용한 합성 12조건 실험을 수행하도록 개별 승인을 받았다. 해당 실행은 완료됐다. 후속 담당자는 [아키텍처 인수인계](docs/NARRATIVE_ARCHITECTURE.md)와 [실험 결과](poc/phase1a/004/REPORT.md)를 먼저 읽는다. ChatGPT의 독립 코드·작품성 검토 및 사람 독자 평가를 기다린다. 원출력·동결 해시·실패 조건을 보존하고 Astra 기준 작품은 생성 입력에서 분리한다.
 
 NOWHERE-005에서 Claude Opus가 전략 전환의 PoC를 수행했다. 사용자별 실시간 핵심 플롯 생성은 더 이상 요구사항이 아니다. 개발 단계에 저작한 Master Story 10편과 장면 변형을, 런타임이 LLM 없이 사용자 기억에 맞춰 고르고 조립한다. NOWHERE-005-A에서 Cursor Grok이 그 저작을 유지한 채 증명 범위, 상태 실행기, 전체 배정 매칭, 합성 사용자 20종의 일반화를 보강했다. 후속 담당자는 [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md), [005 보고](poc/phase1b/005/README.md), [005-A 보고](poc/phase1b/005/REPORT-005A.md)를 먼저 읽는다. 작품성 상태는 REVIEW REQUIRED다. 개발 단계 저작물과 런타임 조립물을 섞어 보고하지 않는다. 고성능 AI가 사용자별로 새로 쓴 글을 런타임 개인화의 성공으로 주장하지 않는다. `runs/v0.1.0`은 005 기준선으로 보존한다.
 
 NOWHERE-006에서 Cursor Grok이 같은 엔진과 `runs/v0.2.0` 조립본 네 개로 첫 웹 플레이어를 만들었다. 화면은 `web/`이고 실행은 `cd web && npm install && npm run dev`, 주소는 http://localhost:5173/ 이다. 새 작품, 문장 재작성, 사진 분석, 서버, DB는 이 단계에서 하지 않았다. 작품성과 실제 사용자 개인화는 REVIEW REQUIRED다. 일반 출시는 승인되지 않았다. ChatGPT의 독립 검토 전 다음 단계로 가지 않는다.
+
+NOWHERE-007에서 사용자가 006을 승인하고 같은 패키지의 영화적 웹 플레이어와 작품 범위 확장을 승인했다. [아트 디렉션](docs/ART_DIRECTION.md), [장면 연출 저작 규격](docs/SCENE_DIRECTION.md), [웹 검증 보고](web/evidence/007/README.md)를 참고한다. 작품성 및 실제 개인화는 REVIEW REQUIRED다. 007 독립 검토 전 다음 단계와 정식 배포는 승인되지 않았다.
 
 ## 문서 읽는 순서
 

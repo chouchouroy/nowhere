@@ -1,0 +1,35 @@
+{
+  "hash": "fixture-single-chapter-1",
+  "storyId": "FIXTURE",
+  "storyVersion": "0.0.1",
+  "engineVersion": "0.2.0",
+  "userLabel": "시험",
+  "title": "빈 자리",
+  "chapters": [{
+    "slot": "today",
+    "stage": "twenties",
+    "date": "2024-03-01",
+    "beats": [{
+      "variant": "today.seat",
+      "blocks": [{ "cue": "도서관. 같은 하루의 오후." }, {
+        "choice": {
+          "id": "sit",
+          "prompt": "어디에 앉을까?",
+          "options": [
+            { "id": "window", "label": "창가에 앉는다", "set": { "seat": "window" }, "then": [{ "n": "그림자가 창턱을 넘는다." }] },
+            { "id": "door", "label": "문가에 앉는다", "set": { "seat": "door" }, "then": [{ "n": "누군가 문을 열어 준다." }] }
+          ]
+        }
+      }]
+    }]
+  }],
+  "frame": {
+    "finale": [{
+      "variant": "finale.seat",
+      "blocks": [
+        { "if": { "of": "today", "flag": "seat", "eq": "window" }, "then": [{ "n": "빛이 다할 때까지 그대로 있었다." }], "else": [{ "n": "다음 사람을 위해 문을 잡았다." }] },
+        { "title": true }
+      ]
+    }]
+  }
+}

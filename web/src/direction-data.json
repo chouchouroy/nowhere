@@ -1,0 +1,288 @@
+{
+  "MS01": {
+    "default": {
+      "asset": "alley",
+      "tone": "rain",
+      "weather": "rain",
+      "sound": "rain",
+      "time": "저녁"
+    },
+    "scenes": {
+      "prologue.summons": {
+        "asset": "office",
+        "place": "생활분쟁 조정실",
+        "weather": "clear",
+        "light": "fluorescent",
+        "sound": "room"
+      },
+      "dispute.file.transit": {
+        "place": "사건 기록",
+        "time": "시내버스",
+        "weather": "clear"
+      },
+      "dispute.file.street": {
+        "place": "사건 기록",
+        "time": "골목",
+        "weather": "clear"
+      },
+      "dispute.file.library": {
+        "asset": "library",
+        "place": "사건 기록",
+        "weather": "clear",
+        "light": "window",
+        "sound": "room",
+        "time": "도서관"
+      },
+      "hidden.firstpage": {
+        "asset": "office",
+        "place": "조정실",
+        "time": "1985년",
+        "camera": "close",
+        "cut": "black",
+        "weather": "rain"
+      },
+      "finale.hearing": {
+        "asset": "office",
+        "place": "심사장",
+        "weather": "clear",
+        "sound": "silence",
+        "camera": "close",
+        "cut": "black",
+        "time": "허가 심사"
+      },
+      "finale.lastday": {
+        "asset": "office",
+        "place": "조정실",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "room",
+        "light": "window",
+        "time": "마지막 근무일"
+      },
+      "dispute.testimony.transit": {
+        "asset": "office",
+        "place": "재조정실",
+        "time": "재심",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "room",
+        "cut": "black"
+      },
+      "dispute.close.transit": {
+        "asset": "alley",
+        "place": "조정실 밖",
+        "time": "재심 이후",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "air",
+        "cut": "dissolve"
+      },
+      "dispute.testimony.street": {
+        "asset": "office",
+        "place": "재조정실",
+        "time": "재심",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "room",
+        "cut": "black"
+      },
+      "dispute.close.street": {
+        "asset": "alley",
+        "place": "조정실 밖",
+        "time": "재심 이후",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "air",
+        "cut": "dissolve"
+      },
+      "dispute.testimony.library": {
+        "asset": "office",
+        "place": "재조정실",
+        "time": "재심",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "room",
+        "cut": "black"
+      },
+      "dispute.close.library": {
+        "asset": "alley",
+        "place": "조정실 밖",
+        "time": "재심 이후",
+        "tone": "still",
+        "weather": "clear",
+        "sound": "air",
+        "cut": "dissolve"
+      }
+    },
+    "cast": {
+      "노을주": "clerk",
+      "오세라": "guest",
+      "남궁희": "witness",
+      "변주호": "porter"
+    }
+  },
+  "MS07": {
+    "default": {
+      "asset": "warehouse",
+      "tone": "night",
+      "light": "fluorescent",
+      "sound": "machinery",
+      "time": "새벽"
+    },
+    "scenes": {
+      "shift.open.warehouse": {
+        "place": "물류창고"
+      },
+      "shift.open.library": {
+        "asset": "library",
+        "place": "도서관",
+        "sound": "room"
+      },
+      "shift.confront": {
+        "camera": "close",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "shift.close": {
+        "camera": "wide",
+        "cut": "dissolve"
+      },
+      "before.open.gym": {
+        "asset": "gym",
+        "place": "학교 체육관",
+        "time": "축제 저녁",
+        "season": "autumn",
+        "tone": "warm",
+        "light": "window",
+        "sound": "room"
+      },
+      "before.open.field": {
+        "asset": "yard",
+        "place": "학교 운동장",
+        "time": "축제 저녁",
+        "tone": "warm",
+        "light": "window",
+        "sound": "air"
+      },
+      "after.open": {
+        "asset": "library",
+        "place": "반납 데스크",
+        "time": "비 오는 날",
+        "tone": "rain",
+        "weather": "rain",
+        "sound": "rain"
+      },
+      "hidden.install": {
+        "place": "설치 첫 밤",
+        "time": "밤",
+        "camera": "close",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "finale.audit": {
+        "place": "교대하는 문 앞",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "finale.dawn": {
+        "tone": "still",
+        "light": "window",
+        "sound": "air",
+        "time": "아침",
+        "camera": "wide"
+      }
+    },
+    "cast": {
+      "선우겸": "porter",
+      "태희": "witness",
+      "민서율": "clerk",
+      "진": "guest"
+    }
+  },
+  "MS04": {
+    "default": {
+      "asset": "booth",
+      "place": "라디오 부스",
+      "tone": "plum",
+      "light": "practical",
+      "sound": "radio",
+      "time": "밤"
+    },
+    "scenes": {
+      "notice.end.broadcast": {
+        "camera": "close"
+      },
+      "notice.start": {
+        "camera": "wide",
+        "cut": "black"
+      },
+      "notice.return": {
+        "camera": "close",
+        "sound": "silence"
+      },
+      "origin.end.workshop": {
+        "asset": "print",
+        "place": "인쇄소",
+        "time": "오후",
+        "tone": "warm",
+        "light": "window",
+        "sound": "room",
+        "effect": "dust"
+      },
+      "origin.middle": {
+        "time": "전날 오후",
+        "camera": "wide",
+        "sound": "machinery"
+      },
+      "origin.start": {
+        "time": "전날 아침",
+        "tone": "bright",
+        "cut": "black",
+        "sound": "room"
+      },
+      "origin.return": {
+        "time": "밤",
+        "tone": "warm",
+        "cut": "black",
+        "light": "practical"
+      },
+      "echo.end.school": {
+        "asset": "yard",
+        "place": "학교",
+        "time": "쉬는 시간",
+        "tone": "still",
+        "light": "window",
+        "sound": "air"
+      },
+      "echo.start": {
+        "place": "운동장",
+        "time": "그날 아침",
+        "tone": "bright",
+        "cut": "black"
+      },
+      "echo.return": {
+        "time": "쉬는 시간",
+        "tone": "still",
+        "cut": "black"
+      },
+      "hidden.typist": {
+        "place": "방송국",
+        "camera": "close",
+        "sound": "silence",
+        "cut": "black"
+      },
+      "finale.meet": {
+        "asset": "alley",
+        "place": "방송국 앞",
+        "time": "새벽에 가까운 밤",
+        "tone": "still",
+        "sound": "air",
+        "cut": "black"
+      }
+    },
+    "cast": {
+      "표계순": "witness",
+      "마 사장": "porter"
+    }
+  }
+}

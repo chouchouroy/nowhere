@@ -1,14 +1,14 @@
 # NOWHERE
 
-NOWHERE는 사용자의 사진과 생애 정보로 단 하나의 시간 미스터리를 만드는 개인화 인터랙티브 서사 게임이다. 추억 앨범, 사진 슬라이드쇼, AI 영상 제작 서비스, 인생 시뮬레이션과 다른 작품이다.
+NOWHERE는 사용자의 사진과 생애에서 가져온 기억을 무대로 여러 장르의 이야기를 플레이하는 개인화 인터랙티브 비주얼 노벨이다. 한 번의 선택이 하루를 바꿀 수도 있고, 오래 떨어져 있던 생애 구간이 하나의 이야기로 이어질 수도 있다.
 
 초기 플랫폼은 웹이다. 장기 플랫폼은 웹과 Android, iOS다. 주요 사용자는 한국어 사용자다.
 
-재미와 미스터리가 플레이를 이어 가게 한다. 자신의 삶을 다른 관점에서 보게 되는 감정은 작품의 목적이며, 초반에 직접 설명하지 않는다.
+작품마다 궁금증, 관계, 웃음, 설렘처럼 플레이를 이어 가는 힘이 다르다. 자신의 삶을 다른 관점에서 보게 되는 감정은 작품의 목적이며, 초반에 직접 설명하지 않는다.
 
 ## 현재 상태
 
-Phase 1 실험 단계다. 2026-12-08 NOWHERE-006에서 기존 v0.2.0 조립본을 재생하는 첫 웹 플레이어를 두었다. 작품성과 실제 사용자 개인화는 REVIEW REQUIRED다. 일반 사용자 대상 출시는 승인되지 않았다. [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md) · [005-A 보고](poc/phase1b/005/REPORT-005A.md)
+Phase 1 실험 단계다. NOWHERE-007 플레이어에서 v0.2.0 합성 조립본 네 개를 영화적 장면과 브라우저 합성 음향으로 재생한다. 작품성과 실제 사용자 개인화는 REVIEW REQUIRED다. 일반 사용자 대상 출시는 승인되지 않았다. [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md) · [007 검증 및 화면](web/evidence/007/README.md)
 
 로컬에서 게임을 연다.
 
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-브라우저 주소는 http://localhost:5173/ 이다. 플레이 중 서사 생성 모델 호출은 없다. 타이틀의 새 게임은 개발용 합성 사용자 A, B, C와 비교 작품 A-MS07만 고른다. 이어하기는 이 브라우저에 저장된 진행을 연다. 저장 패키지와 현재 조립본의 해시나 버전이 다르면 이어하기는 거절되고 이미 본 문장을 다른 이야기로 바꾸지 않는다.
+브라우저 주소는 http://localhost:5173/ 이다. 플레이 중 서사 생성 모델 호출은 없다. 타이틀의 새 게임은 개발용 합성 사용자 A, B, C와 비교 작품 A-MS07만 고른다. 이어하기는 이 브라우저에 저장된 진행을 연다. 저장 패키지와 현재 조립본의 해시나 버전이 다르면 저장을 보존하고 오류를 표시한다. 음향은 타이틀 설정에서 켤 수 있다.
 
 기준 문서는 다음이다.
 
@@ -29,6 +29,7 @@ npm run dev
 - [docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md)
 - [docs/AI_STRATEGY.md](docs/AI_STRATEGY.md)
 - [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md)
+- [docs/SCENE_DIRECTION.md](docs/SCENE_DIRECTION.md)
 - [docs/POC_PLAN.md](docs/POC_PLAN.md)
 - [docs/ROADMAP.md](docs/ROADMAP.md)
 - [docs/DECISIONS.md](docs/DECISIONS.md)
@@ -46,4 +47,4 @@ npm run dev
 
 ## 다음 단계
 
-NOWHERE-006 플레이어의 ChatGPT 독립 검토와 작품성 평가를 기다린다. 그 전에는 다음 단계를 시작하지 않는다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.
+NOWHERE-007 플레이어의 ChatGPT 독립 검토와 작품성 평가를 기다린다. 그 전에는 다음 단계를 시작하지 않는다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.

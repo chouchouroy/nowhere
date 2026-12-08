@@ -1,313 +1,429 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { advance, choose, createSession, openChapter, openFinale, openHidden, present } from "../../poc/phase1b/005/engine/play.mjs";
-import { Backdrop } from "./backdrops";
-import { CATALOG, STAGE_LABEL, clueLabel, findEntry, memoryIndex, type Entry } from "./catalog";
-import { createAudio, kindFor } from "./audio";
-import { moodFrom } from "./mood";
-import { clearSave, DEFAULT_SETTINGS, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
+import { CATALOG, STAGE_LABEL, clueLabel, memoryIndex, type Entry, type MemoryCard } from "./catalog";
+import { assetUrl, chapterDirection, directionFor, roleFor, titleDirection } from "./direction";
+import { Projection } from "./projection";
+import { createAudio } from "./audio";
+import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
 
-type Screen = "title" | "dev" | "settings" | "play" | "notice";
+type Screen = "title" | "library" | "settings" | "play";
 type Session = ReturnType<typeof createSession>;
+type View = ReturnType<typeof present>;
+type Overlay = "log" | "pause" | null;
 type Beat = {
-  kind?: string; text?: string; speaker?: string; label?: string; scene?: string | null; clue?: string;
-  caption?: string; record?: string; cases?: Array<{ date?: string; place?: string; label?: string }>;
-  credits?: { entries?: Array<{ memoryId: string; date?: string; age?: number; place?: string; visual?: string; photoRef?: string }> };
+  kind: string; text?: string; speaker?: string; label?: string; clue?: string; caption?: string; record?: string;
+  cases?: Array<{ date?: string; place?: string; label?: string }>;
+  credits?: { entries?: Array<MemoryCard & { memoryId: string }> };
   prompt?: string;
 };
 
 const audio = createAudio();
+const readMessages = {
+  empty: "이어할 기록이 없습니다.",
+  mismatch: "저장된 작품과 현재 작품의 버전이 다릅니다. 기존 기록은 보존되어 있습니다.",
+  corrupt: "저장 기록이 손상되었습니다. 기존 기록은 보존되어 있습니다.",
+  access: "브라우저 저장소에 접근할 수 없습니다.",
+};
+const writeMessages = {
+  access: "이 브라우저에 현재 진행을 저장할 수 없습니다.",
+  quota: "저장 공간이 부족합니다. 마지막 저장 기록은 보존되어 있습니다.",
+  conflict: "다른 탭에서 저장 기록이 바뀌었습니다. 이 탭의 진행은 저장되지 않습니다.",
+};
 
-function lastCue(log: Beat[]) {
-  for (let i = log.length - 1; i >= 0; i--) if (log[i].kind === "cue" && log[i].text) return log[i].text as string;
-  return "";
+function Mark({ ending = false }: { ending?: boolean }) {
+  return <span role="img" className={`wordmark ${ending ? "wordmark-ending" : ""}`} aria-label={ending ? "NOW HERE" : "NOWHERE"}><span>NOW</span><span>HERE</span></span>;
+}
+function Sigil() {
+  return <span className="sigil" aria-hidden="true"><i /><i /><i /></span>;
+}
+function MenuButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return <button className="menu-button" type="button" onClick={onClick}><span>{children}</span><span aria-hidden="true">↗</span></button>;
+}
+
+function Modal({ title, onClose, children, log = false }: { title: string; onClose: () => void; children: ReactNode; log?: boolean }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+  return (
+    <dialog ref={ref} className={`sheet ${log ? "sheet-log" : ""}`} aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}>
+      <div className="sheet-head"><h2>{title}</h2><button type="button" className="utility" onClick={onClose}>닫기</button></div>
+      {children}
+    </dialog>
+  );
 }
 
 export function App() {
   const [screen, setScreen] = useState<Screen>("title");
-  const [notice, setNotice] = useState("");
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [settingsBack, setSettingsBack] = useState<Screen>("title");
+  const [settings, setSettings] = useState(loadSettings);
   const [entry, setEntry] = useState<Entry | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [overlay, setOverlay] = useState<"none" | "log" | "pause">("none");
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [notice, setNotice] = useState("");
+  const [saveWarning, setSaveWarning] = useState("");
+  const [choice, selectChoice] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState<{ item: Entry; raw: string | null | undefined } | null>(null);
+  const [resuming, setResuming] = useState(false);
+  const [deleteRecord, setDeleteRecord] = useState<string | null>(null);
+  const [hasSave, setHasSave] = useState(() => {
+    const read = readSave();
+    return !read.ok || read.raw !== null;
+  });
   const [tick, setTick] = useState(0);
-
-  useEffect(() => { setSettings(loadSettings()); }, []);
-  useEffect(() => { audio.configure(settings); document.documentElement.style.setProperty("--text-scale", String(settings.textScale)); }, [settings]);
-
+  const reduced = useRef(window.matchMedia("(prefers-reduced-motion: reduce)"));
+  const expectedSave = useRef<string | null | undefined>(undefined);
+  const choiceTimer = useRef<number | undefined>(undefined);
+  const root = useRef<HTMLElement>(null);
+  const progressButton = useRef<HTMLButtonElement>(null);
+  const focusProgress = useRef(false);
+  const nextChoice = useRef(false);
   const view = session ? present(session) : null;
-  const memories = useMemo(() => entry ? memoryIndex(entry.pkg) : new Map(), [entry]);
+  const showing = screen === "play" && view && entry;
+  const beat = view?.presented as Beat | null;
+  const memories = useMemo(() => entry ? memoryIndex(entry.pkg) : new Map<string, MemoryCard>(), [entry]);
+  const direction = showing ? directionFor(entry, view) : titleDirection;
+  const sound = overlay || (screen === "settings" && settingsBack === "play") ? "silence" : direction.sound;
 
-  function refresh() { setTick(n => n + 1); }
-  function persist(next = session, current = entry) {
-    if (next && current) saveProgress(current, next);
+  useEffect(() => {
+    audio.configure(settings);
+    document.documentElement.style.setProperty("--text-scale", String(settings.textScale));
+  }, [settings]);
+  useEffect(() => { audio.cue(sound); }, [sound]);
+  useEffect(() => {
+    const reactToStorage = () => {
+      const read = readSave();
+      setHasSave(!read.ok || read.raw !== null || Boolean(session));
+    };
+    document.addEventListener("visibilitychange", audio.sync);
+    window.addEventListener("storage", reactToStorage);
+    return () => {
+      document.removeEventListener("visibilitychange", audio.sync);
+      window.removeEventListener("storage", reactToStorage);
+    };
+  }, [session]);
+  useEffect(() => () => window.clearTimeout(choiceTimer.current), []);
+  useEffect(() => {
+    if (focusProgress.current) {
+      focusProgress.current = false;
+      if (view?.pendingChoice) root.current?.querySelector<HTMLButtonElement>(".choices button")?.focus();
+      else (progressButton.current ?? root.current?.querySelector<HTMLButtonElement>(".chapter-node:enabled, .discovery button, .ended button"))?.focus();
+    }
+  }, [tick, view?.pendingChoice]);
+
+  function persist(item: Entry, next: Session) {
+    if (expectedSave.current === undefined) return;
+    const result = saveProgress(item, next, expectedSave.current);
+    if (result.ok) {
+      expectedSave.current = result.raw;
+      setSaveWarning("");
+    } else setSaveWarning(writeMessages[result.reason]);
   }
-  function playBeat(next: Session) {
-    const shown = present(next);
-    audio.play(kindFor(shown.presented, shown.phase));
+
+  function navigate(target: Screen) {
+    audio.unlock();
+    setNotice("");
+    setScreen(target);
   }
-  function begin(item: Entry, restored?: Session) {
+
+  function begin(item: Entry, raw: string | null | undefined, restored?: Session) {
+    audio.unlock();
     const next = restored ?? createSession(item.pkg, item.story, { paced: true });
+    expectedSave.current = raw;
+    setHasSave(true);
+    setSaveWarning(raw === undefined ? writeMessages.access : "");
     setEntry(item);
     setSession(next);
-    setOverlay("none");
-    setScreen("play");
-    persist(next, item);
-    playBeat(next);
-    refresh();
+    setOverlay(null);
+    setConfirm(null);
+    setResuming(Boolean(restored));
+    navigate("play");
+    focusProgress.current = true;
+    setTick(n => n + 1);
+    if (!restored) persist(item, next);
+    if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
   }
 
+  function continueGame() {
+    audio.unlock();
+    if (entry && session) {
+      setResuming(true);
+      navigate("play");
+      return;
+    }
+    const resumed = resumeSave();
+    if (resumed.ok) begin(resumed.entry, resumed.raw, resumed.session);
+    else setNotice(readMessages[resumed.reason]);
+  }
+
+  function startNew(item: Entry) {
+    const existing = readSave();
+    if (existing.ok && existing.raw !== null) setConfirm({ item, raw: existing.raw });
+    else if (session) setConfirm({ item, raw: existing.ok ? null : undefined });
+    else begin(item, existing.ok ? null : undefined);
+  }
+
+  function run(action: (state: Session) => unknown, effect?: "choice" | "transition") {
+    if (!entry || !session) return;
+    const before = directionFor(entry, present(session));
+    audio.unlock();
+    action(session);
+    const next = present(session);
+    const after = directionFor(entry, next);
+    persist(entry, session);
+    setResuming(false);
+    focusProgress.current = true;
+    setTick(n => n + 1);
+    if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
+    else if (effect === "choice" && after.sound !== "silence") audio.accent("choice");
+    else if (after.sound !== "silence" && (effect || before.asset !== after.asset || next.phase === "map")) audio.accent("transition");
+  }
+
+  function pick(id: string) {
+    if (nextChoice.current) return;
+    nextChoice.current = true;
+    selectChoice(id);
+    const apply = () => {
+      run(s => choose(s, id), "choice");
+      nextChoice.current = false;
+      selectChoice(null);
+    };
+    if (settings.reduceMotion || reduced.current.matches) apply();
+    else choiceTimer.current = window.setTimeout(apply, 170);
+  }
+
+  function openSettings(back: Screen) {
+    setSettingsBack(back);
+    setOverlay(null);
+    navigate("settings");
+  }
+
+  useEffect(() => {
+    if (!showing) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape" && !overlay && !nextChoice.current) setOverlay("pause");
+      if ((event.key === " " || event.key === "Enter") && event.target === document.body && !overlay && !event.repeat) {
+        event.preventDefault();
+        progressButton.current?.click();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showing, overlay]);
+
   return (
-    <main className="screen">
-      <Backdrop mood={screen === "play" ? moodFrom(`${lastCue(view?.log ?? [])} ${view?.presented?.text ?? ""}`) : "dusk"} reduce={settings.reduceMotion} />
-      {screen === "title" && <Title onNew={() => setScreen("dev")} onContinue={() => {
-        const resumed = resumeSave();
-        if (!resumed.ok) {
-          setNotice(resumed.reason === "mismatch" ? "저장과 지금 패키지의 버전이 달라 이어하지 않습니다." : "이어할 기록이 없습니다.");
-          setScreen("notice");
-          return;
-        }
-        begin(resumed.entry, resumed.session);
-      }} onSettings={() => setScreen("settings")} />}
-      {screen === "notice" && <Notice text={notice} onBack={() => setScreen("title")} />}
-      {screen === "settings" && <SettingsScreen settings={settings} onChange={next => { setSettings(next); storeSettings(next); }} onBack={() => setScreen(session ? "play" : "title")} />}
-      {screen === "dev" && <DevGate onStart={begin} onBack={() => setScreen("title")} />}
-      {screen === "play" && entry && session && view && (
-        <Stage key={tick} entry={entry} session={session} view={view} memories={memories} overlay={overlay}
-          setOverlay={setOverlay} onSettings={() => { setOverlay("none"); setScreen("settings"); }} onTitle={() => { setOverlay("none"); setScreen("title"); }}
-          onAdvance={() => {
-            if (view.pendingChoice) return;
-            advance(session);
-            persist();
-            playBeat(session);
-            refresh();
-          }}
-          onChoose={id => { choose(session, id); persist(); playBeat(session); refresh(); }}
-          onOpen={slot => { openChapter(session, slot); persist(); playBeat(session); refresh(); }}
-          onHidden={() => { openHidden(session); persist(); playBeat(session); refresh(); }}
-          onFinale={() => { openFinale(session); persist(); playBeat(session); refresh(); }}
-        />
+    <main ref={root} className={`screen ${settings.reduceMotion ? "reduce-motion" : ""} ${screen !== "play" ? "menu-screen" : ""}`}
+      onPointerDown={audio.unlock} onKeyDown={event => { if (!event.repeat) audio.unlock(); }}>
+      <Projection direction={direction} speaker={showing && beat?.kind === "dialogue" ? roleFor(entry, beat.speaker) : undefined} title={screen === "title"} />
+      {screen === "title" && (
+        <section className="title-screen">
+          <Sigil />
+          <div className="title-content">
+            <h1><Mark /></h1>
+            <nav className="title-menu" aria-label="타이틀 메뉴">
+              <MenuButton onClick={() => navigate("library")}>새 게임</MenuButton>
+              <MenuButton onClick={continueGame}>이어하기{hasSave && <i className="saved-dot" aria-hidden="true" />}</MenuButton>
+              <MenuButton onClick={() => openSettings("title")}>설정</MenuButton>
+            </nav>
+            {notice && <p role="status" className="notice">{notice}</p>}
+          </div>
+          <span className="format-line" aria-hidden="true" />
+        </section>
       )}
+      {screen === "library" && (
+        <section className="foyer">
+          <FoyerHeader onBack={() => navigate("title")} />
+          <div className="foyer-inner">
+            <h1>작품 선택</h1>
+            <p className="section-note">개발용 합성 기록</p>
+            <div className="library-list">
+              {CATALOG.map(item => <button key={item.id} type="button" data-entry={item.id} onClick={() => startNew(item)}>
+                <span className="library-id">{item.user}{item.comparison ? " / 비교" : ""}</span><span>{item.title}</span><span aria-hidden="true">↗</span>
+              </button>)}
+            </div>
+            {hasSave && <button className="utility record-delete" type="button" onClick={() => {
+              const saved = readSave();
+              if (!saved.ok) setNotice(readMessages.access);
+              else if (saved.raw === null) setNotice(readMessages.empty);
+              else setDeleteRecord(saved.raw);
+            }}>저장 기록 삭제</button>}
+            {notice && <p role="status" className="notice">{notice}</p>}
+          </div>
+        </section>
+      )}
+      {screen === "settings" && (
+        <section className="foyer">
+          <FoyerHeader onBack={() => navigate(settingsBack)} />
+          <div className="foyer-inner">
+            <h1>설정</h1>
+            <SettingsPanel settings={settings} onChange={next => {
+              setSettings(next);
+              audio.configure(next);
+              audio.unlock();
+              setNotice(storeSettings(next) ? "" : "설정이 이 세션에만 적용됩니다.");
+            }} />
+            {notice && <p role="status" className="notice">{notice}</p>}
+          </div>
+        </section>
+      )}
+      {showing && (
+        <section className={`play-shell ${view.phase === "map" ? "is-map" : ""} ${beat?.kind === "title" || view.phase === "ended" ? "is-finale" : ""}`}
+          data-phase={view.phase} data-beat={beat?.kind ?? ""} data-resuming={resuming || undefined}>
+          <header className="play-head">
+            <div className="play-identity"><Sigil /><div><p>{entry.title}</p>
+              {(direction.place || direction.time) && <small>{[direction.place, direction.time].filter(Boolean).join(" / ")}</small>}
+            </div></div>
+            <div className="play-actions">
+              <button className="utility" type="button" onClick={() => setOverlay("log")} disabled={Boolean(choice)}>기록</button>
+              <button className="utility" type="button" onClick={() => setOverlay("pause")} disabled={Boolean(choice)}>멈춤</button>
+            </div>
+          </header>
+          {saveWarning && <p className="save-warning" role="status">{saveWarning}</p>}
+          {view.phase === "map" ? (
+            <ChapterMap entry={entry} view={view} onOpen={slot => run(s => openChapter(s, slot), "transition")}
+              onHidden={() => run(openHidden, "transition")} onFinale={() => run(openFinale, "transition")} />
+          ) : view.phase === "ended" ? (
+            <div className="ended"><Mark ending /><MenuButton onClick={() => navigate("title")}>타이틀로</MenuButton></div>
+          ) : (
+            <>
+              <div className="stage-space" onClick={() => { if (!view.pendingChoice) run(advance); }} aria-hidden="true" />
+              {beat?.kind === "title" && <div key={tick} className="ending-sequence"><Mark ending /></div>}
+              <div className={`reading reading-${beat?.kind ?? "empty"}`}>
+                {resuming && <p className="resume-label">이어하는 장면</p>}
+                {view.pendingChoice ? <div key={tick} className={`choices ${choice ? "choices-picked" : ""}`}>
+                  <h2>{view.pendingChoice.prompt}</h2>
+                  {view.pendingChoice.options.map((option: { id: string; label: string }, index: number) =>
+                    <button key={option.id} data-option={option.id} data-picked={choice === option.id} type="button" disabled={Boolean(choice)} onClick={() => pick(option.id)}>
+                      <span className="choice-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{option.label}</span><span aria-hidden="true">↗</span>
+                    </button>)}
+                </div> : beat?.kind !== "title" && <div key={tick} className="beat" aria-live="polite">{beat && <BeatView beat={beat} entry={entry} memories={memories} />}</div>}
+                {!view.pendingChoice && <button ref={progressButton} className="continue" type="button" onClick={() => run(advance)}>
+                  {beat?.kind === "title" ? "마치기" : "계속"} <span aria-hidden="true">⌄</span>
+                </button>}
+              </div>
+            </>
+          )}
+          {overlay === "pause" && <Modal title="멈춤" onClose={() => setOverlay(null)}>
+            <nav><MenuButton onClick={() => setOverlay(null)}>계속 플레이</MenuButton>
+              <MenuButton onClick={() => setOverlay("log")}>기록</MenuButton>
+              <MenuButton onClick={() => openSettings("play")}>설정</MenuButton>
+              <MenuButton onClick={() => { setOverlay(null); navigate("title"); }}>타이틀로</MenuButton>
+            </nav>
+          </Modal>}
+          {overlay === "log" && <Modal log title="기록" onClose={() => setOverlay(null)}>
+            {view.log.length === 0 && <p className="section-note">아직 읽은 장면이 없습니다.</p>}
+            <div className="log-lines">{(view.log as Beat[]).flatMap((item, index) => {
+              const text = item.label || item.text || item.caption || item.prompt || (item.kind === "clue" ? clueLabel(entry.story, item.clue ?? "") : "");
+              return text ? [<p key={index}><span>{item.speaker ?? (item.kind === "chosen" ? "선택" : "")}</span>{text}</p>] : [];
+            })}</div>
+          </Modal>}
+        </section>
+      )}
+      {deleteRecord !== null && <Modal title="저장 기록을 삭제할까요?" onClose={() => setDeleteRecord(null)}>
+        <p className="confirm-copy">이 브라우저에서 이어할 수 있는 진행 기록을 지웁니다.</p>
+        <MenuButton onClick={() => {
+          if (deleteSave(deleteRecord)) {
+            setSession(null);
+            setEntry(null);
+            setHasSave(false);
+            setNotice("저장 기록을 삭제했습니다.");
+          } else setNotice("기록을 삭제할 수 없습니다. 저장 상태를 다시 확인해 주세요.");
+          setDeleteRecord(null);
+        }}>기록 삭제</MenuButton>
+      </Modal>}
+      {confirm && <Modal title="새 게임을 시작할까요?" onClose={() => setConfirm(null)}>
+        <p className="confirm-copy">새 게임을 시작하면 기존 진행이 이 작품의 새 기록으로 바뀝니다.</p>
+        <MenuButton onClick={() => {
+          const read = readSave();
+          if (read.ok && read.raw === confirm.raw) begin(confirm.item, read.raw);
+          else if (!read.ok && confirm.raw === undefined) begin(confirm.item, undefined);
+          else {
+            setConfirm(null);
+            setNotice("저장 기록이 바뀌었습니다. 작품을 다시 선택해 주세요.");
+          }
+        }}>새 게임 시작</MenuButton>
+      </Modal>}
     </main>
   );
 }
 
-function Title({ onNew, onContinue, onSettings }: { onNew: () => void; onContinue: () => void; onSettings: () => void }) {
-  return (
-    <section className="veil title-screen">
-      <h1 className="logo">NOWHERE</h1>
-      <nav className="menu">
-        <button type="button" onClick={onNew}>새 게임</button>
-        <button type="button" onClick={onContinue}>이어하기</button>
-        <button type="button" onClick={onSettings}>설정</button>
-      </nav>
-    </section>
-  );
+function FoyerHeader({ onBack }: { onBack: () => void }) {
+  return <header className="foyer-head"><Mark /><button className="utility" type="button" onClick={onBack}>돌아가기</button></header>;
 }
 
-function Notice({ text, onBack }: { text: string; onBack: () => void }) {
-  return (
-    <section className="veil">
-      <p className="logo">NOWHERE</p>
-      <p className="note">{text}</p>
-      <button type="button" className="text-button" onClick={onBack}>돌아간다</button>
-    </section>
-  );
+function SettingsPanel({ settings, onChange }: { settings: Settings; onChange: (settings: Settings) => void }) {
+  return <div className="settings">
+    <label>음소거<input type="checkbox" checked={settings.mute} onChange={event => onChange({ ...settings, mute: event.target.checked })} /></label>
+    <label>음량<input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={event => onChange({ ...settings, volume: Number(event.target.value) })} /><output>{Math.round(settings.volume * 100)}%</output></label>
+    <label>글자 크기<input type="range" min="0.85" max="1.35" step="0.05" value={settings.textScale} onChange={event => onChange({ ...settings, textScale: Number(event.target.value) })} /><output>{Math.round(settings.textScale * 100)}%</output></label>
+    <label>움직임 줄이기<input type="checkbox" checked={settings.reduceMotion} onChange={event => onChange({ ...settings, reduceMotion: event.target.checked })} /></label>
+  </div>;
 }
 
-function SettingsScreen({ settings, onChange, onBack }: { settings: Settings; onChange: (s: Settings) => void; onBack: () => void }) {
+function ChapterMap({ entry, view, onOpen, onHidden, onFinale }: { entry: Entry; view: View; onOpen: (slot: string) => void; onHidden: () => void; onFinale: () => void }) {
+  const chapters = entry.pkg.chapters.filter(chapter => !chapter.withdrawn)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const memory = useMemo(() => memoryIndex(entry.pkg), [entry]);
   return (
-    <section className="veil">
-      <p className="logo">NOWHERE</p>
-      <div className="settings">
-        <label>음소거 <input type="checkbox" checked={settings.mute} onChange={e => onChange({ ...settings, mute: e.target.checked })} /></label>
-        <label>음량 <input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={e => onChange({ ...settings, volume: Number(e.target.value) })} /></label>
-        <label>글자 <input type="range" min="0.85" max="1.35" step="0.05" value={settings.textScale} onChange={e => onChange({ ...settings, textScale: Number(e.target.value) })} /></label>
-        <label>움직임 줄이기 <input type="checkbox" checked={settings.reduceMotion} onChange={e => onChange({ ...settings, reduceMotion: e.target.checked })} /></label>
+    <div className="timeline">
+      <div className="timeline-heading"><h1>당신의 시간</h1><span>{view.visited.length} / {chapters.length}</span></div>
+      <ol className="time-axis">
+        {chapters.map(chapter => {
+          const direction = chapterDirection(entry, chapter.slot);
+          const done = view.visited.includes(chapter.slot);
+          const age = STAGE_LABEL[chapter.stage ?? ""];
+          const place = memory.get(chapter.memoryId ?? "")?.place ?? direction.place;
+          return <li key={chapter.slot}>
+            <button type="button" className="chapter-node" data-slot={chapter.slot} disabled={done} onClick={() => onOpen(chapter.slot)}>
+              <img src={assetUrl(direction.asset)} alt="" />
+              <span className="chapter-year">{chapter.date?.slice(0, 4) ?? age}</span>
+              <span className="chapter-place">{place ?? age}</span>
+              <span className="chapter-status">{done ? "완료" : "플레이 가능"}{age && chapter.date ? ` / ${age}` : ""}</span>
+            </button>
+          </li>;
+        })}
+      </ol>
+      <div className="discovery">
+        {view.hiddenAvailable && !view.hiddenPlayed && <MenuButton onClick={onHidden}>새롭게 발견한 장면</MenuButton>}
+        {view.chapters.length === 0 && <MenuButton onClick={onFinale}>엔딩으로</MenuButton>}
       </div>
-      <p className="note">재생할 권리 있는 음원이 없어 소리는 나지 않습니다. 음량과 음소거만 남깁니다.</p>
-      <button type="button" className="text-button" onClick={onBack}>돌아간다</button>
-    </section>
-  );
-}
-
-function DevGate({ onStart, onBack }: { onStart: (entry: Entry) => void; onBack: () => void }) {
-  const save = readSave();
-  const entry = save ? findEntry(save.entryId) : null;
-  return (
-    <section className="veil">
-      <p className="logo">NOWHERE</p>
-      <p className="note">개발용 합성 기록입니다. 제품의 온보딩이 아닙니다.</p>
-      <div className="dev-list">
-        {CATALOG.map(item => (
-          <button type="button" key={item.id} onClick={() => onStart(item)}>
-            <span className="year">{item.user}{item.comparison ? " · 비교" : ""}</span>
-            {item.title}
-          </button>
-        ))}
-        <button type="button" onClick={() => { clearSave(); location.reload(); }}>저장 상태 초기화</button>
-        <button type="button" onClick={onBack}>타이틀</button>
-      </div>
-      {save && (
-        <pre className="dev-panel">{[
-          `package ${save.entryId} ${save.storyId} ${save.storyVersion}`,
-          `phase ${save.session.phase} slot ${save.session.slot ?? "-"} scene ${save.session.presented?.scene ?? "-"}`,
-          `clues ${(save.session.local?.clues ?? []).join(", ") || "-"}`,
-          `flags ${JSON.stringify(save.session.local?.flags ?? {})}`,
-          `chapters ${Object.entries(save.session.chapters ?? {}).map(([id, ch]) => id + ":" + JSON.stringify((ch as { choices?: unknown }).choices ?? {})).join(" | ") || "-"}`,
-          `hidden ${save.session.hiddenPlayed ? "played" : "no"} ended ${save.session.ended ? "yes" : "no"}`,
-          entry ? `hash ${entry.pkg.hash.slice(0, 12)}` : "unknown entry",
-        ].join("\n")}</pre>
-      )}
-    </section>
-  );
-}
-
-function Stage(props: {
-  entry: Entry; session: Session; view: ReturnType<typeof present>; memories: Map<string, { date?: string; place?: string; visual?: string; age?: number }>;
-  overlay: "none" | "log" | "pause"; setOverlay: (v: "none" | "log" | "pause") => void;
-  onSettings: () => void; onTitle: () => void; onAdvance: () => void; onChoose: (id: string) => void;
-  onOpen: (slot: string) => void; onHidden: () => void; onFinale: () => void;
-}) {
-  const { view, entry } = props;
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") props.setOverlay(props.overlay === "none" ? "pause" : "none");
-      if ((event.key === " " || event.key === "Enter") && props.overlay === "none" && !view.pendingChoice && view.phase !== "map") {
-        event.preventDefault();
-        props.onAdvance();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [props, view.pendingChoice, view.phase]);
-
-  if (view.phase === "map") return <ChapterMap {...props} />;
-  const beat = view.presented as Beat | null;
-  const cue = beat?.kind === "cue" ? "" : lastCue(view.log as Beat[]);
-  return (
-    <section className="veil" onClick={() => { if (props.overlay === "none" && !view.pendingChoice) props.onAdvance(); }}>
-      <header className="topbar">
-        <p className="cue">{cue}</p>
-        <button type="button" onClick={event => { event.stopPropagation(); props.setOverlay(props.overlay === "pause" ? "none" : "pause"); }}>멈춤</button>
-      </header>
-      <div className="stage">
-        <div className="column">
-          {beat?.kind === "title" ? <TitleSequence /> : beat ? <BeatView beat={beat} entry={entry} memories={props.memories} /> : null}
-          {view.pendingChoice && (
-            <div className="choices">
-              <p className="speaker">{view.pendingChoice.prompt}</p>
-              {view.pendingChoice.options.map(option => (
-                <button type="button" key={option.id} onClick={() => props.onChoose(option.id)}>{option.label}</button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      <footer className="stage-footer">
-        <button type="button" onClick={event => { event.stopPropagation(); props.setOverlay("log"); }}>기록</button>
-        {!view.pendingChoice && view.phase !== "ended" && <span className="continue">탭하여 계속</span>}
-      </footer>
-      {props.overlay === "log" && <Log log={view.log as Beat[]} story={entry.story} onClose={() => props.setOverlay("none")} />}
-      {props.overlay === "pause" && <Pause onLog={() => props.setOverlay("log")} onSettings={props.onSettings} onTitle={props.onTitle} onClose={() => props.setOverlay("none")} />}
-    </section>
-  );
-}
-
-function BeatView({ beat, entry, memories }: { beat: Beat; entry: Entry; memories: Map<string, { date?: string; place?: string; visual?: string; age?: number }> }) {
-  if (beat.kind === "dialogue") return <><p className="speaker">{beat.speaker}</p><p className="line">{beat.text}</p></>;
-  if (beat.kind === "narration") return <p className="line">{beat.text}</p>;
-  if (beat.kind === "cue") return <p className="line quiet">{beat.text}</p>;
-  if (beat.kind === "clue") return <p className="line">{clueLabel(entry.story, beat.clue ?? "")}</p>;
-  if (beat.kind === "record") {
-    const card = memories.get(beat.record ?? "");
-    return (
-      <article className="card">
-        <p className="meta">{beat.caption}</p>
-        <p className="line">{card?.visual ?? ""}</p>
-        <div className="frame">합성 기록<br />사진 파일 없음</div>
-        <p className="meta">{[card?.date, card?.place].filter(Boolean).join(" · ")}</p>
-      </article>
-    );
-  }
-  if (beat.kind === "caselist") return (
-    <div>{(beat.cases ?? []).map(item => <p className="case" key={`${item.date}-${item.place}`}>{item.date} · {item.place}<br />{item.label}</p>)}</div>
-  );
-  if (beat.kind === "credits") return (
-    <div>{(beat.credits?.entries ?? []).map(item => (
-      <article className="credit" key={item.memoryId}>
-        <p className="meta">{item.date} · {item.age}세 · {item.place}</p>
-        <p className="line">{item.visual}</p>
-        <div className="frame">합성 기록<br />{item.photoRef}<br />사진 파일 없음</div>
-      </article>
-    ))}</div>
-  );
-  return null;
-}
-
-function TitleSequence() {
-  return (
-    <div className="title-seq">
-      <p className="logo">NOWHERE</p>
-      <p className="split">NOW HERE</p>
     </div>
   );
 }
 
-function ChapterMap(props: {
-  entry: Entry; session: Session; view: ReturnType<typeof present>;
-  onOpen: (slot: string) => void; onHidden: () => void; onFinale: () => void; setOverlay: (v: "none" | "log" | "pause") => void;
-  onSettings: () => void; onTitle: () => void; overlay: "none" | "log" | "pause";
-}) {
-  const cards = props.entry.pkg.chapters.filter(c => !c.withdrawn).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  const done = new Set(Object.keys(props.session.chapters));
+function RecordCard({ item, caption, scene }: { item?: MemoryCard; caption?: string; scene?: string }) {
+  const [failed, setFailed] = useState(false);
+  const localPhoto = item?.photoUrl && /^(blob:|data:image\/(?:webp|png|jpeg);base64,)/i.test(item.photoUrl) ? item.photoUrl : null;
   return (
-    <section className="veil">
-      <header className="topbar">
-        <p className="logo">NOWHERE</p>
-        <button type="button" onClick={() => props.setOverlay("pause")}>멈춤</button>
-      </header>
-      <div className="map-list">
-        {cards.map(card => {
-          return (
-            <button type="button" key={card.slot} disabled={done.has(card.slot)} onClick={() => props.onOpen(card.slot)}>
-              <span className="year">{card.date?.slice(0, 4)} · {STAGE_LABEL[card.stage ?? ""] ?? card.stage}</span>
-              {done.has(card.slot) ? "완료" : "플레이 가능"}
-            </button>
-          );
-        })}
-        {props.view.hiddenAvailable && !props.view.hiddenPlayed && <button type="button" onClick={props.onHidden}>이어지는 장면</button>}
-        {props.view.chapters.length === 0 && <button type="button" onClick={props.onFinale}>기록을 닫는다</button>}
+    <figure className="memory-card">
+      <div className="memory-image">
+        {localPhoto && !failed ? <img src={localPhoto} alt={item?.visual ?? ""} onError={() => setFailed(true)} />
+          : <><Sigil /><span>사진 없음</span></>}
       </div>
-      {props.overlay === "pause" && <Pause onLog={() => props.setOverlay("log")} onSettings={props.onSettings} onTitle={props.onTitle} onClose={() => props.setOverlay("none")} />}
-      {props.overlay === "log" && <Log log={props.view.log as Beat[]} story={props.entry.story} onClose={() => props.setOverlay("none")} />}
-    </section>
+      <figcaption>
+        {caption && <div className="memory-caption">{caption}</div>}
+        <div className="memory-date">{[item?.date, item?.age != null ? `${item.age}세` : undefined, item?.place].filter(Boolean).join(" / ")}</div>
+        {item?.visual && <p>{item.visual}</p>}
+        {scene && <span className="memory-scene">지나온 장면 / {scene}</span>}
+      </figcaption>
+    </figure>
   );
 }
 
-function Log({ log, story, onClose }: { log: Beat[]; story: Entry["story"]; onClose: () => void }) {
-  return (
-    <aside className="sheet" onClick={event => event.stopPropagation()}>
-      {log.map((item, index) => (
-        <p className="log-line" key={index}>
-          {item.kind === "dialogue" && <span className="who">{item.speaker}</span>}
-          {item.kind === "chosen" && <span className="who">선택</span>}
-          {item.label || item.text || item.caption || (item.kind === "clue" ? clueLabel(story, item.clue ?? "") : "") || (item.kind === "title" ? "NOW HERE" : "") || item.kind}
-        </p>
-      ))}
-      <button type="button" onClick={onClose}>닫는다</button>
-    </aside>
-  );
-}
-
-function Pause({ onLog, onSettings, onTitle, onClose }: { onLog: () => void; onSettings: () => void; onTitle: () => void; onClose: () => void }) {
-  return (
-    <aside className="sheet" onClick={event => event.stopPropagation()}>
-      <div className="menu">
-        <button type="button" onClick={onLog}>기록</button>
-        <button type="button" onClick={onSettings}>설정</button>
-        <button type="button" onClick={onTitle}>타이틀</button>
-        <button type="button" onClick={onClose}>돌아간다</button>
-      </div>
-    </aside>
-  );
+function BeatView({ beat, entry, memories }: { beat: Beat; entry: Entry; memories: Map<string, MemoryCard> }) {
+  switch (beat.kind) {
+    case "dialogue": return <><p className="speaker">{beat.speaker}</p><p className="line dialogue">{beat.text}</p></>;
+    case "narration": return <p className="line narration">{beat.text}</p>;
+    case "cue": return <p className="line cue">{beat.text}</p>;
+    case "clue": return <><p className="speaker">발견한 단서</p><p className="line clue">{clueLabel(entry.story, beat.clue ?? "")}</p></>;
+    case "record": return <RecordCard item={memories.get(beat.record ?? "")} caption={beat.caption} />;
+    case "caselist": return <ul className="cases">{(beat.cases ?? []).map((item, i) => <li key={i}><span>{item.date} / {item.place}</span>{item.label}</li>)}</ul>;
+    case "credits": return <div className="credits">{(beat.credits?.entries ?? []).map(item => {
+      const chapter = entry.pkg.chapters.find(c => c.memoryId === item.memoryId && !c.withdrawn);
+      return <RecordCard key={item.memoryId} item={item} scene={chapter ? chapterDirection(entry, chapter.slot).place : undefined} />;
+    })}</div>;
+    default: return null;
+  }
 }
