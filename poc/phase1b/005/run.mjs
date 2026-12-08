@@ -5,7 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { compileScene } from "./engine/scene.mjs";
-import { loadLibrary, sha256, hashOf } from "./engine/library.mjs";
+import { loadLibrary, sha256, hashOf, readText } from "./engine/library.mjs";
 import { buildProfile } from "./engine/profile.mjs";
 import { rankStories, matchStory, MATCH_VERSION, WEIGHTS } from "./engine/match.mjs";
 import { assemble, ENGINE_VERSION } from "./engine/assemble.mjs";
@@ -25,7 +25,7 @@ export function compileLibrary(libDir = LIB) {
   const dir = join(libDir, "variants");
   const compiled = [];
   for (const f of readdirSync(dir).filter(f => f.endsWith(".scene")).sort()) {
-    const source = readFileSync(join(dir, f), "utf8");
+    const source = readText(join(dir, f));
     const storyId = f.replace(/\.scene$/, "");
     const doc = { schema: "nowhere.scene-variants/0.1", storyId, source: "variants/" + f, sourceSha256: sha256(source),
       variants: compileScene(source, f) };
@@ -37,7 +37,7 @@ export function compileLibrary(libDir = LIB) {
 
 export function loadUsers() {
   return ["a", "b", "c"].map(k => {
-    const raw = readFileSync(join(DATA, `dataset-${k}.json`), "utf8");
+    const raw = readText(join(DATA, `dataset-${k}.json`));
     const dataset = JSON.parse(raw);
     return { key: k.toUpperCase(), dataset, sha256: sha256(raw), profile: buildProfile(dataset) };
   });
@@ -47,7 +47,7 @@ const write = (rel, data) => {
   const file = join(OUT, rel);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, typeof data === "string" ? data : JSON.stringify(data, null, 1) + "\n");
-  return { path: rel, sha256: sha256(readFileSync(file)) };
+  return { path: rel, sha256: sha256(readText(file)) };
 };
 
 function lines(pkg) {

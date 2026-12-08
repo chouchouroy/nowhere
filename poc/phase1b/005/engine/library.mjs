@@ -11,6 +11,8 @@ export function canonical(value) {
 
 export const sha256 = text => createHash("sha256").update(text).digest("hex");
 export const hashOf = value => sha256(canonical(value));
+// Text with line endings normalized, so a CRLF checkout reproduces the same hashes.
+export const readText = path => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 
 export function loadLibrary(dir) {
   const storyDir = join(dir, "stories"), variantDir = join(dir, "variants");
@@ -23,8 +25,8 @@ export function loadLibrary(dir) {
   }
   const files = {};
   for (const s of stories) {
-    files["stories/" + s.id + ".json"] = sha256(readFileSync(join(storyDir, s.id + ".json")));
-    if (variants[s.id]) files["variants/" + s.id + ".json"] = sha256(readFileSync(join(variantDir, s.id + ".json")));
+    files["stories/" + s.id + ".json"] = sha256(readText(join(storyDir, s.id + ".json")));
+    if (variants[s.id]) files["variants/" + s.id + ".json"] = sha256(readText(join(variantDir, s.id + ".json")));
   }
   return { stories, variants, files, hash: hashOf(files) };
 }

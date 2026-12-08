@@ -36,7 +36,7 @@ node --test poc/phase1b/005/test/engine.test.mjs
 node poc/phase1b/005/run.mjs
 ```
 
-`run.mjs`는 `.scene`을 컴파일하고 `runs/v0.1.0/`을 지우고 다시 만든다. 결과 해시는 `runs/v0.1.0/manifest.json`에 있다. 같은 라이브러리와 데이터와 시드는 같은 패키지 해시를 낸다.
+`run.mjs`는 `.scene`을 컴파일하고 `runs/v0.1.0/`을 지우고 다시 만든다. 결과 해시는 `runs/v0.1.0/manifest.json`에 있다. 같은 라이브러리와 데이터와 시드는 같은 패키지 해시를 낸다. 파일 해시는 줄바꿈을 LF로 정규화해 계산하므로 CRLF 체크아웃에서도 같다. `runs/initial/pre-authoring-match.json`의 데이터셋 해시는 정규화 전 원시 바이트 해시라서 `matching.json`의 값과 다르다. 두 파일의 순위, 점수, 기억 연결은 같다.
 
 ## 1. 아키텍처
 
