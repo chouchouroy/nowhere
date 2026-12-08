@@ -1,0 +1,57 @@
+{
+  "note": "Generated 640x480 JPEGs on this PC. Node sharp for read, hash, decode and display. CPU CLIP place pass on every representative. Not a phone measurement.",
+  "loadMs": 875,
+  "runs": [
+    {
+      "count": 10,
+      "width": 640,
+      "height": 480,
+      "duplicateGroups": "none, unique colors",
+      "budget": 10,
+      "representatives": 10,
+      "inferred": 10,
+      "readMs": 113,
+      "hashMs": 3,
+      "decodeMs": 33,
+      "displayMs": 53,
+      "selectMs": 7,
+      "inferMs": 535,
+      "totalMs": 744,
+      "heap": 39940304
+    },
+    {
+      "count": 100,
+      "width": 640,
+      "height": 480,
+      "duplicateGroups": "none, unique colors",
+      "budget": 24,
+      "representatives": 24,
+      "inferred": 24,
+      "readMs": 880,
+      "hashMs": 6,
+      "decodeMs": 317,
+      "displayMs": 414,
+      "selectMs": 1,
+      "inferMs": 1863,
+      "totalMs": 3483,
+      "heap": 29695496
+    },
+    {
+      "count": 500,
+      "width": 640,
+      "height": 480,
+      "duplicateGroups": "none, unique colors",
+      "budget": 36,
+      "representatives": 36,
+      "inferred": 36,
+      "readMs": 5161,
+      "hashMs": 22,
+      "decodeMs": 1777,
+      "displayMs": 2305,
+      "selectMs": 1,
+      "inferMs": 2688,
+      "totalMs": 11965,
+      "heap": 31416792
+    }
+  ]
+}

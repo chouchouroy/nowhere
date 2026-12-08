@@ -1,62 +1,129 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { personalize } from "../../poc/phase1b/005/engine/personalize.mjs";
-import { blankLife, datasetFrom, interpretCapture, validateBirth } from "../../poc/phase1b/005/engine/life.mjs";
+import { blankLife, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
 import { analysisBudget, chooseRepresentatives } from "../../poc/phase1b/005/engine/select.mjs";
 import { buildProfile } from "../../poc/phase1b/005/engine/profile.mjs";
+import { OBJECTS, PLACES, SITUATIONS } from "../../poc/phase1b/005/engine/labels.mjs";
+import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { library } from "./bundle";
 import { localEntry, type Entry } from "./catalog";
 import { inspectFile, type PhotoDraft } from "./photos";
-import { clearVault, listPackages, readCache, saveCache, savePackage, savePhoto, saveProfile } from "./vault";
+import { boundLifeOf, forgetPhoto, retireWhere } from "./privacy";
+import { clearVault, listPackages, listPhotoRows, readCache, readProfile, saveCache, savePackage, savePhoto, saveProfile } from "./vault";
 import { VISION_VERSION, loadVision } from "./vision";
 
 type Life = ReturnType<typeof blankLife>;
-type Step = "birth" | "more" | "photos" | "result";
+type Step = "birth" | "more" | "photos" | "review" | "result";
 type Progress = { label: string; done: number; total: number } | null;
+type Edit = { placeType: string; placeLabel: string; tags: string[]; objects: { value: string; source: string }[]; excluded: boolean; confirmed: boolean; decided: boolean };
+type Observation = { placeType?: string; placeLabel?: string; explicitTags?: string[]; objects?: { value: string; source: string }[]; decided?: boolean; visual?: string; sensitive?: unknown };
+
+const placeChoices = PLACES.filter(item => item.id !== "unspecified");
+const objectChoices = OBJECTS.filter(item => item.id !== "none");
+const tagChoices = SITUATIONS.filter(item => item.tag);
 
 function today() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
-
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <label className="quiet-field"><span>{label}</span>{children}</label>;
 }
+function freshLife() {
+  return blankLife("local-" + crypto.randomUUID());
+}
 
-export function Onboarding({ onPlay, onSamples, onBack, onErase }: {
+export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   onPlay: (entry: Entry) => void;
   onSamples: () => void;
   onBack: () => void;
-  onErase: () => Promise<void> | void;
+  onErase: () => Promise<{ ok: boolean } | void> | { ok: boolean } | void;
+  onWithdraw: (hashes: string[]) => Promise<{ ok: boolean } | void> | { ok: boolean } | void;
 }) {
   const [step, setStep] = useState<Step>("birth");
-  const [life, setLife] = useState<Life>(() => blankLife("local-" + crypto.randomUUID()));
+  const [life, setLife] = useState<Life>(freshLife);
   const [drafts, setDrafts] = useState<PhotoDraft[]>([]);
   const [progress, setProgress] = useState<Progress>(null);
   const [notice, setNotice] = useState("");
   const [modelNote, setModelNote] = useState("");
   const [storyTitle, setStoryTitle] = useState("");
   const [prepared, setPrepared] = useState<Entry | null>(null);
-  const stop = useRef(false);
+  const [edits, setEdits] = useState<Record<string, Edit>>({});
+  const [representatives, setRepresentatives] = useState<string[]>([]);
+  const generation = useRef(0);
+  const previews = useRef(new Map<string, string>());
   const stamp = today();
   const ready = drafts.filter(item => item.status === "ready");
   const years = ready.map(item => item.capturedAt?.slice(0, 4)).filter((year): year is string => Boolean(year)).sort();
+  const birthYear = Number((life.birthDate ?? "").slice(0, 4));
+
+  useEffect(() => () => { for (const url of previews.current.values()) URL.revokeObjectURL(url); }, []);
+  useEffect(() => {
+    const token = ++generation.current;
+    void (async () => {
+      const stored = await readProfile();
+      if (token !== generation.current || !stored) return;
+      const raw = stored as Life & { interests?: Array<{ id?: string; label?: string } | string> };
+      const loaded = {
+        ...freshLife(), ...raw,
+        declined: { ...freshLife().declined, ...(raw.declined ?? {}) },
+        interests: (raw.interests ?? []).map((item, index) => typeof item === "string" ? { id: "interest-" + index, label: item } : { id: item.id, label: item.label ?? "" }),
+      };
+      setLife(loaded);
+      const rows = await listPhotoRows();
+      if (token !== generation.current) return;
+      setDrafts(rows.map(row => ({ ...(row.meta as PhotoDraft), id: row.id, blob: row.blob, status: "ready" as const, name: String((row.meta as { name?: string }).name ?? "사진") })));
+    })();
+  }, []);
 
   function update(patch: Partial<Life>) {
     setLife(current => ({ ...current, ...patch }));
   }
+  function alive(token: number) {
+    return token === generation.current;
+  }
+  function cancel() {
+    generation.current += 1;
+    setProgress(null);
+  }
+  function yearNote(value: number | null) {
+    const year = validateYear(value, stamp, { notBefore: Number.isInteger(birthYear) ? birthYear : null });
+    return year.ok ? "" : "그 해는 생년보다 앞이거나 아직 오지 않았습니다.";
+  }
+
+  async function remember(next: Life, removed?: { kind: keyof ReturnType<typeof boundLifeOf>; value: string }) {
+    const stored = await saveProfile(next);
+    if (!stored.ok) {
+      setNotice(stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
+      return stored;
+    }
+    if (!removed?.value) return stored;
+    const retired = await retireWhere(bound => {
+      const list = bound[removed.kind];
+      return Array.isArray(list) ? list.includes(removed.value) : list === removed.value;
+    });
+    if (!retired.ok) setNotice("관련 작품의 일부를 지우지 못했습니다.");
+    else if (retired.retired.length) {
+      const play = await onWithdraw(retired.retired);
+      setNotice(play && "ok" in play && !play.ok ? "작품은 지웠지만 진행 기록은 남아 있습니다." : "그 정보가 들어간 작품은 이어할 수 없게 지웠습니다.");
+    }
+    return stored;
+  }
 
   async function addFiles(files: FileList | null) {
     if (!files?.length) return;
-    stop.current = false;
+    const token = ++generation.current;
     const list = [...files];
     setProgress({ label: "사진을 읽고 있습니다", done: 0, total: list.length });
     const next: PhotoDraft[] = [];
     for (let index = 0; index < list.length; index++) {
-      if (stop.current) break;
+      if (!alive(token)) break;
       next.push(await inspectFile(list[index], life.birthDate ?? "", stamp));
+      if (!alive(token)) break;
       setProgress({ label: "사진을 읽고 있습니다", done: index + 1, total: list.length });
       await new Promise(resolve => setTimeout(resolve, 0));
     }
+    if (!alive(token)) return;
     setDrafts(current => {
       const seen = new Set(current.map(item => item.id));
       return [...current, ...next.filter(item => !seen.has(item.id))];
@@ -67,88 +134,180 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase }: {
   function setCapture(id: string, value: string) {
     const when = interpretCapture({ exifDate: value, birthDate: life.birthDate ?? "", today: stamp });
     setDrafts(current => current.map(item => item.id === id ? {
-      ...item, capturedAt: when.capturedAt, dateUncertainty: when.dateUncertainty, dateSource: when.dateUncertainty === "exact" ? "user_confirmed" : "missing",
+      ...item, capturedAt: when.capturedAt, capturedClock: null, timePrecision: when.dateUncertainty === "exact" ? "day" : item.timePrecision,
+      dateUncertainty: when.dateUncertainty, dateSource: when.dateUncertainty === "exact" ? "user_confirmed" : "missing",
       stage: when.stage, age: when.age, ownLife: when.ownLife,
     } : item));
   }
 
-  async function assemble() {
-    stop.current = false;
+  async function removeDraft(id: string) {
+    const token = generation.current;
+    setDrafts(current => current.filter(photo => photo.id !== id));
+    const removed = await forgetPhoto(id);
+    if (!alive(token)) return;
+    if (!removed.ok) { setNotice("사진을 저장소에서 모두 지우지 못했습니다."); return; }
+    if (removed.retired.length) {
+      const play = await onWithdraw(removed.retired);
+      setNotice(play && "ok" in play && !play.ok ? "사진은 지웠지만 진행 기록은 남아 있습니다." : "그 사진이 들어간 작품은 이어할 수 없게 지웠습니다.");
+    }
+  }
+
+  async function classify() {
+    const token = ++generation.current;
     setNotice("");
     setPrepared(null);
     const usable = drafts.filter(item => item.status === "ready" && item.blob);
     const selected = chooseRepresentatives(usable.map(item => ({
-      id: item.id, hash: item.hash, phash: item.phash, stage: item.stage ?? undefined, capturedAt: item.capturedAt ?? undefined, sharpness: item.sharpness,
+      id: item.id, hash: item.hash, phash: item.phash, stage: item.stage ?? undefined,
+      capturedAt: item.timePrecision === "instant" && item.capturedClock ? `${item.capturedAt}T${item.capturedClock}` : item.capturedAt ?? undefined,
+      timePrecision: item.timePrecision, sharpness: item.sharpness,
     })));
-    setProgress({ label: "인식 모델을 준비하고 있습니다", done: 0, total: 1 });
-    const vision = await loadVision(state => setProgress({ label: "인식 모델을 받고 있습니다", done: state.loaded, total: state.total }));
-    if (!vision) setModelNote("이 브라우저에서 사진 인식 모델을 열지 못했습니다. 촬영 날짜와 직접 확인한 정보만 사용합니다.");
-    const observations = new Map<string, Awaited<ReturnType<NonNullable<typeof vision>>>>();
+    setRepresentatives(selected.analyzed);
+    const cachedById: Record<string, Observation> = {};
+    let missing = false;
+    for (const id of selected.analyzed) {
+      if (!alive(token)) return;
+      const cached = await readCache(`${id}:${VISION_VERSION}`) as Observation | null;
+      if (cached) cachedById[id] = cached;
+      else missing = true;
+    }
+    let vision: Awaited<ReturnType<typeof loadVision>> = null;
+    if (missing) {
+      setProgress({ label: "인식 모델을 준비하고 있습니다", done: 0, total: 1 });
+      vision = await loadVision(state => { if (alive(token)) setProgress({ label: "인식 모델을 받고 있습니다", done: state.loaded, total: state.total }); });
+      if (!alive(token)) return;
+      if (!vision) setModelNote("이 브라우저에서 사진 인식 모델을 열지 못했습니다. 촬영 날짜와 직접 확인한 정보만 사용합니다.");
+    }
+    const nextEdits: Record<string, Edit> = {};
     let seen = 0;
     for (const id of selected.analyzed) {
-      if (stop.current) { setProgress(null); return; }
+      if (!alive(token)) return;
       const draft = usable.find(item => item.id === id);
       seen += 1;
       setProgress({ label: "대표 사진을 보고 있습니다", done: seen, total: selected.analyzed.length });
-      if (!vision || !draft?.blob) continue;
+      if (!draft?.blob) continue;
       const key = `${id}:${VISION_VERSION}`;
-      const cached = await readCache(key);
-      const observation = cached ?? await vision(draft.blob);
-      if (!cached) await saveCache(key, observation);
-      observations.set(id, observation);
+      const cached = cachedById[id] ?? null;
+      if (!cached && !vision) continue;
+      if (!alive(token)) return;
+      const observation = cached ?? await vision!(draft.blob);
+      if (!alive(token)) return;
+      if (!cached) {
+        const saved = await saveCache(key, observation);
+        if (!alive(token)) return;
+        if (!saved.ok) { setNotice("분석 결과를 저장할 수 없습니다."); setProgress(null); return; }
+      }
+      nextEdits[id] = {
+        placeType: observation.placeType ?? "unspecified", placeLabel: observation.placeLabel ?? "미분류",
+        tags: [...(observation.explicitTags ?? [])], objects: observation.objects ?? [],
+        excluded: false, confirmed: false, decided: Boolean(observation.decided),
+      };
     }
+    if (!alive(token)) return;
+    setEdits(current => ({ ...current, ...nextEdits }));
+    setProgress(null);
+    setStep("review");
+  }
+
+  async function commit() {
+    const token = ++generation.current;
+    setNotice("");
+    const usable = drafts.filter(item => item.status === "ready" && item.blob);
     for (const draft of usable) {
+      if (!alive(token)) return;
       const saved = await savePhoto({
         id: draft.id, blob: draft.blob as Blob,
-        meta: { id: draft.id, name: draft.name, capturedAt: draft.capturedAt ?? null, dateUncertainty: draft.dateUncertainty ?? "missing" },
+        meta: { id: draft.id, name: draft.name, capturedAt: draft.capturedAt ?? null, capturedClock: draft.capturedClock ?? null, timePrecision: draft.timePrecision ?? "missing", dateUncertainty: draft.dateUncertainty ?? "missing", dateSource: draft.dateSource ?? "missing" },
       });
+      if (!alive(token)) return;
       if (!saved.ok) {
         setNotice(saved.reason === "quota" ? "저장 공간이 부족합니다. 사진 수를 줄여 다시 시도해 주세요." : "이 브라우저에 사진을 저장할 수 없습니다.");
-        setProgress(null);
         return;
       }
     }
-    const stored = await saveProfile(life);
-    if (!stored.ok) {
-      setNotice(stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
-      setProgress(null);
+    const profileSaved = await saveProfile(life);
+    if (!alive(token)) return;
+    if (!profileSaved.ok) {
+      setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
       return;
     }
     const photos = usable.map(draft => {
-      const observation = observations.get(draft.id);
+      const edit = edits[draft.id];
+      const confirmed = Boolean(edit?.confirmed);
       return {
-        id: draft.id,
-        capturedAt: draft.capturedAt,
-        dateSource: draft.dateSource ?? "missing",
-        placeType: observation?.placeType ?? "unspecified",
-        placeLabel: observation?.placeLabel ?? "미분류",
-        visual: observation?.visual ?? "확인되지 않은 장면",
-        explicitTags: observation?.explicitTags ?? [],
-        objects: observation?.objects ?? [],
-        sensitivity: observation?.sensitive ?? null,
-        placeSource: observation ? "model_estimate" : "unknown",
-        excluded: false,
+        id: draft.id, capturedAt: draft.capturedAt, dateSource: draft.dateSource ?? "missing",
+        placeType: edit?.placeType ?? "unspecified", placeLabel: edit?.placeLabel ?? "미분류",
+        visual: edit?.placeLabel && edit.placeType !== "unspecified" ? edit.placeLabel : "확인되지 않은 장면",
+        explicitTags: edit?.tags ?? [], objects: (edit?.objects ?? []).map(item => ({ ...item, source: confirmed ? "user_confirmed" : item.source })),
+        placeConfirmed: confirmed, tagsConfirmed: confirmed, excluded: Boolean(edit?.excluded),
+        placeSource: confirmed ? "user_confirmed" : (edit ? "model_estimate" : "unknown"),
+        situationSource: confirmed ? "user_confirmed" : "unknown",
       };
     });
     let profile;
     try { profile = buildProfile(datasetFrom({ life, photos, today: stamp })); }
-    catch { setNotice("생년월일을 확인해 주세요."); setProgress(null); return; }
+    catch { setNotice("생년월일을 확인해 주세요."); return; }
     const previous = await listPackages();
+    if (!alive(token)) return;
     const history = previous.map(item => {
       const row = item as { storyId?: string; twist?: string };
       return { storyId: row.storyId, twist: row.twist };
     }).filter(item => item.storyId);
     const result = personalize({ library, profile, presentYear: Number(stamp.slice(0, 4)), history });
-    setProgress(null);
+    if (!alive(token)) return;
     if (!result.pkg || !result.story) {
+      setPrepared(null);
       setStoryTitle("");
       setStep("result");
       return;
     }
-    await savePackage(result.pkg.hash, { hash: result.pkg.hash, storyId: result.story.id, twist: result.story.taxonomy?.twist ?? null, pkg: result.pkg });
+    const stored = await savePackage(result.pkg.hash, {
+      hash: result.pkg.hash, storyId: result.story.id, storyVersion: result.story.version, storyHash: hashOf(result.story),
+      twist: result.story.taxonomy?.twist ?? null, pkg: result.pkg, boundPhotos: result.pkg.records ?? [], boundLife: boundLifeOf(life),
+    });
+    if (!alive(token)) return;
+    if (!stored.ok) {
+      setPrepared(null);
+      setNotice(stored.reason === "quota" ? "저장 공간이 부족해 작품을 보관하지 못했습니다." : "작품을 이 기기에 저장하지 못했습니다.");
+      return;
+    }
     setPrepared(localEntry(result.pkg, result.story));
     setStoryTitle(result.story.title);
     setStep("result");
+  }
+
+  function editOf(id: string): Edit {
+    return edits[id] ?? { placeType: "unspecified", placeLabel: "미분류", tags: [], objects: [], excluded: false, confirmed: false, decided: false };
+  }
+  function patchEdit(id: string, patch: Partial<Edit>) {
+    setEdits(current => ({ ...current, [id]: { ...editOf(id), ...current[id], ...patch, confirmed: true } }));
+  }
+
+  async function eraseAll() {
+    generation.current += 1;
+    const cleared = await clearVault();
+    const erased = await onErase();
+    for (const url of previews.current.values()) URL.revokeObjectURL(url);
+    previews.current.clear();
+    setDrafts([]);
+    setPrepared(null);
+    setEdits({});
+    setLife(freshLife());
+    setProgress(null);
+    const playOk = !erased || !("ok" in erased) || erased.ok;
+    setNotice(cleared.ok && playOk ? "이 기기의 프로필, 사진, 분석, 작품, 진행을 지웠습니다." : "일부를 지우지 못했습니다. 남은 기록이 있을 수 있습니다.");
+  }
+
+  function addText(kind: "places" | "jobs" | "interests", value: string, year: number | null = null) {
+    const label = value.trim();
+    if (!label) return;
+    if (kind === "interests") update({ interests: [...life.interests, { id: crypto.randomUUID(), label }], declined: { ...life.declined, interests: false } });
+    if (kind === "places") update({ places: [...life.places, { id: crypto.randomUUID(), label }], declined: { ...life.declined, places: false } });
+    if (kind === "jobs") {
+      if (yearNote(year)) { setNotice(yearNote(year)); return; }
+      update({ jobs: [...life.jobs, { id: crypto.randomUUID(), label, year }], declined: { ...life.declined, jobs: false } });
+    }
+    setNotice("");
   }
 
   return <section className="foyer" data-screen="profile">
@@ -166,20 +325,28 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase }: {
           const birth = validateBirth(life.birthDate ?? "", stamp);
           if (!birth.ok) { setNotice("생년월일을 확인해 주세요."); return; }
           setNotice("");
+          void remember(life);
           setStep("more");
         }}><span>다음</span><span aria-hidden="true">↗</span></button>
       </>}
       {step === "more" && <>
         <h1>더 알고 싶은 것</h1>
         <p className="section-note">적지 않아도 됩니다. 많이 적을수록 좋은 이야기가 생긴다는 뜻은 아닙니다.</p>
-        <details className="fold"><summary>배우자 및 결혼</summary>
+        <div className="quiet-form">
+          <Field label="선호 호칭"><input value={life.honorific ?? ""} onChange={event => update({ honorific: event.target.value || null, declined: { ...life.declined, honorific: false } })} /></Field>
+        </div>
+        <button className="utility" type="button" onClick={() => { const previous = life.honorific; update({ honorific: null, declined: { ...life.declined, honorific: true } }); void remember({ ...life, honorific: null, declined: { ...life.declined, honorific: true } }, previous ? { kind: "honorific", value: previous } : undefined); }}>호칭은 쓰지 않기</button>
+        <details className="fold" open={life.marriage.state !== "not_provided"}><summary>배우자 및 결혼</summary>
           <button className="utility" type="button" onClick={() => update({ marriage: { state: "not_applicable", year: null, name: null } })}>해당 없음</button>
+          <button className="utility" type="button" onClick={() => { const previous = life.marriage.name; update({ marriage: { state: "declined", year: null, name: null } }); void remember({ ...life, marriage: { state: "declined", year: null, name: null } }, previous ? { kind: "marriageName", value: previous } : undefined); }}>쓰지 않기</button>
           <Field label="결혼한 해"><input inputMode="numeric" value={life.marriage.year ?? ""} onChange={event => update({ marriage: { state: "provided", year: event.target.value ? Number(event.target.value) : null, name: life.marriage.name } })} /></Field>
           <Field label="이름 또는 별명"><input value={life.marriage.name ?? ""} onChange={event => update({ marriage: { state: "provided", year: life.marriage.year, name: event.target.value || null } })} /></Field>
+          {life.marriage.state === "provided" && yearNote(life.marriage.year) && <p className="section-note">{yearNote(life.marriage.year)}</p>}
         </details>
-        <details className="fold"><summary>자녀</summary>
+        <details className="fold" open={life.children.state !== "not_provided"}><summary>자녀</summary>
           <button className="utility" type="button" onClick={() => update({ children: { state: "not_applicable", people: [] } })}>해당 없음</button>
-          {life.children.people.map((child, index) => <div key={index} className="quiet-form">
+          <button className="utility" type="button" onClick={() => update({ children: { state: "declined", people: [] }, declined: { ...life.declined, children: true } })}>쓰지 않기</button>
+          {life.children.people.map((child, index) => <div key={child.id ?? index} className="quiet-form">
             <Field label="이름 또는 별명"><input value={child.name ?? ""} onChange={event => {
               const people = life.children.people.map((item, itemIndex) => itemIndex === index ? { ...item, name: event.target.value || null } : item);
               update({ children: { state: "provided", people } });
@@ -188,37 +355,30 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase }: {
               const people = life.children.people.map((item, itemIndex) => itemIndex === index ? { ...item, birthYear: event.target.value ? Number(event.target.value) : null } : item);
               update({ children: { state: "provided", people } });
             }} /></Field>
+            {yearNote(child.birthYear) && <p className="section-note">{yearNote(child.birthYear)}</p>}
+            <button className="utility" type="button" onClick={() => update({ children: { state: "provided", people: life.children.people.filter((_, itemIndex) => itemIndex !== index) } })}>빼기</button>
           </div>)}
-          <button className="utility" type="button" onClick={() => update({ children: { state: "provided", people: [...life.children.people, { name: null, birthYear: null }] } })}>한 명 더</button>
+          <button className="utility" type="button" onClick={() => update({ children: { state: "provided", people: [...life.children.people, { id: crypto.randomUUID(), name: null, birthYear: null }] } })}>한 명 더</button>
         </details>
-        <details className="fold"><summary>살아온 곳</summary>
-          <Field label="지역"><input onKeyDown={event => {
-            if (event.key !== "Enter") return;
-            const value = event.currentTarget.value.trim();
-            if (!value) return;
-            update({ places: [...life.places, { label: value }] });
-            event.currentTarget.value = "";
-          }} placeholder="입력 후 Enter" /></Field>
-        </details>
-        <details className="fold"><summary>직업과 일상</summary>
-          <Field label="하던 일"><input onKeyDown={event => {
-            if (event.key !== "Enter") return;
-            const value = event.currentTarget.value.trim();
-            if (!value) return;
-            update({ jobs: [...life.jobs, { label: value, year: null }] });
-            event.currentTarget.value = "";
-          }} placeholder="입력 후 Enter" /></Field>
-        </details>
-        <details className="fold"><summary>좋아하는 것</summary>
-          <Field label="취미"><input onKeyDown={event => {
-            if (event.key !== "Enter") return;
-            const value = event.currentTarget.value.trim();
-            if (!value) return;
-            update({ interests: [...life.interests, value] });
-            event.currentTarget.value = "";
-          }} placeholder="입력 후 Enter" /></Field>
-        </details>
-        <button className="menu-button" type="button" onClick={() => setStep("photos")}><span>사진으로</span><span aria-hidden="true">↗</span></button>
+        <ListFold title="살아온 곳" items={life.places.map(item => item.label)} onAdd={value => addText("places", value)} onRemove={index => {
+          const removed = life.places[index];
+          const places = life.places.filter((_, itemIndex) => itemIndex !== index);
+          update({ places });
+          void remember({ ...life, places }, { kind: "places", value: removed.label });
+        }} />
+        <ListFold title="직업과 일상" items={life.jobs.map(item => item.year ? `${item.label} · ${item.year}` : item.label)} onAdd={value => addText("jobs", value)} onRemove={index => {
+          const removed = life.jobs[index];
+          const jobs = life.jobs.filter((_, itemIndex) => itemIndex !== index);
+          update({ jobs });
+          void remember({ ...life, jobs }, { kind: "jobs", value: removed.label });
+        }} />
+        <ListFold title="좋아하는 것" items={life.interests.map(item => item.label)} onAdd={value => addText("interests", value)} onRemove={index => {
+          const removed = life.interests[index];
+          const interests = life.interests.filter((_, itemIndex) => itemIndex !== index);
+          update({ interests });
+          void remember({ ...life, interests }, { kind: "interests", value: removed.label });
+        }} />
+        <button className="menu-button" type="button" onClick={() => { void remember(life); setStep("photos"); }}><span>사진으로</span><span aria-hidden="true">↗</span></button>
         <button className="utility" type="button" onClick={() => setStep("photos")}>건너뛰기</button>
       </>}
       {step === "photos" && <>
@@ -228,15 +388,70 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase }: {
         <label className="utility file-pick">폴더<input type="file" multiple onChange={event => { void addFiles(event.target.files); event.target.value = ""; }} {...{ webkitdirectory: "", directory: "" }} /></label>
         <p className="section-note">{ready.length}장{years.length ? ` / ${years[0]}–${years[years.length - 1]}` : ""} / 분석 후보 {Math.min(ready.length, analysisBudget(ready.length))}장</p>
         {drafts.some(item => item.status !== "ready") && <p className="section-note">열 수 없는 파일 {drafts.filter(item => item.status !== "ready").length}개는 건너뜁니다.</p>}
-        {drafts.some(item => item.dateUncertainty && item.dateUncertainty !== "exact") && <p className="section-note">날짜를 확인할 수 없는 사진이 있습니다. 비워 두면 이야기 선정에 쓰지 않습니다.</p>}
+        {drafts.some(item => item.dateUncertainty && item.dateUncertainty !== "exact") && <p className="section-note">날짜를 확인할 수 없는 사진이 있습니다. 비워 두면 날짜가 필요한 작품에는 쓰지 않습니다.</p>}
         <ul className="photo-list">{drafts.map(item => <li key={item.id}>
           <span>{item.name}</span>
-          {item.status === "ready" && item.dateUncertainty !== "exact" && <input type="date" aria-label="촬영 날짜" onChange={event => setCapture(item.id, event.target.value)} />}
-          <button className="utility" type="button" onClick={() => setDrafts(current => current.filter(photo => photo.id !== item.id))}>빼기</button>
+          {item.status === "ready" && <input type="date" aria-label="촬영 날짜" value={item.dateUncertainty === "exact" && item.capturedAt ? item.capturedAt : ""} onChange={event => setCapture(item.id, event.target.value)} />}
+          <button className="utility" type="button" onClick={() => { void removeDraft(item.id); }}>빼기</button>
         </li>)}</ul>
         {progress && <p role="status" className="section-note">{progress.label} {progress.done} / {progress.total}</p>}
-        <button className="menu-button" type="button" disabled={!ready.length || Boolean(progress)} onClick={() => { void assemble(); }}><span>이야기를 찾는다</span><span aria-hidden="true">↗</span></button>
-        {progress && <button className="utility" type="button" onClick={() => { stop.current = true; }}>취소</button>}
+        <button className="menu-button" type="button" disabled={!ready.length || Boolean(progress)} onClick={() => { void classify(); }}><span>이야기를 찾는다</span><span aria-hidden="true">↗</span></button>
+        {progress && <button className="utility" type="button" onClick={cancel}>취소</button>}
+      </>}
+      {step === "review" && <>
+        <h1>확인할 장면</h1>
+        <p className="section-note">대표 사진만 보여 드립니다. 틀린 장소는 고칠 수 있고, 그대로 두어도 됩니다. 이미 적은 이름과 가족 정보는 다시 묻지 않습니다.</p>
+        <ul className="photo-list">{representatives.map(id => {
+          const draft = drafts.find(item => item.id === id);
+          const edit = editOf(id);
+          if (!draft?.blob) return null;
+          const known = previews.current.get(id);
+          const preview = known ?? URL.createObjectURL(draft.blob);
+          if (!known) previews.current.set(id, preview);
+          return <li key={id} className="review-row" data-review={id}>
+            <img src={preview} alt="" className="review-photo" />
+            <div>
+              <p>{draft.capturedAt || "날짜 없음"}{draft.capturedClock ? ` ${draft.capturedClock}` : ""}{draft.timeZone === "unspecified" && draft.capturedClock ? " · 시간대 미상" : ""}</p>
+              <p className="section-note">{edit.decided ? "모델이 추정한 장면입니다." : "장소가 분명하지 않습니다."} {edit.confirmed ? "직접 고친 내용입니다." : ""}</p>
+              <label className="quiet-field"><span>장소</span>
+                <select aria-label="장소" value={edit.placeType} onChange={event => {
+                  const place = PLACES.find(item => item.placeType === event.target.value);
+                  patchEdit(id, { placeType: event.target.value, placeLabel: place?.ko ?? "미분류" });
+                }}>
+                  <option value="unspecified">미분류</option>
+                  {placeChoices.map(place => <option key={place.id} value={place.placeType}>{place.ko}</option>)}
+                </select>
+              </label>
+              <div className="chips">{tagChoices.map(tag => {
+                const tagId = tag.tag;
+                if (!tagId) return null;
+                return <button key={tag.id} type="button" className="utility" aria-pressed={edit.tags.includes(tagId)} onClick={() => {
+                  const tags = edit.tags.includes(tagId) ? edit.tags.filter(item => item !== tagId) : [...edit.tags, tagId];
+                  patchEdit(id, { tags });
+                }}>{tag.ko}</button>;
+              })}</div>
+              <p className="section-note">{edit.objects.length ? edit.objects.map(item => item.value).join(", ") : "표시할 사물이 없습니다."}</p>
+              <label className="quiet-field"><span>사물 빼기</span>
+                <select aria-label="사물 빼기" value="" onChange={event => { if (event.target.value) patchEdit(id, { objects: edit.objects.filter(item => item.value !== event.target.value) }); }}>
+                  <option value="">유지</option>
+                  {edit.objects.map(item => <option key={item.value} value={item.value}>{item.value}</option>)}
+                </select>
+              </label>
+              <label className="quiet-field"><span>사물 더하기</span>
+                <select aria-label="사물 더하기" value="" onChange={event => {
+                  const found = objectChoices.find(item => item.id === event.target.value);
+                  if (found && !edit.objects.some(item => item.value === found.ko)) patchEdit(id, { objects: [...edit.objects, { value: found.ko, source: "user_confirmed" }] });
+                }}>
+                  <option value="">선택</option>
+                  {objectChoices.map(item => <option key={item.id} value={item.id}>{item.ko}</option>)}
+                </select>
+              </label>
+              <button className="utility" type="button" onClick={() => patchEdit(id, { excluded: !edit.excluded })}>{edit.excluded ? "이야기에 다시 넣기" : "이 장면은 쓰지 않기"}</button>
+            </div>
+          </li>;
+        })}</ul>
+        <button className="menu-button" type="button" onClick={() => { void commit(); }}><span>이 확인으로 이야기를 고른다</span><span aria-hidden="true">↗</span></button>
+        <button className="utility" type="button" onClick={() => setStep("photos")}>사진으로 돌아간다</button>
       </>}
       {step === "result" && <>
         <h1>{storyTitle || "아직 이야기가 없습니다"}</h1>
@@ -248,7 +463,24 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase }: {
       </>}
       {notice && <p role="status" className="notice">{notice}</p>}
       <button className="utility" type="button" onClick={onSamples}>개발용 샘플</button>
-      <button className="utility" type="button" onClick={async () => { await clearVault(); await onErase(); setDrafts([]); setPrepared(null); setNotice("이 기기의 프로필과 사진을 지웠습니다."); }}>이 기기의 기록 지우기</button>
+      <button className="utility" type="button" onClick={() => { void eraseAll(); }}>이 기기의 기록 지우기</button>
     </div>
   </section>;
+}
+
+function ListFold({ title, items, onAdd, onRemove }: { title: string; items: string[]; onAdd: (value: string) => void; onRemove: (index: number) => void }) {
+  const [value, setValue] = useState("");
+  function commit() {
+    if (!value.trim()) return;
+    onAdd(value);
+    setValue("");
+  }
+  return <details className="fold" open={items.length > 0}>
+    <summary>{title}</summary>
+    <div className="quiet-form">
+      <Field label="추가"><input value={value} onChange={event => setValue(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); commit(); } }} /></Field>
+      <button className="utility" type="button" onClick={commit}>등록</button>
+    </div>
+    <ul className="photo-list">{items.map((item, index) => <li key={item + index}><span>{item}</span><button className="utility" type="button" onClick={() => onRemove(index)}>빼기</button></li>)}</ul>
+  </details>;
 }

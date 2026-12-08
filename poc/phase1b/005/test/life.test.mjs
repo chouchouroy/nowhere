@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url";
 import { sha256 } from "../engine/sha256.mjs";
 import { loadLibrary } from "../engine/library.mjs";
 import { buildProfile } from "../engine/profile.mjs";
-import { blankLife, datasetFrom, ageOn, interpretCapture, lifeSignals, validateBirth } from "../engine/life.mjs";
-import { chooseRepresentatives, dHash, hamming } from "../engine/select.mjs";
+import { blankLife, datasetFrom, ageOn, interpretCapture, lifeSignals, validateBirth, validateYear } from "../engine/life.mjs";
+import { chooseRepresentatives, dHash, groupPhotos, hamming } from "../engine/select.mjs";
+import { resumeDecision } from "../engine/resume.mjs";
 import { readObservation } from "../engine/labels.mjs";
 import { personalize } from "../engine/personalize.mjs";
 
@@ -66,6 +67,65 @@ test("a photo does not become a relative, a job, or a birthday before the user w
   assert.notEqual(profile.facts["sha256:rain.visual"].source, "visual_observation");
   assert.equal(rain.workFamily, null);
   assert.equal(profile.records.find(record => record.memoryId === "sha256:ward").matchable, false);
+});
+
+test("several life entries keep their own fact ids, and a refused field stays unstated", () => {
+  const life = blankLife("u4");
+  life.birthDate = "1990-05-02";
+  life.honorific = "너";
+  life.jobs = [{ id: "edit", label: "편집", year: 2011 }, { id: "drive", label: "운전", year: 2016 }];
+  life.places = [{ id: "busan", label: "부산" }, { id: "suwon", label: "수원" }];
+  life.interests = [{ id: "walk", label: "산책" }, { id: "read", label: "독서" }];
+  life.children = { state: "declined", people: [] };
+  const profile = buildProfile(datasetFrom({ life, today }));
+  assert.equal(profile.facts["life.job[edit].label"].value, "편집");
+  assert.equal(profile.facts["life.job[drive].year"].value, 2016);
+  assert.equal(profile.facts["life.place[busan]"].value, "부산");
+  assert.equal(profile.facts["life.place[suwon]"].value, "수원");
+  assert.equal(profile.facts["life.interest[walk]"].value, "산책");
+  assert.equal(profile.facts["life.honorific"].value, "너");
+  assert.equal(profile.facts["life.job"], undefined);
+  assert.equal(Object.values(profile.facts).some(fact => String(fact.value).includes("자녀")), false);
+  assert.equal(validateYear(2031, today).ok, false);
+  assert.equal(validateYear(1989, today, { notBefore: 1990 }).ok, false);
+  assert.equal(validateYear(2015, today, { notBefore: 1990 }).year, 2015);
+  const signals = lifeSignals(life);
+  assert.equal(signals.childrenDeclined, true);
+  assert.equal(signals.childCount, null);
+  assert.equal(signals.childrenNotApplicable, false);
+});
+
+test("a shared calendar day without a clock is not a ten-minute burst", () => {
+  const same = { phash: "ab", stage: "twenties", sharpness: 1, timePrecision: "day" };
+  const groups = groupPhotos([
+    { ...same, id: "morning", hash: "a", capturedAt: "2010-06-15" },
+    { ...same, id: "evening", hash: "b", capturedAt: "2010-06-15" },
+    { id: "burst", hash: "c", phash: "ab", capturedAt: "2010-06-15T09:00:00", timePrecision: "instant", sharpness: 2 },
+    { id: "burst2", hash: "d", phash: "ab", capturedAt: "2010-06-15T09:04:00", timePrecision: "instant", sharpness: 3 },
+    { id: "later-year", hash: "e", phash: "ab", capturedAt: "2019-06-15T09:00:00", timePrecision: "instant", sharpness: 4 },
+  ]);
+  assert.equal(groups.find(group => group.items.some(item => item.id === "morning")).items.length, 1);
+  assert.equal(groups.find(group => group.items.some(item => item.id === "burst")).items.length, 2);
+  assert.equal(groups.find(group => group.items.some(item => item.id === "later-year")).items.length, 1);
+});
+
+test("adding another story does not retire a saved package of an unchanged story", () => {
+  assert.equal(resumeDecision({
+    storyVersion: "0.1.0", storedStoryVersion: "0.1.0", storyHash: "abc", storedStoryHash: "abc",
+    engineVersion: "0.2.0", storedEngineVersion: "0.2.0",
+  }), "ok");
+  assert.equal(resumeDecision({
+    storyVersion: "0.1.0", storedStoryVersion: "0.1.0", storyHash: "abc", storedStoryHash: null,
+    engineVersion: "0.2.0", storedEngineVersion: "0.2.0",
+  }), "ok");
+  assert.equal(resumeDecision({
+    storyVersion: "0.2.0", storedStoryVersion: "0.1.0", storyHash: "abc", storedStoryHash: "abc",
+    engineVersion: "0.2.0", storedEngineVersion: "0.2.0",
+  }), "mismatch");
+  assert.equal(resumeDecision({
+    storyVersion: "0.1.0", storedStoryVersion: "0.1.0", storyHash: "changed", storedStoryHash: "abc",
+    engineVersion: "0.2.0", storedEngineVersion: "0.2.0",
+  }), "mismatch");
 });
 
 test("selection keeps a later visit and spends the budget across stages", () => {

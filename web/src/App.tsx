@@ -161,17 +161,44 @@ export function App() {
     begin({ ...resumed.entry, photoUrls }, resumed.raw, resumed.session);
   }
 
+  function releaseLocalPlay() {
+    if (entry?.local) {
+      setEntry(null);
+      setSession(null);
+    }
+    const read = readSave();
+    setHasSave(read.ok && Boolean(read.raw));
+  }
+
   async function eraseLocal() {
     const read = readSave();
-    if (!read.ok || !read.raw) return;
-    try {
-      const file = JSON.parse(read.raw) as { kind?: string };
-      if (file.kind === "local" && deleteSave(read.raw)) {
-        setSession(null);
-        setEntry(null);
-        setHasSave(false);
+    if (!read.ok) return { ok: false as const, reason: "access" as const };
+    if (read.raw) {
+      try {
+        const file = JSON.parse(read.raw) as { kind?: string };
+        if (file.kind === "local" && !deleteSave(read.raw)) return { ok: false as const, reason: "conflict" as const };
+      } catch {
+        return { ok: false as const, reason: "access" as const };
       }
-    } catch { /* A damaged save stays where it is. */ }
+    }
+    releaseLocalPlay();
+    return { ok: true as const };
+  }
+
+  async function withdrawSaves(hashes: string[]) {
+    const read = readSave();
+    if (!read.ok) return { ok: false as const };
+    if (!read.raw || hashes.length === 0) return { ok: true as const };
+    try {
+      const file = JSON.parse(read.raw) as { kind?: string; packageHash?: string };
+      if (file.kind === "local" && file.packageHash && hashes.includes(file.packageHash)) {
+        if (!deleteSave(read.raw)) return { ok: false as const };
+        releaseLocalPlay();
+      }
+      return { ok: true as const };
+    } catch {
+      return { ok: false as const };
+    }
   }
 
   function startNew(item: Entry) {
@@ -248,7 +275,7 @@ export function App() {
           <span className="format-line" aria-hidden="true" />
         </section>
       )}
-      {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")} onErase={eraseLocal} onPlay={async item => {
+      {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")} onErase={eraseLocal} onWithdraw={withdrawSaves} onPlay={async item => {
         const photoUrls = await photoUrlsFor(item.pkg.records ?? []);
         const next = { ...item, photoUrls };
         const existing = readSave();

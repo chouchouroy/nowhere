@@ -28,12 +28,19 @@ function reason(error: unknown): VaultFailure {
   return error instanceof DOMException && (error.name === "QuotaExceededError" || error.name === "NS_ERROR_DOM_QUOTA_REACHED") ? "quota" : "access";
 }
 
-async function run<T>(store: string, mode: IDBTransactionMode, action: (objectStore: IDBObjectStore) => IDBRequest<T> | Promise<T>): Promise<{ ok: true; value: T } | { ok: false; reason: VaultFailure }> {
+async function run<T>(store: string | string[], mode: IDBTransactionMode, action: (objectStore: IDBObjectStore, transaction: IDBTransaction) => IDBRequest<T> | Promise<T>): Promise<{ ok: true; value: T } | { ok: false; reason: VaultFailure }> {
   try {
     const db = await openDb();
     const transaction = db.transaction(store, mode);
-    const result = await action(transaction.objectStore(store));
+    const finished = new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error ?? new DOMException("aborted", "AbortError"));
+      transaction.onerror = () => reject(transaction.error);
+    });
+    const primary = transaction.objectStore(Array.isArray(store) ? store[0] : store);
+    const result = action(primary, transaction);
     const value = result instanceof IDBRequest ? await wrap(result) : await result;
+    await finished;
     return { ok: true, value };
   } catch (error) {
     return { ok: false, reason: reason(error) };
@@ -53,6 +60,10 @@ export function savePhoto(row: PhotoRow) {
 export async function readPhoto(id: string) {
   const result = await run<PhotoRow | undefined>("photos", "readonly", store => store.get(id));
   return result.ok ? result.value ?? null : null;
+}
+export async function listPhotoRows() {
+  const result = await run<PhotoRow[]>("photos", "readonly", store => store.getAll());
+  return result.ok && Array.isArray(result.value) ? result.value : [];
 }
 export async function listPhotoMeta() {
   const result = await run<PhotoRow[]>("photos", "readonly", store => store.getAll());
@@ -79,6 +90,38 @@ export async function readCache(key: string) {
   const result = await run("cache", "readonly", store => store.get(key));
   return result.ok ? result.value ?? null : null;
 }
+export function deleteCache(key: string) {
+  return run("cache", "readwrite", store => store.delete(key));
+}
+export function deleteCachesByPrefix(prefix: string) {
+  return run("cache", "readwrite", store => new Promise((resolve, reject) => {
+    const keys = store.getAllKeys();
+    keys.onerror = () => reject(keys.error);
+    keys.onsuccess = () => {
+      for (const key of keys.result) if (String(key).startsWith(prefix)) store.delete(key);
+      resolve(keys.result);
+    };
+  }));
+}
+export async function countVault(): Promise<{ ok: true; value: Record<string, number> } | { ok: false; reason: VaultFailure }> {
+  try {
+    const db = await openDb();
+    const transaction = db.transaction(["profile", "photos", "packages", "cache"], "readonly");
+    const value = await new Promise<Record<string, number>>((resolve, reject) => {
+      const next: Record<string, number> = {};
+      transaction.oncomplete = () => resolve(next);
+      transaction.onabort = () => reject(transaction.error);
+      transaction.onerror = () => reject(transaction.error);
+      for (const name of ["profile", "photos", "packages", "cache"]) {
+        const request = transaction.objectStore(name).count();
+        request.onsuccess = () => { next[name] = request.result; };
+      }
+    });
+    return { ok: true, value };
+  } catch (error) {
+    return { ok: false, reason: reason(error) };
+  }
+}
 
 const openUrls: string[] = [];
 
@@ -103,10 +146,15 @@ export async function clearVault() {
       const transaction = db.transaction(["profile", "photos", "packages", "cache"], "readwrite");
       for (const name of ["profile", "photos", "packages", "cache"]) transaction.objectStore(name).clear();
       transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error);
       transaction.onerror = () => reject(transaction.error);
     });
     for (const url of openUrls) URL.revokeObjectURL(url);
     openUrls.length = 0;
+    const counts = await countVault();
+    if (!counts.ok) return counts;
+    const leftover = Object.values(counts.value).some(count => count > 0);
+    if (leftover) return { ok: false as const, reason: "access" };
     return { ok: true as const };
   } catch (error) {
     return { ok: false as const, reason: reason(error) };

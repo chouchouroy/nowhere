@@ -1,0 +1,16 @@
+{
+  "files": [
+    "File:Bike on a snowy street in Quebec City at night.jpg",
+    "File:Snow-covered 25e Rue in winter, Quebec City.jpg"
+  ],
+  "visible": "street and snow",
+  "modelPlacesBeforeConfirm": [
+    "unspecified",
+    "unspecified"
+  ],
+  "confirmedByUser": {
+    "place": "street",
+    "tag": "snow"
+  },
+  "dates": "test dates 2005-01-15 and 2015-01-15 because the thumbnails carry no life EXIF"
+}

@@ -106,7 +106,7 @@ export function buildProfile(dataset, { exclude = [] } = {}) {
       placeType: m.placeType, family, workFamily, workLabel, tags, features,
       objects: m.objects.map((_, i) => m.id + ".objects[" + i + "]"),
       restricted: excluded.has(m.id) || sensitivity?.allowed === false,
-      photoExcluded: false, matchable, dateExact,
+      photoExcluded: false, matchable, dateExact, datePolicy: m.datePolicy ?? (dateExact ? "dated" : "undated"),
       sensitive: sensitivity ? { kind: sensitivity.kind, allowed: sensitivity.allowed } : null,
       excludedByUser: excluded.has(m.id),
     });

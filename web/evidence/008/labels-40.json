@@ -1,0 +1,672 @@
+{
+  "model": "Xenova/clip-vit-base-patch32",
+  "dtype": "q8",
+  "note": "Commons thumbnails. Thresholds were not refit to this set. Similarity is not a life-fact probability.",
+  "count": 41,
+  "exact": 23,
+  "similarOnly": 2,
+  "undecided": 8,
+  "confidentWrong": 7,
+  "needsConfirm": 19,
+  "loadMs": 1436,
+  "heapAfterLoad": 42472736,
+  "heapBefore": 15904368,
+  "scored": [
+    {
+      "key": "home",
+      "expect": "home",
+      "title": "File:Home interior, living room furniture LCCN2016825250.jpg",
+      "bytes": 30321,
+      "ms": 243,
+      "placeType": "home",
+      "decided": true,
+      "objects": [
+        "사진첩"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "home",
+      "expect": "home",
+      "title": "File:Interior of home showing living room and dining room LCCN2006679166.jpg",
+      "bytes": 27839,
+      "ms": 200,
+      "placeType": "home",
+      "decided": true,
+      "objects": [
+        "사진첩",
+        "악기"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "park",
+      "expect": "park",
+      "title": "File:Public Path to Chatelherault Country Park - geograph.org.uk - 844585.jpg",
+      "bytes": 44862,
+      "ms": 209,
+      "placeType": "park",
+      "decided": true,
+      "objects": [
+        "자전거"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "park",
+      "expect": "park",
+      "title": "File:Public path through Malshanger Park - geograph.org.uk - 2856940.jpg",
+      "bytes": 23828,
+      "ms": 196,
+      "placeType": "park",
+      "decided": true,
+      "objects": [
+        "자전거"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "park",
+      "expect": "park",
+      "title": "File:Seattle (WA, USA), Olympic Sculpture Park, Moseley Path -- 2022 -- 1622.jpg",
+      "bytes": 38934,
+      "ms": 213,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "park",
+      "expect": "park",
+      "title": "File:Vancouver (BC, Canada), Stanley Park, Stanley Park Seawall Path -- 2022 -- 2056.jpg",
+      "bytes": 27753,
+      "ms": 221,
+      "placeType": "street",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "cafe",
+      "expect": "cafe",
+      "title": "File:Edouard Manet - At the Café - Google Art Project.jpg",
+      "bytes": 53365,
+      "ms": 214,
+      "placeType": "restaurant",
+      "decided": true,
+      "objects": [],
+      "tags": [
+        "meal"
+      ],
+      "exact": false,
+      "similar": true,
+      "needsConfirm": true
+    },
+    {
+      "key": "cafe",
+      "expect": "cafe",
+      "title": "File:Interior of a cafe in Abu Dhabi.jpg",
+      "bytes": 25219,
+      "ms": 221,
+      "placeType": "restaurant",
+      "decided": true,
+      "objects": [
+        "운동용품"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": true,
+      "needsConfirm": true
+    },
+    {
+      "key": "cafe",
+      "expect": "cafe",
+      "title": "File:Window in a cafe in San Gimignano (02182)2.jpg",
+      "bytes": 32783,
+      "ms": 231,
+      "placeType": "home",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "cafe",
+      "expect": "cafe",
+      "title": "File:Interior of 1UP Cafe 2024-02-18.jpg",
+      "bytes": 32580,
+      "ms": 197,
+      "placeType": "cafe",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "restaurant",
+      "expect": "restaurant",
+      "title": "File:The dining room in the country by Pierre Bonnard (1913).jpg",
+      "bytes": 39405,
+      "ms": 203,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [],
+      "tags": [
+        "meal"
+      ],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "restaurant",
+      "expect": "restaurant",
+      "title": "File:The Athenaeum Dining Room.jpg",
+      "bytes": 24909,
+      "ms": 210,
+      "placeType": "restaurant",
+      "decided": true,
+      "objects": [
+        "음식",
+        "사진첩"
+      ],
+      "tags": [
+        "meal"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "restaurant",
+      "expect": "restaurant",
+      "title": "File:The Dining Room (Maritime Square) food 17-12-2021(3).jpg",
+      "bytes": 32225,
+      "ms": 211,
+      "placeType": "restaurant",
+      "decided": true,
+      "objects": [
+        "음식"
+      ],
+      "tags": [
+        "meal"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "restaurant",
+      "expect": "restaurant",
+      "title": "File:The Dining Room (Maritime Square) food 17-12-2021(2).jpg",
+      "bytes": 29901,
+      "ms": 212,
+      "placeType": "restaurant",
+      "decided": true,
+      "objects": [
+        "음식"
+      ],
+      "tags": [
+        "meal"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "classroom",
+      "expect": "classroom",
+      "title": "File:Reading Wikipedia in the Classroom for Secondary School Students 83.jpg",
+      "bytes": 47531,
+      "ms": 213,
+      "placeType": "office",
+      "decided": true,
+      "objects": [
+        "운동용품",
+        "사진첩"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "classroom",
+      "expect": "classroom",
+      "title": "File:A public school, high school classroom in the United States 01.jpg",
+      "bytes": 34789,
+      "ms": 187,
+      "placeType": "classroom",
+      "decided": true,
+      "objects": [
+        "운동용품"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "classroom",
+      "expect": "classroom",
+      "title": "File:Students in a high school classroom in North Carolina 03.jpg",
+      "bytes": 34181,
+      "ms": 207,
+      "placeType": "classroom",
+      "decided": true,
+      "objects": [
+        "운동용품",
+        "사진첩",
+        "악기"
+      ],
+      "tags": [
+        "meal"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "classroom",
+      "expect": "classroom",
+      "title": "File:A high school classroom in North Carolina 04.jpg",
+      "bytes": 20826,
+      "ms": 200,
+      "placeType": "classroom",
+      "decided": true,
+      "objects": [
+        "운동용품"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "street",
+      "expect": "street",
+      "title": "File:Wellington City Night.jpg",
+      "bytes": 6596,
+      "ms": 206,
+      "placeType": "street",
+      "decided": true,
+      "objects": [],
+      "tags": [
+        "night"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "street",
+      "expect": "street",
+      "title": "File:Clones daytime street scene - geograph.org.uk - 2512108.jpg",
+      "bytes": 25197,
+      "ms": 193,
+      "placeType": "street",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "street",
+      "expect": "street",
+      "title": "File:Daytime Performance, Mini Burble at MediaCityUK - geograph.org.uk - 4576522.jpg",
+      "bytes": 34154,
+      "ms": 187,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "street",
+      "expect": "street",
+      "title": "File:Mostar City Hall in daytime - Bosnia and Herzegovina-bs (2026).jpg",
+      "bytes": 43426,
+      "ms": 202,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "bus",
+      "expect": "bus",
+      "title": "File:MUNI bus, interior, San Francisco (June 2013).jpg",
+      "bytes": 25442,
+      "ms": 199,
+      "placeType": "bus",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "bus",
+      "expect": "bus",
+      "title": "File:Bus interior in Quebec city, Canada.jpg",
+      "bytes": 33759,
+      "ms": 198,
+      "placeType": "bus",
+      "decided": true,
+      "objects": [
+        "자동차",
+        "자전거",
+        "사진첩"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "bus",
+      "expect": "bus",
+      "title": "File:Hyderabad city Bus Interior.jpg",
+      "bytes": 43469,
+      "ms": 195,
+      "placeType": "bus",
+      "decided": true,
+      "objects": [
+        "자동차",
+        "자전거",
+        "사진첩"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "bus",
+      "expect": "bus",
+      "title": "File:Atlantic City Bus Terminal interior July 2024.jpg",
+      "bytes": 28304,
+      "ms": 186,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [
+        "운동용품",
+        "사진첩",
+        "티켓"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "station",
+      "expect": "station",
+      "title": "File:Tokyo-Station-2005-7-21 4.jpg",
+      "bytes": 35725,
+      "ms": 210,
+      "placeType": "station",
+      "decided": true,
+      "objects": [
+        "티켓"
+      ],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "station",
+      "expect": "station",
+      "title": "File:Kopenhagen (DK), Bahnhof -- 2017 -- 1672 (bw).jpg",
+      "bytes": 34863,
+      "ms": 205,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "station",
+      "expect": "station",
+      "title": "File:Bruxelles-Luxembourg train station platform 3 (Belgium).jpg",
+      "bytes": 29288,
+      "ms": 213,
+      "placeType": "station",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "station",
+      "expect": "station",
+      "title": "File:Jeseník train station 2025.01.jpg",
+      "bytes": 22708,
+      "ms": 188,
+      "placeType": "station",
+      "decided": true,
+      "objects": [],
+      "tags": [
+        "night",
+        "snow"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "beach",
+      "expect": "beach",
+      "title": "File:2020-12-18 Sandy Beach, NSW 1.jpg",
+      "bytes": 20151,
+      "ms": 204,
+      "placeType": "beach",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "beach",
+      "expect": "beach",
+      "title": "File:2020-12-18 Sandy Beach, NSW 3.jpg",
+      "bytes": 16879,
+      "ms": 202,
+      "placeType": "beach",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "beach",
+      "expect": "beach",
+      "title": "File:2020-12-18 Sandy Beach, NSW 18.jpg",
+      "bytes": 9613,
+      "ms": 196,
+      "placeType": "beach",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": false
+    },
+    {
+      "key": "beach",
+      "expect": "beach",
+      "title": "File:Careening of a pirogue on a sandy beach of a tiny island in the Mekong near Don Det in Laos.jpg",
+      "bytes": 18287,
+      "ms": 202,
+      "placeType": "park",
+      "decided": true,
+      "objects": [
+        "자동차"
+      ],
+      "tags": [
+        "rain"
+      ],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "office",
+      "expect": "office",
+      "title": "File:Palamuse kihelkonnakooli klassiruum.jpg",
+      "bytes": 33798,
+      "ms": 211,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [
+        "악기",
+        "운동용품"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "office",
+      "expect": "office",
+      "title": "File:George-peabody-library.jpg",
+      "bytes": 43142,
+      "ms": 212,
+      "placeType": "library",
+      "decided": true,
+      "objects": [
+        "책"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "office",
+      "expect": "office",
+      "title": "File:Abbotsford House Study Room.jpg",
+      "bytes": 33718,
+      "ms": 209,
+      "placeType": "library",
+      "decided": true,
+      "objects": [
+        "책",
+        "운동용품"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "office",
+      "expect": "office",
+      "title": "File:Signature of Dick Cheney in the Roosevelt desk drawer.jpg",
+      "bytes": 21659,
+      "ms": 194,
+      "placeType": "library",
+      "decided": true,
+      "objects": [
+        "편지",
+        "티켓"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "hard",
+      "expect": "unspecified",
+      "title": "File:Down (160675011).jpeg",
+      "bytes": 19837,
+      "ms": 184,
+      "placeType": "print_shop",
+      "decided": true,
+      "objects": [
+        "악기",
+        "운동용품"
+      ],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "hard",
+      "expect": "unspecified",
+      "title": "File:Greenhouse roof reflection on a window, Estufa Fria, Lisbon, Portugal julesvernex2.jpg",
+      "bytes": 42697,
+      "ms": 211,
+      "placeType": "warehouse",
+      "decided": true,
+      "objects": [],
+      "tags": [],
+      "exact": false,
+      "similar": false,
+      "needsConfirm": true
+    },
+    {
+      "key": "hard",
+      "expect": "unspecified",
+      "title": "File:Bokeh 001 2018 12 09.jpg",
+      "bytes": 29588,
+      "ms": 199,
+      "placeType": "unspecified",
+      "decided": false,
+      "objects": [
+        "장난감"
+      ],
+      "tags": [
+        "night"
+      ],
+      "exact": true,
+      "similar": false,
+      "needsConfirm": true
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { present, restore, serialize } from "../../poc/phase1b/005/engine/play.mjs";
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
+import { resumeDecision } from "../../poc/phase1b/005/engine/resume.mjs";
 import { library } from "./bundle";
 import { findEntry, localEntry, type Entry } from "./catalog";
 
@@ -154,7 +155,7 @@ export function saveProgress(entry: Entry, session: Parameters<typeof serialize>
       entryId: entry.id, packageHash: entry.pkg.hash, storyId: entry.pkg.storyId,
       storyVersion: entry.pkg.storyVersion, engineVersion: entry.pkg.engineVersion,
       savedAt: new Date().toISOString(), session: state, checksum: checksum(state),
-      ...(entry.local ? { kind: "local", libraryHash: library.hash, pkg: entry.pkg } : {}),
+      ...(entry.local ? { kind: "local", libraryHash: library.hash, storyHash: hashOf(entry.story), pkg: entry.pkg } : {}),
     });
     localStorage.setItem(SAVE_KEY, raw);
     return { ok: true, raw };
@@ -171,12 +172,21 @@ export function deleteSave(expected: string): boolean {
 
 function localPackage(file: Data): Entry | "mismatch" | null {
   if (!object(file.pkg) || typeof file.pkg.hash !== "string" || typeof file.storyId !== "string") return null;
-  if (file.libraryHash !== library.hash) return "mismatch";
   const story = library.stories.find((item: { id: string }) => item.id === file.storyId);
   if (!story) return "mismatch";
   try {
     if (hashOf({ ...file.pkg, hash: undefined }) !== file.pkg.hash) return null;
   } catch { return null; }
+  const storyVersion = (story as { version?: string }).version;
+  const engineVersion = file.pkg.engineVersion;
+  const storedEngine = file.engineVersion;
+  if (typeof storyVersion !== "string" || typeof file.storyVersion !== "string" || typeof engineVersion !== "string" || typeof storedEngine !== "string") return "mismatch";
+  const decision = resumeDecision({
+    storyVersion, storedStoryVersion: file.storyVersion, storyHash: hashOf(story),
+    storedStoryHash: typeof file.storyHash === "string" ? file.storyHash : null,
+    engineVersion, storedEngineVersion: storedEngine,
+  });
+  if (decision !== "ok") return "mismatch";
   return localEntry(file.pkg as Entry["pkg"], story as Entry["story"]);
 }
 

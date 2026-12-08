@@ -8,7 +8,7 @@ NOWHERE는 사용자의 사진과 생애에서 가져온 기억을 무대로 여
 
 ## 현재 상태
 
-Phase 1 실험 단계다. NOWHERE-008은 생년월일과 사용자가 고른 사진으로 이 브라우저에서 작품을 고르고, 맞는 작품이 있을 때만 조립해 재생한다. 맞는 작품이 없으면 그렇게 말한다. 개발용 샘플은 007의 합성 조립본 네 개다. 작품성과 개인화 체감은 REVIEW REQUIRED다. 일반 사용자 대상 출시는 승인되지 않았다. [사진 파이프라인](docs/PHOTO_PIPELINE.md) · [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md) · [007 검증 및 화면](web/evidence/007/README.md)
+Phase 1 실험 단계다. NOWHERE-008-A는 생년월일과 사용자가 고른 사진을 이 브라우저에서 확인하고, 맞는 작품이 있을 때만 조립해 재생한다. 사진과 프로필은 기기 안에서 지울 수 있다. 맞는 작품이 없으면 그렇게 말한다. 개발용 샘플은 007의 합성 조립본 네 개다. 작품성과 개인화 체감은 REVIEW REQUIRED다. 일반 사용자 대상 출시는 승인되지 않았다. [사진 파이프라인](docs/PHOTO_PIPELINE.md) · [008-A 화면](web/evidence/008a/README.md) · [007 검증 및 화면](web/evidence/007/README.md)
 
 로컬에서 게임을 연다.
 

@@ -9,6 +9,9 @@ export type PhotoDraft = {
   status: "ready" | "unsupported" | "too_large" | "decode_error";
   type: string;
   capturedAt?: string | null;
+  capturedClock?: string | null;
+  timePrecision?: "instant" | "day" | "year" | "missing";
+  timeZone?: "unspecified";
   dateUncertainty?: string;
   stage?: string | null;
   age?: number | null;
@@ -32,11 +35,16 @@ function fileType(file: File) {
   return TYPES[ext] ?? "";
 }
 
-function dayFromExif(value: unknown) {
+function exifClock(value: unknown) {
   if (!(value instanceof Date) || Number.isNaN(value.getTime())) return null;
   const month = String(value.getMonth() + 1).padStart(2, "0");
   const day = String(value.getDate()).padStart(2, "0");
-  return `${value.getFullYear()}-${month}-${day}`;
+  const hours = String(value.getHours()).padStart(2, "0");
+  const minutes = String(value.getMinutes()).padStart(2, "0");
+  const seconds = String(value.getSeconds()).padStart(2, "0");
+  const dated = `${value.getFullYear()}-${month}-${day}`;
+  const hasClock = hours + minutes + seconds !== "000000" || value.getMilliseconds() !== 0;
+  return { capturedAt: dated, capturedClock: hasClock ? `${hours}:${minutes}:${seconds}` : null, timePrecision: hasClock ? "instant" as const : "day" as const, timeZone: "unspecified" as const };
 }
 
 function gray(image: ImageBitmap, width: number, height: number) {
@@ -75,12 +83,12 @@ export async function inspectFile(file: File, birthDate: string, today: string):
     const bytes = new Uint8Array(await file.arrayBuffer());
     const hash = sha256Bytes(bytes);
     const id = "sha256:" + hash;
-    let exifDate: string | null = null;
+    let clock: ReturnType<typeof exifClock> = null;
     try {
       const exif = await exifr.parse(bytes, { pick: ["DateTimeOriginal", "CreateDate"] });
-      exifDate = dayFromExif(exif?.DateTimeOriginal) ?? dayFromExif(exif?.CreateDate);
-    } catch { exifDate = null; }
-    const when = interpretCapture({ exifDate, birthDate, today, mtime: new Date(file.lastModified).toISOString() });
+      clock = exifClock(exif?.DateTimeOriginal) ?? exifClock(exif?.CreateDate);
+    } catch { clock = null; }
+    const when = interpretCapture({ exifDate: clock?.capturedAt ?? null, birthDate, today, mtime: null });
     const bitmap = await createImageBitmap(new Blob([bytes], { type }), { imageOrientation: "from-image" });
     const tiny = gray(bitmap, 9, 8);
     const sample = gray(bitmap, 64, 64);
@@ -91,7 +99,7 @@ export async function inspectFile(file: File, birthDate: string, today: string):
     if (!tiny || !sample || !blob) return { id, name: file.name, status: "decode_error", type };
     return {
       id, name: file.name, status: "ready", type, hash, width, height, blob,
-      capturedAt: when.capturedAt, dateUncertainty: when.dateUncertainty, dateSource: when.dateUncertainty === "exact" ? "exif" : "missing", stage: when.stage,
+      capturedAt: when.capturedAt, capturedClock: clock?.capturedClock ?? null, timePrecision: clock?.timePrecision ?? (when.dateUncertainty === "year" ? "year" : "missing"), timeZone: "unspecified", dateUncertainty: when.dateUncertainty, dateSource: when.dateUncertainty === "exact" ? "exif" : "missing", stage: when.stage,
       age: when.age, ownLife: when.ownLife, phash: dHash(tiny), sharpness: laplacianVariance(sample, 64, 64),
     };
   } catch {

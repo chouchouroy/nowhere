@@ -41,7 +41,17 @@ export function analysisBudget(count) {
   return 48;
 }
 
-function timeOf(item) {
+function precisionOf(item) {
+  if (item.timePrecision) return item.timePrecision;
+  const value = String(item.capturedAt ?? "");
+  if (/T\d{2}:\d{2}/.test(value)) return "instant";
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) return "day";
+  if (/^\d{4}$/.test(value)) return "year";
+  return "missing";
+}
+
+function instantMs(item) {
+  if (precisionOf(item) !== "instant") return null;
   const value = Date.parse(item.capturedAt ?? "");
   return Number.isFinite(value) ? value : null;
 }
@@ -56,15 +66,16 @@ export function groupPhotos(items, { hashDistance = 8, burstMs = 10 * 60 * 1000,
       continue;
     }
     let joined = null;
-    const when = timeOf(item);
-    if (item.phash) {
+    const when = instantMs(item);
+    if (item.phash && when != null) {
       for (const group of groups) {
         const lead = group.items[0];
-        if (!lead.phash || hamming(lead.phash, item.phash) > hashDistance) continue;
-        const other = timeOf(lead);
-        const gap = when != null && other != null ? Math.abs(when - other) : 0;
-        if (gap > separateMs) continue;
-        if (when == null || other == null || gap <= burstMs) { joined = group; break; }
+        const other = instantMs(lead);
+        if (!lead.phash || other == null || hamming(lead.phash, item.phash) > hashDistance) continue;
+        const gap = Math.abs(when - other);
+        if (gap > separateMs || gap > burstMs) continue;
+        joined = group;
+        break;
       }
     }
     if (joined) {

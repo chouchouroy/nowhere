@@ -14,13 +14,14 @@ export const LIFE_STAGES = Object.freeze([
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** @returns {{ id: string, birthDate: string | null, name: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null }, children: { state: string, people: { name: string | null, birthYear: number | null }[] }, places: { label: string }[], jobs: { label: string, year: number | null }[], interests: string[] }} */
+/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null }[] }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean } }} */
 export function blankLife(id = "local-user") {
   return {
-    id, birthDate: null, name: null, address: null,
+    id, birthDate: null, name: null, honorific: null, address: null,
     marriage: { state: "not_provided", year: null, name: null },
     children: { state: "not_provided", people: [] },
     places: [], jobs: [], interests: [],
+    declined: { honorific: false, marriage: false, children: false, places: false, jobs: false, interests: false },
   };
 }
 
@@ -71,40 +72,84 @@ export function interpretCapture(input) {
   return { capturedAt: day.iso, dateUncertainty: "exact", ownLife: age != null, age, stage: stageForAge(age) };
 }
 
+/** @param {unknown} value @param {string} today @param {{ min?: number, notBefore?: number | null }} [bounds] */
+export function validateYear(value, today, bounds = {}) {
+  const { min = 1900, notBefore = null } = bounds;
+  if (value == null || value === "") return { ok: true, year: null };
+  const year = Number(value);
+  const now = Number(String(today).slice(0, 4));
+  if (!Number.isInteger(year) || year < min || year > now) return { ok: false, reason: "range", year: null };
+  if (notBefore != null && year < notBefore) return { ok: false, reason: "before", year: null };
+  return { ok: true, year };
+}
+
 export function lifeSignals(life) {
   const children = life?.children ?? { state: "not_provided", people: [] };
+  const declined = life?.declined ?? {};
   return {
     nameProvided: Boolean(life?.name),
-    addressProvided: Boolean(life?.address),
+    honorificProvided: Boolean(life?.honorific || life?.address),
+    honorificDeclined: Boolean(declined.honorific),
     marriageProvided: life?.marriage?.state === "provided",
+    marriageNotApplicable: life?.marriage?.state === "not_applicable",
+    marriageDeclined: life?.marriage?.state === "declined" || Boolean(declined.marriage),
     childrenProvided: children.state === "provided",
     childrenNotApplicable: children.state === "not_applicable",
+    childrenDeclined: children.state === "declined" || Boolean(declined.children),
     childCount: children.state === "provided" ? children.people.length : null,
+    placesProvided: (life?.places ?? []).length > 0,
+    placesDeclined: Boolean(declined.places),
     jobsProvided: (life?.jobs ?? []).length > 0,
-    interestsProvided: (life?.interests ?? []).length > 0,
+    jobsDeclined: Boolean(declined.jobs),
+    interestsProvided: (life?.interests ?? []).some(item => (item.label ?? item)),
+    interestsDeclined: Boolean(declined.interests),
   };
 }
 
-function lifeStatements(life) {
+function keyOf(item, index) {
+  return item?.id ?? String(index);
+}
+
+function lifeStatements(life, today) {
   const out = [];
+  const birthYear = Number(String(life.birthDate ?? "").slice(0, 4));
+  const notBefore = Number.isInteger(birthYear) ? birthYear : null;
+  const declined = life.declined ?? {};
   if (life.name) out.push({ field: "name", value: life.name, source: "user_stated" });
-  if (life.address) out.push({ field: "address", value: life.address, source: "user_stated" });
-  if (life.marriage?.state === "provided") {
-    if (life.marriage.year != null) out.push({ field: "marriage.year", value: life.marriage.year, source: "user_stated" });
+  const honorific = life.honorific || life.address;
+  if (honorific && !declined.honorific) out.push({ field: "honorific", value: honorific, source: "user_stated" });
+  if (life.marriage?.state === "provided" && !declined.marriage) {
+    const year = validateYear(life.marriage.year, today, { notBefore });
+    if (year.ok && year.year != null) out.push({ field: "marriage.year", value: year.year, source: "user_stated" });
     if (life.marriage.name) out.push({ field: "marriage.name", value: life.marriage.name, source: "user_stated" });
   }
-  if (life.children?.state === "provided") {
+  if (life.children?.state === "provided" && !declined.children) {
     life.children.people.forEach((child, index) => {
-      if (child.name) out.push({ field: "child[" + index + "].name", value: child.name, source: "user_stated" });
-      if (child.birthYear != null) out.push({ field: "child[" + index + "].birthYear", value: child.birthYear, source: "user_stated" });
+      const key = keyOf(child, index);
+      if (child.name) out.push({ field: "child[" + key + "].name", value: child.name, source: "user_stated" });
+      const year = validateYear(child.birthYear, today, { notBefore });
+      if (year.ok && year.year != null) out.push({ field: "child[" + key + "].birthYear", value: year.year, source: "user_stated" });
     });
   }
-  for (const job of life.jobs ?? []) {
-    out.push({ field: "job", value: job.label, source: "user_stated" });
-    if (job.year != null) out.push({ field: "job.year", value: job.year, source: "user_stated" });
+  if (!declined.jobs) {
+    (life.jobs ?? []).forEach((job, index) => {
+      const key = keyOf(job, index);
+      if (job.label) out.push({ field: "job[" + key + "].label", value: job.label, source: "user_stated" });
+      const year = validateYear(job.year, today, { notBefore });
+      if (year.ok && year.year != null) out.push({ field: "job[" + key + "].year", value: year.year, source: "user_stated" });
+    });
   }
-  for (const interest of life.interests ?? []) out.push({ field: "interest", value: interest, source: "user_stated" });
-  for (const place of life.places ?? []) out.push({ field: "place", value: place.label, source: "user_stated" });
+  if (!declined.interests) {
+    (life.interests ?? []).forEach((interest, index) => {
+      const value = typeof interest === "string" ? interest : interest.label;
+      if (value) out.push({ field: "interest[" + keyOf(interest, index) + "]", value, source: "user_stated" });
+    });
+  }
+  if (!declined.places) {
+    (life.places ?? []).forEach((place, index) => {
+      if (place.label) out.push({ field: "place[" + keyOf(place, index) + "]", value: place.label, source: "user_stated" });
+    });
+  }
   return out;
 }
 
@@ -132,18 +177,19 @@ export function datasetFrom(input) {
       situation: photo.situation ?? "확인되지 않음",
       userStatement: photo.userStatement ?? null,
       objects: photo.objects ?? [],
-      explicitTags: own ? (photo.explicitTags ?? []) : [],
+      explicitTags: own ? (photo.explicitTags ?? []).filter(tag => !["work", "work_direct", "family", "spouse", "child"].includes(tag)) : [],
       fieldSources: {
         capturedAt: confirmed ? "user_confirmed" : (when.dateUncertainty === "exact" ? "photo_metadata" : "unknown"),
         placeType: photo.placeConfirmed ? "user_confirmed" : placeSource,
         placeLabel: photo.placeConfirmed ? "user_confirmed" : placeSource,
         visual: photo.placeConfirmed ? "user_confirmed" : placeSource,
-        situation: photo.situation ? placeSource : "unknown",
-        tags: photo.placeConfirmed ? "user_confirmed" : placeSource,
+        situation: photo.situationSource ?? (photo.situation ? placeSource : "unknown"),
+        tags: photo.tagsConfirmed ? "user_confirmed" : placeSource,
         objects: placeSource,
       },
       sensitivity: photo.sensitivity ?? null,
       matchable: own && when.dateUncertainty === "exact" && !photo.excluded,
+      datePolicy: own && when.dateUncertainty === "exact" && !photo.excluded ? "dated" : "undated",
     };
   });
   return {
@@ -152,7 +198,7 @@ export function datasetFrom(input) {
     id: life.id,
     label: life.name || "당신",
     subject: { name: life.name, birthDate: life.birthDate, userStatements: life.name ? [life.name] : [] },
-    life, lifeStatements: lifeStatements(life),
+    life, lifeStatements: lifeStatements(life, today),
     lifeStages: stages, gaps: [], forbiddenInferences: ["illness", "death", "crime", "family_identity"],
     memories,
   };
