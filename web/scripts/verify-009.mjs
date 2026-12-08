@@ -68,10 +68,9 @@ async function playToEnd(prefix) {
 
 // 1. A dev sample of each kind plays to the end in the real player.
 for (const id of ["009-P1-MS21", "009-P4-MS22", "009-P6-MS14", "009-P5-MS18", "009-P13-MS16", "009-P2-MS11"]) {
-  await page.goto("http://127.0.0.1:5173/");
+  await page.goto("http://127.0.0.1:5173/?dev");
   await page.evaluate(() => localStorage.removeItem("nowhere.play.v1"));
   await page.reload();
-  await page.getByRole("button", { name: "새 게임", exact: true }).click();
   await page.getByRole("button", { name: "개발용 샘플", exact: true }).click();
   await page.locator(`[data-entry="${id}"]`).click();
   const seen = await playToEnd(id);

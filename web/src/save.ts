@@ -1,9 +1,9 @@
 import { present, restore, serialize } from "../../poc/phase1b/005/engine/play.mjs";
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { resumeDecision } from "../../poc/phase1b/005/engine/resume.mjs";
-import { library } from "./bundle";
-import { findEntry, localEntry, type Entry } from "./catalog";
-import { retiredHashes } from "./privacy";
+import { localEntry, type Entry } from "./catalog";
+import { localResume } from "../../poc/phase1b/005/engine/guard.mjs";
+import { retiredState } from "./privacy";
 
 const SAVE_KEY = "nowhere.play.v1";
 const SETTINGS_KEY = "nowhere.settings.v1";
@@ -11,7 +11,7 @@ const SETTINGS_KEY = "nowhere.settings.v1";
 export type Settings = { mute: boolean; volume: number; textScale: number; reduceMotion: boolean };
 export const DEFAULT_SETTINGS: Settings = { mute: true, volume: 0.4, textScale: 1, reduceMotion: false };
 
-type StorageFailure = "access" | "quota" | "conflict";
+type StorageFailure = "access" | "quota" | "conflict" | "retired" | "uncertain";
 type WriteResult = { ok: true; raw: string } | { ok: false; reason: StorageFailure };
 type ReadResult = { ok: true; raw: string | null } | { ok: false; reason: "access" };
 type Data = Record<string, unknown>;
@@ -148,15 +148,26 @@ export function readSave(): ReadResult {
   catch { return { ok: false, reason: "access" }; }
 }
 
-export function saveProgress(entry: Entry, session: Parameters<typeof serialize>[0], expected: string | null): WriteResult {
+async function stories() {
+  const { library } = await import("./bundle");
+  return library;
+}
+
+export async function saveProgress(entry: Entry, session: Parameters<typeof serialize>[0], expected: string | null): Promise<WriteResult> {
   try {
+    if (entry.local) {
+      const gate = localResume(retiredState(), entry.pkg.hash);
+      if (gate === "uncertain") return { ok: false, reason: "uncertain" };
+      if (gate === "retired") return { ok: false, reason: "retired" };
+    }
     if (localStorage.getItem(SAVE_KEY) !== expected) return { ok: false, reason: "conflict" };
+    const library = entry.local ? await stories() : null;
     const state = serialize(session);
     const raw = JSON.stringify({
       entryId: entry.id, packageHash: entry.pkg.hash, storyId: entry.pkg.storyId,
       storyVersion: entry.pkg.storyVersion, engineVersion: entry.pkg.engineVersion,
       savedAt: new Date().toISOString(), session: state, checksum: checksum(state),
-      ...(entry.local ? { kind: "local", libraryHash: library.hash, storyHash: hashOf(entry.story), pkg: entry.pkg } : {}),
+      ...(entry.local && library ? { kind: "local", libraryHash: library.hash, storyHash: hashOf(entry.story), pkg: entry.pkg } : {}),
     });
     localStorage.setItem(SAVE_KEY, raw);
     return { ok: true, raw };
@@ -171,8 +182,9 @@ export function deleteSave(expected: string): boolean {
   } catch { return false; }
 }
 
-function localPackage(file: Data): Entry | "mismatch" | null {
+async function localPackage(file: Data): Promise<Entry | "mismatch" | null> {
   if (!object(file.pkg) || typeof file.pkg.hash !== "string" || typeof file.storyId !== "string") return null;
+  const library = await stories();
   const story = library.stories.find((item: { id: string }) => item.id === file.storyId);
   if (!story) return "mismatch";
   try {
@@ -191,16 +203,20 @@ function localPackage(file: Data): Entry | "mismatch" | null {
   return localEntry(file.pkg as Entry["pkg"], story as Entry["story"]);
 }
 
-export function resumeSave(read = readSave()):
+export async function resumeSave(read = readSave()): Promise<
   { ok: true; entry: Entry; session: ReturnType<typeof restore>; raw: string }
-  | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" | "retired" } {
+  | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" | "retired" | "uncertain" }> {
   if (!read.ok) return read;
   if (!read.raw) return { ok: false, reason: read.raw === null ? "empty" : "corrupt" };
   try {
     const file: unknown = JSON.parse(read.raw);
     if (!object(file) || typeof file.entryId !== "string") return { ok: false, reason: "corrupt" };
-    if (file.kind === "local" && typeof file.packageHash === "string" && retiredHashes().has(file.packageHash)) return { ok: false, reason: "retired" };
-    const entry = file.kind === "local" ? localPackage(file) : findEntry(file.entryId);
+    if (file.kind === "local" && typeof file.packageHash === "string") {
+      const gate = localResume(retiredState(), file.packageHash);
+      if (gate === "retired") return { ok: false, reason: "retired" };
+      if (gate === "uncertain") return { ok: false, reason: "uncertain" };
+    }
+    const entry = file.kind === "local" ? await localPackage(file) : (await import("./catalog-samples")).findEntry(file.entryId);
     if (entry === "mismatch" || !entry) return { ok: false, reason: file.kind === "local" && entry !== "mismatch" ? "corrupt" : "mismatch" };
     if (file.packageHash !== entry.pkg.hash || file.storyId !== entry.pkg.storyId
         || file.storyVersion !== entry.pkg.storyVersion || file.engineVersion !== entry.pkg.engineVersion) return { ok: false, reason: "mismatch" };

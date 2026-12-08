@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { advance, choose, createSession, openChapter, openFinale, openHidden, present } from "../../poc/phase1b/005/engine/play.mjs";
-import { CATALOG, STAGE_LABEL, clueLabel, memoryIndex, type Entry, type MemoryCard } from "./catalog";
+import { STAGE_LABEL, clueLabel, memoryIndex, type Entry, type MemoryCard } from "./catalog";
 import { assetUrl, chapterDirection, directionFor, roleFor, titleDirection } from "./direction";
 import { Projection } from "./projection";
 import { createAudio } from "./audio";
 import { Onboarding } from "./onboarding";
+import { localResume } from "../../poc/phase1b/005/engine/guard.mjs";
+import { retiredState } from "./privacy";
 import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
 import { photoUrlsFor } from "./vault";
 
@@ -22,15 +24,18 @@ type Beat = {
 const audio = createAudio();
 const readMessages = {
   empty: "이어할 기록이 없습니다.",
-  mismatch: "저장된 작품과 현재 작품의 버전이 다릅니다. 기존 기록은 보존되어 있습니다.",
+  mismatch: "이 기기에서 실행할 수 없는 작품 규격입니다. 기존 기록은 보존되어 있습니다.",
   corrupt: "저장 기록이 손상되었습니다. 기존 기록은 보존되어 있습니다.",
   access: "브라우저 저장소에 접근할 수 없습니다.",
   retired: "지운 정보가 들어간 작품이라 이어할 수 없습니다.",
+  uncertain: "개인정보 철회 기록을 확인하지 못해 이 기기의 작품을 열지 않습니다.",
 };
 const writeMessages = {
   access: "이 브라우저에 현재 진행을 저장할 수 없습니다.",
   quota: "저장 공간이 부족합니다. 마지막 저장 기록은 보존되어 있습니다.",
   conflict: "다른 탭에서 저장 기록이 바뀌었습니다. 이 탭의 진행은 저장되지 않습니다.",
+  retired: "지운 정보가 들어간 진행은 저장하지 않습니다.",
+  uncertain: "개인정보 철회 기록을 확인하지 못해 진행을 저장하지 않습니다.",
 };
 
 function Mark({ ending = false }: { ending?: boolean }) {
@@ -76,7 +81,9 @@ export function App() {
     return !read.ok || read.raw !== null;
   });
   const [tick, setTick] = useState(0);
+  const [samples, setSamples] = useState<Entry[] | null>(null);
   const reduced = useRef(window.matchMedia("(prefers-reduced-motion: reduce)"));
+  const saveChain = useRef(Promise.resolve());
   const expectedSave = useRef<string | null | undefined>(undefined);
   const choiceTimer = useRef<number | undefined>(undefined);
   const root = useRef<HTMLElement>(null);
@@ -109,6 +116,12 @@ export function App() {
   }, [session]);
   useEffect(() => () => window.clearTimeout(choiceTimer.current), []);
   useEffect(() => {
+    if (screen !== "library") return;
+    let live = true;
+    void import("./catalog-samples").then(mod => { if (live) setSamples(mod.CATALOG); });
+    return () => { live = false; };
+  }, [screen]);
+  useEffect(() => {
     if (focusProgress.current) {
       focusProgress.current = false;
       if (view?.pendingChoice) root.current?.querySelector<HTMLButtonElement>(".choices button")?.focus();
@@ -118,11 +131,13 @@ export function App() {
 
   function persist(item: Entry, next: Session) {
     if (expectedSave.current === undefined) return;
-    const result = saveProgress(item, next, expectedSave.current);
-    if (result.ok) {
-      expectedSave.current = result.raw;
-      setSaveWarning("");
-    } else setSaveWarning(writeMessages[result.reason]);
+    saveChain.current = saveChain.current.then(async () => {
+      const result = await saveProgress(item, next, expectedSave.current ?? null);
+      if (result.ok) {
+        expectedSave.current = result.raw;
+        setSaveWarning("");
+      } else setSaveWarning(writeMessages[result.reason]);
+    });
   }
 
   function navigate(target: Screen) {
@@ -151,12 +166,21 @@ export function App() {
 
   async function continueGame() {
     audio.unlock();
+    if (entry?.local) {
+      const gate = localResume(retiredState(), entry.pkg.hash);
+      if (gate !== "ok") {
+        setEntry(null);
+        setSession(null);
+        setNotice(readMessages[gate]);
+        return;
+      }
+    }
     if (entry && session) {
       setResuming(true);
       navigate("play");
       return;
     }
-    const resumed = resumeSave();
+    const resumed = await resumeSave();
     if (!resumed.ok) { setNotice(readMessages[resumed.reason]); return; }
     const photoUrls = resumed.entry.local ? await photoUrlsFor(resumed.entry.pkg.records ?? []) : resumed.entry.photoUrls;
     begin({ ...resumed.entry, photoUrls }, resumed.raw, resumed.session);
@@ -195,7 +219,7 @@ export function App() {
       if (file.kind === "local" && file.packageHash && hashes.includes(file.packageHash)) {
         if (!deleteSave(read.raw)) return { ok: false as const };
         releaseLocalPlay();
-      }
+      } else if (entry?.local && hashes.includes(entry.pkg.hash)) releaseLocalPlay();
       return { ok: true as const };
     } catch {
       return { ok: false as const };
@@ -257,6 +281,21 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [showing, overlay]);
 
+  useEffect(() => {
+    function onStorage(event: StorageEvent) {
+      if (event.key !== "nowhere.retired.v1" && event.key !== "nowhere.play.v1") return;
+      if (!entry?.local) return;
+      const gate = localResume(retiredState(), entry.pkg.hash);
+      if (gate === "ok") return;
+      setEntry(null);
+      setSession(null);
+      setNotice(readMessages[gate]);
+      setScreen("title");
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [entry]);
+
   return (
     <main ref={root} className={`screen ${settings.reduceMotion ? "reduce-motion" : ""} ${screen !== "play" ? "menu-screen" : ""}`}
       onPointerDown={audio.unlock} onKeyDown={event => { if (!event.repeat) audio.unlock(); }}>
@@ -270,6 +309,7 @@ export function App() {
               <MenuButton onClick={() => navigate("profile")}>새 게임</MenuButton>
               <MenuButton onClick={continueGame}>이어하기{hasSave && <i className="saved-dot" aria-hidden="true" />}</MenuButton>
               <MenuButton onClick={() => openSettings("title")}>설정</MenuButton>
+              {new URLSearchParams(window.location.search).has("dev") && <MenuButton onClick={() => navigate("library")}>개발용 샘플</MenuButton>}
             </nav>
             {notice && <p role="status" className="notice">{notice}</p>}
           </div>
@@ -291,7 +331,7 @@ export function App() {
             <h1>작품 선택</h1>
             <p className="section-note">개발용 합성 기록</p>
             <div className="library-list">
-              {CATALOG.map(item => <button key={item.id} type="button" data-entry={item.id} onClick={() => startNew(item)}>
+              {(samples ?? []).map(item => <button key={item.id} type="button" data-entry={item.id} onClick={() => startNew(item)}>
                 <span className="library-id">{item.user}{item.comparison ? " / 비교" : ""}</span><span>{item.title}</span><span aria-hidden="true">↗</span>
               </button>)}
             </div>

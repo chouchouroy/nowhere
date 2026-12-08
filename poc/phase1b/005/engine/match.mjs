@@ -258,7 +258,7 @@ export function rankStories(stories, profile, opts = {}) {
     const covers = opts.variants ? (bindings => variantsDoc ? opts.coverStory(s, bindings) : false) : null;
     return matchStory(s, profile, { ...opts, variantsPresent: !!variantsDoc, covers });
   });
-  applySupersedes(stories, results);
+  if (opts.supersede !== false) applySupersedes(stories, results);
   return results.sort((a, b) => (b.eligible - a.eligible) || ((b.score ?? -1) - (a.score ?? -1)) ||
     a.storyId.localeCompare(b.storyId));
 }

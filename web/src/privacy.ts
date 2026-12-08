@@ -1,4 +1,5 @@
-import { deleteCachesByPrefix, deletePackage, deletePhoto, listPackages } from "./vault";
+import { readRetired } from "../../poc/phase1b/005/engine/guard.mjs";
+import { deleteMatchingPackages, forgetStoredPhoto } from "./vault";
 
 type BoundLife = {
   name?: string | null;
@@ -15,42 +16,43 @@ type Row = { hash?: string; boundPhotos?: string[]; boundLife?: BoundLife; pkg?:
 // Hashes of packages withdrawn because a photo or a life fact they used was removed or changed.
 // Written before the package row is deleted, so a failed deletion still cannot be resumed.
 const RETIRED_KEY = "nowhere.retired.v1";
-export function retiredHashes(): Set<string> {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(RETIRED_KEY) ?? "[]");
-    return new Set(Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []);
-  } catch { return new Set(); }
+export function retiredState() {
+  try { return readRetired(localStorage.getItem(RETIRED_KEY)); }
+  catch { return readRetired(null, true); }
 }
-function markRetired(hash: string) {
+export function retiredHashes(): Set<string> {
+  const state = retiredState();
+  return state.ok ? new Set(state.hashes) : new Set();
+}
+function markRetired(hashes: string[]) {
   try {
-    const all = retiredHashes();
-    all.add(hash);
-    localStorage.setItem(RETIRED_KEY, JSON.stringify([...all]));
+    const state = retiredState();
+    if (!state.ok) return false;
+    localStorage.setItem(RETIRED_KEY, JSON.stringify([...new Set([...state.hashes, ...hashes])]));
     return true;
   } catch { return false; }
+}
+function sealUncertain() {
+  try { localStorage.setItem(RETIRED_KEY, "\"unreadable\""); return true; }
+  catch { return false; }
 }
 export function clearRetired() {
   try { localStorage.removeItem(RETIRED_KEY); return true; } catch { return false; }
 }
 
-function rows(value: unknown[]) {
-  return value.filter(item => item && typeof item === "object") as Row[];
-}
-
 export async function retireWhere(match: (bound: BoundLife, photos: string[], row: Row) => boolean) {
-  const listed = await listPackages();
-  const retired: string[] = [];
-  for (const item of rows(listed)) {
-    const photos = item.boundPhotos ?? item.pkg?.records ?? [];
-    if (!match(item.boundLife ?? {}, photos, item)) continue;
-    const hash = item.hash ?? item.pkg?.hash;
-    if (!hash) continue;
-    const marked = markRetired(hash);
-    const removed = await deletePackage(hash);
-    if (!removed.ok) return { ok: false as const, retired, reason: removed.reason, blocked: marked };
-    retired.push(hash);
+  const removed = await deleteMatchingPackages(item => {
+    const row = item as Row;
+    const photos = row.boundPhotos ?? row.pkg?.records ?? [];
+    return match(row.boundLife ?? {}, photos, row);
+  });
+  if (!removed.ok) return { ok: false as const, retired: [] as string[], reason: removed.reason, partial: false };
+  if (!removed.value.length) return { ok: true as const, retired: [] as string[] };
+  if (!markRetired(removed.value)) {
+    sealUncertain();
+    return { ok: false as const, retired: removed.value, reason: "retired-list" as const, partial: true };
   }
-  return { ok: true as const, retired };
+  return { ok: true as const, retired: removed.value };
 }
 
 // Precise withdrawal (NOWHERE-009). A package lists every life fact id it used (pkg.lifeRefs).
@@ -63,11 +65,13 @@ export async function retireLifeRefs(changed: string[]) {
 }
 
 export async function forgetPhoto(id: string) {
-  const retired = await retireWhere((_bound, photos) => photos.includes(id));
-  const cache = await deleteCachesByPrefix(id + ":");
-  const photo = await deletePhoto(id);
-  const ok = retired.ok && cache.ok && photo.ok;
-  return { ok, retired: retired.retired, reason: photo.ok ? (cache.ok ? retired.reason : cache.reason) : photo.reason };
+  const removed = await forgetStoredPhoto(id);
+  if (!removed.ok) return { ok: false as const, retired: [] as string[], reason: removed.reason, partial: false };
+  if (removed.value.length && !markRetired(removed.value)) {
+    sealUncertain();
+    return { ok: false as const, retired: removed.value, reason: "retired-list" as const, partial: true };
+  }
+  return { ok: true as const, retired: removed.value };
 }
 
 export function boundLifeOf(life: {

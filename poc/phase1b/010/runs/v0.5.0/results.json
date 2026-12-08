@@ -1,0 +1,2520 @@
+{
+  "cohortSeed": "nowhere-009-cohort-1",
+  "assemblySeed": "nowhere-010-seed-0",
+  "size": 60,
+  "libraryHash": "61a32845667b753c9ad7a2d08351177be52c40ab109d9720aaaea844c783e2c5",
+  "disclosure": "009 코호트 생성기와 시드를 재사용했다. FREEZE.json과 v0.3.0, v0.4.0은 바꾸지 않았다. 문장 수정 뒤의 라이브러리 해시이므로 009-A 동결 해시와 다르다. 블라인드 검증이 아니다.",
+  "family": {
+    "MS25": {
+      "theme": "children",
+      "assembledAll": 2,
+      "of": 60,
+      "dropsAll": {
+        "no_child_info": 48,
+        "no_children_consent": 8,
+        "child_age": 2
+      },
+      "consenting": 4,
+      "assembledConsenting": 2,
+      "dropsConsenting": {
+        "child_age": 2
+      }
+    },
+    "MS16": {
+      "theme": "children",
+      "assembledAll": 2,
+      "of": 60,
+      "dropsAll": {
+        "no_child_info": 48,
+        "no_children_consent": 8,
+        "child_age": 2
+      },
+      "consenting": 4,
+      "assembledConsenting": 2,
+      "dropsConsenting": {
+        "child_age": 2
+      }
+    },
+    "MS17": {
+      "theme": "children",
+      "assembledAll": 2,
+      "of": 60,
+      "dropsAll": {
+        "no_child_info": 48,
+        "no_children_consent": 8,
+        "child_age": 2
+      },
+      "consenting": 4,
+      "assembledConsenting": 2,
+      "dropsConsenting": {
+        "child_age": 2
+      }
+    },
+    "MS24": {
+      "theme": "parents",
+      "assembledAll": 16,
+      "of": 60,
+      "dropsAll": {
+        "no_parents_consent": 44
+      },
+      "consenting": 16,
+      "assembledConsenting": 16,
+      "dropsConsenting": {}
+    },
+    "MS15": {
+      "theme": "parents",
+      "assembledAll": 16,
+      "of": 60,
+      "dropsAll": {
+        "no_parents_consent": 44
+      },
+      "consenting": 16,
+      "assembledConsenting": 16,
+      "dropsConsenting": {}
+    },
+    "MS26": {
+      "theme": "partner",
+      "assembledAll": 7,
+      "of": 60,
+      "dropsAll": {
+        "no_marriage_year": 35,
+        "no_partner_consent": 10,
+        "place_or_slot": 7,
+        "insufficient_dates": 1
+      },
+      "consenting": 15,
+      "assembledConsenting": 7,
+      "dropsConsenting": {
+        "place_or_slot": 7,
+        "insufficient_dates": 1
+      }
+    },
+    "MS18": {
+      "theme": "partner",
+      "assembledAll": 14,
+      "of": 60,
+      "dropsAll": {
+        "no_marriage_year": 35,
+        "no_partner_consent": 10,
+        "insufficient_dates": 1
+      },
+      "consenting": 15,
+      "assembledConsenting": 14,
+      "dropsConsenting": {
+        "insufficient_dates": 1
+      }
+    },
+    "MS19": {
+      "theme": "partner",
+      "assembledAll": 10,
+      "of": 60,
+      "dropsAll": {
+        "no_marriage_year": 35,
+        "no_partner_consent": 10,
+        "place_or_slot": 4,
+        "insufficient_dates": 1
+      },
+      "consenting": 15,
+      "assembledConsenting": 10,
+      "dropsConsenting": {
+        "place_or_slot": 4,
+        "insufficient_dates": 1
+      }
+    }
+  },
+  "recommended": {
+    "MS13": 12,
+    "MS26": 4,
+    "MS23": 10,
+    "MS22": 10,
+    "MS21": 13,
+    "MS18": 1,
+    "MS24": 4,
+    "MS14": 1,
+    "MS11": 3,
+    "MS25": 2
+  },
+  "offered": {
+    "MS13": 56,
+    "MS11": 58,
+    "MS24": 16,
+    "MS23": 28,
+    "MS21": 35,
+    "MS22": 54,
+    "MS26": 7,
+    "MS18": 7,
+    "MS14": 7,
+    "MS19": 4,
+    "MS25": 2
+  },
+  "depths": {
+    "life": 183,
+    "conditioned": 99,
+    "name-only": 22,
+    "generic": 21
+  },
+  "scriptSpread": {
+    "MS13": {
+      "users": 56,
+      "distinctScripts": 56
+    },
+    "MS11": {
+      "users": 58,
+      "distinctScripts": 58
+    },
+    "MS15": {
+      "users": 16,
+      "distinctScripts": 16
+    },
+    "MS24": {
+      "users": 16,
+      "distinctScripts": 16
+    },
+    "MS12": {
+      "users": 18,
+      "distinctScripts": 18
+    },
+    "MS23": {
+      "users": 28,
+      "distinctScripts": 28
+    },
+    "MS21": {
+      "users": 35,
+      "distinctScripts": 35
+    },
+    "MS22": {
+      "users": 54,
+      "distinctScripts": 54
+    },
+    "MS19": {
+      "users": 10,
+      "distinctScripts": 10
+    },
+    "MS26": {
+      "users": 7,
+      "distinctScripts": 7
+    },
+    "MS18": {
+      "users": 14,
+      "distinctScripts": 14
+    },
+    "MS14": {
+      "users": 7,
+      "distinctScripts": 7
+    },
+    "MS17": {
+      "users": 2,
+      "distinctScripts": 2
+    },
+    "MS25": {
+      "users": 2,
+      "distinctScripts": 2
+    },
+    "MS16": {
+      "users": 2,
+      "distinctScripts": 2
+    }
+  },
+  "devices": {
+    "parallel-world": 12,
+    "same-person-ages": 22,
+    "split-screen": 4,
+    "point-of-view-switch": 8,
+    "wrong-number": 4,
+    "rehearsal": 10,
+    "time-loop": 10,
+    "bureau": 10,
+    "testimony": 10,
+    "inner-committee": 13,
+    "butterfly-effect": 13,
+    "near-miss": 1,
+    "explicit-imagination": 2,
+    "phrase-passed-on": 4,
+    "off-frame-person": 1,
+    "future-self-visit": 3,
+    "same-moment-twice": 2,
+    "camera-height": 2,
+    "doorframe-marks": 2
+  },
+  "users": [
+    {
+      "label": "G01",
+      "photos": 1,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G02",
+      "photos": 8,
+      "undated": 2,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS24",
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS15",
+        "MS24",
+        "MS12",
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G03",
+      "photos": 4,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": 1996,
+      "recommended": "MS26",
+      "offered": [
+        "MS26",
+        "MS22",
+        "MS23",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS19",
+        "MS26",
+        "MS18",
+        "MS22",
+        "MS12",
+        "MS23",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G04",
+      "photos": 12,
+      "undated": 2,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS13",
+        "MS24",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS23",
+        "MS13",
+        "MS15",
+        "MS24",
+        "MS12",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G05",
+      "photos": 2,
+      "undated": 0,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "refused",
+        "children": "refused",
+        "separation": "refused"
+      },
+      "children": 1,
+      "marriageYear": 2019,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G06",
+      "photos": 2,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 2,
+      "marriageYear": 2011,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G07",
+      "photos": 5,
+      "undated": 0,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "granted",
+        "separation": "not_asked"
+      },
+      "children": 2,
+      "marriageYear": 1990,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "child_age",
+        "MS16": "child_age",
+        "MS17": "child_age",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G08",
+      "photos": 4,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "granted"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G09",
+      "photos": 12,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "refused",
+        "separation": "not_asked"
+      },
+      "children": 3,
+      "marriageYear": 2004,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS23",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G10",
+      "photos": 1,
+      "undated": 0,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": 2026,
+      "recommended": "MS18",
+      "offered": [
+        "MS18",
+        "MS21",
+        "MS22",
+        "MS23"
+      ],
+      "playable": [
+        "MS12",
+        "MS18",
+        "MS21",
+        "MS22",
+        "MS23"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "place_or_slot"
+      }
+    },
+    {
+      "label": "G11",
+      "photos": 3,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G12",
+      "photos": 3,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G13",
+      "photos": 5,
+      "undated": 4,
+      "consent": {
+        "parents": "granted",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 1999,
+      "recommended": "MS24",
+      "offered": [
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS26",
+        "MS21"
+      ],
+      "playable": [
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS18",
+        "MS26",
+        "MS21"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "place_or_slot"
+      }
+    },
+    {
+      "label": "G14",
+      "photos": 12,
+      "undated": 4,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS12",
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G15",
+      "photos": 5,
+      "undated": 1,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS13",
+        "MS24",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS21",
+        "MS13",
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G16",
+      "photos": 2,
+      "undated": 2,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS11",
+        "MS24"
+      ],
+      "playable": [
+        "MS13",
+        "MS11",
+        "MS15",
+        "MS24"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G17",
+      "photos": 6,
+      "undated": 1,
+      "consent": {
+        "parents": "granted",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 2,
+      "marriageYear": 2019,
+      "recommended": "MS14",
+      "offered": [
+        "MS14",
+        "MS23",
+        "MS26",
+        "MS13",
+        "MS24",
+        "MS22",
+        "MS21",
+        "MS11"
+      ],
+      "playable": [
+        "MS12",
+        "MS14",
+        "MS23",
+        "MS19",
+        "MS26",
+        "MS13",
+        "MS15",
+        "MS24",
+        "MS18",
+        "MS22",
+        "MS21",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G18",
+      "photos": 12,
+      "undated": 3,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS13",
+        "MS21",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS23",
+        "MS12",
+        "MS13",
+        "MS21",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G19",
+      "photos": 1,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS11",
+      "offered": [
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "playable": [
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G20",
+      "photos": 4,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS23",
+        "MS21",
+        "MS22",
+        "MS12",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G21",
+      "photos": 12,
+      "undated": 4,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "granted",
+        "separation": "not_asked"
+      },
+      "children": 1,
+      "marriageYear": 2016,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS21",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "child_age",
+        "MS16": "child_age",
+        "MS17": "child_age",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G22",
+      "photos": 5,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "refused",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2026,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS22",
+        "MS23",
+        "MS21",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS22",
+        "MS12",
+        "MS23",
+        "MS21",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G23",
+      "photos": 8,
+      "undated": 3,
+      "consent": {
+        "parents": "refused",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2017,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS19",
+        "MS21",
+        "MS18",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS23",
+        "MS19",
+        "MS21",
+        "MS18",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G24",
+      "photos": 12,
+      "undated": 6,
+      "consent": {
+        "parents": "refused",
+        "partner": "granted",
+        "children": "granted",
+        "separation": "refused"
+      },
+      "children": 3,
+      "marriageYear": 2005,
+      "recommended": "MS25",
+      "offered": [
+        "MS25",
+        "MS19",
+        "MS21",
+        "MS23",
+        "MS13",
+        "MS18",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS17",
+        "MS25",
+        "MS16",
+        "MS19",
+        "MS21",
+        "MS23",
+        "MS13",
+        "MS18",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "assembled",
+        "MS16": "assembled",
+        "MS17": "assembled",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G25",
+      "photos": 2,
+      "undated": 1,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS12",
+        "MS15",
+        "MS23",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G26",
+      "photos": 5,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS21",
+        "MS23",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS21",
+        "MS12",
+        "MS23",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G27",
+      "photos": 3,
+      "undated": 0,
+      "consent": {
+        "parents": "refused",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 2,
+      "marriageYear": 2012,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS11",
+        "MS18",
+        "MS22"
+      ],
+      "playable": [
+        "MS23",
+        "MS12",
+        "MS11",
+        "MS18",
+        "MS22"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "place_or_slot"
+      }
+    },
+    {
+      "label": "G28",
+      "photos": 3,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS22",
+        "MS21",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS22",
+        "MS21",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G29",
+      "photos": 2,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G30",
+      "photos": 3,
+      "undated": 0,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "refused",
+        "separation": "refused"
+      },
+      "children": 1,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS14"
+      ],
+      "playable": [
+        "MS13",
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS14"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G31",
+      "photos": 12,
+      "undated": 2,
+      "consent": {
+        "parents": "granted",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2002,
+      "recommended": "MS26",
+      "offered": [
+        "MS26",
+        "MS23",
+        "MS13",
+        "MS24",
+        "MS21",
+        "MS14",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS26",
+        "MS23",
+        "MS12",
+        "MS19",
+        "MS13",
+        "MS15",
+        "MS24",
+        "MS21",
+        "MS18",
+        "MS14",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G32",
+      "photos": 5,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G33",
+      "photos": 3,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS23",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G34",
+      "photos": 2,
+      "undated": 0,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS24",
+      "offered": [
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS14"
+      ],
+      "playable": [
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS14"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G35",
+      "photos": 6,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "granted",
+        "children": "granted",
+        "separation": "not_asked"
+      },
+      "children": 1,
+      "marriageYear": 1990,
+      "recommended": "MS25",
+      "offered": [
+        "MS25",
+        "MS23",
+        "MS19",
+        "MS13",
+        "MS22",
+        "MS18",
+        "MS11"
+      ],
+      "playable": [
+        "MS25",
+        "MS16",
+        "MS23",
+        "MS19",
+        "MS13",
+        "MS12",
+        "MS17",
+        "MS22",
+        "MS18",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "assembled",
+        "MS16": "assembled",
+        "MS17": "assembled",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G36",
+      "photos": 1,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "granted",
+        "children": "refused",
+        "separation": "not_asked"
+      },
+      "children": 1,
+      "marriageYear": 2017,
+      "recommended": "MS11",
+      "offered": [
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "playable": [
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "insufficient_dates",
+        "MS18": "insufficient_dates",
+        "MS19": "insufficient_dates"
+      }
+    },
+    {
+      "label": "G37",
+      "photos": 3,
+      "undated": 0,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G38",
+      "photos": 12,
+      "undated": 3,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS14",
+        "MS24",
+        "MS13",
+        "MS22",
+        "MS23",
+        "MS11"
+      ],
+      "playable": [
+        "MS21",
+        "MS14",
+        "MS15",
+        "MS24",
+        "MS13",
+        "MS22",
+        "MS23",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G39",
+      "photos": 2,
+      "undated": 0,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2026,
+      "recommended": "MS22",
+      "offered": [
+        "MS22"
+      ],
+      "playable": [
+        "MS22"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G40",
+      "photos": 4,
+      "undated": 2,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G41",
+      "photos": 3,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS23",
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "playable": [
+        "MS22",
+        "MS12",
+        "MS23",
+        "MS11",
+        "MS13",
+        "MS21"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G42",
+      "photos": 2,
+      "undated": 0,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS11",
+        "MS13",
+        "MS23",
+        "MS22"
+      ],
+      "playable": [
+        "MS21",
+        "MS11",
+        "MS12",
+        "MS13",
+        "MS23",
+        "MS22"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G43",
+      "photos": 4,
+      "undated": 2,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS22",
+        "MS23",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS22",
+        "MS23",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G44",
+      "photos": 5,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2010,
+      "recommended": "MS26",
+      "offered": [
+        "MS26",
+        "MS21",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS26",
+        "MS21",
+        "MS19",
+        "MS13",
+        "MS18",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G45",
+      "photos": 3,
+      "undated": 2,
+      "consent": {
+        "parents": "granted",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2022,
+      "recommended": "MS24",
+      "offered": [
+        "MS24",
+        "MS22",
+        "MS18",
+        "MS23",
+        "MS21",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS12",
+        "MS18",
+        "MS23",
+        "MS21",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "place_or_slot"
+      }
+    },
+    {
+      "label": "G46",
+      "photos": 3,
+      "undated": 1,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS24",
+        "MS22",
+        "MS14",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS14",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G47",
+      "photos": 2,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G48",
+      "photos": 1,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": 1977,
+      "recommended": "MS13",
+      "offered": [
+        "MS13",
+        "MS11"
+      ],
+      "playable": [
+        "MS13",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G49",
+      "photos": 1,
+      "undated": 1,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS11",
+      "offered": [
+        "MS11",
+        "MS13",
+        "MS24"
+      ],
+      "playable": [
+        "MS11",
+        "MS13",
+        "MS15",
+        "MS24"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G50",
+      "photos": 8,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2004,
+      "recommended": "MS26",
+      "offered": [
+        "MS26",
+        "MS13",
+        "MS22",
+        "MS21",
+        "MS11"
+      ],
+      "playable": [
+        "MS19",
+        "MS26",
+        "MS13",
+        "MS18",
+        "MS22",
+        "MS21",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G51",
+      "photos": 6,
+      "undated": 2,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS24",
+      "offered": [
+        "MS24",
+        "MS21",
+        "MS23",
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS14"
+      ],
+      "playable": [
+        "MS15",
+        "MS24",
+        "MS21",
+        "MS23",
+        "MS22",
+        "MS11",
+        "MS13",
+        "MS14"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G52",
+      "photos": 3,
+      "undated": 2,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G53",
+      "photos": 3,
+      "undated": 0,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 3,
+      "marriageYear": 2013,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS13",
+        "MS18",
+        "MS19",
+        "MS11"
+      ],
+      "playable": [
+        "MS22",
+        "MS13",
+        "MS18",
+        "MS19",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_children_consent",
+        "MS16": "no_children_consent",
+        "MS17": "no_children_consent",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "place_or_slot",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G54",
+      "photos": 5,
+      "undated": 1,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G55",
+      "photos": 8,
+      "undated": 2,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": 2026,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS23",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS21",
+        "MS23",
+        "MS12",
+        "MS13",
+        "MS22",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    },
+    {
+      "label": "G56",
+      "photos": 4,
+      "undated": 1,
+      "consent": {
+        "parents": "granted",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS15",
+        "MS24",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "assembled",
+        "MS15": "assembled",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G57",
+      "photos": 12,
+      "undated": 2,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "granted",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": 2026,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS26",
+        "MS13",
+        "MS23",
+        "MS22",
+        "MS11"
+      ],
+      "playable": [
+        "MS19",
+        "MS21",
+        "MS26",
+        "MS13",
+        "MS23",
+        "MS22",
+        "MS18",
+        "MS11"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "assembled",
+        "MS18": "assembled",
+        "MS19": "assembled"
+      }
+    },
+    {
+      "label": "G58",
+      "photos": 2,
+      "undated": 1,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS22",
+      "offered": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G59",
+      "photos": 3,
+      "undated": 0,
+      "consent": {
+        "parents": "refused",
+        "partner": "not_asked",
+        "children": "not_asked",
+        "separation": "refused"
+      },
+      "children": 0,
+      "marriageYear": null,
+      "recommended": "MS23",
+      "offered": [
+        "MS23",
+        "MS11",
+        "MS22"
+      ],
+      "playable": [
+        "MS23",
+        "MS11",
+        "MS22"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_marriage_year",
+        "MS18": "no_marriage_year",
+        "MS19": "no_marriage_year"
+      }
+    },
+    {
+      "label": "G60",
+      "photos": 5,
+      "undated": 2,
+      "consent": {
+        "parents": "not_asked",
+        "partner": "refused",
+        "children": "not_asked",
+        "separation": "not_asked"
+      },
+      "children": 0,
+      "marriageYear": 1980,
+      "recommended": "MS21",
+      "offered": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "playable": [
+        "MS21",
+        "MS22",
+        "MS11",
+        "MS13"
+      ],
+      "drops": {
+        "MS25": "no_child_info",
+        "MS16": "no_child_info",
+        "MS17": "no_child_info",
+        "MS24": "no_parents_consent",
+        "MS15": "no_parents_consent",
+        "MS26": "no_partner_consent",
+        "MS18": "no_partner_consent",
+        "MS19": "no_partner_consent"
+      }
+    }
+  ]
+}

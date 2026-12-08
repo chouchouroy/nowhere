@@ -32,10 +32,10 @@ await page.screenshot({ path: join(out, "04-photos-desktop.jpg"), type: "jpeg", 
 await page.getByRole("button", { name: "이야기를 찾는다", exact: true }).click();
 await page.getByRole("heading", { name: "확인할 장면" }).waitFor({ timeout: 180000 });
 await page.getByRole("button", { name: "이 확인으로 이야기를 고른다", exact: true }).click();
-await page.getByRole("heading", { name: "아직 이야기가 없습니다" }).waitFor({ timeout: 30000 });
+await page.getByRole("heading", { name: "오늘의 손님" }).waitFor({ timeout: 30000 });
 const body = await page.locator("body").innerText();
 assert.equal(body.includes("NOW HERE"), false);
-assert.match(body, /맞는 이야기가 없습니다/);
+assert.doesNotMatch(body, /20\d\d-\d\d-\d\d/);
 await page.screenshot({ path: join(out, "05-no-story-desktop.jpg"), type: "jpeg", quality: 80 });
 const leaked = requests.filter(item => !item.url.startsWith("http://127.0.0.1:5173") && !item.url.startsWith("data:"));
 const posted = leaked.filter(item => item.method !== "GET" || item.bytes > 0);

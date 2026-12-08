@@ -28,8 +28,7 @@ const external = [];
 const runs = [];
 
 async function openSample(page, id) {
-  await page.goto(base);
-  await page.getByRole("button", { name: "새 게임", exact: true }).click();
+  await page.goto(base + (base.includes("?") ? "&" : "?") + "dev");
   await page.getByRole("button", { name: "개발용 샘플", exact: true }).click();
   const menu = await page.locator("main").innerText();
   assert.doesNotMatch(menu, /NOW HERE|지금 여기|어디에도 없는/, id);

@@ -18,7 +18,9 @@ NOWHERE-008-A에서 같은 구조 위에 대표 사진 확인, 개인정보 삭�
 
 NOWHERE-009에서 Claude Opus가 개발 단계 작가로 Master Story 열두 편(MS11–MS22)을 대본과 장면 변형, 연출 메타데이터까지 썼다. 런타임 서사 LLM은 여전히 없다. 부모, 배우자, 자녀, 이별 작품은 주제별 동의가 있을 때만 고르고, 이별 작품 MS20은 `held`로 보류했다. 새 작품을 쓰거나 고치는 담당자는 [스토리 저작 규격](docs/STORY_AUTHORING.md), [009 보고](poc/phase1b/009/REPORT.md), [Grok 인수인계](poc/phase1b/009/GROK-HANDOVER.md)를 먼저 읽는다. 실제 가족의 생각과 감정을 사실로 쓰지 않는다. 결혼 정보가 없다는 이유로 이혼을, 사진만으로 사망이나 가족관계를 추론하지 않는다. 라이브러리를 고치면 `poc/phase1b/009/FREEZE.json`을 다시 쓰고 코호트를 다시 돌린 뒤 그 사실을 보고한다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 다음 단계로 가지 않는다.
 
-NOWHERE-009-A에서 Claude Opus가 대표작 네 편(MS23–MS26)을 개발 단계에 저작했다. 이어지는 검증, 웹 카탈로그, 평가 자료는 [009-A 보고](poc/phase1b/009a/REPORT.md)에 있다. `supersedes`는 대표작이 조립되는 사용자의 새 추천에만 적용한다. 라이브러리를 수정하면 009의 `FREEZE.json`을 다시 쓰고 새 실행 경로에서 코호트를 다시 돌린다. `runs/v0.1.0`, `runs/v0.2.0`, `009/runs/v0.3.0`은 보존한다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토와 사람 독자 평가 전 다음 단계와 정식 배포는 보류한다.
+NOWHERE-009-A에서 Claude Opus가 대표작 네 편(MS23–MS26)을 개발 단계에 저작했다. 이어지는 검증, 웹 카탈로그, 평가 자료는 [009-A 보고](poc/phase1b/009a/REPORT.md)에 있다. `supersedes`는 대표작이 조립되는 사용자의 새 추천에만 적용한다. 009-A의 동결은 `poc/phase1b/009/FREEZE.json`과 `009a/runs/v0.4.0`이다. 그 파일을 010의 문장 수정으로 다시 쓰지 않는다. `runs/v0.1.0`, `runs/v0.2.0`, `009/runs/v0.3.0`도 보존한다. 작품성과 개인화 체감은 REVIEW REQUIRED다.
+
+NOWHERE-010에서 Cursor Grok이 개인정보 철회, 필드별 사실 출처, 선택적 관계 이력, 추천 복귀, 저장 호환을 보강했다. 보고는 [010 보고](poc/phase1b/010/REPORT.md)이고 연출 인수인계는 [011 인수인계](poc/phase1b/010/HANDOVER-011.md)다. MS20은 계속 `held`다. 새 Master Story와 새 이미지 모델은 없다. MS24와 MS25는 사실 연결만 고쳐 1.0.1이다. 개발용 샘플은 주소에 `dev`가 있을 때만 타이틀에 나온다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 NOWHERE-011과 정식 배포는 시작하지 않는다.
 
 ## 문서 읽는 순서
 

@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS24", "version": "1.0.0", "title": "말버릇", "plan": "../../stories/MS24-habit-of-speech.ko.md",
+  "id": "MS24", "version": "1.0.1", "title": "말버릇", "plan": "../../stories/MS24-habit-of-speech.ko.md",
   "authoredVariants": true,
   "theme": "parents", "activation": "active", "consent": ["parents"], "requires": {"birthDate": true}, "supersedes": ["MS15"], "flagship": "B",
   "taxonomy": {"genre": ["human-drama", "comedy", "period"], "devices": ["point-of-view-switch", "phrase-passed-on"], "twist": "the-phrase-had-a-first-time",

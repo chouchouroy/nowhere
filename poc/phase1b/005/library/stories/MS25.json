@@ -1,6 +1,6 @@
 {
   "schema": "nowhere.story-definition/0.1",
-  "id": "MS25", "version": "1.0.0", "title": "키 재기", "plan": "../../stories/MS25-measuring-height.ko.md",
+  "id": "MS25", "version": "1.0.1", "title": "키 재기", "plan": "../../stories/MS25-measuring-height.ko.md",
   "authoredVariants": true,
   "theme": "children", "activation": "active", "consent": ["children"], "requires": {"kids": true}, "supersedes": ["MS16", "MS17"], "flagship": "C",
   "lifeBind": {"kid": {"gte": 2, "lte": 12}, "kidSlots": ["photo"]},

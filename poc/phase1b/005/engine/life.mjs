@@ -14,7 +14,7 @@ export const LIFE_STAGES = Object.freeze([
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null }[] }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean }, consent: Record<string, string> }} */
+/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null }[] }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean }, consent: Record<string, string>, relationships: { id: string, name: string | null, kind: string, status: string, startedYear: number | null, marriedYear: number | null, endedYear: number | null, use: string }[] }} */
 export function blankLife(id = "local-user") {
   return {
     id, birthDate: null, name: null, honorific: null, address: null,
@@ -23,8 +23,12 @@ export function blankLife(id = "local-user") {
     places: [], jobs: [], interests: [],
     declined: { honorific: false, marriage: false, children: false, places: false, jobs: false, interests: false },
     consent: blankConsent(),
+    relationships: /** @type {{ id: string, name: string | null, kind: string, status: string, startedYear: number | null, marriedYear: number | null, endedYear: number | null, use: string }[]} */ ([]),
   };
 }
+
+// Optional relationship history. It is never inferred from a missing spouse, a missing photo, or a deleted name.
+export const RELATIONSHIP_STATUSES = Object.freeze(["unanswered", "current", "past", "separated", "divorced", "parted"]);
 
 // Story themes that touch real relationships. Nothing is granted by default.
 // Only "granted" lets a theme into story selection. "not_asked" and "refused" both keep it out.
@@ -161,6 +165,16 @@ function lifeStatements(life, today) {
   for (const theme of CONSENT_THEMES) {
     if (life.consent?.[theme] === "granted") out.push({ field: "consent." + theme, value: "granted", source: "user_stated" });
   }
+  for (const rel of life.relationships ?? []) {
+    if (rel?.use !== "granted" || !RELATIONSHIP_STATUSES.includes(rel.status) || rel.status === "unanswered") continue;
+    const key = rel.id || "0";
+    out.push({ field: "relationship[" + key + "].status", value: rel.status, source: "user_stated" });
+    if (rel.name) out.push({ field: "relationship[" + key + "].name", value: rel.name, source: "user_stated" });
+    for (const part of ["startedYear", "marriedYear", "endedYear"]) {
+      const year = validateYear(rel[part], today, { notBefore });
+      if (year.ok && year.year != null) out.push({ field: "relationship[" + key + "]." + part, value: year.year, source: "user_stated" });
+    }
+  }
   return out;
 }
 
@@ -206,6 +220,7 @@ export function datasetFrom(input) {
       userStatement: photo.userStatement ?? null,
       objects: photo.objects ?? [],
       explicitTags: own ? (photo.explicitTags ?? []).filter(tag => !["work", "work_direct", "family", "spouse", "child"].includes(tag)) : [],
+      tagSources: photo.tagSources ?? {},
       fieldSources: {
         capturedAt: confirmed ? "user_confirmed" : (when.dateUncertainty === "exact" ? "photo_metadata" : "unknown"),
         placeType: photo.placeConfirmed ? "user_confirmed" : placeSource,

@@ -182,13 +182,15 @@ export function assemble({ story, variantsDoc, profile, match, seed = "seed-0", 
       frame[part].push({ beat, variant: pick.chosen.id, themes: pick.chosen.themes ?? [], blocks, refs: [...out.refs].sort() });
     }
   }
+  const lifeRefs = lifeRefsOf(story, profile, chapters, frame);
   const pkg = {
     schema: PACKAGE_SCHEMA, engineVersion: ENGINE_VERSION, storyId: story.id, storyVersion: story.version, title: story.title,
     userId: profile.userId, userLabel: profile.label, seed, presentYear, libraryHash: library?.hash ?? null,
     match: { score: match.score, bindings: match.bindings, components: match.components },
     hiddenUnlock: story.hiddenUnlock ?? null, chapters, frame, selections, issues,
     records: [...allRecords].sort(),
-    lifeRefs: lifeRefsOf(story, profile, chapters, frame),
+    lifeRefs,
+    factUses: factUsesOf(profile, chapters, frame, lifeRefs),
     consent: [...(story.consent ?? [])].sort(),
     authorship: { authored: "development-time library (Claude Opus 5.5, " + story.id + " " + story.version + ")",
       assembled: "runtime engine " + ENGINE_VERSION + ", deterministic, no model call" },
@@ -209,6 +211,17 @@ function lifeRefsOf(story, profile, chapters, frame) {
   if (story.slots.some(slot => JSON.stringify(slot.accepts ?? {}).includes('"marriage"')) && info.marriageYear?.ref) refs.add(info.marriageYear.ref);
   for (const theme of story.consent ?? []) if (info.consent?.[theme]?.ref) refs.add(info.consent[theme].ref);
   return [...refs].sort();
+}
+
+function factUsesOf(profile, chapters, frame, lifeRefs) {
+  const ids = new Set(lifeRefs);
+  const take = list => (list ?? []).forEach(ref => { if (profile.facts?.[ref]) ids.add(ref); });
+  chapters.filter(chapter => !chapter.withdrawn).forEach(chapter => take(chapter.refs));
+  Object.values(frame).flat().forEach(piece => take(piece.refs));
+  return [...ids].sort().map(id => ({
+    id,
+    source: profile.facts?.[id]?.source ?? (id.startsWith("life.") || id === "subject.birthDate" ? "user_stated" : "unknown"),
+  }));
 }
 
 export function assignmentCovers({ story, variantsDoc, profile, bindings, presentYear = 2026 }) {

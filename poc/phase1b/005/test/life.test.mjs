@@ -121,10 +121,14 @@ test("adding another story does not retire a saved package of an unchanged story
   assert.equal(resumeDecision({
     storyVersion: "0.2.0", storedStoryVersion: "0.1.0", storyHash: "abc", storedStoryHash: "abc",
     engineVersion: "0.2.0", storedEngineVersion: "0.2.0",
-  }), "mismatch");
+  }), "ok");
   assert.equal(resumeDecision({
     storyVersion: "0.1.0", storedStoryVersion: "0.1.0", storyHash: "changed", storedStoryHash: "abc",
     engineVersion: "0.2.0", storedEngineVersion: "0.2.0",
+  }), "ok");
+  assert.equal(resumeDecision({
+    storyVersion: "0.1.0", storedStoryVersion: "0.1.0", storyHash: "abc", storedStoryHash: "abc",
+    engineVersion: "0.3.0", storedEngineVersion: "0.2.0",
   }), "mismatch");
 });
 

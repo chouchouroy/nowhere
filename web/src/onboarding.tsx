@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { personalize } from "../../poc/phase1b/005/engine/personalize.mjs";
-import { blankLife, changedLifeRefs, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
+import { RELATIONSHIP_STATUSES, blankLife, changedLifeRefs, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
 import { analysisBudget, chooseRepresentatives } from "../../poc/phase1b/005/engine/select.mjs";
 import { buildProfile } from "../../poc/phase1b/005/engine/profile.mjs";
 import { OBJECTS, PLACES, SITUATIONS } from "../../poc/phase1b/005/engine/labels.mjs";
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
-import { library } from "./bundle";
 import { localEntry, type Entry } from "./catalog";
 import { inspectFile, type PhotoDraft } from "./photos";
 import { boundLifeOf, clearRetired, forgetPhoto, retireLifeRefs, retireWhere } from "./privacy";
-import { clearVault, listPackages, listPhotoRows, readCache, readProfile, saveCache, savePackage, savePhoto, saveProfile } from "./vault";
+import { clearVault, listPackages, listPhotoRows, readCache, readEpoch, readProfile, saveCache, savePackage, savePhoto, saveProfile } from "./vault";
 import { VISION_VERSION, loadVision } from "./vision";
 
 type Life = ReturnType<typeof blankLife>;
 type Step = "birth" | "more" | "photos" | "review" | "result";
 type Progress = { label: string; done: number; total: number } | null;
-type Edit = { placeType: string; placeLabel: string; tags: string[]; objects: { value: string; source: string }[]; excluded: boolean; confirmed: boolean; decided: boolean };
+type Edit = {
+  placeType: string; placeLabel: string; placeSource: "model_estimate" | "user_confirmed" | "unknown";
+  tags: { tag: string; source: "model_estimate" | "user_confirmed" }[];
+  objects: { value: string; source: string }[]; note: string; excluded: boolean; decided: boolean;
+};
 type Observation = { placeType?: string; placeLabel?: string; explicitTags?: string[]; objects?: { value: string; source: string }[]; decided?: boolean; visual?: string; sensitive?: unknown };
 
 const placeChoices = PLACES.filter(item => item.id !== "unspecified");
@@ -27,7 +30,19 @@ const THEMES = [
   { id: "parents", label: "부모", note: "어린 시절 사진 너머의 어른을 상상하는 이야기" },
   { id: "partner", label: "배우자", note: "결혼한 해를 아는 경우에만" },
   { id: "children", label: "자녀", note: "자녀의 태어난 해를 아는 경우에만" },
+  { id: "separation", label: "이별", note: "아직 고르는 작품은 없습니다" },
 ] as const;
+const RELATION_LABEL: Record<string, string> = {
+  unanswered: "답하지 않음", current: "지금 함께", past: "지난 관계", separated: "별거", divorced: "이혼", parted: "이별",
+};
+function blankEdit(): Edit {
+  return { placeType: "unspecified", placeLabel: "미분류", placeSource: "unknown", tags: [], objects: [], note: "", excluded: false, decided: false };
+}
+function normalizeEdit(raw: Partial<Edit> & { tags?: Array<string | { tag: string; source: "model_estimate" | "user_confirmed" }>; confirmed?: boolean }): Edit {
+  const source = raw.confirmed ? "user_confirmed" as const : "model_estimate" as const;
+  const tags = (raw.tags ?? []).map(tag => typeof tag === "string" ? { tag, source } : tag);
+  return { ...blankEdit(), ...raw, tags, placeSource: raw.placeSource ?? (raw.confirmed ? "user_confirmed" : "unknown"), note: raw.note ?? "" };
+}
 
 function today() {
   const now = new Date();
@@ -58,6 +73,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [representatives, setRepresentatives] = useState<string[]>([]);
   const generation = useRef(0);
+  const epoch = useRef(0);
   const savedLife = useRef<Life | null>(null);
   const previews = useRef(new Map<string, string>());
   const stamp = today();
@@ -69,20 +85,32 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   useEffect(() => {
     const token = ++generation.current;
     void (async () => {
+      const clock = await readEpoch();
+      if (clock.ok) epoch.current = clock.value;
       const stored = await readProfile();
-      if (token !== generation.current || !stored) return;
-      const raw = stored as Life & { interests?: Array<{ id?: string; label?: string } | string> };
+      if (token !== generation.current) return;
+      if (!stored.ok) { setNotice("이 기기의 프로필을 읽지 못했습니다. 다시 열어 주세요."); return; }
+      if (!stored.value) return;
+      const raw = stored.value as Life & { interests?: Array<{ id?: string; label?: string } | string> };
       const loaded = {
         ...freshLife(), ...raw,
         declined: { ...freshLife().declined, ...(raw.declined ?? {}) },
         consent: { ...freshLife().consent, ...(raw.consent ?? {}) },
+        relationships: raw.relationships ?? [],
         interests: (raw.interests ?? []).map((item, index) => typeof item === "string" ? { id: "interest-" + index, label: item } : { id: item.id, label: item.label ?? "" }),
       };
       setLife(loaded);
       savedLife.current = loaded;
       const rows = await listPhotoRows();
       if (token !== generation.current) return;
-      setDrafts(rows.map(row => ({ ...(row.meta as PhotoDraft), id: row.id, blob: row.blob, status: "ready" as const, name: String((row.meta as { name?: string }).name ?? "사진") })));
+      if (!rows.ok) { setNotice("저장한 사진을 읽지 못했습니다."); return; }
+      const restored: Record<string, Edit> = {};
+      setDrafts(rows.value.map(row => {
+        const meta = row.meta as PhotoDraft & { edit?: Edit };
+        if (meta.edit) restored[row.id] = normalizeEdit(meta.edit);
+        return { ...meta, id: row.id, blob: row.blob, status: "ready" as const, name: String(meta.name ?? "사진") };
+      }));
+      setEdits(restored);
     })();
   }, []);
 
@@ -101,22 +129,34 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     return year.ok ? "" : "그 해는 생년보다 앞이거나 아직 오지 않았습니다.";
   }
 
+  async function currentEpoch() {
+    const clock = await readEpoch();
+    if (clock.ok) epoch.current = clock.value;
+    return clock;
+  }
   async function remember(next: Life, removed?: { kind: keyof ReturnType<typeof boundLifeOf>; value: string }) {
-    const stored = await saveProfile(next);
+    const clock = await currentEpoch();
+    if (!clock.ok) {
+      setNotice("저장 상태를 확인하지 못해 프로필을 쓰지 않았습니다.");
+      return clock;
+    }
+    const stored = await saveProfile(next, clock.value);
     if (!stored.ok) {
-      setNotice(stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
+      setNotice(stored.reason === "stale" ? "다른 곳에서 기록이 지워져 이 프로필은 저장하지 않았습니다." : stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
       return stored;
     }
     // Every save compares the stored profile with the new one by fact id. A package that used a changed or removed fact is retired.
     const changed = savedLife.current ? changedLifeRefs(savedLife.current, next, stamp) : [];
     savedLife.current = next;
     const precise = await retireLifeRefs(changed);
-    // Packages saved before NOWHERE-009 carry no fact ids. For them the 008-A value rule still runs.
-    const legacy = removed?.value ? await retireWhere((bound, _photos, row) => {
-      if (row.pkg?.lifeRefs) return false;
-      const list = bound[removed.kind];
-      return Array.isArray(list) ? list.includes(removed.value) : list === removed.value;
+    // Packages from before fact ids exist cannot say which fact they used. A changed fact retires all of them.
+    const legacy = changed.length || removed?.value ? await retireWhere((bound, _photos, row) => {
+      if (row.pkg?.lifeRefs?.length) return false;
+      if (changed.length) return true;
+      const list = removed ? bound[removed.kind] : undefined;
+      return Array.isArray(list) ? list.includes(removed?.value ?? "") : list === removed?.value;
     }) : { ok: true as const, retired: [] as string[] };
+    await currentEpoch();
     const retired = [...precise.retired, ...legacy.retired];
     if (!precise.ok || !legacy.ok) setNotice("관련 작품의 일부를 지우지 못했습니다. 그 작품은 이어할 수 없게 막아 두었습니다.");
     else if (retired.length) {
@@ -158,10 +198,14 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
 
   async function removeDraft(id: string) {
     const token = generation.current;
-    setDrafts(current => current.filter(photo => photo.id !== id));
     const removed = await forgetPhoto(id);
+    await currentEpoch();
     if (!alive(token)) return;
-    if (!removed.ok) { setNotice("사진을 저장소에서 모두 지우지 못했습니다."); return; }
+    if (!removed.ok) {
+      setNotice(removed.partial ? "일부만 지워졌습니다. 빼기를 다시 누르면 나머지를 지웁니다." : "사진을 지우지 못했습니다. 다시 시도해 주세요.");
+      return;
+    }
+    setDrafts(current => current.filter(photo => photo.id !== id));
     if (removed.retired.length) {
       const play = await onWithdraw(removed.retired);
       setNotice(play && "ok" in play && !play.ok ? "사진은 지웠지만 진행 기록은 남아 있습니다." : "그 사진이 들어간 작품은 이어할 수 없게 지웠습니다.");
@@ -209,18 +253,30 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       const observation = cached ?? await vision!(draft.blob);
       if (!alive(token)) return;
       if (!cached) {
-        const saved = await saveCache(key, observation);
+        const clock = await currentEpoch();
+        if (!alive(token) || !clock.ok) return;
+        const saved = await saveCache(key, observation, clock.value);
         if (!alive(token)) return;
-        if (!saved.ok) { setNotice("분석 결과를 저장할 수 없습니다."); setProgress(null); return; }
+        if (!saved.ok) {
+          if (saved.reason !== "stale") setNotice("분석 결과를 저장할 수 없습니다.");
+          setProgress(null);
+          return;
+        }
       }
       nextEdits[id] = {
         placeType: observation.placeType ?? "unspecified", placeLabel: observation.placeLabel ?? "미분류",
-        tags: [...(observation.explicitTags ?? [])], objects: observation.objects ?? [],
-        excluded: false, confirmed: false, decided: Boolean(observation.decided),
+        placeSource: observation.placeType && observation.placeType !== "unspecified" ? "model_estimate" : "unknown",
+        tags: (observation.explicitTags ?? []).map(tag => ({ tag, source: "model_estimate" as const })),
+        objects: (observation.objects ?? []).map(item => ({ ...item, source: item.source || "model_estimate" })),
+        note: "", excluded: false, decided: Boolean(observation.decided),
       };
     }
     if (!alive(token)) return;
-    setEdits(current => ({ ...current, ...nextEdits }));
+    setEdits(current => {
+      const next = { ...current };
+      for (const [id, fresh] of Object.entries(nextEdits)) if (!current[id]) next[id] = fresh;
+      return next;
+    });
     setProgress(null);
     setStep("review");
   }
@@ -231,33 +287,40 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     const usable = drafts.filter(item => item.status === "ready" && item.blob);
     for (const draft of usable) {
       if (!alive(token)) return;
+      const clock = await currentEpoch();
+      if (!alive(token) || !clock.ok) return;
       const saved = await savePhoto({
         id: draft.id, blob: draft.blob as Blob,
-        meta: { id: draft.id, name: draft.name, capturedAt: draft.capturedAt ?? null, capturedClock: draft.capturedClock ?? null, timePrecision: draft.timePrecision ?? "missing", dateUncertainty: draft.dateUncertainty ?? "missing", dateSource: draft.dateSource ?? "missing" },
-      });
+        meta: { id: draft.id, name: draft.name, capturedAt: draft.capturedAt ?? null, capturedClock: draft.capturedClock ?? null, timePrecision: draft.timePrecision ?? "missing", dateUncertainty: draft.dateUncertainty ?? "missing", dateSource: draft.dateSource ?? "missing", edit: edits[draft.id] ?? null },
+      }, clock.value);
       if (!alive(token)) return;
       if (!saved.ok) {
-        setNotice(saved.reason === "quota" ? "저장 공간이 부족합니다. 사진 수를 줄여 다시 시도해 주세요." : "이 브라우저에 사진을 저장할 수 없습니다.");
+        setNotice(saved.reason === "stale" ? "기록이 지워져 이 사진은 다시 저장하지 않았습니다." : saved.reason === "quota" ? "저장 공간이 부족합니다. 사진 수를 줄여 다시 시도해 주세요." : "이 브라우저에 사진을 저장할 수 없습니다.");
         return;
       }
     }
     const profileSaved = await remember(life);
     if (!alive(token)) return;
     if (!profileSaved.ok) {
-      setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
+      if (profileSaved.reason !== "stale") setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
       return;
     }
     const photos = usable.map(draft => {
-      const edit = edits[draft.id];
-      const confirmed = Boolean(edit?.confirmed);
+      const edit = edits[draft.id] ?? blankEdit();
+      const tags = edit.tags ?? [];
       return {
         id: draft.id, capturedAt: draft.capturedAt, dateSource: draft.dateSource ?? "missing",
-        placeType: edit?.placeType ?? "unspecified", placeLabel: edit?.placeLabel ?? "미분류",
-        visual: edit?.placeLabel && edit.placeType !== "unspecified" ? edit.placeLabel : "확인되지 않은 장면",
-        explicitTags: edit?.tags ?? [], objects: (edit?.objects ?? []).map(item => ({ ...item, source: confirmed ? "user_confirmed" : item.source })),
-        placeConfirmed: confirmed, tagsConfirmed: confirmed, excluded: Boolean(edit?.excluded),
-        placeSource: confirmed ? "user_confirmed" : (edit ? "model_estimate" : "unknown"),
-        situationSource: confirmed ? "user_confirmed" : "unknown",
+        placeType: edit.placeType, placeLabel: edit.placeLabel,
+        visual: edit.placeLabel && edit.placeType !== "unspecified" ? edit.placeLabel : "확인되지 않은 장면",
+        explicitTags: tags.map(tag => tag.tag),
+        tagSources: Object.fromEntries(tags.map(tag => [tag.tag, tag.source])),
+        objects: edit.objects,
+        userStatement: edit.note.trim() || null,
+        placeConfirmed: edit.placeSource === "user_confirmed",
+        tagsConfirmed: false,
+        excluded: edit.excluded,
+        placeSource: edit.placeSource,
+        situationSource: "unknown",
       };
     });
     let profile;
@@ -265,10 +328,12 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     catch { setNotice("생년월일을 확인해 주세요."); return; }
     const previous = await listPackages();
     if (!alive(token)) return;
-    const history = previous.map(item => {
+    if (!previous.ok) { setNotice("저장한 작품을 확인하지 못했습니다. 다시 시도해 주세요."); return; }
+    const history = previous.value.map(item => {
       const row = item as { storyId?: string; twist?: string };
       return { storyId: row.storyId, twist: row.twist };
     }).filter(item => item.storyId);
+    const { library } = await import("./bundle");
     const result = personalize({ library, profile, presentYear: Number(stamp.slice(0, 4)), history, today: stamp });
     if (!alive(token)) return;
     if (!result.pkg || !result.story) {
@@ -277,14 +342,16 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       setStep("result");
       return;
     }
+    const clock = await currentEpoch();
+    if (!alive(token) || !clock.ok) return;
     const stored = await savePackage(result.pkg.hash, {
       hash: result.pkg.hash, storyId: result.story.id, storyVersion: result.story.version, storyHash: hashOf(result.story),
       twist: result.story.taxonomy?.twist ?? null, pkg: result.pkg, boundPhotos: result.pkg.records ?? [], boundLife: boundLifeOf(life),
-    });
+    }, clock.value);
     if (!alive(token)) return;
     if (!stored.ok) {
       setPrepared(null);
-      setNotice(stored.reason === "quota" ? "저장 공간이 부족해 작품을 보관하지 못했습니다." : "작품을 이 기기에 저장하지 못했습니다.");
+      setNotice(stored.reason === "stale" ? "기록이 지워져 이 작품은 저장하지 않았습니다." : stored.reason === "quota" ? "저장 공간이 부족해 작품을 보관하지 못했습니다." : "작품을 이 기기에 저장하지 못했습니다.");
       return;
     }
     setPrepared(localEntry(result.pkg, result.story));
@@ -293,17 +360,18 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   }
 
   function editOf(id: string): Edit {
-    return edits[id] ?? { placeType: "unspecified", placeLabel: "미분류", tags: [], objects: [], excluded: false, confirmed: false, decided: false };
+    return edits[id] ?? blankEdit();
   }
   function patchEdit(id: string, patch: Partial<Edit>) {
-    setEdits(current => ({ ...current, [id]: { ...editOf(id), ...current[id], ...patch, confirmed: true } }));
+    setEdits(current => ({ ...current, [id]: { ...editOf(id), ...current[id], ...patch } }));
   }
 
   async function eraseAll() {
     generation.current += 1;
     const cleared = await clearVault();
     const erased = await onErase();
-    clearRetired();
+    if (cleared.ok) clearRetired();
+    await currentEpoch();
     savedLife.current = null;
     for (const url of previews.current.values()) URL.revokeObjectURL(url);
     previews.current.clear();
@@ -378,20 +446,56 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
           </div>)}
           <button className="utility" type="button" onClick={() => update({ children: { state: "provided", people: [...life.children.people, { id: crypto.randomUUID(), name: null, birthYear: null }] } })}>한 명 더</button>
         </details>
+        <details className="fold" open={(life.relationships ?? []).length > 0}><summary>관계</summary>
+          <p className="section-note">적고 싶을 때만 적습니다. 비워 두어도 다른 이야기는 할 수 있고, 적지 않은 것으로 헤어진 관계를 짐작하지 않습니다.</p>
+          {(life.relationships ?? []).map((rel, index) => <div key={rel.id} className="quiet-form">
+            <Field label="이름 또는 별명"><input value={rel.name ?? ""} onChange={event => {
+              const relationships = life.relationships.map((item, itemIndex) => itemIndex === index ? { ...item, name: event.target.value || null } : item);
+              update({ relationships });
+            }} /></Field>
+            <label className="quiet-field"><span>상태</span>
+              <select aria-label="관계 상태" value={rel.status} onChange={event => {
+                const relationships = life.relationships.map((item, itemIndex) => itemIndex === index ? { ...item, status: event.target.value } : item);
+                update({ relationships });
+              }}>{RELATIONSHIP_STATUSES.map(status => <option key={status} value={status}>{RELATION_LABEL[status]}</option>)}</select>
+            </label>
+            <button className="utility" type="button" aria-pressed={rel.use === "granted"} onClick={() => {
+              const use = rel.use === "granted" ? "withdrawn" : "granted";
+              const relationships = life.relationships.map((item, itemIndex) => itemIndex === index ? { ...item, use } : item);
+              const next = { ...life, relationships };
+              update({ relationships });
+              void remember(next);
+            }}>{rel.use === "granted" ? "이 관계의 이야기를 쓰는 중 / 끄기" : "이 관계의 이야기는 쓰지 않음"}</button>
+            <button className="utility" type="button" onClick={() => {
+              const relationships = life.relationships.filter((_, itemIndex) => itemIndex !== index);
+              const next = { ...life, relationships };
+              update({ relationships });
+              void remember(next);
+            }}>빼기</button>
+          </div>)}
+          <button className="utility" type="button" onClick={() => update({ relationships: [...(life.relationships ?? []), { id: crypto.randomUUID(), name: null, kind: "partner", status: "unanswered", startedYear: null, marriedYear: null, endedYear: null, use: "not_asked" }] })}>관계 하나 더</button>
+        </details>
         <details className="fold" data-fold="themes" open={Object.values(life.consent ?? {}).some(value => value !== "not_asked")}><summary>이야기에 담아도 되는 주제</summary>
-          <p className="section-note">켜 둔 주제만 작품에 씁니다. 적어 둔 정보가 있어도 꺼 두면 쓰지 않습니다. 언제든 끌 수 있고, 끄면 그 주제의 작품은 이어할 수 없게 지웁니다. 꺼 두어도 다른 작품은 그대로 할 수 있습니다.</p>
+          <p className="section-note">켜 둔 주제만 작품에 씁니다. 끄면 그 주제를 쓴 작품은 이어할 수 없게 지웁니다. 꺼 두어도 다른 작품은 할 수 있습니다.</p>
           {THEMES.map(theme => {
-            const on = life.consent?.[theme.id] === "granted";
+            const state = life.consent?.[theme.id] ?? "not_asked";
+            const on = state === "granted";
+            const label = state === "granted" ? "쓰는 중" : state === "withdrawn" ? "켰다가 끔" : state === "refused" ? "쓰지 않음" : "아직 고르지 않음";
             return <div key={theme.id} className="quiet-form">
-              <span>{theme.label} · <small>{theme.note}</small></span>
+              <span>{theme.label} · {label} · <small>{theme.note}</small></span>
               <button className="utility" type="button" data-theme={theme.id} aria-pressed={on} onClick={() => {
-                const next = { ...life, consent: { ...life.consent, [theme.id]: on ? "refused" : "granted" } };
+                const nextState = on ? "withdrawn" : "granted";
+                const next = { ...life, consent: { ...life.consent, [theme.id]: nextState } };
                 update({ consent: next.consent });
                 void remember(next);
-              }}>{on ? "쓰는 중 / 끄기" : "쓰지 않음 / 켜기"}</button>
+              }}>{on ? "그만 쓴다" : "이 주제를 쓴다"}</button>
+              {state === "not_asked" && <button className="utility" type="button" onClick={() => {
+                const next = { ...life, consent: { ...life.consent, [theme.id]: "refused" } };
+                update({ consent: next.consent });
+                void remember(next);
+              }}>쓰지 않기</button>}
             </div>;
           })}
-          <p className="section-note">헤어짐을 다루는 작품은 아직 고를 수 없습니다.</p>
         </details>
         <ListFold title="살아온 곳" items={life.places.map(item => item.label)} onAdd={value => addText("places", value)} onRemove={index => {
           const removed = life.places[index];
@@ -445,11 +549,11 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
             <img src={preview} alt="" className="review-photo" />
             <div>
               <p>{draft.capturedAt || "날짜 없음"}{draft.capturedClock ? ` ${draft.capturedClock}` : ""}{draft.timeZone === "unspecified" && draft.capturedClock ? " · 시간대 미상" : ""}</p>
-              <p className="section-note">{edit.decided ? "모델이 추정한 장면입니다." : "장소가 분명하지 않습니다."} {edit.confirmed ? "직접 고친 내용입니다." : ""}</p>
+              <p className="section-note">{edit.placeSource === "user_confirmed" ? "장소는 직접 고친 내용입니다." : edit.decided ? "장소는 모델의 추정입니다." : "장소가 분명하지 않습니다."} 사물과 태그는 직접 고친 것만 확인된 사실입니다.</p>
               <label className="quiet-field"><span>장소</span>
                 <select aria-label="장소" value={edit.placeType} onChange={event => {
                   const place = PLACES.find(item => item.placeType === event.target.value);
-                  patchEdit(id, { placeType: event.target.value, placeLabel: place?.ko ?? "미분류" });
+                  patchEdit(id, { placeType: event.target.value, placeLabel: place?.ko ?? "미분류", placeSource: "user_confirmed" });
                 }}>
                   <option value="unspecified">미분류</option>
                   {placeChoices.map(place => <option key={place.id} value={place.placeType}>{place.ko}</option>)}
@@ -458,8 +562,9 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
               <div className="chips">{tagChoices.map(tag => {
                 const tagId = tag.tag;
                 if (!tagId) return null;
-                return <button key={tag.id} type="button" className="utility" aria-pressed={edit.tags.includes(tagId)} onClick={() => {
-                  const tags = edit.tags.includes(tagId) ? edit.tags.filter(item => item !== tagId) : [...edit.tags, tagId];
+                const selected = edit.tags.some(item => item.tag === tagId);
+                return <button key={tag.id} type="button" className="utility" aria-pressed={selected} onClick={() => {
+                  const tags = selected ? edit.tags.filter(item => item.tag !== tagId) : [...edit.tags, { tag: tagId, source: "user_confirmed" as const }];
                   patchEdit(id, { tags });
                 }}>{tag.ko}</button>;
               })}</div>
@@ -479,6 +584,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
                   {objectChoices.map(item => <option key={item.id} value={item.id}>{item.ko}</option>)}
                 </select>
               </label>
+              <label className="quiet-field"><span>짧은 기억</span><input aria-label="짧은 기억" value={edit.note} placeholder="비워 두어도 됩니다" onChange={event => patchEdit(id, { note: event.target.value })} /></label>
               <button className="utility" type="button" onClick={() => patchEdit(id, { excluded: !edit.excluded })}>{edit.excluded ? "이야기에 다시 넣기" : "이 장면은 쓰지 않기"}</button>
             </div>
           </li>;
@@ -495,7 +601,6 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         <button className="utility" type="button" onClick={() => setStep("photos")}>사진으로 돌아간다</button>
       </>}
       {notice && <p role="status" className="notice">{notice}</p>}
-      <button className="utility" type="button" onClick={onSamples}>개발용 샘플</button>
       <button className="utility" type="button" onClick={() => { void eraseAll(); }}>이 기기의 기록 지우기</button>
     </div>
   </section>;

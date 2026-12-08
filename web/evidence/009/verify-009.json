@@ -53,8 +53,8 @@
     "title": "다른 정류장",
     "storyId": "MS13",
     "lifeRefs": [
-      "life.interest[ea2a0bc5-f437-4eea-a2cd-ad4622c26e40]",
-      "life.place[6f7d3cbc-53ff-4e56-a5d6-a3049313c488]"
+      "life.interest[ffd70e0e-3cc1-4f39-8613-d8b44ef2f90b]",
+      "life.place[930d374a-fbe9-4f6d-99b5-a457812940ba]"
     ],
     "records": [
       "sha256:5ad3cc2f4154b296b06cbd1a8c52913b59219d65a10baa4e7c734049b83d6412"

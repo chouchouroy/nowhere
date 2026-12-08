@@ -29,7 +29,7 @@ export function indexUserDevice(dataset) {
       const objectSource = object && typeof object === "object" ? object.source : (source.objects ?? "model_estimate");
       add(memory, "objects[" + index + "]", value, objectSource);
     });
-    for (const tag of memory.explicitTags ?? []) add(memory, "tag." + tag, tag, source.tags ?? "model_estimate");
+    for (const tag of memory.explicitTags ?? []) add(memory, "tag." + tag, tag, memory.tagSources?.[tag] ?? source.tags ?? "model_estimate");
   }
   return immutable(facts);
 }

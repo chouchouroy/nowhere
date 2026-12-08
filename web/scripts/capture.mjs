@@ -52,7 +52,7 @@ await shot("01-title-desktop");
 await page.setViewportSize({ width: 390, height: 844 });
 await shot("02-title-mobile");
 await page.setViewportSize({ width: 1280, height: 800 });
-await click("새 게임");
+await page.goto("http://localhost:5173/?dev");
 await click("개발용 샘플");
 await shot("03-dev-users");
 await page.getByRole("button", { name: /^B/ }).click();
@@ -104,8 +104,7 @@ if (!resumed.includes(mid.slice(0, 12)) && resumed !== mid) {
 await shot("11-resume-b");
 
 async function finish(file, button) {
-  await page.goto("http://localhost:5173/");
-  await click("새 게임");
+  await page.goto("http://localhost:5173/?dev");
   await click("개발용 샘플");
   await page.getByRole("button", { name: button }).click();
   await shot(file + "-start");

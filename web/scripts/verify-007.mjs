@@ -67,7 +67,11 @@ async function layout(page) {
 }
 
 async function start(page, id, touch = false) {
-  await click(page, "새 게임", touch);
+  const url = new URL(page.url());
+  if (!url.searchParams.has("dev")) {
+    url.searchParams.set("dev", "");
+    await page.goto(url.toString());
+  }
   await click(page, "개발용 샘플", touch);
   const entry = page.locator(`[data-entry="${id}"]`);
   if (touch) await entry.tap();
@@ -201,7 +205,7 @@ async function resilience() {
 
     await click(page, "멈춤", true);
     await click(page, "타이틀로", true);
-    await click(page, "새 게임", true);
+    if (!new URL(page.url()).searchParams.has("dev")) await page.goto(new URL("/?dev", page.url()).toString());
     await click(page, "개발용 샘플", true);
     const unchanged = await raw(page);
     await page.locator('[data-entry="C-MS04"]').tap();
@@ -217,7 +221,7 @@ async function resilience() {
       ["{", /손상/],
       [JSON.stringify({ ...old, session: { ...old.session, queue: [{ if: {}, then: [] }] } }), /손상/],
       [JSON.stringify({ ...old, session: { ...old.session, queue: {} } }), /손상/],
-      [JSON.stringify({ ...old, packageHash: "previous" }), /버전/],
+      [JSON.stringify({ ...old, packageHash: "previous" }), /실행할 수 없는/],
       [JSON.stringify({ ...JSON.parse(saved), session: { ...old.session, carriedClues: ["changed"] } }), /손상/],
     ]) {
       await page.evaluate(({ key, file }) => localStorage.setItem(key, file), { key: saveKey, file });
@@ -243,7 +247,7 @@ async function resilience() {
     assert.match(await page.getByRole("status").innerText(), /공간이 부족/);
 
     await page.reload();
-    await click(page, "새 게임", true);
+    if (!new URL(page.url()).searchParams.has("dev")) await page.goto(new URL("/?dev", page.url()).toString());
     await click(page, "개발용 샘플", true);
     await click(page, "저장 기록 삭제", true);
     await click(page, "기록 삭제", true);
@@ -270,10 +274,9 @@ async function fixture() {
     const pkg = JSON.parse(readFileSync(new URL("../../poc/phase1b/005/test/single-chapter.fixture.json", import.meta.url), "utf8"));
     const endings = [];
     for (const option of ["window", "door"]) {
-      await page.goto(base);
+      await page.goto(new URL("/?dev", base).toString());
       await page.evaluate(async pkg => {
-        const loadedCatalog = performance.getEntriesByType("resource").find(resource => new URL(resource.name).pathname === "/src/catalog.ts");
-        const { CATALOG } = await import(loadedCatalog?.name ?? "/src/catalog.ts");
+        const { CATALOG } = await import("/src/catalog-samples.ts");
         CATALOG.push({ id: pkg.storyId, user: "시험", title: pkg.title, pkg, story: { id: pkg.storyId } });
       }, pkg);
       // The deck is rendered when the title interaction opens it.
