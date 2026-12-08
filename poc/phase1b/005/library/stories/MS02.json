@@ -1,0 +1,15 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS02", "version": "0.1.0", "title": "열한 번째 마감", "plan": "../../stories/MS02-eleventh-closing.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["loop-comedy", "suspense"], "devices": ["time-loop", "perspective-truth"], "twist": "identity-of-holder",
+    "emotion": ["laughter", "near-miss", "farewell"], "structure": "loop-per-chapter", "supernatural": true,
+    "protagonistRole": "recruited-helper", "mechanics": ["sound-tell", "farewell-party", "passed-loop"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "slots": [
+    {"id": "c1", "required": true, "weight": 2, "accepts": {"families": ["library", "shop", "market", "broadcast", "festival", "workshop", "warehouse", "transit"]}, "strong": {"tagsAll": ["work_direct"]}},
+    {"id": "c2", "required": true, "weight": 2, "accepts": {"families": ["library", "shop", "market", "broadcast", "festival", "workshop", "warehouse", "transit"]}, "strong": {"tagsAll": ["work_direct"]}},
+    {"id": "c3", "required": false, "weight": 1, "accepts": {"families": ["library", "shop", "market", "broadcast", "festival", "workshop", "warehouse", "transit"]}, "strong": {"tagsAll": ["work_direct"]}},
+    {"id": "c4", "required": false, "weight": 1, "accepts": {"families": ["library", "shop", "market", "broadcast", "festival", "workshop", "warehouse", "transit"]}, "strong": {"tagsAll": ["work_direct"]}}
+  ]
+}

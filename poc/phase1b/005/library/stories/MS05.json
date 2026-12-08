@@ -1,0 +1,13 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS05", "version": "0.1.0", "title": "인수인계 노트", "plan": "../../stories/MS05-handover-note.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["epistolary-mystery"], "devices": ["fake-parallel-world", "false-hypothesis", "cross-perspective"], "twist": "same-place-other-hours",
+    "emotion": ["curiosity", "chill", "unseen-colleague"], "structure": "letters", "supernatural": false,
+    "protagonistRole": "correspondent", "mechanics": ["notebook", "night-defect", "inspection-deadline"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "slots": [
+    {"id": "desk", "required": true, "weight": 2, "accepts": {"tagsAll": ["work"], "notFamilies": ["medical", "transit", "street"]}, "strong": {"tagsAll": ["work_direct"]}},
+    {"id": "elsewhere", "required": true, "weight": 1, "accepts": {"notFamilies": ["medical", "unknown"]}, "strong": {"tagsAll": ["work"]}}
+  ]
+}

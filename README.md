@@ -8,7 +8,7 @@ NOWHERE는 사용자의 사진과 생애 정보로 단 하나의 시간 미스�
 
 ## 현재 상태
 
-Phase 0 기준 문서 단계다. 실행할 앱, 설치할 패키지, 내려받은 모델은 없다.
+Phase 1 실험 단계다. 실행할 앱, 설치할 패키지는 없다. 2026-12-08 NOWHERE-005로 전략을 바꿨다. 개발 단계에 저작한 작품 라이브러리에서 런타임이 LLM 없이 사용자 기억에 맞는 작품을 고르고 조립한다. 기술 PoC는 통과했고 작품성은 독립 평가 전이다. [콘텐츠 아키텍처](docs/CONTENT_ARCHITECTURE.md) · [005 보고](poc/phase1b/005/README.md)
 
 기준 문서는 다음이다.
 
@@ -22,6 +22,7 @@ Phase 0 기준 문서 단계다. 실행할 앱, 설치할 패키지, 내려받�
 - [docs/POC_PLAN.md](docs/POC_PLAN.md)
 - [docs/ROADMAP.md](docs/ROADMAP.md)
 - [docs/DECISIONS.md](docs/DECISIONS.md)
+- [docs/CONTENT_ARCHITECTURE.md](docs/CONTENT_ARCHITECTURE.md)
 
 확정된 요구사항, 비교 후보, 미확정 사항은 [docs/DECISIONS.md](docs/DECISIONS.md)에 모아 둔다. 기술 성능 수치는 출처가 있는 외부 자료와 아직 없는 자체 검증을 구분한다.
 
@@ -35,4 +36,4 @@ Phase 0 기준 문서 단계다. 실행할 앱, 설치할 패키지, 내려받�
 
 ## 다음 단계
 
-Phase 1은 개발 PC의 로컬 런타임에서 합성 기억으로 한국어 스토리 품질을 비교하는 실험부터 시작한다. 실험 절차는 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다. Phase 0 문서 검토가 끝나기 전에 Phase 1을 시작하지 않는다.
+NOWHERE-005 결과의 ChatGPT 독립 콘텐츠·코드 검토와 독립 작품성 평가를 기다린다. 그 전에는 다음 단계를 시작하지 않는다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.

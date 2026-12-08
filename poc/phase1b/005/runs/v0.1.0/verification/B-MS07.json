@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "chapters": 2,
+  "withdrawn": 0,
+  "pathsPerChapter": {
+   "shift": 27,
+   "before": 3
+  },
+  "hiddenCombinations": 81,
+  "hiddenReachable": true,
+  "orderings": 2,
+  "records": 2
+ }
+}

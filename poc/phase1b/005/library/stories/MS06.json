@@ -1,0 +1,15 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS06", "version": "0.1.0", "title": "같은 사람", "plan": "../../stories/MS06-same-person.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["human-drama", "mystery"], "devices": ["cross-perspective", "another-person-past-future"], "twist": "identity-across-decades",
+    "emotion": ["question", "late-recognition", "open-answer"], "structure": "linear-chapters", "supernatural": false,
+    "protagonistRole": "advisor", "mechanics": ["name-changes", "repeated-habits", "chosen-then"]},
+  "sensitivePolicy": "avoid", "minStages": 3, "gapPolicy": "skip",
+  "characters": {"eunho": {"name": "백은호", "anchor": {"slot": "late", "age": 61}, "min": 18, "max": 95}},
+  "slots": [
+    {"id": "late", "required": true, "weight": 2, "prefer": "latest", "accepts": {"notFamilies": ["home", "medical", "unknown"]}, "strong": {"families": ["transit", "market", "festival", "library", "broadcast"]}},
+    {"id": "middle", "required": true, "weight": 2, "prefer": "latest", "order": {"before": "late"}, "accepts": {"notFamilies": ["home", "medical", "unknown"]}, "strong": {"families": ["transit", "market", "festival", "library", "broadcast"]}},
+    {"id": "early", "required": true, "weight": 2, "prefer": "earliest", "order": {"before": "middle"}, "accepts": {"notFamilies": ["home", "medical", "unknown"]}, "strong": {"families": ["transit", "market", "festival", "library", "broadcast"]}}
+  ]
+}

@@ -1,0 +1,194 @@
+{
+ "A": {
+  "best": "MS01",
+  "score": 0.871,
+  "playable": "MS01",
+  "runnerUp": "MS10",
+  "excluded": [
+   {
+    "storyId": "MS04",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "notice",
+       "origin"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 1,
+      "need": 2
+     }
+    ]
+   }
+  ],
+  "afterFirst": [
+   {
+    "storyId": "MS10",
+    "score": 0.814,
+    "repeatPenalty": 0
+   },
+   {
+    "storyId": "MS02",
+    "score": 0.791,
+    "repeatPenalty": 0
+   },
+   {
+    "storyId": "MS03",
+    "score": 0.789,
+    "repeatPenalty": 0
+   }
+  ]
+ },
+ "B": {
+  "best": "MS07",
+  "score": 0.9,
+  "playable": "MS07",
+  "runnerUp": "MS09",
+  "excluded": [
+   {
+    "storyId": "MS01",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "d1",
+       "d2"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 0,
+      "need": 2
+     }
+    ]
+   },
+   {
+    "storyId": "MS02",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "c2"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 1,
+      "need": 2
+     }
+    ]
+   },
+   {
+    "storyId": "MS04",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "notice",
+       "origin"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 1,
+      "need": 2
+     }
+    ]
+   },
+   {
+    "storyId": "MS06",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "early"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 2,
+      "need": 3
+     }
+    ]
+   }
+  ],
+  "afterFirst": [
+   {
+    "storyId": "MS09",
+    "score": 0.8,
+    "repeatPenalty": 0
+   },
+   {
+    "storyId": "MS05",
+    "score": 0.692,
+    "repeatPenalty": 0
+   },
+   {
+    "storyId": "MS08",
+    "score": 0.612,
+    "repeatPenalty": 0
+   }
+  ]
+ },
+ "C": {
+  "best": "MS04",
+  "score": 0.912,
+  "playable": "MS04",
+  "runnerUp": "MS09",
+  "excluded": [
+   {
+    "storyId": "MS01",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "d1",
+       "d2"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 0,
+      "need": 2
+     }
+    ]
+   },
+   {
+    "storyId": "MS07",
+    "exclusions": [
+     {
+      "code": "required_slot_unfilled",
+      "slots": [
+       "shift",
+       "before"
+      ]
+     },
+     {
+      "code": "too_few_stages",
+      "have": 0,
+      "need": 2
+     }
+    ]
+   }
+  ],
+  "afterFirst": [
+   {
+    "storyId": "MS09",
+    "score": 0.765,
+    "repeatPenalty": 0
+   },
+   {
+    "storyId": "MS10",
+    "score": 0.757,
+    "repeatPenalty": 0
+   },
+   {
+    "storyId": "MS05",
+    "score": 0.638,
+    "repeatPenalty": 0
+   }
+  ]
+ }
+}

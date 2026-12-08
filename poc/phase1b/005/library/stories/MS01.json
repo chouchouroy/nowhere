@@ -1,0 +1,38 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS01", "version": "0.1.0", "title": "비가 온 쪽", "plan": "../../stories/MS01-rain-side.ko.md",
+  "authoredVariants": true,
+  "taxonomy": {"genre": ["procedural-mystery", "small-courtroom"], "devices": ["perspective-truth", "false-hypothesis"], "twist": "deliberate-loser",
+    "emotion": ["tension", "suspicion", "late-respect"], "structure": "case-per-chapter", "supernatural": false,
+    "protagonistRole": "witness", "mechanics": ["weather-evidence", "reopened-ruling", "license-hearing"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip", "presentYear": 2026,
+  "characters": {
+    "eulju": {"name": "노을주", "anchor": {"present": true, "age": 65}, "min": 25, "max": 70, "appearsIn": ["d1", "d2", "d3", "d4"]},
+    "dogyeong": {"name": "한도경", "anchor": {"present": true, "age": 58}, "min": 20, "max": 75, "appearsIn": ["d1", "d2", "d3", "d4"]},
+    "taeo": {"name": "기태오", "anchor": {"present": true, "age": 40}, "min": 0, "max": 120, "appearsIn": []}
+  },
+  "slots": [
+    {"id": "d1", "required": true, "weight": 2, "beats": ["dispute.file", "dispute.testimony", "dispute.record", "dispute.choice", "dispute.close"],
+     "accepts": {"anyOf": [{"families": ["transit"], "tagsAll": ["rain"]}, {"families": ["street"], "tagsAll": ["snow"]}, {"families": ["library"], "tagsAll": ["rain"]}]},
+     "strong": {"tagsAny": ["rain", "snow"]}},
+    {"id": "d2", "required": true, "weight": 2, "beats": ["dispute.file", "dispute.testimony", "dispute.record", "dispute.choice", "dispute.close"],
+     "accepts": {"anyOf": [{"families": ["transit"], "tagsAll": ["rain"]}, {"families": ["street"], "tagsAll": ["snow"]}, {"families": ["library"], "tagsAll": ["rain"]}]},
+     "strong": {"tagsAny": ["rain", "snow"]}},
+    {"id": "d3", "required": false, "weight": 1, "beats": ["dispute.file", "dispute.testimony", "dispute.record", "dispute.choice", "dispute.close"],
+     "accepts": {"anyOf": [{"families": ["transit"], "tagsAll": ["rain"]}, {"families": ["street"], "tagsAll": ["snow"]}, {"families": ["library"], "tagsAll": ["rain"]}]},
+     "strong": {"tagsAny": ["rain", "snow"]}},
+    {"id": "d4", "required": false, "weight": 1, "beats": ["dispute.file", "dispute.testimony", "dispute.record", "dispute.choice", "dispute.close"],
+     "accepts": {"anyOf": [{"families": ["transit"], "tagsAll": ["rain"]}, {"families": ["street"], "tagsAll": ["snow"]}, {"families": ["library"], "tagsAll": ["rain"]}]},
+     "strong": {"tagsAny": ["rain", "snow"]}}
+  ],
+  "frame": {"prologue": ["prologue.summons"], "hidden": ["hidden.firstpage"], "finale": ["finale.hearing", "finale.lastday"]},
+  "hiddenUnlock": {"all": [{"clueCount": "K-sky", "gte": 2}, {"count": {"flag": "asked", "eq": true}, "gte": 1}]},
+  "mandatoryBeats": ["prologue.summons", "dispute.record", "dispute.choice", "finale.hearing", "finale.lastday"],
+  "clues": {
+    "K-torn-page": {"label": "노을주 기록부의 찢긴 첫 장", "scope": "prologue"},
+    "K-weather-first": {"label": "노을주는 날씨부터 묻는다", "scope": "prologue"},
+    "K-sky": {"label": "패소 뒤 하늘을 보는 도경", "scope": "chapter"},
+    "K-ink": {"label": "날씨 칸만 다른 잉크", "scope": "chapter"},
+    "K-protected": {"label": "도경이 지킨 사람", "scope": "chapter"}
+  }
+}

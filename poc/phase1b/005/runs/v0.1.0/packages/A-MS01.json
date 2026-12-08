@@ -1,0 +1,1416 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.1.0",
+ "storyId": "MS01",
+ "storyVersion": "0.1.0",
+ "title": "비가 온 쪽",
+ "userId": "synthetic-rich-1988",
+ "userLabel": "A",
+ "seed": "nowhere-005-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "35a5c68f6d3e4a3d39f42d59f7e3c00e2e8feb1a2974b3ddd13a8cd2534a6b6e",
+ "match": {
+  "score": 0.871,
+  "bindings": {
+   "d1": "mem-a-04",
+   "d2": "mem-a-08",
+   "d3": "mem-a-10"
+  },
+  "components": {
+   "quality": 1,
+   "coverage": 0.75,
+   "requiredStrength": 1,
+   "specificity": 0.667,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": {
+  "all": [
+   {
+    "clueCount": "K-sky",
+    "gte": 2
+   },
+   {
+    "count": {
+     "flag": "asked",
+     "eq": true
+    },
+    "gte": 1
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "slot": "d1",
+   "memoryId": "mem-a-04",
+   "secondary": null,
+   "stage": "teens",
+   "date": "2004-11-02",
+   "ages": {
+    "eulju": 43,
+    "dogyeong": 36
+   },
+   "beats": [
+    {
+     "beat": "dispute.file",
+     "variant": "dispute.file.transit",
+     "meta": {
+      "caseLabel": "라디오 침수 배상"
+     },
+     "themes": [],
+     "blocks": [
+      {
+       "n": "사건 기록. ⟨2004년 11월 2일⟩. 장소는 ⟨시내버스 창가⟩.",
+       "refs": [
+        "mem-a-04.capturedAt",
+        "mem-a-04.placeLabel"
+       ]
+      },
+      {
+       "n": "신청인 오세라, 전파사 주인. 피신청인 한도경, 당시 ⟨36⟩세.",
+       "refs": []
+      },
+      {
+       "n": "손님이 맡긴 진공관 라디오를 도경이 고쳐 버스로 돌려보냈다. 라디오는 전파사에 도착했을 때 속까지 젖어 있었다.",
+       "refs": []
+      },
+      {
+       "n": "원판정: 운반 중 과실. 한도경이 수리비 전액과 손님 위로금을 배상한다. 조정관 노을주, 당시 ⟨43⟩세.",
+       "refs": []
+      },
+      {
+       "s": "노을주",
+       "t": "한도경 씨는 그날 아무 말도 안 했습니다. 서명하고 나갔어요.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.testimony",
+     "variant": "dispute.testimony.transit",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "재조정실. 오세라는 그때보다 목소리가 작다. 진술은 그때와 같다.",
+       "refs": []
+      },
+      {
+       "s": "오세라",
+       "t": "맑은 날이었어요. 비 올 날씨면 제가 라디오를 버스로 보내라고 했겠어요?",
+       "refs": []
+      },
+      {
+       "s": "오세라",
+       "t": "도경 씨가 버스에서 보온병을 쏟았대요. 본인이 그렇게 말했어요.",
+       "refs": []
+      },
+      {
+       "n": "방청석 끝에 젊은 남자가 하나 앉아 있다. 오세라는 진술하는 내내 그쪽을 보지 않는다.",
+       "refs": []
+      },
+      {
+       "n": "도경은 고개를 끄덕인다. 자기가 보온병을 쏟았다는 말에도.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.record",
+     "variant": "dispute.record.transit",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "s": "노을주",
+       "t": "증인. 그날의 기록이 있습니까?",
+       "refs": []
+      },
+      {
+       "record": "mem-a-04",
+       "ref": "rec",
+       "caption": "그날의 창가"
+      },
+      {
+       "n": "기록의 관찰 원문: \"⟨비 오는 유리창과 이어폰 줄.⟩\"",
+       "refs": [
+        "mem-a-04.visual"
+       ]
+      },
+      {
+       "s": "노을주",
+       "t": "비가 왔군요.",
+       "refs": []
+      },
+      {
+       "n": "오세라가 처음으로 방청석 끝을 본다. 그날 라디오를 받으러 정류장에 나간 사람은 전파사의 수습생이었다. 그는 라디오를 벤치에 두고 우산을 사러 갔다.",
+       "refs": []
+      },
+      {
+       "n": "라디오는 버스에 타기 전에 이미 젖었다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.choice",
+     "variant": "dispute.choice",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "기록 카드 한 장이 탁자 위에 있다. 이것을 정정 기록부에 붙이면 원판정은 뒤집힌다.",
+       "refs": []
+      },
+      {
+       "n": "도경이 당신을 본다. 부탁하는 얼굴은 아니다. 기다리는 얼굴이다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "outcome",
+        "prompt": "기록을 어떻게 하는가",
+        "options": [
+         {
+          "id": "submit",
+          "label": "기록을 제출한다",
+          "set": {
+           "outcome": "public"
+          },
+          "then": [
+           {
+            "n": "노을주가 기록 카드를 정정 기록부에 붙인다. 원판정은 취소된다.",
+            "refs": []
+           },
+           {
+            "n": "정정 기록에는 그날 실제로 무슨 일이 있었는지, 누가 거기 있었는지가 함께 적힌다. 방청석 끝의 사람이 고개를 숙인다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "withhold",
+          "label": "제출하지 않는다",
+          "set": {
+           "outcome": "withheld"
+          },
+          "then": [
+           {
+            "n": "당신은 기록 카드를 다시 집어넣는다. 원판정은 유지된다.",
+            "refs": []
+           },
+           {
+            "n": "도경이 일어나 당신에게 고개를 숙인다. 인사인지 감사인지 당신은 모른다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "ask",
+          "label": "도경에게 먼저 묻는다",
+          "set": {
+           "asked": true
+          },
+          "then": [
+           {
+            "n": "복도. 자판기 불빛. 당신은 도경에게 묻는다. 알고 있었느냐고.",
+            "refs": []
+           },
+           {
+            "s": "한도경",
+            "t": "그 수습생, 그 주에 잘리면 다음 데가 없었어요. 라디오 하나 값이면 됐으니까.",
+            "refs": []
+           },
+           {
+            "s": "한도경",
+            "t": "이름만 빼 주세요. 정정이 꼭 필요하면.",
+            "refs": []
+           },
+           {
+            "clue": "K-protected"
+           },
+           {
+            "choice": {
+             "id": "sealed",
+             "prompt": "이름을 어떻게 하는가",
+             "options": [
+              {
+               "id": "seal",
+               "label": "이름을 비공개로 하고 정정을 신청한다",
+               "set": {
+                "outcome": "sealed"
+               },
+               "then": [
+                {
+                 "n": "노을주가 정정 기록의 한 줄을 검게 칠한다. 원판정은 취소되고 이름은 남지 않는다.",
+                 "refs": []
+                },
+                {
+                 "s": "노을주",
+                 "t": "봉인은 제 권한으로 합니다. 제가 할 수 있는 마지막 것들 중 하나예요.",
+                 "refs": []
+                }
+               ]
+              },
+              {
+               "id": "cover",
+               "label": "그대로 덮는다",
+               "set": {
+                "outcome": "covered"
+               },
+               "then": [
+                {
+                 "n": "당신은 아무것도 신청하지 않는다. 도경은 자판기에서 커피 두 잔을 뽑아 하나를 당신에게 준다.",
+                 "refs": []
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "dispute.close",
+     "variant": "dispute.close.transit",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "조정실을 나서며 도경은 처마 밑에서 하늘을 본다. 맑은 날이다. 그는 오래 본다.",
+       "refs": []
+      },
+      {
+       "clue": "K-sky"
+      },
+      {
+       "n": "노을주의 기록부에서 이 사건의 날씨 칸만 잉크 색이 다르다. 다른 칸은 검은색, 날씨 칸만 푸른 기가 도는 검은색이다.",
+       "refs": []
+      },
+      {
+       "clue": "K-ink"
+      },
+      {
+       "if": {
+        "flag": "outcome",
+        "eq": "public"
+       },
+       "then": [
+        {
+         "n": "오세라는 수습생과 함께 나간다. 둘은 계단에서 한 번도 말하지 않는다. 그래도 같이 내려간다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "outcome",
+        "eq": "withheld"
+       },
+       "then": [
+        {
+         "n": "오세라는 혼자 나간다. 수습생은 그녀가 나간 뒤에 나간다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "mem-a-04.capturedAt",
+    "mem-a-04.placeLabel",
+    "mem-a-04.visual"
+   ],
+   "records": [
+    "mem-a-04"
+   ],
+   "hash": "1440ca9e1efdb6af8a991cc10f8cf46b56a43fef14f47180b8e4b73d2024d697"
+  },
+  {
+   "slot": "d2",
+   "memoryId": "mem-a-08",
+   "secondary": null,
+   "stage": "twenties",
+   "date": "2016-01-08",
+   "ages": {
+    "eulju": 55,
+    "dogyeong": 48
+   },
+   "beats": [
+    {
+     "beat": "dispute.file",
+     "variant": "dispute.file.street",
+     "meta": {
+      "caseLabel": "배달 자전거 파손"
+     },
+     "themes": [],
+     "blocks": [
+      {
+       "n": "사건 기록. ⟨2016년 1월 8일⟩. 장소는 ⟨골목⟩.",
+       "refs": [
+        "mem-a-08.capturedAt",
+        "mem-a-08.placeLabel"
+       ]
+      },
+      {
+       "n": "신청인 남궁희, 신문보급소장. 피신청인 한도경, 당시 ⟨48⟩세.",
+       "refs": []
+      },
+      {
+       "n": "새벽에 골목을 후진하던 도경의 수리 트럭 뒤에서 보급소의 배달 자전거가 발견됐다. 앞바퀴가 접혀 있었다.",
+       "refs": []
+      },
+      {
+       "n": "원판정: 후진 중 과실. 한도경이 자전거값과 그날 못 돌린 신문값을 배상한다. 조정관 노을주, 당시 ⟨55⟩세.",
+       "refs": []
+      },
+      {
+       "s": "노을주",
+       "t": "이 사건도 이의 신청이 없습니다. 트럭에는 블랙박스가 없었어요. 있었어도 안 냈을 사람이죠.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.testimony",
+     "variant": "dispute.testimony.street",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "재조정실. 남궁희는 서류를 손바닥으로 누른 채 말한다.",
+       "refs": []
+      },
+      {
+       "s": "남궁희",
+       "t": "길은 말라 있었어요. 미끄러질 일이 없는 날이었다고요.",
+       "refs": []
+      },
+      {
+       "s": "남궁희",
+       "t": "자전거는 골목 벽에 세워 놨었고, 트럭이 그걸 밀었어요.",
+       "refs": []
+      },
+      {
+       "n": "방청석 끝에 패딩 모자를 눌러쓴 청년이 하나 앉아 있다. 남궁희는 진술하는 내내 그쪽을 보지 않는다.",
+       "refs": []
+      },
+      {
+       "n": "도경은 고개를 끄덕인다. 자전거가 벽에 세워져 있었다는 말에도.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.record",
+     "variant": "dispute.record.street",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "s": "노을주",
+       "t": "증인. 그날의 기록이 있습니까?",
+       "refs": []
+      },
+      {
+       "record": "mem-a-08",
+       "ref": "rec",
+       "caption": "그날의 골목"
+      },
+      {
+       "n": "기록의 관찰 원문: \"⟨자전거 안장 위의 눈.⟩\"",
+       "refs": [
+        "mem-a-08.visual"
+       ]
+      },
+      {
+       "s": "노을주",
+       "t": "눈이 있었군요. 마른 길이 아니었어요.",
+       "refs": []
+      },
+      {
+       "n": "남궁희가 처음으로 방청석 끝을 본다. 그날 첫 배달을 나간 사람은 보급소에 들어온 지 사흘 된 소년이었다. 그는 트럭이 오기 전에 눈길에 자전거와 함께 넘어졌다.",
+       "refs": []
+      },
+      {
+       "n": "트럭은 쓰러진 자전거 앞에서 멈췄을 뿐이다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.choice",
+     "variant": "dispute.choice",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "기록 카드 한 장이 탁자 위에 있다. 이것을 정정 기록부에 붙이면 원판정은 뒤집힌다.",
+       "refs": []
+      },
+      {
+       "n": "도경이 당신을 본다. 부탁하는 얼굴은 아니다. 기다리는 얼굴이다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "outcome",
+        "prompt": "기록을 어떻게 하는가",
+        "options": [
+         {
+          "id": "submit",
+          "label": "기록을 제출한다",
+          "set": {
+           "outcome": "public"
+          },
+          "then": [
+           {
+            "n": "노을주가 기록 카드를 정정 기록부에 붙인다. 원판정은 취소된다.",
+            "refs": []
+           },
+           {
+            "n": "정정 기록에는 그날 실제로 무슨 일이 있었는지, 누가 거기 있었는지가 함께 적힌다. 방청석 끝의 사람이 고개를 숙인다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "withhold",
+          "label": "제출하지 않는다",
+          "set": {
+           "outcome": "withheld"
+          },
+          "then": [
+           {
+            "n": "당신은 기록 카드를 다시 집어넣는다. 원판정은 유지된다.",
+            "refs": []
+           },
+           {
+            "n": "도경이 일어나 당신에게 고개를 숙인다. 인사인지 감사인지 당신은 모른다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "ask",
+          "label": "도경에게 먼저 묻는다",
+          "set": {
+           "asked": true
+          },
+          "then": [
+           {
+            "n": "복도. 자판기 불빛. 당신은 도경에게 묻는다. 알고 있었느냐고.",
+            "refs": []
+           },
+           {
+            "s": "한도경",
+            "t": "사흘 된 애였어요. 넘어졌다고 하면 그날로 끝이에요. 그 보급소는 그런 데였어요.",
+            "refs": []
+           },
+           {
+            "s": "한도경",
+            "t": "이름만 빼 주세요. 정정이 꼭 필요하면.",
+            "refs": []
+           },
+           {
+            "clue": "K-protected"
+           },
+           {
+            "choice": {
+             "id": "sealed",
+             "prompt": "이름을 어떻게 하는가",
+             "options": [
+              {
+               "id": "seal",
+               "label": "이름을 비공개로 하고 정정을 신청한다",
+               "set": {
+                "outcome": "sealed"
+               },
+               "then": [
+                {
+                 "n": "노을주가 정정 기록의 한 줄을 검게 칠한다. 원판정은 취소되고 이름은 남지 않는다.",
+                 "refs": []
+                },
+                {
+                 "s": "노을주",
+                 "t": "봉인은 제 권한으로 합니다. 제가 할 수 있는 마지막 것들 중 하나예요.",
+                 "refs": []
+                }
+               ]
+              },
+              {
+               "id": "cover",
+               "label": "그대로 덮는다",
+               "set": {
+                "outcome": "covered"
+               },
+               "then": [
+                {
+                 "n": "당신은 아무것도 신청하지 않는다. 도경은 자판기에서 커피 두 잔을 뽑아 하나를 당신에게 준다.",
+                 "refs": []
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "dispute.close",
+     "variant": "dispute.close.street",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "조정실을 나서며 도경은 처마 밑에서 하늘을 본다. 구름이 낮다. 그는 오래 본다.",
+       "refs": []
+      },
+      {
+       "clue": "K-sky"
+      },
+      {
+       "n": "노을주의 기록부에서 이 사건의 날씨 칸만 잉크 색이 다르다. 고친 날짜는 판정일보다 몇 해 뒤다.",
+       "refs": []
+      },
+      {
+       "clue": "K-ink"
+      },
+      {
+       "if": {
+        "flag": "outcome",
+        "eq": "public"
+       },
+       "then": [
+        {
+         "n": "남궁희가 청년의 모자를 벗겨 손에 쥐여 준다. 지금은 보급소에서 일하지 않는 얼굴이다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "outcome",
+        "eq": "withheld"
+       },
+       "then": [
+        {
+         "n": "청년은 남궁희보다 먼저 나간다. 문을 닫기 전에 도경 쪽으로 고개를 한 번 숙인다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "mem-a-08.capturedAt",
+    "mem-a-08.placeLabel",
+    "mem-a-08.visual"
+   ],
+   "records": [
+    "mem-a-08"
+   ],
+   "hash": "64de52dc2d9167684b52518ae878d6b7d20a5b19efdce53fbeb462f78a87a1cf"
+  },
+  {
+   "slot": "d3",
+   "memoryId": "mem-a-10",
+   "secondary": null,
+   "stage": "thirties",
+   "date": "2022-06-05",
+   "ages": {
+    "eulju": 61,
+    "dogyeong": 54
+   },
+   "beats": [
+    {
+     "beat": "dispute.file",
+     "variant": "dispute.file.library",
+     "meta": {
+      "caseLabel": "반납 도서 훼손"
+     },
+     "themes": [],
+     "blocks": [
+      {
+       "n": "사건 기록. ⟨2022년 6월 5일⟩. 장소는 ⟨구립도서관 반납 데스크⟩.",
+       "refs": [
+        "mem-a-10.capturedAt",
+        "mem-a-10.placeLabel"
+       ]
+      },
+      {
+       "n": "신청인 변주호, 시설 담당. 피신청인 한도경, 당시 ⟨54⟩세.",
+       "refs": []
+      },
+      {
+       "n": "도경이 고친 무인 반납함에서 나온 책 열한 권이 젖어 있었다. 신청인은 반납함 이음새가 샌다고 주장했다.",
+       "refs": []
+      },
+      {
+       "n": "원판정: 수리 하자. 한도경이 책값과 반납함 재수리비를 배상한다. 조정관 노을주, 당시 ⟨61⟩세.",
+       "refs": []
+      },
+      {
+       "s": "노을주",
+       "t": "이 사람은 자기가 고친 물건이 샌다는 말을 듣고도 가만히 있었어요. 그게 제일 이상했습니다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.testimony",
+     "variant": "dispute.testimony.library",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "재조정실. 변주호는 반납함 도면을 펼쳐 온다. 이음새마다 빨간 동그라미가 있다.",
+       "refs": []
+      },
+      {
+       "s": "변주호",
+       "t": "그날 비 안 왔습니다. 비가 안 왔는데 책이 젖었으면 반납함이 샌 거죠.",
+       "refs": []
+      },
+      {
+       "s": "변주호",
+       "t": "반납함 안쪽에 물 자국도 있었고요.",
+       "refs": []
+      },
+      {
+       "n": "방청석 끝에 도서관 명찰을 단 사람이 하나 앉아 있다. 변주호는 진술하는 내내 그쪽을 보지 않는다.",
+       "refs": []
+      },
+      {
+       "n": "도경은 고개를 끄덕인다. 이음새가 샌다는 말에도.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.record",
+     "variant": "dispute.record.library",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "s": "노을주",
+       "t": "증인. 그날의 기록이 있습니까?",
+       "refs": []
+      },
+      {
+       "record": "mem-a-10",
+       "ref": "rec",
+       "caption": "그날의 반납 데스크"
+      },
+      {
+       "n": "기록의 관찰 원문: \"⟨젖은 우산과 반납 도장.⟩\" 상황: \"⟨비 오는 날의 근무.⟩\"",
+       "refs": [
+        "mem-a-10.visual",
+        "mem-a-10.situation"
+       ]
+      },
+      {
+       "s": "노을주",
+       "t": "비가 왔고, 반납은 데스크에서 도장으로 받았군요.",
+       "refs": []
+      },
+      {
+       "n": "변주호가 처음으로 방청석 끝을 본다. 그날 수습 기간이던 신입이 반납 카트를 열린 문가에 두었다. 비는 카트 위로 들이쳤다. 젖은 책은 나중에 반납함에 옮겨졌다.",
+       "refs": []
+      },
+      {
+       "n": "반납함은 새지 않았다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "dispute.choice",
+     "variant": "dispute.choice",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "기록 카드 한 장이 탁자 위에 있다. 이것을 정정 기록부에 붙이면 원판정은 뒤집힌다.",
+       "refs": []
+      },
+      {
+       "n": "도경이 당신을 본다. 부탁하는 얼굴은 아니다. 기다리는 얼굴이다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "outcome",
+        "prompt": "기록을 어떻게 하는가",
+        "options": [
+         {
+          "id": "submit",
+          "label": "기록을 제출한다",
+          "set": {
+           "outcome": "public"
+          },
+          "then": [
+           {
+            "n": "노을주가 기록 카드를 정정 기록부에 붙인다. 원판정은 취소된다.",
+            "refs": []
+           },
+           {
+            "n": "정정 기록에는 그날 실제로 무슨 일이 있었는지, 누가 거기 있었는지가 함께 적힌다. 방청석 끝의 사람이 고개를 숙인다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "withhold",
+          "label": "제출하지 않는다",
+          "set": {
+           "outcome": "withheld"
+          },
+          "then": [
+           {
+            "n": "당신은 기록 카드를 다시 집어넣는다. 원판정은 유지된다.",
+            "refs": []
+           },
+           {
+            "n": "도경이 일어나 당신에게 고개를 숙인다. 인사인지 감사인지 당신은 모른다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "ask",
+          "label": "도경에게 먼저 묻는다",
+          "set": {
+           "asked": true
+          },
+          "then": [
+           {
+            "n": "복도. 자판기 불빛. 당신은 도경에게 묻는다. 알고 있었느냐고.",
+            "refs": []
+           },
+           {
+            "s": "한도경",
+            "t": "수습 기간이었어요. 첫 사고가 기록에 남으면 정규 심사에서 떨어져요.",
+            "refs": []
+           },
+           {
+            "s": "한도경",
+            "t": "이름만 빼 주세요. 정정이 꼭 필요하면.",
+            "refs": []
+           },
+           {
+            "clue": "K-protected"
+           },
+           {
+            "choice": {
+             "id": "sealed",
+             "prompt": "이름을 어떻게 하는가",
+             "options": [
+              {
+               "id": "seal",
+               "label": "이름을 비공개로 하고 정정을 신청한다",
+               "set": {
+                "outcome": "sealed"
+               },
+               "then": [
+                {
+                 "n": "노을주가 정정 기록의 한 줄을 검게 칠한다. 원판정은 취소되고 이름은 남지 않는다.",
+                 "refs": []
+                },
+                {
+                 "s": "노을주",
+                 "t": "봉인은 제 권한으로 합니다. 제가 할 수 있는 마지막 것들 중 하나예요.",
+                 "refs": []
+                }
+               ]
+              },
+              {
+               "id": "cover",
+               "label": "그대로 덮는다",
+               "set": {
+                "outcome": "covered"
+               },
+               "then": [
+                {
+                 "n": "당신은 아무것도 신청하지 않는다. 도경은 자판기에서 커피 두 잔을 뽑아 하나를 당신에게 준다.",
+                 "refs": []
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "beat": "dispute.close",
+     "variant": "dispute.close.library",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "조정실을 나서며 도경은 처마 밑에서 하늘을 본다. 그는 오래 본다.",
+       "refs": []
+      },
+      {
+       "clue": "K-sky"
+      },
+      {
+       "n": "노을주의 기록부에서 이 사건의 날씨 칸만 잉크 색이 다르다. 연필로 '비?'라고 적었다가 지우고 펜으로 다시 썼다.",
+       "refs": []
+      },
+      {
+       "clue": "K-ink"
+      },
+      {
+       "if": {
+        "flag": "outcome",
+        "eq": "public"
+       },
+       "then": [
+        {
+         "n": "명찰을 단 사람이 변주호에게 다가가 무언가 말한다. 변주호는 도면을 접는다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "outcome",
+        "eq": "withheld"
+       },
+       "then": [
+        {
+         "n": "명찰을 단 사람은 끝까지 앉아 있다. 마지막으로 불이 꺼질 때까지.",
+         "refs": []
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "mem-a-10.capturedAt",
+    "mem-a-10.placeLabel",
+    "mem-a-10.situation",
+    "mem-a-10.visual"
+   ],
+   "records": [
+    "mem-a-10"
+   ],
+   "hash": "b7c2b3c4d77709a666c76fec1442ac50c00e770b706d0879f1a74316db6367c2"
+  }
+ ],
+ "frame": {
+  "prologue": [
+   {
+    "beat": "prologue.summons",
+    "variant": "prologue.summons",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "등기 봉투. 생활분쟁 조정실의 직인.",
+      "refs": []
+     },
+     {
+      "n": "\"귀하는 아래 분쟁의 당일 현장에 있었던 사람으로 기록돼 있습니다. 재조정을 위해 증언을 요청합니다.\"",
+      "refs": []
+     },
+     {
+      "caselist": [
+       {
+        "slot": "d1",
+        "memoryId": "mem-a-04",
+        "date": "2004-11-02",
+        "place": "시내버스 창가",
+        "label": "라디오 침수 배상"
+       },
+       {
+        "slot": "d2",
+        "memoryId": "mem-a-08",
+        "date": "2016-01-08",
+        "place": "골목",
+        "label": "배달 자전거 파손"
+       },
+       {
+        "slot": "d3",
+        "memoryId": "mem-a-10",
+        "date": "2022-06-05",
+        "place": "구립도서관 반납 데스크",
+        "label": "반납 도서 훼손"
+       }
+      ]
+     },
+     {
+      "n": "목록의 피신청인은 모두 같은 사람이다. 수리공 한도경. 그는 모든 사건에서 졌고, 한 번도 이의를 내지 않았다.",
+      "refs": []
+     },
+     {
+      "cue": "조정실. 형광등 하나가 늦게 켜진다.",
+      "refs": []
+     },
+     {
+      "n": "조정관 노을주는 퇴임을 두 주 앞두고 있다. 책상 위의 기록부는 두껍고, 첫 장이 찢겨 나가 있다.",
+      "refs": []
+     },
+     {
+      "clue": "K-torn-page"
+     },
+     {
+      "s": "노을주",
+      "t": "다음 주에 한도경 씨의 공공수리소 허가 심사가 있습니다. 경쟁 업체에서 이 패소 기록들을 심사위원회에 냈어요.",
+      "refs": []
+     },
+     {
+      "s": "노을주",
+      "t": "기록이 이대로면 허가는 안 나옵니다. 정정은 재조정으로만 할 수 있고요.",
+      "refs": []
+     },
+     {
+      "n": "그녀는 펜 뚜껑을 열고, 사건 내용보다 먼저 묻는다.",
+      "refs": []
+     },
+     {
+      "s": "노을주",
+      "t": "그날, 거기 날씨가 어땠습니까?",
+      "refs": []
+     },
+     {
+      "clue": "K-weather-first"
+     }
+    ],
+    "refs": []
+   }
+  ],
+  "hidden": [
+   {
+    "beat": "hidden.firstpage",
+    "variant": "hidden.firstpage",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "1985년. 조정실의 창. 빗줄기가 유리에 사선으로 붙는다.",
+      "refs": []
+     },
+     {
+      "n": "이 장은 노을주의 기록부에서 찢겨 나간 첫 장이다. 바꿀 수 없는 과거다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-torn-page"
+     },
+     {
+      "n": "피신청인 한도경, 열일곱. 가게 유리창 파손. 상대 증인이 말한다. \"맑은 날이었어요. 돌을 던진 게 아니면 유리가 왜 깨집니까.\"",
+      "refs": []
+     },
+     {
+      "n": "신참 조정관 노을주, 스물넷. 그녀는 서류를 본다. 창밖을 보지 않는다.",
+      "refs": []
+     },
+     {
+      "n": "당신은 방청석의 이름 없는 사람이다. 당신은 창밖을 본다. 할 수 있는 일은 없다.",
+      "refs": []
+     },
+     {
+      "n": "판정. 배상. 소년은 서명하고 나간다. 처마 밑에서 그는 하늘을 본다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-sky"
+     },
+     {
+      "n": "몇 해 뒤, 노을주는 그날의 기상 기록을 찾아낸다. 판정은 이미 확정됐다. 그녀는 이 장을 찢는다. 그날부터 모든 기록의 첫 줄에 날씨를 쓴다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-weather-first"
+     }
+    ],
+    "refs": []
+   }
+  ],
+  "finale": [
+   {
+    "beat": "finale.hearing",
+    "variant": "finale.hearing",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "허가 심사장. 긴 탁자. 물컵들.",
+      "refs": []
+     },
+     {
+      "n": "경쟁 수리점의 기태오가 일어나 패소 기록을 읽는다. 그는 마흔이다. 그는 도경이 지는 것을 직접 봤다고 말한다. 그 말은 사실이다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-sky"
+     },
+     {
+      "if": {
+       "count": {
+        "flag": "outcome",
+        "eq": "public"
+       },
+       "gte": 2
+      },
+      "then": [
+       {
+        "n": "정정 기록이 공개로 둘 이상 붙어 있다. 심사위원들이 기록을 넘긴다. 허가는 나온다.",
+        "refs": []
+       },
+       {
+        "n": "그리고 도경이 대신 졌던 사람들의 이름이 심사 기록에 남는다.",
+        "refs": []
+       },
+       {
+        "s": "한도경",
+        "t": "허가 받으려고 산 게 아닌데요.",
+        "refs": []
+       },
+       {
+        "n": "기태오가 처음으로 도경을 똑바로 본다. 그 시선에서 무언가 하나가 빠져나간다.",
+        "refs": []
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "count": {
+          "flag": "outcome",
+          "in": [
+           "public",
+           "sealed"
+          ]
+         },
+         "gte": 1
+        },
+        "then": [
+         {
+          "n": "정정 기록이 있다. 그러나 이름이 검게 칠해진 줄이 섞여 있다. 심사위원 하나가 봉인을 문제 삼는다.",
+          "refs": []
+         },
+         {
+          "n": "노을주가 일어선다. 퇴임 이틀 전의 조정관이 마지막 권한으로 봉인을 유지한다고 말한다. 징계 회부는 그녀가 감수한다.",
+          "refs": []
+         },
+         {
+          "s": "노을주",
+          "t": "이름을 지킨 건 제가 아니라 피신청인입니다. 저는 처음으로 그걸 받아 적었을 뿐이에요.",
+          "refs": []
+         },
+         {
+          "n": "허가는 나온다.",
+          "refs": []
+         }
+        ],
+        "else": [
+         {
+          "n": "정정 기록이 없다. 허가는 떨어진다.",
+          "refs": []
+         },
+         {
+          "n": "기태오는 이긴 얼굴을 하지 않는다. 그는 서류를 정리하다가 손을 멈춘다.",
+          "refs": []
+         },
+         {
+          "n": "그 뒤로 비가 오는 날이면 조정실 처마 밑에 무허가 수리대가 펼쳐진다. 우산 살, 라디오, 자전거 체인.",
+          "refs": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": {
+       "clue": "K-protected"
+      },
+      "then": [
+       {
+        "n": "당신은 도경이 이름을 빼 달라고 했던 복도를 기억한다. 그 부탁이 이 자리의 결과와 어떻게 맞닿았는지 당신만 안다.",
+        "refs": []
+       },
+       {
+        "payoff": "K-protected"
+       }
+      ],
+      "else": []
+     }
+    ],
+    "refs": []
+   },
+   {
+    "beat": "finale.lastday",
+    "variant": "finale.lastday",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "노을주의 마지막 근무일. 빈 책상. 기록부 한 권.",
+      "refs": []
+     },
+     {
+      "n": "그녀는 새 장을 편다. 첫 줄에 늘 날씨를 쓰던 자리다.",
+      "refs": []
+     },
+     {
+      "if": {
+       "hidden": true
+      },
+      "then": [
+       {
+        "s": "노을주",
+        "t": "그날 방청석에 누가 있었는지 저는 몰랐어요. 창밖을 본 사람이 하나 있었다는 것도.",
+        "refs": []
+       }
+      ],
+      "else": [
+       {
+        "s": "노을주",
+        "t": "사십 년 동안 날씨부터 물었어요. 날씨는 거짓말을 안 하니까요. 사람이 날씨를 대신 말할 때만 빼고.",
+        "refs": []
+       }
+      ]
+     },
+     {
+      "n": "그녀는 첫 줄을 쓴다. 이번에는 날씨가 아니다.",
+      "refs": []
+     },
+     {
+      "n": "\"증인 있음.\"",
+      "refs": []
+     },
+     {
+      "payoff": "K-weather-first"
+     },
+     {
+      "credits": {
+       "style": "기록부",
+       "entries": [
+        {
+         "memoryId": "mem-a-04",
+         "photoRef": "photo-a-04",
+         "date": "2004-11-02",
+         "age": 16,
+         "place": "시내버스 창가",
+         "visual": "비 오는 유리창과 이어폰 줄.",
+         "line": "비 오는 유리창과 이어폰 줄."
+        },
+        {
+         "memoryId": "mem-a-08",
+         "photoRef": "photo-a-08",
+         "date": "2016-01-08",
+         "age": 27,
+         "place": "골목",
+         "visual": "자전거 안장 위의 눈.",
+         "line": "자전거 안장 위의 눈."
+        },
+        {
+         "memoryId": "mem-a-10",
+         "photoRef": "photo-a-10",
+         "date": "2022-06-05",
+         "age": 34,
+         "place": "구립도서관 반납 데스크",
+         "visual": "젖은 우산과 반납 도장.",
+         "line": "젖은 우산과 반납 도장."
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": []
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "d1",
+   "beat": "dispute.file",
+   "variant": "dispute.file.transit",
+   "considered": [
+    "dispute.file.transit"
+   ]
+  },
+  {
+   "scope": "d1",
+   "beat": "dispute.testimony",
+   "variant": "dispute.testimony.transit",
+   "considered": [
+    "dispute.testimony.transit"
+   ]
+  },
+  {
+   "scope": "d1",
+   "beat": "dispute.record",
+   "variant": "dispute.record.transit",
+   "considered": [
+    "dispute.record.transit"
+   ]
+  },
+  {
+   "scope": "d1",
+   "beat": "dispute.choice",
+   "variant": "dispute.choice",
+   "considered": [
+    "dispute.choice"
+   ]
+  },
+  {
+   "scope": "d1",
+   "beat": "dispute.close",
+   "variant": "dispute.close.transit",
+   "considered": [
+    "dispute.close.transit"
+   ]
+  },
+  {
+   "scope": "d2",
+   "beat": "dispute.file",
+   "variant": "dispute.file.street",
+   "considered": [
+    "dispute.file.street"
+   ]
+  },
+  {
+   "scope": "d2",
+   "beat": "dispute.testimony",
+   "variant": "dispute.testimony.street",
+   "considered": [
+    "dispute.testimony.street"
+   ]
+  },
+  {
+   "scope": "d2",
+   "beat": "dispute.record",
+   "variant": "dispute.record.street",
+   "considered": [
+    "dispute.record.street"
+   ]
+  },
+  {
+   "scope": "d2",
+   "beat": "dispute.choice",
+   "variant": "dispute.choice",
+   "considered": [
+    "dispute.choice"
+   ]
+  },
+  {
+   "scope": "d2",
+   "beat": "dispute.close",
+   "variant": "dispute.close.street",
+   "considered": [
+    "dispute.close.street"
+   ]
+  },
+  {
+   "scope": "d3",
+   "beat": "dispute.file",
+   "variant": "dispute.file.library",
+   "considered": [
+    "dispute.file.library"
+   ]
+  },
+  {
+   "scope": "d3",
+   "beat": "dispute.testimony",
+   "variant": "dispute.testimony.library",
+   "considered": [
+    "dispute.testimony.library"
+   ]
+  },
+  {
+   "scope": "d3",
+   "beat": "dispute.record",
+   "variant": "dispute.record.library",
+   "considered": [
+    "dispute.record.library"
+   ]
+  },
+  {
+   "scope": "d3",
+   "beat": "dispute.choice",
+   "variant": "dispute.choice",
+   "considered": [
+    "dispute.choice"
+   ]
+  },
+  {
+   "scope": "d3",
+   "beat": "dispute.close",
+   "variant": "dispute.close.library",
+   "considered": [
+    "dispute.close.library"
+   ]
+  },
+  {
+   "scope": "prologue",
+   "beat": "prologue.summons",
+   "variant": "prologue.summons",
+   "considered": [
+    "prologue.summons"
+   ]
+  },
+  {
+   "scope": "hidden",
+   "beat": "hidden.firstpage",
+   "variant": "hidden.firstpage",
+   "considered": [
+    "hidden.firstpage"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.hearing",
+   "variant": "finale.hearing",
+   "considered": [
+    "finale.hearing"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.lastday",
+   "variant": "finale.lastday",
+   "considered": [
+    "finale.lastday"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "mem-a-04",
+  "mem-a-08",
+  "mem-a-10"
+ ],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS01 0.1.0)",
+  "assembled": "runtime engine 0.1.0, deterministic, no model call"
+ },
+ "hash": "0f7b09f249e8383d35b78fd32c3013f59b4b225f8190b386d6ef675963c3a857"
+}

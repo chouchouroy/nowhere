@@ -1,0 +1,14 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS09", "version": "0.1.0", "title": "편집되지 않은 장면", "plan": "../../stories/MS09-uncut-scene.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["meta-mystery"], "devices": ["perspective-truth", "interface-foreshadowing"], "twist": "narrator-self-erasure",
+    "emotion": ["unease", "restoration", "supporting-role"], "structure": "edited-reel", "supernatural": true,
+    "protagonistRole": "restorer", "mechanics": ["jump-cut", "uncuttable-record", "runtime-gap"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "slots": [
+    {"id": "frame1", "required": true, "weight": 2, "accepts": {"notFamilies": ["medical", "unknown"]}, "strong": {"tagsAny": ["sound_item", "countable", "printed", "meal", "time_record", "pair"]}},
+    {"id": "frame2", "required": true, "weight": 2, "accepts": {"notFamilies": ["medical", "unknown"]}, "strong": {"tagsAny": ["sound_item", "countable", "printed", "meal", "time_record", "pair"]}},
+    {"id": "frame3", "required": false, "weight": 1, "accepts": {"notFamilies": ["medical", "unknown"]}, "strong": {"tagsAny": ["sound_item", "countable", "printed", "meal", "time_record", "pair"]}}
+  ]
+}

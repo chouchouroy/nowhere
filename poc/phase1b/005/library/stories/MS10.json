@@ -1,0 +1,14 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS10", "version": "0.1.0", "title": "한 점 차", "plan": "../../stories/MS10-one-point.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["rival-comedy", "sports-drama"], "devices": ["false-hypothesis", "perspective-truth"], "twist": "hidden-scorekeeper",
+    "emotion": ["competitiveness", "laughter", "envied-friendship"], "structure": "match-per-chapter", "supernatural": false,
+    "protagonistRole": "rival", "mechanics": ["one-point-margin", "scorekeeper", "blank-scoreboard"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "slots": [
+    {"id": "match1", "required": true, "weight": 2, "accepts": {"families": ["festival", "school", "market", "library", "warehouse", "broadcast"]}, "strong": {"families": ["festival", "school", "market"]}},
+    {"id": "match2", "required": true, "weight": 2, "accepts": {"families": ["festival", "school", "market", "library", "warehouse", "broadcast"]}, "strong": {"families": ["festival", "school", "market"]}},
+    {"id": "match3", "required": false, "weight": 1, "accepts": {"families": ["festival", "school", "market", "library", "warehouse", "broadcast"]}, "strong": {"families": ["festival", "school", "market"]}}
+  ]
+}

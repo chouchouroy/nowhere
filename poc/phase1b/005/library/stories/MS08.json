@@ -1,0 +1,14 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS08", "version": "0.1.0", "title": "괴담 해명가", "plan": "../../stories/MS08-ghost-explainer.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["comedy-mystery"], "devices": ["no-supernatural-deduction", "false-hypothesis"], "twist": "rumor-as-request",
+    "emotion": ["laughter", "deflation", "secret-care"], "structure": "case-per-chapter", "supernatural": false,
+    "protagonistRole": "local-sidekick", "mechanics": ["rumor", "mundane-explanation", "performed-fear"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "slots": [
+    {"id": "rumor1", "required": true, "weight": 2, "accepts": {"families": ["library", "warehouse", "broadcast", "school", "festival", "workshop", "market", "transit"]}, "strong": {"tagsAll": ["night"]}},
+    {"id": "rumor2", "required": true, "weight": 2, "accepts": {"families": ["library", "warehouse", "broadcast", "school", "festival", "workshop", "market", "transit"]}, "strong": {"tagsAll": ["night"]}},
+    {"id": "rumor3", "required": false, "weight": 1, "accepts": {"families": ["library", "warehouse", "broadcast", "school", "festival", "workshop", "market", "transit"]}, "strong": {"tagsAll": ["night"]}}
+  ]
+}

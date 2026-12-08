@@ -1,0 +1,34 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS04", "version": "0.1.0", "title": "사과문", "plan": "../../stories/MS04-apology.ko.md",
+  "authoredVariants": true,
+  "taxonomy": {"genre": ["black-comedy", "human-drama"], "devices": ["cause-effect-reversal", "cross-perspective"], "twist": "hidden-replies",
+    "emotion": ["absurdity", "laughter", "long-postponed-words"], "structure": "reverse-chronology", "supernatural": false,
+    "protagonistRole": "addressee-witness", "mechanics": ["public-apology", "deliberate-typo", "witness-search"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "characters": {
+    "bora": {"name": "염보라", "anchor": {"slot": "origin", "age": 19}, "min": 15, "max": 85, "appearsIn": ["origin", "echo", "notice"]},
+    "gyesun": {"name": "표계순", "anchor": {"slot": "origin", "age": 21}, "min": 17, "max": 85, "appearsIn": ["origin", "echo", "notice"]}
+  },
+  "slots": [
+    {"id": "notice", "required": true, "weight": 2, "revisit": true,
+     "beats": ["notice.end", "notice.middle", "notice.start", "notice.return"],
+     "accepts": {"families": ["broadcast"]}, "strong": {"families": ["broadcast"]}},
+    {"id": "origin", "required": true, "weight": 2, "order": {"before": "notice"},
+     "beats": ["origin.end", "origin.middle", "origin.start", "origin.return"],
+     "accepts": {"families": ["workshop"]}, "strong": {"families": ["workshop"], "tagsAny": ["printed"]}},
+    {"id": "echo", "required": false, "weight": 1, "order": {"after": "origin", "before": "notice"},
+     "beats": ["echo.end", "echo.start", "echo.return"],
+     "accepts": {"families": ["school", "transit"]}, "strong": {"families": ["transit"]}}
+  ],
+  "frame": {"prologue": [], "hidden": ["hidden.typist"], "finale": ["finale.meet"]},
+  "hiddenUnlock": {"all": [{"clue": "K-typo"}, {"count": {"flag": "read", "eq": "asis"}, "gte": 1}]},
+  "mandatoryBeats": ["notice.end", "origin.start", "finale.meet"],
+  "clues": {
+    "K-typo": {"label": "사과문 속 한 글자", "scope": "chapter"},
+    "K-address": {"label": "사과문은 이름이 아니라 시간과 장소로 시작한다", "scope": "chapter"},
+    "K-fix-rule": {"label": "고치는 건 내 일이에요", "scope": "chapter"},
+    "K-scrap": {"label": "오류 전단의 조각", "scope": "chapter"},
+    "K-hush": {"label": "견습생의 쉿", "scope": "chapter"}
+  }
+}

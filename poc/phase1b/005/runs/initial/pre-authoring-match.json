@@ -1,0 +1,430 @@
+{
+  "note": "Matching snapshot taken before any SceneVariant text existed. Story definitions only.",
+  "matchVersion": "0.1.0",
+  "weights": {
+    "quality": 0.35,
+    "coverage": 0.25,
+    "requiredStrength": 0.2,
+    "specificity": 0.2,
+    "repeatPenalty": 0.2
+  },
+  "storyFiles": {
+    "stories/MS01.json": "2506cabcd23b77c6eaa3ce9d3978ea3ec23262e3396c1dfb9cc49910ec186567",
+    "stories/MS02.json": "66dd9bd3967168839c758d9553bf9016b209a28073fdfdd9bdb2dffa8217ad0e",
+    "stories/MS03.json": "944ab2d2cbee37efc6df7201673749e14478d8d441ba1816529823c81b3b331f",
+    "stories/MS04.json": "89e8a3361a72713bc6b2f2a7fb847df7698a03031fdbbca06fb41356b8d7adb6",
+    "stories/MS05.json": "31ef5f50091787f912f0002bc8e0cf10df2bbd19e5107abd99469c3059bd7546",
+    "stories/MS06.json": "55ee4c9a8c8639076dc125806f2ea936fa970c854e9729d06e8ccb6093d2986d",
+    "stories/MS07.json": "fcdf025843906beeb38ca8cf613073547d1bad4c5bfcd9592dd1de6b6edd116d",
+    "stories/MS08.json": "ea91609048da175a909233c63b037c5538f84cf464c53bc4a5d9941aa2b51460",
+    "stories/MS09.json": "f56935c06d8e9674b7fb3d523ff4ca4a3b2410ec183e7d7c9e4a51122decf29e",
+    "stories/MS10.json": "ebc24661ea04dc23f64f8add024ae7f1d1fb769f29ea7a4644803a2547739992"
+  },
+  "results": {
+    "A": {
+      "datasetSha256": "1bcb8d9e397b9b317ae9d15ba8ba36b669bb72ff18d7e04870f8daa7af47a661",
+      "ranking": [
+        {
+          "storyId": "MS01",
+          "eligible": true,
+          "score": 0.871,
+          "bindings": {
+            "d1": "mem-a-04",
+            "d2": "mem-a-08",
+            "d3": "mem-a-10"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS10",
+          "eligible": true,
+          "score": 0.814,
+          "bindings": {
+            "match1": "mem-a-02",
+            "match2": "mem-a-03",
+            "match3": "mem-a-06"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS02",
+          "eligible": true,
+          "score": 0.791,
+          "bindings": {
+            "c1": "mem-a-06",
+            "c2": "mem-a-10",
+            "c3": "mem-a-03"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS03",
+          "eligible": true,
+          "score": 0.789,
+          "bindings": {
+            "misidentified": "mem-a-03",
+            "standin1": "mem-a-06",
+            "standin2": "mem-a-10"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS05",
+          "eligible": true,
+          "score": 0.742,
+          "bindings": {
+            "desk": "mem-a-06",
+            "elsewhere": "mem-a-10"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS07",
+          "eligible": true,
+          "score": 0.738,
+          "bindings": {
+            "shift": "mem-a-07",
+            "before": "mem-a-03",
+            "after": "mem-a-10"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS09",
+          "eligible": true,
+          "score": 0.738,
+          "bindings": {
+            "frame1": "mem-a-03",
+            "frame2": "mem-a-02",
+            "frame3": "mem-a-06"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS06",
+          "eligible": true,
+          "score": 0.635,
+          "bindings": {
+            "late": "mem-a-10",
+            "middle": "mem-a-06",
+            "early": "mem-a-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS08",
+          "eligible": true,
+          "score": 0.451,
+          "bindings": {
+            "rumor1": "mem-a-02",
+            "rumor2": "mem-a-03",
+            "rumor3": "mem-a-06"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS04",
+          "eligible": false,
+          "score": null,
+          "bindings": {
+            "echo": "mem-a-04"
+          },
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "notice",
+                "origin"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 1,
+              "need": 2
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "datasetSha256": "8c2abd5049e1f9179de8f956e3da5f95e0c1b310687b16a02e35ca1a9f046051",
+      "ranking": [
+        {
+          "storyId": "MS07",
+          "eligible": true,
+          "score": 0.9,
+          "bindings": {
+            "shift": "mem-b-02",
+            "before": "mem-b-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS09",
+          "eligible": true,
+          "score": 0.8,
+          "bindings": {
+            "frame1": "mem-b-01",
+            "frame2": "mem-b-02"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS05",
+          "eligible": true,
+          "score": 0.692,
+          "bindings": {
+            "desk": "mem-b-02",
+            "elsewhere": "mem-b-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS08",
+          "eligible": true,
+          "score": 0.612,
+          "bindings": {
+            "rumor1": "mem-b-02",
+            "rumor2": "mem-b-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS10",
+          "eligible": true,
+          "score": 0.612,
+          "bindings": {
+            "match1": "mem-b-01",
+            "match2": "mem-b-02"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS03",
+          "eligible": true,
+          "score": 0.475,
+          "bindings": {
+            "misidentified": "mem-b-01",
+            "standin1": "mem-b-02"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS01",
+          "eligible": false,
+          "score": null,
+          "bindings": {},
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "d1",
+                "d2"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 0,
+              "need": 2
+            }
+          ]
+        },
+        {
+          "storyId": "MS02",
+          "eligible": false,
+          "score": null,
+          "bindings": {
+            "c1": "mem-b-02"
+          },
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "c2"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 1,
+              "need": 2
+            }
+          ]
+        },
+        {
+          "storyId": "MS04",
+          "eligible": false,
+          "score": null,
+          "bindings": {
+            "echo": "mem-b-01"
+          },
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "notice",
+                "origin"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 1,
+              "need": 2
+            }
+          ]
+        },
+        {
+          "storyId": "MS06",
+          "eligible": false,
+          "score": null,
+          "bindings": {
+            "late": "mem-b-02",
+            "middle": "mem-b-01"
+          },
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "early"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 2,
+              "need": 3
+            }
+          ]
+        }
+      ]
+    },
+    "C": {
+      "datasetSha256": "8f87134c5aa974dd6896747e0fba2566100b42cf17dece789e737415593bfdc0",
+      "ranking": [
+        {
+          "storyId": "MS04",
+          "eligible": true,
+          "score": 0.912,
+          "bindings": {
+            "notice": "mem-c-04",
+            "origin": "mem-c-01",
+            "echo": "mem-c-02"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS09",
+          "eligible": true,
+          "score": 0.765,
+          "bindings": {
+            "frame1": "mem-c-04",
+            "frame2": "mem-c-01",
+            "frame3": "mem-c-02"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS10",
+          "eligible": true,
+          "score": 0.757,
+          "bindings": {
+            "match1": "mem-c-02",
+            "match2": "mem-c-05"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS05",
+          "eligible": true,
+          "score": 0.638,
+          "bindings": {
+            "desk": "mem-c-04",
+            "elsewhere": "mem-c-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS02",
+          "eligible": true,
+          "score": 0.569,
+          "bindings": {
+            "c1": "mem-c-04",
+            "c2": "mem-c-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS06",
+          "eligible": true,
+          "score": 0.55,
+          "bindings": {
+            "late": "mem-c-04",
+            "middle": "mem-c-02",
+            "early": "mem-c-01"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS03",
+          "eligible": true,
+          "score": 0.452,
+          "bindings": {
+            "misidentified": "mem-c-04",
+            "standin1": "mem-c-01",
+            "standin2": "mem-c-02"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS08",
+          "eligible": true,
+          "score": 0.425,
+          "bindings": {
+            "rumor1": "mem-c-01",
+            "rumor2": "mem-c-02",
+            "rumor3": "mem-c-04"
+          },
+          "exclusions": []
+        },
+        {
+          "storyId": "MS01",
+          "eligible": false,
+          "score": null,
+          "bindings": {},
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "d1",
+                "d2"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 0,
+              "need": 2
+            }
+          ]
+        },
+        {
+          "storyId": "MS07",
+          "eligible": false,
+          "score": null,
+          "bindings": {},
+          "exclusions": [
+            {
+              "code": "required_slot_unfilled",
+              "slots": [
+                "shift",
+                "before"
+              ]
+            },
+            {
+              "code": "too_few_stages",
+              "have": 0,
+              "need": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

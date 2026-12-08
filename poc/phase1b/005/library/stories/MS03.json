@@ -1,0 +1,14 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS03", "version": "0.1.0", "title": "대타", "plan": "../../stories/MS03-stand-in.ko.md",
+  "authoredVariants": false,
+  "taxonomy": {"genre": ["thriller", "relationship-drama"], "devices": ["butterfly-effect", "false-hypothesis"], "twist": "misidentified-benefactor",
+    "emotion": ["unease", "pursuit", "unverifiable-gratitude"], "structure": "linear-chapters", "supernatural": false,
+    "protagonistRole": "impersonated", "mechanics": ["stand-in-card", "two-clue-identification", "ripple"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "slots": [
+    {"id": "misidentified", "required": true, "weight": 2, "accepts": {"notFamilies": ["home", "medical", "unknown"], "tagsAny": ["sound_item", "countable", "time_record"]}, "strong": {"families": ["transit", "festival"]}},
+    {"id": "standin1", "required": true, "weight": 2, "accepts": {"notFamilies": ["home", "medical", "unknown"]}, "strong": {"families": ["transit", "festival", "library", "market"]}},
+    {"id": "standin2", "required": false, "weight": 1, "accepts": {"notFamilies": ["home", "medical", "unknown"]}, "strong": {"families": ["transit", "festival", "library", "market"]}}
+  ]
+}

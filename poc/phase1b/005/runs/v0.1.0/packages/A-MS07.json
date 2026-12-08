@@ -1,0 +1,1309 @@
+{
+ "schema": "nowhere.personalized-package/0.1",
+ "engineVersion": "0.1.0",
+ "storyId": "MS07",
+ "storyVersion": "0.1.0",
+ "title": "야간조",
+ "userId": "synthetic-rich-1988",
+ "userLabel": "A",
+ "seed": "nowhere-005-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "35a5c68f6d3e4a3d39f42d59f7e3c00e2e8feb1a2974b3ddd13a8cd2534a6b6e",
+ "match": {
+  "score": 0.738,
+  "bindings": {
+   "shift": "mem-a-07",
+   "before": "mem-a-03",
+   "after": "mem-a-10"
+  },
+  "components": {
+   "quality": 0.8,
+   "coverage": 0.75,
+   "requiredStrength": 0.5,
+   "specificity": 0.852,
+   "repeatPenalty": 0
+  }
+ },
+ "hiddenUnlock": {
+  "all": [
+   {
+    "clue": "K-idle-scan"
+   },
+   {
+    "clue": "K-double-count"
+   },
+   {
+    "any": [
+     {
+      "count": {
+       "flag": "path",
+       "eq": "accuse"
+      },
+      "gte": 1
+     },
+     {
+      "count": {
+       "flag": "path",
+       "eq": "ask"
+      },
+      "gte": 1
+     }
+    ]
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "slot": "shift",
+   "memoryId": "mem-a-07",
+   "secondary": null,
+   "stage": "twenties",
+   "date": "2014-07-19",
+   "ages": {
+    "seonwoo": 41,
+    "taehee": 59,
+    "jin": 22,
+    "mahyun": 34
+   },
+   "beats": [
+    {
+     "beat": "shift.open",
+     "variant": "shift.open.library",
+     "meta": {
+      "caseLabel": "새벽 장서 점검 불일치"
+     },
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "새벽. 서가 사이의 조명이 한 줄씩 꺼진다. 북트럭 바퀴 하나가 계속 삐걱거린다.",
+       "refs": []
+      },
+      {
+       "n": "⟨도서관⟩ 서가 정리 야간조가 끝나 갈 무렵, 자료관리 팀장의 외투가 벌써 사무실 의자에 걸려 있다.",
+       "refs": [
+        "mem-a-07.userStatement"
+       ]
+      },
+      {
+       "n": "출근 시각보다 40분 이르다.",
+       "refs": []
+      },
+      {
+       "s": "선우겸",
+       "t": "장서 점검에서 한 권이 비어요. 이번 달만 세 번째예요.",
+       "refs": []
+      },
+      {
+       "s": "선우겸",
+       "t": "점검기 기록상 그 서가를 마지막으로 지나간 사람은 당신이고요.",
+       "refs": []
+      },
+      {
+       "n": "그녀는 출력지를 내민다. 당신의 이름 옆에 형광펜 한 줄.",
+       "refs": []
+      },
+      {
+       "s": "선우겸",
+       "t": "다음 주에 감사가 와요. 감사 전까지 누군지 말해 주세요. 아니면 이번 달 야간 정리 인력은 전원 재계약 없어요.",
+       "refs": []
+      },
+      {
+       "n": "열람실 쪽에서 누군가 책을 너무 조심스럽게 내려놓는다. 아무도 나오지 않는다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "shift.suspects",
+     "variant": "shift.suspects",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "야간조는 넷이다. 당신, 그리고 셋.",
+       "refs": []
+      },
+      {
+       "n": "엄태희. 이 도서관 서가 정리만 십구 년. 정년까지 석 달. 그녀는 분류 번호를 소리 내어 읽지 않고도 틀린 자리를 찾는다.",
+       "refs": []
+      },
+      {
+       "n": "고진. 스물두 살. 들어온 지 넉 달. 정규직 전환 심사를 앞두고 있다.",
+       "refs": []
+      },
+      {
+       "n": "마현. 상호대차 배송 기사. 새벽마다 상자를 들고 들어왔다가, 송장을 고쳐 들고 나간다.",
+       "refs": []
+      },
+      {
+       "n": "당신은 휴게 탁자를 지나며 셋을 본다.",
+       "refs": []
+      },
+      {
+       "n": "진의 가방 지퍼가 덜 닫혀 있다. 두꺼운 책자의 모서리가 보인다. 그는 당신의 시선을 느끼고 가방을 무릎 위로 옮긴다.",
+       "refs": []
+      },
+      {
+       "clue": "K-manual"
+      },
+      {
+       "n": "진의 가방 고리에는 작은 금속 집계기가 매달려 있다. 숫자 창에 금이 가 있다.",
+       "refs": []
+      },
+      {
+       "if": {
+        "played": "before"
+       },
+       "then": [
+        {
+         "n": "당신은 그 금을 안다. 축제 천막에서, 한 번 누르면 두 칸 넘어가던 그 집계기다.",
+         "refs": []
+        },
+        {
+         "if": {
+          "of": "before",
+          "flag": "kid",
+          "eq": "paid"
+         },
+         "then": [
+          {
+           "n": "그날 그는 틀리지 않은 숫자의 값을 치렀다. 당신은 그러게 두었다. 그는 그 뒤로도 계속 치러 왔을 것이다.",
+           "refs": []
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "of": "before",
+          "flag": "kid",
+          "eq": "shown"
+         },
+         "then": [
+          {
+           "n": "그날 당신이 집계기를 눌러 보였을 때 그는 웃지 않았다. 그런데도 그는 그것을 버리지 않았다.",
+           "refs": []
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "of": "before",
+          "flag": "kid",
+          "eq": "asked"
+         },
+         "then": [
+          {
+           "n": "\"누나가 틀린 거면 누나가 혼나잖아요.\" 그 대답이 아직 그의 가방에 매달려 있다.",
+           "refs": []
+          }
+         ],
+         "else": []
+        }
+       ],
+       "else": [
+        {
+         "n": "오래된 물건이다. 그는 그것을 한 번도 누르지 않는다.",
+         "refs": []
+        }
+       ]
+      },
+      {
+       "clue": "K-keyring"
+      },
+      {
+       "n": "태희는 품목 수를 셀 때 왼손 새끼손가락 하나를 먼저 접어 둔다. 다 세고 나서도 펴지 않는다.",
+       "refs": []
+      },
+      {
+       "clue": "K-folded-finger"
+      },
+      {
+       "s": "태희",
+       "t": "뭘 그렇게 봐요. 라면 불어요.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "shift.evidence",
+     "variant": "shift.evidence.after",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "당신은 선우겸의 출력지를 다시 본다. 그날 밤의 점검 기록이 시간순으로 이어진다.",
+       "refs": []
+      },
+      {
+       "n": "마지막 줄에 같은 번호가 한 번 더 있다. 시각은 05시 31분.",
+       "refs": []
+      },
+      {
+       "n": "출퇴근 기록상 야간조 넷은 05시 정각에 모두 퇴근 처리됐다. 당신도.",
+       "refs": []
+      },
+      {
+       "n": "당신은 그날 근무를 마친 뒤의 사진을 꺼낸다.",
+       "refs": []
+      },
+      {
+       "record": "mem-a-07",
+       "ref": "rec",
+       "caption": "근무를 마친 뒤"
+      },
+      {
+       "n": "⟨편의점⟩. ⟨삼각김밥⟩과 ⟨캔커피⟩ 같은 것들.",
+       "refs": [
+        "mem-a-07.placeLabel",
+        "mem-a-07.objects[0]",
+        "mem-a-07.objects[1]"
+       ]
+      },
+      {
+       "n": "기록에는 이렇게 적혀 있다. \"⟨야간 정리 근무를 마친 뒤의 식사.⟩\"",
+       "refs": [
+        "mem-a-07.situation"
+       ]
+      },
+      {
+       "n": "사진이 증명하는 것은 하나다. 당신은 그때 기기 앞에 없었다.",
+       "refs": []
+      },
+      {
+       "n": "그런데 아무도 남지 않은 건물에서 기기가 한 번 더 셌다. 누군가 돌아왔거나, 아무도 돌아오지 않았거나.",
+       "refs": []
+      },
+      {
+       "clue": "K-idle-scan"
+      },
+      {
+       "s": "선우겸",
+       "t": "사진은 당신 하나를 빼 줄 뿐이에요.",
+       "refs": []
+      },
+      {
+       "s": "선우겸",
+       "t": "퇴근 처리 뒤에 다시 들어온 사람이 있는지는 출입 기록을 봐야 알고요. 출입 기록은 본사가 갖고 있어요.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "shift.confront",
+     "variant": "shift.confront",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "선우겸은 감사 전날까지 시간을 준다. 당신은 누구에게 먼저 가야 할지 안다고 생각한다.",
+       "refs": []
+      },
+      {
+       "choice": {
+        "id": "path",
+        "prompt": "누구에게 먼저 가는가",
+        "options": [
+         {
+          "id": "accuse",
+          "label": "진을 몰아세운다",
+          "set": {
+           "path": "accuse"
+          },
+          "then": [
+           {
+            "n": "당신은 진의 가방을 가리킨다. 그는 책자를 꺼내 탁자에 내려놓는다. 기기 설명서다. 형광펜 자국이 빽빽하다.",
+            "refs": []
+           },
+           {
+            "payoff": "K-manual"
+           },
+           {
+            "s": "진",
+            "t": "훔친 거 아니에요. 태희 선생님이 자꾸 틀리셔서요.",
+            "refs": []
+           },
+           {
+            "s": "진",
+            "t": "선생님이 틀린 숫자, 제가 제 몫에서 하나씩 빼 맞췄어요. 정년까지만 버티시면 되니까.",
+            "refs": []
+           },
+           {
+            "n": "그는 끝까지 당신의 눈을 보지 않는다. 그날 이후로도 보지 않는다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "ask",
+          "label": "태희에게 먼저 묻는다",
+          "set": {
+           "path": "ask"
+          },
+          "then": [
+           {
+            "n": "태희는 라면 국물을 다 마시고 나서야 대답한다.",
+            "refs": []
+           },
+           {
+            "s": "태희",
+            "t": "진이가 처음 왔을 때 숫자가 하나 튀었어요. 애가 놀랄까 봐 내가 하나 뺐지.",
+            "refs": []
+           },
+           {
+            "s": "태희",
+            "t": "석 달만 조용히 해 줘요. 나 나가면 애한테 다 넘어가니까, 그때까지만.",
+            "refs": []
+           },
+           {
+            "n": "그녀의 왼손 새끼손가락이 접혀 있다.",
+            "refs": []
+           },
+           {
+            "payoff": "K-folded-finger"
+           }
+          ]
+         },
+         {
+          "id": "report",
+          "label": "로그를 바로 선우겸에게 보낸다",
+          "set": {
+           "path": "report"
+          },
+          "then": [
+           {
+            "n": "당신은 출력지에 동그라미를 쳐서 사무실 책상에 둔다. 답장은 짧다.",
+            "refs": []
+           },
+           {
+            "s": "선우겸",
+            "t": "기계 탓은 다들 하죠.",
+            "refs": []
+           },
+           {
+            "n": "그날 밤, 당신이 퇴근할 때 사무실 불이 켜져 있다. 그녀가 기기 덮개를 열고 있다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "n": "세 길 중 어느 쪽으로 가도 같은 문장에 닿는다.",
+       "refs": []
+      },
+      {
+       "n": "태희는 진을 덮었다. 진은 태희를 덮었다. 마현은 둘의 숫자가 어긋날 때마다 송장을 고쳤다.",
+       "refs": []
+      },
+      {
+       "n": "셋이 서로를 하나씩 덮는 동안, 장부에는 늘 하나가 비었다.",
+       "refs": []
+      },
+      {
+       "payoff": "K-idle-scan"
+      },
+      {
+       "n": "그런데 그 처음의 하나는 누구의 실수였나. 기록에는 아무도 손대지 않은 시간의 스캔이 남아 있다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "shift.close",
+     "variant": "shift.close",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "기기 옆 벽에 종이 한 장이 붙어 있다. 수리 요청서. 요청자는 선우겸.",
+       "refs": []
+      },
+      {
+       "n": "\"반려\" 도장이 세 개 찍혀 있다. 날짜가 모두 다르다.",
+       "refs": []
+      },
+      {
+       "clue": "K-repair-tag"
+      },
+      {
+       "n": "당신은 그녀가 왜 40분 일찍 오는지 처음으로 다르게 읽는다.",
+       "refs": []
+      },
+      {
+       "if": {
+        "flag": "path",
+        "eq": "accuse"
+       },
+       "then": [
+        {
+         "n": "진은 그날 아침 혼자 먼저 나간다. 열쇠고리가 문에 부딪혀 짧게 운다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "path",
+        "eq": "ask"
+       },
+       "then": [
+        {
+         "n": "태희가 출입문 앞에서 장갑을 벗으며 말한다. \"고마워요. 근데 이제 우리 둘 다 당신을 믿어야 하잖아. 그게 더 무섭네.\"",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "flag": "path",
+        "eq": "report"
+       },
+       "then": [
+        {
+         "n": "선우겸이 출입문 앞에서 당신을 부른다. \"덮개 안쪽에 먼지가 없더라고요. 누가 매일 닦았어요.\" 그녀는 누구인지 묻지 않는다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "n": "진의 집계기가 가방 고리에서 흔들린다. 그가 그것을 한 번 누른다. 숫자 창이 두 칸 넘어간다.",
+       "refs": []
+      },
+      {
+       "n": "그는 놀라지 않는다.",
+       "refs": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "mem-a-07.objects[0]",
+    "mem-a-07.objects[1]",
+    "mem-a-07.placeLabel",
+    "mem-a-07.situation",
+    "mem-a-07.userStatement"
+   ],
+   "records": [
+    "mem-a-07"
+   ],
+   "hash": "cdc593206e9f6b3d3b99007e0e7a6fbc75cd10e06d7e12daf97f674d204d2fb7"
+  },
+  {
+   "slot": "before",
+   "memoryId": "mem-a-03",
+   "secondary": null,
+   "stage": "teens",
+   "date": "2003-05-17",
+   "ages": {
+    "jin": 11
+   },
+   "beats": [
+    {
+     "beat": "before.open",
+     "variant": "before.open.field",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "저녁 조명이 운동장 가장자리부터 켜진다. 튀김 기름 냄새.",
+       "refs": []
+      },
+      {
+       "n": "⟨2003년 5월 17일⟩, ⟨학교 운동장⟩. 당신의 기록에는 이렇게 남아 있다.",
+       "refs": [
+        "mem-a-03.capturedAt",
+        "mem-a-03.placeLabel"
+       ]
+      },
+      {
+       "record": "mem-a-03",
+       "ref": "rec",
+       "caption": "그날의 축제"
+      },
+      {
+       "n": "입구 천막에서 손목띠를 나눠 준다. 천막 책상에는 돈통, 장부, 그리고 작은 금속 집계기 하나.",
+       "refs": []
+      },
+      {
+       "n": "책상 밑에 ⟨11⟩살쯤 된 남자아이가 앉아 있다. 회계를 맡은 민서율의 동생이다. 아이의 이름은 진이다.",
+       "refs": []
+      },
+      {
+       "n": "아이는 누나가 사람을 하나 들여보낼 때마다 집계기를 누르는 일을 맡았다. 아이는 그 일을 세상에서 제일 중요한 일처럼 한다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "before.count",
+     "variant": "before.count",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "축제가 끝나고 천막을 접을 때 숫자가 맞지 않는다.",
+       "refs": []
+      },
+      {
+       "n": "집계기 212. 돈통 211명분.",
+       "refs": []
+      },
+      {
+       "s": "민서율",
+       "t": "하나가 공짜로 들어갔네.",
+       "refs": []
+      },
+      {
+       "n": "서율은 진을 본다. 진은 집계기를 본다.",
+       "refs": []
+      },
+      {
+       "s": "진",
+       "t": "내가 하나 더 눌렀나 봐.",
+       "refs": []
+      },
+      {
+       "n": "아이는 그렇게 말하고 주머니를 뒤진다. 동전 몇 개가 나온다. 한 명분에 모자란다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "before.evidence",
+     "variant": "before.evidence.paper",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "당신의 손목에는 아직 ⟨종이 손목띠⟩가 있다. 종이 띠는 오십 장씩 묶음으로 왔고, 한 장씩 뜯겨 나갔다.",
+       "refs": [
+        "mem-a-03.objects[0]"
+       ]
+      },
+      {
+       "n": "남은 묶음의 장수를 세면 나간 띠의 수가 나온다. 당신은 서율과 함께 센다.",
+       "refs": []
+      },
+      {
+       "n": "211장이 나갔다. 돈통과 같다. 틀린 건 집계기다.",
+       "refs": []
+      },
+      {
+       "n": "당신은 집계기를 집어 한 번 누른다. 금이 간 숫자 창이 두 칸 넘어간다. 한 번 눌렀는데 두 번 센다.",
+       "refs": []
+      },
+      {
+       "clue": "K-double-count"
+      },
+      {
+       "n": "진은 그 소리를 듣고도 고개를 들지 않는다. 처음 듣는 소리가 아니라는 얼굴이다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "before.choice",
+     "variant": "before.choice",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "choice": {
+        "id": "kid",
+        "prompt": "당신은 무엇을 하는가",
+        "options": [
+         {
+          "id": "paid",
+          "label": "진이 값을 치르게 둔다",
+          "set": {
+           "kid": "paid"
+          },
+          "then": [
+           {
+            "n": "진은 모자란 돈을 돈통에 넣는다. 서율이 장부의 숫자를 고친다. 211이 212가 된다.",
+            "refs": []
+           },
+           {
+            "n": "틀린 건 기계였는데, 장부는 사람이 틀린 것으로 끝난다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "shown",
+          "label": "서율에게 집계기를 눌러 보인다",
+          "set": {
+           "kid": "shown"
+          },
+          "then": [
+           {
+            "n": "당신은 서율 앞에서 한 번 더 누른다. 두 칸.",
+            "refs": []
+           },
+           {
+            "s": "민서율",
+            "t": "아, 이거였어?",
+            "refs": []
+           },
+           {
+            "n": "서율은 웃고 장부를 그대로 둔다. 진은 웃지 않는다. 그는 자기가 틀렸다고 먼저 말한 것이 더 부끄러운 얼굴이다.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "asked",
+          "label": "진에게 왜 먼저 말했는지 묻는다",
+          "set": {
+           "kid": "asked"
+          },
+          "then": [
+           {
+            "s": "진",
+            "t": "누나가 틀린 거면 누나가 혼나잖아요.",
+            "refs": []
+           },
+           {
+            "n": "당신은 그 말에 대답하지 못한다. 진도 대답을 바라지 않는다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "n": "천막을 다 접을 무렵, 서율이 고장 난 집계기를 쓰레기 봉투에 넣는다.",
+       "refs": []
+      },
+      {
+       "n": "진이 그것을 다시 꺼내 주머니에 넣는다. 누구도 보지 않았다고 생각한다. 당신은 봤다.",
+       "refs": []
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "mem-a-03.capturedAt",
+    "mem-a-03.objects[0]",
+    "mem-a-03.placeLabel"
+   ],
+   "records": [
+    "mem-a-03"
+   ],
+   "hash": "6eba194f4697e9b5a0b3f68a2b3bbb4e9e7076366ecdb968f269f210aff4926d"
+  },
+  {
+   "slot": "after",
+   "memoryId": "mem-a-10",
+   "secondary": null,
+   "stage": "thirties",
+   "date": "2022-06-05",
+   "ages": {
+    "jin": 30
+   },
+   "beats": [
+    {
+     "beat": "after.open",
+     "variant": "after.open",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "cue": "비 냄새. 반납 데스크 위로 우산 끝에서 물이 떨어진다.",
+       "refs": []
+      },
+      {
+       "n": "⟨2022년 6월 5일⟩, ⟨구립도서관 반납 데스크⟩.",
+       "refs": [
+        "mem-a-10.capturedAt",
+        "mem-a-10.placeLabel"
+       ]
+      },
+      {
+       "record": "mem-a-10",
+       "ref": "rec",
+       "caption": "그날의 근무"
+      },
+      {
+       "n": "기록에는 이렇게 적혀 있다. \"⟨비 오는 날의 근무.⟩\"",
+       "refs": [
+        "mem-a-10.situation"
+       ]
+      },
+      {
+       "n": "그날 오후, 반납 데스크 옆에 새 자동 분류기가 들어온다. 납품 업체의 이름이 낯익다.",
+       "refs": []
+      },
+      {
+       "n": "설치 기사가 작업복 소매를 걷는다. 가방 고리에 금이 간 작은 집계기가 매달려 있다.",
+       "refs": []
+      },
+      {
+       "n": "고진이다. ⟨30⟩살이 되어 있다.",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "beat": "after.evidence",
+     "variant": "after.evidence",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "n": "시험 가동. 진이 책 한 권을 분류기에 넣는다. 화면의 숫자가 둘 오른다.",
+       "refs": []
+      },
+      {
+       "if": {
+        "clue": "K-idle-scan"
+       },
+       "then": [
+        {
+         "n": "당신은 그 오르는 모양을 안다. 아무도 손대지 않은 시간에 한 번 더 찍히던 그 숫자다.",
+         "refs": []
+        },
+        {
+         "payoff": "K-idle-scan"
+        }
+       ],
+       "else": [
+        {
+         "n": "진의 손이 잠깐 멈춘다. 당신이 보고 있다는 것을 알고 다시 움직인다.",
+         "refs": []
+        }
+       ]
+      },
+      {
+       "clue": "K-same-signal"
+      },
+      {
+       "if": {
+        "of": "shift",
+        "flag": "path",
+        "eq": "accuse"
+       },
+       "then": [
+        {
+         "s": "진",
+         "t": "아직 저 의심하세요?",
+         "refs": []
+        },
+        {
+         "n": "농담처럼 들리게 하려고 애쓴 목소리다.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "of": "shift",
+        "flag": "path",
+        "eq": "ask"
+       },
+       "then": [
+        {
+         "s": "진",
+         "t": "태희 선생님은 그 뒤로 정년까지 다 채우셨어요. 선생님이 당신 얘기를 하셨어요.",
+         "refs": []
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "of": "shift",
+        "flag": "path",
+        "eq": "report"
+       },
+       "then": [
+        {
+         "s": "진",
+         "t": "선우겸 팀장님이 네 번째 수리 요청은 통과시키셨어요. 그 기기 고친 게 저예요. 그래서 이 일 해요.",
+         "refs": []
+        }
+       ],
+       "else": []
+      }
+     ]
+    },
+    {
+     "beat": "after.choice",
+     "variant": "after.choice",
+     "meta": {},
+     "themes": [],
+     "blocks": [
+      {
+       "choice": {
+        "id": "signal",
+        "prompt": "숫자가 둘 오른다. 당신은 무엇을 하는가",
+        "options": [
+         {
+          "id": "vendor",
+          "label": "진에게 그대로 말한다",
+          "set": {
+           "signal": "vendor"
+          },
+          "then": [
+           {
+            "n": "당신은 화면을 가리킨다. 진은 한참 화면을 보다가 웃는다.",
+            "refs": []
+           },
+           {
+            "s": "진",
+            "t": "이번엔 제가 먼저 고칠게요. 아무도 하나 안 빼게.",
+            "refs": []
+           }
+          ]
+         },
+         {
+          "id": "cover",
+          "label": "장부에서 하나를 조용히 뺀다",
+          "set": {
+           "signal": "cover"
+          },
+          "then": [
+           {
+            "n": "당신은 반납 장부에서 숫자 하나를 지운다. 손가락 하나가 저절로 접힌다.",
+            "refs": []
+           },
+           {
+            "n": "진은 그것을 본다. 아무 말도 하지 않는다. 그는 그 손을 안다.",
+            "refs": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "mem-a-10.capturedAt",
+    "mem-a-10.placeLabel",
+    "mem-a-10.situation"
+   ],
+   "records": [
+    "mem-a-10"
+   ],
+   "hash": "d1fdf6bb2dade19ca6f1bd5c07d2325003b9c3b125487bcffb7d4915ee755044"
+  }
+ ],
+ "frame": {
+  "prologue": [],
+  "hidden": [
+   {
+    "beat": "hidden.install",
+    "variant": "hidden.install",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "설치 첫 밤. 새 기기의 비닐이 아직 다 벗겨지지 않았다.",
+      "refs": []
+     },
+     {
+      "n": "이 장면은 엄태희의 시간이다.",
+      "refs": []
+     },
+     {
+      "n": "태희가 첫 품목을 넣는다. 화면의 숫자가 하나 더 오른다.",
+      "refs": []
+     },
+     {
+      "n": "그녀는 고개를 돌려 신입의 얼굴을 본다. 넉 달 된 얼굴. 정규직 심사를 앞둔 얼굴.",
+      "refs": []
+     },
+     {
+      "n": "태희는 장부에서 하나를 뺀다. 왼손 새끼손가락이 처음으로 접힌다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-folded-finger"
+     },
+     {
+      "n": "다음 날 밤. 진이 같은 숫자를 본다. 그는 태희의 얼굴을 보고, 자기 몫에서 하나를 뺀다.",
+      "refs": []
+     },
+     {
+      "n": "그다음 새벽. 마현이 두 사람의 숫자가 어긋난 것을 보고 송장을 고친다.",
+      "refs": []
+     },
+     {
+      "n": "그다음 아침. 선우겸이 첫 번째 수리 요청서를 쓴다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-double-count"
+     },
+     {
+      "n": "모두가 서로를 위해 움직였다. 아무도 말하지 않았다.",
+      "refs": []
+     }
+    ],
+    "refs": []
+   }
+  ],
+  "finale": [
+   {
+    "beat": "finale.audit",
+    "variant": "finale.audit",
+    "themes": [],
+    "blocks": [
+     {
+      "cue": "감사 날 새벽. 주간조와 야간조가 교대하는 문 앞.",
+      "refs": []
+     },
+     {
+      "n": "선우겸의 손에 본사 감사 서류철이 있다. 진, 태희, 마현이 문 앞에 서 있다.",
+      "refs": []
+     },
+     {
+      "n": "당신에게는 아무도 손대지 않은 시간의 스캔 기록이 있다.",
+      "refs": []
+     },
+     {
+      "payoff": "K-idle-scan"
+     },
+     {
+      "if": {
+       "clue": "K-double-count"
+      },
+      "then": [
+       {
+        "n": "그리고 당신은 한 번 누르면 두 번 세는 소리를 알고 있다. 그 소리는 이 문 앞보다 훨씬 먼저 있었다.",
+        "refs": []
+       },
+       {
+        "payoff": "K-double-count"
+       }
+      ],
+      "else": []
+     },
+     {
+      "choice": {
+       "id": "audit",
+       "prompt": "기록을 어떻게 하는가",
+       "options": [
+        {
+         "id": "public",
+         "label": "감사 회의에서 공개한다",
+         "set": {
+          "audit": "public"
+         },
+         "then": [
+          {
+           "n": "당신은 회의 탁자에 출력지를 펼친다. 기기는 하나를 두 번 셌고, 세 사람은 그 하나를 하나씩 덮었다.",
+           "refs": []
+          },
+          {
+           "n": "수리는 승인된다. 덮어 준 일도 기록에 남는다. 태희의 마지막 근무 평가에 한 줄이 붙는다.",
+           "refs": []
+          },
+          {
+           "s": "태희",
+           "t": "괜찮아요. 내가 한 일인데 내 이름이 붙어야지.",
+           "refs": []
+          }
+         ]
+        },
+        {
+         "id": "private",
+         "label": "선우겸에게 조용히 넘긴다",
+         "set": {
+          "audit": "private"
+         },
+         "then": [
+          {
+           "n": "당신은 서류철 사이에 출력지를 끼워 넣는다. 선우겸은 그것을 감사관에게 기기 결함 자료로만 낸다.",
+           "refs": []
+          },
+          {
+           "n": "수리는 승인된다. 누가 무엇을 덮었는지는 어디에도 적히지 않는다. 선우겸만 안다. 그리고 당신.",
+           "refs": []
+          },
+          {
+           "s": "선우겸",
+           "t": "고마워요. 세 번 반려당한 사람은 네 번째엔 말이 짧아져요.",
+           "refs": []
+          }
+         ]
+        },
+        {
+         "id": "delay",
+         "label": "태희의 정년 뒤로 미룬다",
+         "set": {
+          "audit": "delay"
+         },
+         "then": [
+          {
+           "n": "당신은 출력지를 접어 주머니에 넣는다. 감사는 재고 손실 하나를 '원인 불명'으로 적고 끝난다.",
+           "refs": []
+          },
+          {
+           "n": "태희는 석 달 뒤 무사히 정년을 맞는다. 기기는 그때까지 하나를 두 번 센다. 진이 그 석 달 동안 매일 하나를 뺀다.",
+           "refs": []
+          },
+          {
+           "s": "진",
+           "t": "석 달이면 돼요. 저 이거 잘해요.",
+           "refs": []
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "refs": []
+   },
+   {
+    "beat": "finale.dawn",
+    "variant": "finale.dawn",
+    "themes": [],
+    "blocks": [
+     {
+      "n": "교대가 끝난다. 야간조가 문을 나선다.",
+      "refs": []
+     },
+     {
+      "if": {
+       "hidden": true
+      },
+      "then": [
+       {
+        "n": "태희가 문턱에서 왼손을 편다. 새끼손가락이 펴져 있다. 처음 본 손이다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "n": "진이 가방 고리에서 금이 간 집계기를 떼어 손바닥에 올린다.",
+      "refs": []
+     },
+     {
+      "n": "그는 그것을 한 번 누른다.",
+      "refs": []
+     },
+     {
+      "cue": "딸깍.",
+      "refs": []
+     },
+     {
+      "n": "숫자는 이번에 한 번만 오른다.",
+      "refs": []
+     },
+     {
+      "if": {
+       "of": "after",
+       "flag": "signal",
+       "eq": "cover"
+      },
+      "then": [
+       {
+        "n": "당신은 그제야 자기 왼손을 본다. 새끼손가락 하나가 접혀 있다. 언제부터였는지 모른다. 당신은 그것을 천천히 편다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "if": {
+       "of": "after",
+       "flag": "signal",
+       "eq": "vendor"
+      },
+      "then": [
+       {
+        "n": "진이 집계기를 당신 손바닥에 올려놓는다. 이번에는 당신이 누를 차례다.",
+        "refs": []
+       }
+      ],
+      "else": []
+     },
+     {
+      "credits": {
+       "style": "근무 일지",
+       "entries": [
+        {
+         "memoryId": "mem-a-03",
+         "photoRef": "photo-a-03",
+         "date": "2003-05-17",
+         "age": 15,
+         "place": "학교 운동장",
+         "visual": "종이 손목띠와 튀김 부스 전단지. 저녁 조명.",
+         "line": "종이 손목띠와 튀김 부스 전단지. 저녁 조명."
+        },
+        {
+         "memoryId": "mem-a-07",
+         "photoRef": "photo-a-07",
+         "date": "2014-07-19",
+         "age": 26,
+         "place": "편의점",
+         "visual": "삼각김밥과 캔커피. 야간 형광등.",
+         "line": "삼각김밥과 캔커피. 야간 형광등."
+        },
+        {
+         "memoryId": "mem-a-10",
+         "photoRef": "photo-a-10",
+         "date": "2022-06-05",
+         "age": 34,
+         "place": "구립도서관 반납 데스크",
+         "visual": "젖은 우산과 반납 도장.",
+         "line": "젖은 우산과 반납 도장."
+        }
+       ]
+      }
+     },
+     {
+      "title": true
+     }
+    ],
+    "refs": []
+   }
+  ]
+ },
+ "selections": [
+  {
+   "scope": "shift",
+   "beat": "shift.open",
+   "variant": "shift.open.library",
+   "considered": [
+    "shift.open.library"
+   ]
+  },
+  {
+   "scope": "shift",
+   "beat": "shift.suspects",
+   "variant": "shift.suspects",
+   "considered": [
+    "shift.suspects"
+   ]
+  },
+  {
+   "scope": "shift",
+   "beat": "shift.evidence",
+   "variant": "shift.evidence.after",
+   "considered": [
+    "shift.evidence.after"
+   ]
+  },
+  {
+   "scope": "shift",
+   "beat": "shift.confront",
+   "variant": "shift.confront",
+   "considered": [
+    "shift.confront"
+   ]
+  },
+  {
+   "scope": "shift",
+   "beat": "shift.close",
+   "variant": "shift.close",
+   "considered": [
+    "shift.close"
+   ]
+  },
+  {
+   "scope": "before",
+   "beat": "before.open",
+   "variant": "before.open.field",
+   "considered": [
+    "before.open.field"
+   ]
+  },
+  {
+   "scope": "before",
+   "beat": "before.count",
+   "variant": "before.count",
+   "considered": [
+    "before.count"
+   ]
+  },
+  {
+   "scope": "before",
+   "beat": "before.evidence",
+   "variant": "before.evidence.paper",
+   "considered": [
+    "before.evidence.paper",
+    "before.evidence.generic"
+   ]
+  },
+  {
+   "scope": "before",
+   "beat": "before.choice",
+   "variant": "before.choice",
+   "considered": [
+    "before.choice"
+   ]
+  },
+  {
+   "scope": "after",
+   "beat": "after.open",
+   "variant": "after.open",
+   "considered": [
+    "after.open"
+   ]
+  },
+  {
+   "scope": "after",
+   "beat": "after.evidence",
+   "variant": "after.evidence",
+   "considered": [
+    "after.evidence"
+   ]
+  },
+  {
+   "scope": "after",
+   "beat": "after.choice",
+   "variant": "after.choice",
+   "considered": [
+    "after.choice"
+   ]
+  },
+  {
+   "scope": "hidden",
+   "beat": "hidden.install",
+   "variant": "hidden.install",
+   "considered": [
+    "hidden.install"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.audit",
+   "variant": "finale.audit",
+   "considered": [
+    "finale.audit"
+   ]
+  },
+  {
+   "scope": "finale",
+   "beat": "finale.dawn",
+   "variant": "finale.dawn",
+   "considered": [
+    "finale.dawn"
+   ]
+  }
+ ],
+ "issues": [],
+ "records": [
+  "mem-a-03",
+  "mem-a-07",
+  "mem-a-10"
+ ],
+ "authorship": {
+  "authored": "development-time library (Claude Opus 5.5, MS07 0.1.0)",
+  "assembled": "runtime engine 0.1.0, deterministic, no model call"
+ },
+ "hash": "2572315677b5eed1eb0e378a48ee819504bc29185e1eb543d7d600ff57788d0d"
+}

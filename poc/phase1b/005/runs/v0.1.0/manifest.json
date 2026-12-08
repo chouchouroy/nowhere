@@ -1,0 +1,248 @@
+{
+ "experiment": "NOWHERE-005",
+ "engineVersion": "0.1.0",
+ "matchVersion": "0.1.0",
+ "lexiconVersion": "0.1.0",
+ "node": "v24.13.0",
+ "seed": "nowhere-005-seed-0",
+ "presentYear": 2026,
+ "libraryHash": "35a5c68f6d3e4a3d39f42d59f7e3c00e2e8feb1a2974b3ddd13a8cd2534a6b6e",
+ "libraryFiles": {
+  "stories/MS01.json": "2506cabcd23b77c6eaa3ce9d3978ea3ec23262e3396c1dfb9cc49910ec186567",
+  "variants/MS01.json": "e83d78ac44d150dda95b67cacfba62fab82bc55b084fa442f15992e7c90f6990",
+  "stories/MS02.json": "66dd9bd3967168839c758d9553bf9016b209a28073fdfdd9bdb2dffa8217ad0e",
+  "stories/MS03.json": "944ab2d2cbee37efc6df7201673749e14478d8d441ba1816529823c81b3b331f",
+  "stories/MS04.json": "eccf281d8d0200b814e459ee752bfbe326277d3299bf76661afdd2ac02644e2d",
+  "variants/MS04.json": "a3ea8d47d35d96a17a9c9290ee301ef71aba48296821ae571e51c3b5af149457",
+  "stories/MS05.json": "31ef5f50091787f912f0002bc8e0cf10df2bbd19e5107abd99469c3059bd7546",
+  "stories/MS06.json": "55ee4c9a8c8639076dc125806f2ea936fa970c854e9729d06e8ccb6093d2986d",
+  "stories/MS07.json": "3a470ee2b56fa968af62e75927f70603cd2825f1f2b57ea372a5d23171855577",
+  "variants/MS07.json": "665be3cb78278e779b5dfaf5193d248b03b6172a8179bef61320dbc739edebc3",
+  "stories/MS08.json": "ea91609048da175a909233c63b037c5538f84cf464c53bc4a5d9941aa2b51460",
+  "stories/MS09.json": "f56935c06d8e9674b7fb3d523ff4ca4a3b2410ec183e7d7c9e4a51122decf29e",
+  "stories/MS10.json": "ebc24661ea04dc23f64f8add024ae7f1d1fb769f29ea7a4644803a2547739992"
+ },
+ "datasets": {
+  "A": "1bcb8d9e397b9b317ae9d15ba8ba36b669bb72ff18d7e04870f8daa7af47a661",
+  "B": "8c2abd5049e1f9179de8f956e3da5f95e0c1b310687b16a02e35ca1a9f046051",
+  "C": "8f87134c5aa974dd6896747e0fba2566100b42cf17dece789e737415593bfdc0"
+ },
+ "compiled": [
+  {
+   "storyId": "MS01",
+   "variants": 17
+  },
+  {
+   "storyId": "MS04",
+   "variants": 14
+  },
+  {
+   "storyId": "MS07",
+   "variants": 20
+  }
+ ],
+ "modelCalls": 0,
+ "network": false,
+ "summary": [
+  {
+   "package": "A-MS01",
+   "purpose": "best",
+   "score": 0.871,
+   "hash": "0f7b09f249e8383d35b78fd32c3013f59b4b225f8190b386d6ef675963c3a857",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 3,
+    "withdrawn": 0,
+    "pathsPerChapter": {
+     "d1": 4,
+     "d2": 4,
+     "d3": 4
+    },
+    "hiddenCombinations": 64,
+    "hiddenReachable": true,
+    "orderings": 6,
+    "records": 3
+   },
+   "chapters": [
+    "d1:mem-a-04",
+    "d2:mem-a-08",
+    "d3:mem-a-10"
+   ]
+  },
+  {
+   "package": "B-MS07",
+   "purpose": "best",
+   "score": 0.9,
+   "hash": "b4d9105877bbc147cd97e132fbb680ea964f5b05a77fbc52d1e2745a3daca9dc",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 2,
+    "withdrawn": 0,
+    "pathsPerChapter": {
+     "shift": 27,
+     "before": 3
+    },
+    "hiddenCombinations": 81,
+    "hiddenReachable": true,
+    "orderings": 2,
+    "records": 2
+   },
+   "chapters": [
+    "shift:mem-b-02",
+    "before:mem-b-01"
+   ]
+  },
+  {
+   "package": "C-MS04",
+   "purpose": "best",
+   "score": 0.912,
+   "hash": "55b46eaca6be903a78dc0ecc52f8bb6bbc418002144fa8ad0034473258f00464",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 3,
+    "withdrawn": 0,
+    "pathsPerChapter": {
+     "notice": 16,
+     "origin": 2,
+     "echo": 2
+    },
+    "hiddenCombinations": 64,
+    "hiddenReachable": true,
+    "orderings": 6,
+    "records": 4
+   },
+   "chapters": [
+    "notice:mem-c-04+mem-c-06",
+    "origin:mem-c-01",
+    "echo:mem-c-02"
+   ]
+  },
+  {
+   "package": "A-MS07",
+   "purpose": "comparison",
+   "score": 0.738,
+   "hash": "2572315677b5eed1eb0e378a48ee819504bc29185e1eb543d7d600ff57788d0d",
+   "deterministic": true,
+   "otherSeedSameContent": true,
+   "ok": true,
+   "errors": 0,
+   "warnings": [],
+   "stats": {
+    "chapters": 3,
+    "withdrawn": 0,
+    "pathsPerChapter": {
+     "shift": 27,
+     "before": 3,
+     "after": 32
+    },
+    "hiddenCombinations": 2592,
+    "hiddenReachable": true,
+    "orderings": 6,
+    "records": 3
+   },
+   "chapters": [
+    "shift:mem-a-07",
+    "before:mem-a-03",
+    "after:mem-a-10"
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "path": "matching.json",
+   "sha256": "be1dbec7116254ffb2cee05c7716b629f99ea8d0f912c935901567e658c345e6"
+  },
+  {
+   "path": "selection.json",
+   "sha256": "f24d7a3f44f8b90cdf59a71bb7d72fcf7b12f50c673b2a16be6da8420e3e2591"
+  },
+  {
+   "path": "packages/A-MS01.json",
+   "sha256": "6db10b555df929a67dce2a69052ef8b61588b3e38ef1acff5b9d142910c6caf4"
+  },
+  {
+   "path": "verification/A-MS01.json",
+   "sha256": "d35e282c3c8adcfe8b3115fc6229d1754b1d3f1ddb5fd5c1909267d271da2efa"
+  },
+  {
+   "path": "rendered/A-MS01.play.md",
+   "sha256": "a98a77b748c9f3dd476953c4f584f7acc081c451e70516ca3fd29c1ad0939321"
+  },
+  {
+   "path": "packages/B-MS07.json",
+   "sha256": "3a7928d5c16527ce1c517c24e3ddcbf728d4c1c81151d9038c0d8fc620122be8"
+  },
+  {
+   "path": "verification/B-MS07.json",
+   "sha256": "7a51d61c668db8fd891259b74c518f9b6a9448c176cd24cd9b612fdc7078be10"
+  },
+  {
+   "path": "rendered/B-MS07.play.md",
+   "sha256": "83e71cbe0f4b4d4aff5178020695367e3e283fc2df8afebe4a68e53c59dbb874"
+  },
+  {
+   "path": "packages/C-MS04.json",
+   "sha256": "7e9a34a01e9ea921d138da877d6a733b85e9073e91ddfc83eca02be4c3e28d70"
+  },
+  {
+   "path": "verification/C-MS04.json",
+   "sha256": "0dfee7d8c2c3b8899316a39b02d3f74e1624b5bfb89b0719e679daf6fbd1db07"
+  },
+  {
+   "path": "rendered/C-MS04.play.md",
+   "sha256": "1036704a2e936e0a76e9122135b5bcc25d22fe4e56c69ccaeda8d18b986d2ad9"
+  },
+  {
+   "path": "packages/A-MS07.json",
+   "sha256": "4814c067760f97d335e6ad6baba1a7eb3ffe45300ce4209f4f2affa69ebd24ba"
+  },
+  {
+   "path": "verification/A-MS07.json",
+   "sha256": "87d678f9b25c73b8b0811510884ea21192c294782d02956e6880c114f96f5bb6"
+  },
+  {
+   "path": "rendered/A-MS07.play.md",
+   "sha256": "327f68890454ca2fe246221ccfe50d5fc95f484b4f3649e9c33ff07b141a10f7"
+  },
+  {
+   "path": "rendered/MS01.template.md",
+   "sha256": "002e5d7bf0fe48e8800580e4f6698cc209628031416f7d8ddf44e54fc43292a3"
+  },
+  {
+   "path": "rendered/MS04.template.md",
+   "sha256": "5f4e3f43cdce16c38a930dd0b3ae5e8418002fe69f3166a697ee28d1f7b3a40d"
+  },
+  {
+   "path": "rendered/MS07.template.md",
+   "sha256": "cfe2f6057672b507ad6c0dd633afc59c8b719eaf52635f84286ef065e295508b"
+  },
+  {
+   "path": "comparison/MS07-A-vs-B.json",
+   "sha256": "347e94706f2bb069dbb2659fe5d6f66d95f1e6be8b000f6576f814d730db544f"
+  },
+  {
+   "path": "comparison/MS07-A-vs-B.md",
+   "sha256": "244b095e7ac06a37d79bb46502ffe9d8c498b1b039a740781e52a0ed84288aca"
+  },
+  {
+   "path": "similarity.json",
+   "sha256": "aaeed2528034b56d7c0c34588852d43890ff5c5f3cb09afa88bb77c7111a6965"
+  },
+  {
+   "path": "library-size.json",
+   "sha256": "72f4ea484e3fcddd8e9fd4a5b67fff434bd34f6033bb29650ee678d9f77e6da4"
+  }
+ ]
+}

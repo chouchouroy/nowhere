@@ -1,0 +1,40 @@
+{
+  "schema": "nowhere.story-definition/0.1",
+  "id": "MS07", "version": "0.1.0", "title": "야간조", "plan": "../../stories/MS07-night-shift.ko.md",
+  "authoredVariants": true,
+  "taxonomy": {"genre": ["workplace-suspense", "deduction"], "devices": ["false-hypothesis", "cross-perspective", "same-person-ages"], "twist": "mutual-cover-for-no-fault",
+    "emotion": ["pressure", "suspicion", "exposed-kindness"], "structure": "linear-chapters", "supernatural": false,
+    "protagonistRole": "suspect", "mechanics": ["ledger", "machine-double-count", "audit-deadline"]},
+  "sensitivePolicy": "avoid", "minStages": 2, "gapPolicy": "skip",
+  "characters": {
+    "seonwoo": {"name": "선우겸", "anchor": {"slot": "shift", "age": 41}, "min": 25, "max": 70, "appearsIn": ["shift"]},
+    "taehee": {"name": "엄태희", "anchor": {"slot": "shift", "age": 59}, "min": 50, "max": 64, "appearsIn": ["shift"]},
+    "jin": {"name": "고진", "anchor": {"slot": "shift", "age": 22}, "min": 10, "max": 60, "appearsIn": ["shift", "before", "after"]},
+    "mahyun": {"name": "마현", "anchor": {"slot": "shift", "age": 34}, "min": 20, "max": 70, "appearsIn": ["shift"]}
+  },
+  "slots": [
+    {"id": "shift", "required": true, "weight": 2,
+     "beats": ["shift.open", "shift.suspects", "shift.evidence", "shift.confront", "shift.close"],
+     "accepts": {"tagsAll": ["night", "work"], "workFamily": ["warehouse", "library"]},
+     "strong": {"tagsAll": ["work_direct"]}},
+    {"id": "before", "required": true, "weight": 2, "order": {"before": "shift"},
+     "beats": ["before.open", "before.count", "before.evidence", "before.choice"],
+     "accepts": {"tagsAll": ["festival"]}, "strong": {"tagsAny": ["countable"]}},
+    {"id": "after", "required": false, "weight": 1, "order": {"after": "shift"},
+     "beats": ["after.open", "after.evidence", "after.choice"],
+     "accepts": {"tagsAll": ["work"], "families": ["library"]}, "strong": {"tagsAll": ["work_direct"]}}
+  ],
+  "frame": {"prologue": [], "hidden": ["hidden.install"], "finale": ["finale.audit", "finale.dawn"]},
+  "hiddenUnlock": {"all": [{"clue": "K-idle-scan"}, {"clue": "K-double-count"},
+    {"any": [{"count": {"flag": "path", "eq": "accuse"}, "gte": 1}, {"count": {"flag": "path", "eq": "ask"}, "gte": 1}]}]},
+  "mandatoryBeats": ["shift.open", "shift.evidence", "shift.confront", "before.evidence", "finale.audit", "finale.dawn"],
+  "clues": {
+    "K-manual": {"label": "진의 가방 속 기기 설명서", "scope": "chapter"},
+    "K-keyring": {"label": "진의 열쇠고리, 금 간 수동 집계기", "scope": "chapter"},
+    "K-idle-scan": {"label": "아무도 손대지 않은 시간의 스캔", "scope": "chapter"},
+    "K-repair-tag": {"label": "반려 도장 세 개가 찍힌 수리 요청서", "scope": "chapter"},
+    "K-folded-finger": {"label": "숫자를 셀 때 손가락 하나를 접어 두는 태희", "scope": "chapter"},
+    "K-double-count": {"label": "한 번 누르면 두 번 세는 집계기", "scope": "chapter"},
+    "K-same-signal": {"label": "몇 년 뒤 다른 일터의 같은 하나", "scope": "chapter"}
+  }
+}
