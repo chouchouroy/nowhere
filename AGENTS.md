@@ -20,7 +20,9 @@ NOWHERE-009에서 Claude Opus가 개발 단계 작가로 Master Story 열두 편
 
 NOWHERE-009-A에서 Claude Opus가 대표작 네 편(MS23–MS26)을 개발 단계에 저작했다. 이어지는 검증, 웹 카탈로그, 평가 자료는 [009-A 보고](poc/phase1b/009a/REPORT.md)에 있다. `supersedes`는 대표작이 조립되는 사용자의 새 추천에만 적용한다. 009-A의 동결은 `poc/phase1b/009/FREEZE.json`과 `009a/runs/v0.4.0`이다. 그 파일을 010의 문장 수정으로 다시 쓰지 않는다. `runs/v0.1.0`, `runs/v0.2.0`, `009/runs/v0.3.0`도 보존한다. 작품성과 개인화 체감은 REVIEW REQUIRED다.
 
-NOWHERE-010에서 Cursor Grok이 개인정보 철회, 필드별 사실 출처, 선택적 관계 이력, 추천 복귀, 저장 호환을 보강했다. 보고는 [010 보고](poc/phase1b/010/REPORT.md)이고 연출 인수인계는 [011 인수인계](poc/phase1b/010/HANDOVER-011.md)다. MS20은 계속 `held`다. 새 Master Story와 새 이미지 모델은 없다. MS24와 MS25는 사실 연결만 고쳐 1.0.1이다. 개발용 샘플은 주소에 `dev`가 있을 때만 타이틀에 나온다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 NOWHERE-011과 정식 배포는 시작하지 않는다.
+NOWHERE-010에서 Cursor Grok이 개인정보 철회, 필드별 사실 출처, 선택적 관계 이력, 추천 복귀, 저장 호환을 보강했다. 보고는 [010 보고](poc/phase1b/010/REPORT.md)이고 연출 인수인계는 [011 인수인계](poc/phase1b/010/HANDOVER-011.md)다. MS20은 계속 `held`다. 새 Master Story와 새 이미지 모델은 없다. MS24와 MS25는 사실 연결만 고쳐 1.0.1이다. 개발용 샘플은 주소에 `dev`가 있을 때만 타이틀에 나온다. 작품성과 개인화 체감은 REVIEW REQUIRED다.
+
+NOWHERE-010-A에서 Cursor Grok이 개인정보 철회의 비동기 경합만 고쳤다. 작업은 시작 시점의 세대 번호를 끝까지 쓰고, 프로필 변경과 작품 폐기는 IndexedDB 한 트랜잭션에서 처리한다. 폐기 권위는 프로필 저장소의 저널이고 localStorage 목록은 다른 탭에 알리는 복제본이다. 보고는 [010-A 보고](poc/phase1b/010/REPORT-010A.md)다. 라이브러리와 동결 코호트는 다시 만들지 않았다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 NOWHERE-011과 정식 배포는 시작하지 않는다.
 
 ## 문서 읽는 순서
 

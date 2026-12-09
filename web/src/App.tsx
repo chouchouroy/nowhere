@@ -5,10 +5,9 @@ import { assetUrl, chapterDirection, directionFor, roleFor, titleDirection } fro
 import { Projection } from "./projection";
 import { createAudio } from "./audio";
 import { Onboarding } from "./onboarding";
-import { localResume } from "../../poc/phase1b/005/engine/guard.mjs";
-import { retiredState } from "./privacy";
+import { packageGate, samePrivacyTab } from "./privacy";
 import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
-import { photoUrlsFor } from "./vault";
+import { photoUrlsFor, releasePhotoUrls, vaultGate } from "./vault";
 
 type Screen = "title" | "library" | "settings" | "play" | "profile";
 type Session = ReturnType<typeof createSession>;
@@ -36,6 +35,7 @@ const writeMessages = {
   conflict: "다른 탭에서 저장 기록이 바뀌었습니다. 이 탭의 진행은 저장되지 않습니다.",
   retired: "지운 정보가 들어간 진행은 저장하지 않습니다.",
   uncertain: "개인정보 철회 기록을 확인하지 못해 진행을 저장하지 않습니다.",
+  stale: "다른 곳에서 기록이 지워져 이 진행은 저장하지 않습니다.",
 };
 
 function Mark({ ending = false }: { ending?: boolean }) {
@@ -88,6 +88,8 @@ export function App() {
   const choiceTimer = useRef<number | undefined>(undefined);
   const root = useRef<HTMLElement>(null);
   const progressButton = useRef<HTMLButtonElement>(null);
+  const entryRef = useRef<Entry | null>(null);
+  entryRef.current = entry;
   const focusProgress = useRef(false);
   const nextChoice = useRef(false);
   const view = session ? present(session) : null;
@@ -136,7 +138,17 @@ export function App() {
       if (result.ok) {
         expectedSave.current = result.raw;
         setSaveWarning("");
-      } else setSaveWarning(writeMessages[result.reason]);
+      } else {
+        setSaveWarning(writeMessages[result.reason]);
+        if (item.local && (result.reason === "retired" || result.reason === "stale" || result.reason === "uncertain")) {
+          releasePhotoUrls();
+          setEntry(null);
+          setSession(null);
+          setConfirm(null);
+          setScreen("title");
+          setNotice(writeMessages[result.reason]);
+        }
+      }
     });
   }
 
@@ -164,11 +176,28 @@ export function App() {
     if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
   }
 
+  async function startIfAllowed(item: Entry, raw: string | null | undefined, restored?: Session) {
+    if (item.local) {
+      const gate = await packageGate(item.pkg.hash);
+      if (gate !== "ok") {
+        releasePhotoUrls();
+        setConfirm(null);
+        setEntry(null);
+        setSession(null);
+        setNotice(readMessages[gate]);
+        setScreen("title");
+        return;
+      }
+    }
+    begin(item, raw, restored);
+  }
+
   async function continueGame() {
     audio.unlock();
     if (entry?.local) {
-      const gate = localResume(retiredState(), entry.pkg.hash);
+      const gate = await packageGate(entry.pkg.hash);
       if (gate !== "ok") {
+        releasePhotoUrls();
         setEntry(null);
         setSession(null);
         setNotice(readMessages[gate]);
@@ -183,7 +212,7 @@ export function App() {
     const resumed = await resumeSave();
     if (!resumed.ok) { setNotice(readMessages[resumed.reason]); return; }
     const photoUrls = resumed.entry.local ? await photoUrlsFor(resumed.entry.pkg.records ?? []) : resumed.entry.photoUrls;
-    begin({ ...resumed.entry, photoUrls }, resumed.raw, resumed.session);
+    await startIfAllowed({ ...resumed.entry, photoUrls }, resumed.raw, resumed.session);
   }
 
   function releaseLocalPlay() {
@@ -206,6 +235,7 @@ export function App() {
         return { ok: false as const, reason: "access" as const };
       }
     }
+    releasePhotoUrls();
     releaseLocalPlay();
     return { ok: true as const };
   }
@@ -218,8 +248,12 @@ export function App() {
       const file = JSON.parse(read.raw) as { kind?: string; packageHash?: string };
       if (file.kind === "local" && file.packageHash && hashes.includes(file.packageHash)) {
         if (!deleteSave(read.raw)) return { ok: false as const };
+        releasePhotoUrls();
         releaseLocalPlay();
-      } else if (entry?.local && hashes.includes(entry.pkg.hash)) releaseLocalPlay();
+      } else if (entry?.local && hashes.includes(entry.pkg.hash)) {
+        releasePhotoUrls();
+        releaseLocalPlay();
+      }
       return { ok: true as const };
     } catch {
       return { ok: false as const };
@@ -282,19 +316,38 @@ export function App() {
   }, [showing, overlay]);
 
   useEffect(() => {
-    function onStorage(event: StorageEvent) {
-      if (event.key !== "nowhere.retired.v1" && event.key !== "nowhere.play.v1") return;
-      if (!entry?.local) return;
-      const gate = localResume(retiredState(), entry.pkg.hash);
-      if (gate === "ok") return;
+    function drop(notice: string) {
+      releasePhotoUrls();
       setEntry(null);
       setSession(null);
-      setNotice(readMessages[gate]);
+      setConfirm(null);
+      setNotice(notice);
       setScreen("title");
     }
+    function onStorage(event: StorageEvent) {
+      if (event.key !== "nowhere.retired.v1" && event.key !== "nowhere.play.v1") return;
+      const current = entryRef.current;
+      if (!current?.local) return;
+      void packageGate(current.pkg.hash).then(gate => { if (gate !== "ok") drop(readMessages[gate]); });
+    }
+    const channel = new BroadcastChannel("nowhere.privacy");
+    channel.onmessage = (event: MessageEvent<{ hashes?: string[]; hold?: boolean; tab?: string }>) => {
+      if (samePrivacyTab(event.data?.tab)) return;
+      const hashes = Array.isArray(event.data?.hashes) ? event.data.hashes : [];
+      const hold = Boolean(event.data?.hold);
+      setConfirm(current => {
+        if (current?.item.local && (hold || hashes.includes(current.item.pkg.hash))) return null;
+        return current;
+      });
+      const current = entryRef.current;
+      if (current?.local && (hold || hashes.includes(current.pkg.hash))) drop(hold ? "다른 곳에서 기록이 지워졌습니다." : readMessages.retired);
+    };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, [entry]);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      channel.close();
+    };
+  }, []);
 
   return (
     <main ref={root} className={`screen ${settings.reduceMotion ? "reduce-motion" : ""} ${screen !== "play" ? "menu-screen" : ""}`}
@@ -317,7 +370,12 @@ export function App() {
         </section>
       )}
       {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")} onErase={eraseLocal} onWithdraw={withdrawSaves} onPlay={async item => {
+        const gate = await packageGate(item.pkg.hash);
+        if (gate !== "ok") { setNotice(readMessages[gate]); return; }
         const photoUrls = await photoUrlsFor(item.pkg.records ?? []);
+        await vaultGate("openPrepared");
+        const again = await packageGate(item.pkg.hash);
+        if (again !== "ok") { releasePhotoUrls(); setNotice(readMessages[again]); return; }
         const next = { ...item, photoUrls };
         const existing = readSave();
         if (existing.ok && existing.raw !== null) setConfirm({ item: next, raw: existing.raw });
@@ -427,15 +485,15 @@ export function App() {
       </Modal>}
       {confirm && <Modal title="새 게임을 시작할까요?" onClose={() => setConfirm(null)}>
         <p className="confirm-copy">새 게임을 시작하면 기존 진행이 이 작품의 새 기록으로 바뀝니다.</p>
-        <MenuButton onClick={() => {
+        <MenuButton onClick={() => { void (async () => {
           const read = readSave();
-          if (read.ok && read.raw === confirm.raw) begin(confirm.item, read.raw);
-          else if (!read.ok && confirm.raw === undefined) begin(confirm.item, undefined);
+          if (read.ok && read.raw === confirm.raw) await startIfAllowed(confirm.item, read.raw);
+          else if (!read.ok && confirm.raw === undefined) await startIfAllowed(confirm.item, undefined);
           else {
             setConfirm(null);
             setNotice("저장 기록이 바뀌었습니다. 작품을 다시 선택해 주세요.");
           }
-        }}>새 게임 시작</MenuButton>
+        })(); }}>새 게임 시작</MenuButton>
       </Modal>}
     </main>
   );

@@ -30,6 +30,40 @@ function reason(error: unknown): VaultFailure {
 }
 
 const EPOCH_KEY = "epoch";
+const JOURNAL_KEY = "retired";
+const HOLD_KEY = "hold";
+
+function journalList(value: unknown): string[] | null {
+  if (value == null) return [];
+  return Array.isArray(value) && value.every(item => typeof item === "string") ? value : null;
+}
+
+function appendJournal(transaction: IDBTransaction, hashes: string[]) {
+  return new Promise<string[]>((resolve, reject) => {
+    const store = transaction.objectStore("profile");
+    const request = store.get(JOURNAL_KEY);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const current = journalList(request.result);
+      if (!hashes.length) { resolve(current ?? []); return; }
+      if (!current) {
+        try { transaction.abort(); } catch { /* The abort itself rejects the transaction. */ }
+        reject(new DOMException("corrupt journal", "DataError"));
+        return;
+      }
+      const next = [...new Set([...current, ...hashes])];
+      const put = store.put(next, JOURNAL_KEY);
+      put.onerror = () => reject(put.error);
+      put.onsuccess = () => resolve(next);
+    };
+  });
+}
+
+type VaultHooks = { before?: (label: string) => Promise<void> | void };
+export async function vaultGate(label: string) {
+  const hooks = (globalThis as { nowhereVaultTest?: VaultHooks }).nowhereVaultTest;
+  if (hooks?.before) await hooks.before(label);
+}
 
 function epochOf(value: unknown) {
   return typeof value === "number" && Number.isInteger(value) ? value : 0;
@@ -83,8 +117,13 @@ function mutateEpoch<T>(action: (transaction: IDBTransaction) => Promise<T>) {
   });
 }
 
+async function gated<T>(label: string, action: () => Promise<T>): Promise<T | { ok: false; reason: VaultFailure }> {
+  try { await vaultGate(label); }
+  catch (error) { return { ok: false, reason: reason(error) }; }
+  return action();
+}
 export function saveProfile(life: unknown, epoch: number) {
-  return writeIfEpoch("profile", epoch, store => store.put(life, "life"));
+  return gated("saveProfile", () => writeIfEpoch("profile", epoch, store => store.put(life, "life")));
 }
 export async function readProfile() {
   const result = await run("profile", "readonly", store => store.get("life"));
@@ -97,7 +136,7 @@ export async function readEpoch() {
   return { ok: true as const, value: epochOf(result.value) };
 }
 export function savePhoto(row: PhotoRow, epoch: number) {
-  return writeIfEpoch("photos", epoch, store => store.put(row, row.id));
+  return gated("savePhoto", () => writeIfEpoch("photos", epoch, store => store.put(row, row.id)));
 }
 export async function readPhoto(id: string) {
   const result = await run<PhotoRow | undefined>("photos", "readonly", store => store.get(id));
@@ -117,7 +156,7 @@ export function deletePhoto(id: string) {
   return run("photos", "readwrite", store => store.delete(id));
 }
 export function savePackage(hash: string, value: unknown, epoch: number) {
-  return writeIfEpoch("packages", epoch, store => store.put(value, hash));
+  return gated("savePackage", () => writeIfEpoch("packages", epoch, store => store.put(value, hash)));
 }
 export function deletePackage(hash: string) {
   return run("packages", "readwrite", store => store.delete(hash));
@@ -129,7 +168,7 @@ export async function listPackages() {
   return { ok: true as const, value: result.value };
 }
 export function saveCache(key: string, value: unknown, epoch: number) {
-  return writeIfEpoch("cache", epoch, store => store.put(value, key));
+  return gated("saveCache", () => writeIfEpoch("cache", epoch, store => store.put(value, key)));
 }
 export async function readCache(key: string) {
   const result = await run("cache", "readonly", store => store.get(key));
@@ -184,9 +223,99 @@ export async function photoUrlsFor(ids: string[]) {
   return urls;
 }
 
-type PackageRow = { hash?: string; boundPhotos?: string[]; pkg?: { hash?: string; records?: string[]; lifeRefs?: string[] } };
+export type PackageRow = {
+  hash?: string;
+  boundPhotos?: string[];
+  boundLife?: Record<string, string | string[] | null | undefined>;
+  pkg?: { hash?: string; records?: string[]; lifeRefs?: string[] };
+};
+
+export function releasePhotoUrls() {
+  for (const url of openUrls) URL.revokeObjectURL(url);
+  openUrls.length = 0;
+}
+
+export async function commitProfile(epoch: number, decide: (stored: unknown, packages: PackageRow[]) => { life: unknown; retire: string[] }) {
+  try { await vaultGate("commitProfile"); }
+  catch (error) { return { ok: false as const, reason: reason(error) }; }
+  return run(["profile", "packages"], "readwrite", (_primary, transaction) => new Promise<{ epoch: number; retired: string[] }>((resolve, reject) => {
+    const profile = transaction.objectStore("profile");
+    const epochRequest = profile.get(EPOCH_KEY);
+    epochRequest.onerror = () => reject(epochRequest.error);
+    epochRequest.onsuccess = () => {
+      if (epochOf(epochRequest.result) !== epoch) { reject(new DOMException("stale epoch", "InvalidStateError")); return; }
+      const lifeRequest = profile.get("life");
+      lifeRequest.onerror = () => reject(lifeRequest.error);
+      lifeRequest.onsuccess = () => {
+        const packagesRequest = transaction.objectStore("packages").getAll();
+        packagesRequest.onerror = () => reject(packagesRequest.error);
+        packagesRequest.onsuccess = () => {
+          const journalRequest = profile.get(JOURNAL_KEY);
+          journalRequest.onerror = () => reject(journalRequest.error);
+          journalRequest.onsuccess = () => {
+            const current = journalList(journalRequest.result);
+            if (!current) {
+              try { transaction.abort(); } catch { /* abort rejects the transaction */ }
+              reject(new DOMException("corrupt journal", "DataError"));
+              return;
+            }
+            let decision: { life: unknown; retire: string[] };
+            try { decision = decide(lifeRequest.result ?? null, (packagesRequest.result ?? []) as PackageRow[]); }
+            catch (error) {
+              try { transaction.abort(); } catch { /* abort rejects the transaction */ }
+              reject(error);
+              return;
+            }
+            const retire = [...new Set(decision.retire.filter(hash => typeof hash === "string" && hash.length > 0))];
+            const changed = JSON.stringify(lifeRequest.result ?? null) !== JSON.stringify(decision.life ?? null);
+            const nextEpoch = changed || retire.length > 0 ? epoch + 1 : epoch;
+            for (const hash of retire) transaction.objectStore("packages").delete(hash);
+            profile.put([...new Set([...current, ...retire])], JOURNAL_KEY);
+            profile.put(decision.life, "life");
+            if (nextEpoch !== epoch) profile.put(nextEpoch, EPOCH_KEY);
+            resolve({ epoch: nextEpoch, retired: retire });
+          };
+        };
+      };
+    };
+  }));
+}
+
+export async function raiseHold() {
+  try { await vaultGate("raiseHold"); }
+  catch (error) { return { ok: false as const, reason: reason(error) }; }
+  return run("profile", "readwrite", (_store, transaction) => new Promise<boolean>((resolve, reject) => {
+    const store = transaction.objectStore("profile");
+    const request = store.get(EPOCH_KEY);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      store.put(epochOf(request.result) + 1, EPOCH_KEY);
+      store.put(true, HOLD_KEY);
+      resolve(true);
+    };
+  }));
+}
+
+export async function readWithdrawal() {
+  return run("profile", "readonly", (_store, transaction) => new Promise<{ hashes: string[]; hold: boolean }>((resolve, reject) => {
+    const store = transaction.objectStore("profile");
+    const hashesRequest = store.get(JOURNAL_KEY);
+    hashesRequest.onerror = () => reject(hashesRequest.error);
+    hashesRequest.onsuccess = () => {
+      const holdRequest = store.get(HOLD_KEY);
+      holdRequest.onerror = () => reject(holdRequest.error);
+      holdRequest.onsuccess = () => {
+        const hashes = journalList(hashesRequest.result);
+        if (!hashes) { reject(new DOMException("corrupt journal", "DataError")); return; }
+        resolve({ hashes, hold: holdRequest.result === true });
+      };
+    };
+  }));
+}
 
 export async function deleteMatchingPackages(match: (row: PackageRow) => boolean) {
+  try { await vaultGate("deletePackages"); }
+  catch (error) { return { ok: false as const, reason: reason(error) }; }
   return mutateEpoch(transaction => new Promise<string[]>((resolve, reject) => {
     const request = transaction.objectStore("packages").getAll();
     request.onerror = () => reject(request.error);
@@ -199,12 +328,14 @@ export async function deleteMatchingPackages(match: (row: PackageRow) => boolean
         transaction.objectStore("packages").delete(hash);
         retired.push(hash);
       }
-      resolve(retired);
+      appendJournal(transaction, retired).then(() => resolve(retired), reject);
     };
   }));
 }
 
 export async function forgetStoredPhoto(id: string) {
+  try { await vaultGate("forgetPhoto"); }
+  catch (error) { return { ok: false as const, reason: reason(error) }; }
   return mutateEpoch(transaction => new Promise<string[]>((resolve, reject) => {
     const request = transaction.objectStore("packages").getAll();
     request.onerror = () => reject(request.error);
@@ -223,7 +354,7 @@ export async function forgetStoredPhoto(id: string) {
       keys.onsuccess = () => {
         for (const key of keys.result) if (String(key).startsWith(id + ":")) transaction.objectStore("cache").delete(key);
         transaction.objectStore("photos").delete(id);
-        resolve(retired);
+        appendJournal(transaction, retired).then(() => resolve(retired), reject);
       };
     };
   }));
@@ -231,6 +362,7 @@ export async function forgetStoredPhoto(id: string) {
 
 export async function clearVault() {
   try {
+    await vaultGate("clearVault");
     const db = await openDb();
     await new Promise<void>((resolve, reject) => {
       const transaction = db.transaction(["profile", "photos", "packages", "cache"], "readwrite");
@@ -245,8 +377,7 @@ export async function clearVault() {
       transaction.onabort = () => reject(transaction.error);
       transaction.onerror = () => reject(transaction.error);
     });
-    for (const url of openUrls) URL.revokeObjectURL(url);
-    openUrls.length = 0;
+    releasePhotoUrls();
     const counts = await countVault();
     if (!counts.ok) return counts;
     const leftover = counts.value.profile !== 1 || counts.value.photos > 0 || counts.value.packages > 0 || counts.value.cache > 0;

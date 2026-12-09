@@ -1,0 +1,77 @@
+{
+  "phase": "before",
+  "results": [
+    {
+      "id": 1,
+      "title": "다른 탭이 추론 중 사진을 삭제",
+      "pass": false,
+      "detail": "삭제 뒤 분석 캐시가 저장됨 photo-race:Xenova/clip-vit-base-patch32:q8:0.1.0"
+    },
+    {
+      "id": 2,
+      "title": "추론 중 다른 탭의 전체 삭제",
+      "pass": false,
+      "detail": "전체 삭제 뒤 분석 또는 사진이 남음 {\"cache\":[\"photo-race:Xenova/clip-vit-base-patch32:q8:0.1.0\"],\"photos\":[]}"
+    },
+    {
+      "id": 3,
+      "title": "분석 화면을 떠난 뒤 늦은 결과",
+      "pass": false,
+      "detail": "화면을 떠난 분석이 캐시에 기록됨 photo-race:Xenova/clip-vit-base-patch32:q8:0.1.0"
+    },
+    {
+      "id": 4,
+      "title": "작품 저장 중 다른 탭의 사진 철회",
+      "pass": false,
+      "detail": "철회 뒤에 작품이 저장됨 efbd6b62496e4bf53ad8d446b14ffd5b39715d8f0dbee94706b5b311a6c2856d"
+    },
+    {
+      "id": 5,
+      "title": "프로필 저장 뒤 작품 삭제가 실패",
+      "pass": false,
+      "detail": "새 프로필만 저장되고 이전 작품이 남음"
+    },
+    {
+      "id": 6,
+      "title": "같은 철회를 다시 시도",
+      "pass": false,
+      "detail": "재시도 뒤에도 이전 이름 작품이 남음"
+    },
+    {
+      "id": 7,
+      "title": "폐기 목록과 봉인이 모두 실패",
+      "pass": false,
+      "detail": "목록 저장이 실패했는데 임베드된 작품이 열림"
+    },
+    {
+      "id": 8,
+      "title": "이어하기 중 다른 탭이 작품을 삭제",
+      "pass": false,
+      "detail": "철회된 작품의 이어하기가 재생을 시작함"
+    },
+    {
+      "id": 9,
+      "title": "세이브 작성 중 전체 삭제",
+      "pass": false,
+      "detail": "전체 삭제 뒤 늦은 저장이 진행 기록을 다시 씀"
+    },
+    {
+      "id": 10,
+      "title": "시작 직전 개인정보 철회",
+      "pass": false,
+      "detail": "철회된 준비 작품이 재생을 시작함"
+    },
+    {
+      "id": 11,
+      "title": "두 탭이 서로 다른 작품을 동시에 폐기",
+      "pass": false,
+      "detail": "한쪽 폐기 기록이 사라짐 {\"journal\":[],\"listed\":\"[\\\"pkg-b\\\"]\"}"
+    },
+    {
+      "id": 12,
+      "title": "정상 작품의 저장과 이어하기",
+      "pass": true,
+      "detail": "save and resume kept the same record"
+    }
+  ]
+}

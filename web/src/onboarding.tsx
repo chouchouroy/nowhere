@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { personalize } from "../../poc/phase1b/005/engine/personalize.mjs";
-import { RELATIONSHIP_STATUSES, blankLife, changedLifeRefs, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
+import { RELATIONSHIP_STATUSES, blankLife, datasetFrom, interpretCapture, validateBirth, validateYear } from "../../poc/phase1b/005/engine/life.mjs";
 import { analysisBudget, chooseRepresentatives } from "../../poc/phase1b/005/engine/select.mjs";
 import { buildProfile } from "../../poc/phase1b/005/engine/profile.mjs";
 import { OBJECTS, PLACES, SITUATIONS } from "../../poc/phase1b/005/engine/labels.mjs";
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { localEntry, type Entry } from "./catalog";
 import { inspectFile, type PhotoDraft } from "./photos";
-import { boundLifeOf, clearRetired, forgetPhoto, retireLifeRefs, retireWhere } from "./privacy";
-import { clearVault, listPackages, listPhotoRows, readCache, readEpoch, readProfile, saveCache, savePackage, savePhoto, saveProfile } from "./vault";
+import { beginErase, boundLifeOf, clearRetired, forgetPhoto, samePrivacyTab, saveLifeAndRetire } from "./privacy";
+import { clearVault, listPackages, listPhotoRows, readCache, readEpoch, readProfile, saveCache, savePackage, savePhoto, vaultGate } from "./vault";
 import { VISION_VERSION, loadVision } from "./vision";
 
 type Life = ReturnType<typeof blankLife>;
@@ -73,7 +73,6 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [representatives, setRepresentatives] = useState<string[]>([]);
   const generation = useRef(0);
-  const epoch = useRef(0);
   const savedLife = useRef<Life | null>(null);
   const previews = useRef(new Map<string, string>());
   const stamp = today();
@@ -81,12 +80,33 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   const years = ready.map(item => item.capturedAt?.slice(0, 4)).filter((year): year is string => Boolean(year)).sort();
   const birthYear = Number((life.birthDate ?? "").slice(0, 4));
 
-  useEffect(() => () => { for (const url of previews.current.values()) URL.revokeObjectURL(url); }, []);
+  useEffect(() => () => {
+    generation.current += 1;
+    for (const url of previews.current.values()) URL.revokeObjectURL(url);
+  }, []);
+  useEffect(() => {
+    const channel = new BroadcastChannel("nowhere.privacy");
+    channel.onmessage = (event: MessageEvent<{ hashes?: string[]; hold?: boolean; tab?: string }>) => {
+      if (samePrivacyTab(event.data?.tab)) return;
+      generation.current += 1;
+      setPrepared(null);
+      if (event.data?.hold) {
+        savedLife.current = null;
+        for (const url of previews.current.values()) URL.revokeObjectURL(url);
+        previews.current.clear();
+        setDrafts([]);
+        setEdits({});
+        setLife(freshLife());
+        setProgress(null);
+        setStep("birth");
+        setNotice("다른 곳에서 기록이 지워졌습니다.");
+      } else if (event.data?.hashes?.length) setNotice("다른 곳에서 개인정보가 철회되어 준비된 작품은 열 수 없습니다.");
+    };
+    return () => channel.close();
+  }, []);
   useEffect(() => {
     const token = ++generation.current;
     void (async () => {
-      const clock = await readEpoch();
-      if (clock.ok) epoch.current = clock.value;
       const stored = await readProfile();
       if (token !== generation.current) return;
       if (!stored.ok) { setNotice("이 기기의 프로필을 읽지 못했습니다. 다시 열어 주세요."); return; }
@@ -129,39 +149,30 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     return year.ok ? "" : "그 해는 생년보다 앞이거나 아직 오지 않았습니다.";
   }
 
-  async function currentEpoch() {
-    const clock = await readEpoch();
-    if (clock.ok) epoch.current = clock.value;
-    return clock;
-  }
-  async function remember(next: Life, removed?: { kind: keyof ReturnType<typeof boundLifeOf>; value: string }) {
-    const clock = await currentEpoch();
-    if (!clock.ok) {
-      setNotice("저장 상태를 확인하지 못해 프로필을 쓰지 않았습니다.");
-      return clock;
+  async function remember(next: Life, removed?: { kind: keyof ReturnType<typeof boundLifeOf>; value: string }, epochAtStart?: number) {
+    const token = generation.current;
+    let epoch = epochAtStart;
+    if (epoch === undefined) {
+      const clock = await readEpoch();
+      if (!alive(token)) return { ok: false as const, reason: "stale" as const, epoch: 0, retired: [] as string[] };
+      if (!clock.ok) {
+        setNotice("저장 상태를 확인하지 못해 프로필을 쓰지 않았습니다.");
+        return { ...clock, epoch: 0, retired: [] as string[] };
+      }
+      epoch = clock.value;
     }
-    const stored = await saveProfile(next, clock.value);
+    await vaultGate("beforeProfileWrite");
+    if (!alive(token)) return { ok: false as const, reason: "stale" as const, epoch, retired: [] as string[] };
+    const stored = await saveLifeAndRetire(epoch, next, stamp, removed);
+    if (!alive(token)) return { ok: false as const, reason: "stale" as const, epoch, retired: [] as string[] };
     if (!stored.ok) {
-      setNotice(stored.reason === "stale" ? "다른 곳에서 기록이 지워져 이 프로필은 저장하지 않았습니다." : stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
+      setNotice(stored.reason === "stale" ? "다른 곳에서 기록이 지워져 이 프로필은 저장하지 않았습니다." : stored.reason === "quota" ? "저장 공간이 부족합니다." : "프로필 변경과 작품 철회가 끝나지 않았습니다. 다시 저장해 주세요.");
       return stored;
     }
-    // Every save compares the stored profile with the new one by fact id. A package that used a changed or removed fact is retired.
-    const changed = savedLife.current ? changedLifeRefs(savedLife.current, next, stamp) : [];
     savedLife.current = next;
-    const precise = await retireLifeRefs(changed);
-    // Packages from before fact ids exist cannot say which fact they used. A changed fact retires all of them.
-    const legacy = changed.length || removed?.value ? await retireWhere((bound, _photos, row) => {
-      if (row.pkg?.lifeRefs?.length) return false;
-      if (changed.length) return true;
-      const list = removed ? bound[removed.kind] : undefined;
-      return Array.isArray(list) ? list.includes(removed?.value ?? "") : list === removed?.value;
-    }) : { ok: true as const, retired: [] as string[] };
-    await currentEpoch();
-    const retired = [...precise.retired, ...legacy.retired];
-    if (!precise.ok || !legacy.ok) setNotice("관련 작품의 일부를 지우지 못했습니다. 그 작품은 이어할 수 없게 막아 두었습니다.");
-    else if (retired.length) {
-      const play = await onWithdraw(retired);
-      setNotice(play && "ok" in play && !play.ok ? "작품은 지웠지만 진행 기록은 남아 있습니다." : "그 정보가 들어간 작품은 이어할 수 없게 지웠습니다.");
+    if (stored.retired.length) {
+      const play = await onWithdraw(stored.retired);
+      if (alive(token)) setNotice(play && "ok" in play && !play.ok ? "작품은 지웠지만 진행 기록은 남아 있습니다." : "그 정보가 들어간 작품은 이어할 수 없게 지웠습니다.");
     }
     return stored;
   }
@@ -199,7 +210,6 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   async function removeDraft(id: string) {
     const token = generation.current;
     const removed = await forgetPhoto(id);
-    await currentEpoch();
     if (!alive(token)) return;
     if (!removed.ok) {
       setNotice(removed.partial ? "일부만 지워졌습니다. 빼기를 다시 누르면 나머지를 지웁니다." : "사진을 지우지 못했습니다. 다시 시도해 주세요.");
@@ -216,6 +226,10 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     const token = ++generation.current;
     setNotice("");
     setPrepared(null);
+    const clock = await readEpoch();
+    if (!alive(token)) return;
+    if (!clock.ok) { setNotice("저장 상태를 확인하지 못해 진행하지 않습니다."); setProgress(null); return; }
+    const epochAtStart = clock.value;
     const usable = drafts.filter(item => item.status === "ready" && item.blob);
     const selected = chooseRepresentatives(usable.map(item => ({
       id: item.id, hash: item.hash, phash: item.phash, stage: item.stage ?? undefined,
@@ -253,12 +267,12 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       const observation = cached ?? await vision!(draft.blob);
       if (!alive(token)) return;
       if (!cached) {
-        const clock = await currentEpoch();
-        if (!alive(token) || !clock.ok) return;
-        const saved = await saveCache(key, observation, clock.value);
+        await vaultGate("beforeCacheWrite");
+        if (!alive(token)) return;
+        const saved = await saveCache(key, observation, epochAtStart);
         if (!alive(token)) return;
         if (!saved.ok) {
-          if (saved.reason !== "stale") setNotice("분석 결과를 저장할 수 없습니다.");
+          setNotice(saved.reason === "stale" ? "기록이 지워져 이 분석은 저장하지 않았습니다." : "분석 결과를 저장할 수 없습니다.");
           setProgress(null);
           return;
         }
@@ -284,22 +298,24 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   async function commit() {
     const token = ++generation.current;
     setNotice("");
+    const clock = await readEpoch();
+    if (!alive(token)) return;
+    if (!clock.ok) { setNotice("저장 상태를 확인하지 못해 진행하지 않습니다."); return; }
+    const epochAtStart = clock.value;
     const usable = drafts.filter(item => item.status === "ready" && item.blob);
     for (const draft of usable) {
       if (!alive(token)) return;
-      const clock = await currentEpoch();
-      if (!alive(token) || !clock.ok) return;
       const saved = await savePhoto({
         id: draft.id, blob: draft.blob as Blob,
         meta: { id: draft.id, name: draft.name, capturedAt: draft.capturedAt ?? null, capturedClock: draft.capturedClock ?? null, timePrecision: draft.timePrecision ?? "missing", dateUncertainty: draft.dateUncertainty ?? "missing", dateSource: draft.dateSource ?? "missing", edit: edits[draft.id] ?? null },
-      }, clock.value);
+      }, epochAtStart);
       if (!alive(token)) return;
       if (!saved.ok) {
         setNotice(saved.reason === "stale" ? "기록이 지워져 이 사진은 다시 저장하지 않았습니다." : saved.reason === "quota" ? "저장 공간이 부족합니다. 사진 수를 줄여 다시 시도해 주세요." : "이 브라우저에 사진을 저장할 수 없습니다.");
         return;
       }
     }
-    const profileSaved = await remember(life);
+    const profileSaved = await remember(life, undefined, epochAtStart);
     if (!alive(token)) return;
     if (!profileSaved.ok) {
       if (profileSaved.reason !== "stale") setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
@@ -342,12 +358,12 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       setStep("result");
       return;
     }
-    const clock = await currentEpoch();
-    if (!alive(token) || !clock.ok) return;
+    await vaultGate("beforePackageWrite");
+    if (!alive(token)) return;
     const stored = await savePackage(result.pkg.hash, {
       hash: result.pkg.hash, storyId: result.story.id, storyVersion: result.story.version, storyHash: hashOf(result.story),
       twist: result.story.taxonomy?.twist ?? null, pkg: result.pkg, boundPhotos: result.pkg.records ?? [], boundLife: boundLifeOf(life),
-    }, clock.value);
+    }, profileSaved.epoch);
     if (!alive(token)) return;
     if (!stored.ok) {
       setPrepared(null);
@@ -368,10 +384,13 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
 
   async function eraseAll() {
     generation.current += 1;
-    const cleared = await clearVault();
+    const held = await beginErase();
+    if (!held.ok) { setNotice("일부를 지우지 못했습니다. 남은 기록이 있을 수 있습니다."); return; }
     const erased = await onErase();
-    if (cleared.ok) clearRetired();
-    await currentEpoch();
+    const playOk = !erased || !("ok" in erased) || erased.ok;
+    if (!playOk) { setNotice("일부를 지우지 못했습니다. 남은 기록이 있을 수 있습니다."); return; }
+    const cleared = await clearVault();
+    if (!cleared.ok || !clearRetired()) { setNotice("일부를 지우지 못했습니다. 남은 기록이 있을 수 있습니다."); return; }
     savedLife.current = null;
     for (const url of previews.current.values()) URL.revokeObjectURL(url);
     previews.current.clear();
@@ -380,8 +399,8 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     setEdits({});
     setLife(freshLife());
     setProgress(null);
-    const playOk = !erased || !("ok" in erased) || erased.ok;
-    setNotice(cleared.ok && playOk ? "이 기기의 프로필, 사진, 분석, 작품, 진행을 지웠습니다." : "일부를 지우지 못했습니다. 남은 기록이 있을 수 있습니다.");
+    setStep("birth");
+    setNotice("이 기기의 프로필, 사진, 분석, 작품, 진행을 지웠습니다.");
   }
 
   function addText(kind: "places" | "jobs" | "interests", value: string, year: number | null = null) {
@@ -407,13 +426,13 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
           <Field label="이름 또는 별명"><input value={life.name ?? ""} onChange={event => update({ name: event.target.value || null })} autoComplete="nickname" /></Field>
           <Field label="생년월일"><input type="date" value={life.birthDate ?? ""} onChange={event => update({ birthDate: event.target.value || null })} required /></Field>
         </div>
-        <button className="menu-button" type="button" onClick={() => {
+        <button className="menu-button" type="button" onClick={() => { void (async () => {
           const birth = validateBirth(life.birthDate ?? "", stamp);
           if (!birth.ok) { setNotice("생년월일을 확인해 주세요."); return; }
           setNotice("");
-          void remember(life);
-          setStep("more");
-        }}><span>다음</span><span aria-hidden="true">↗</span></button>
+          const saved = await remember(life);
+          if (saved.ok) setStep("more");
+        })(); }}><span>다음</span><span aria-hidden="true">↗</span></button>
       </>}
       {step === "more" && <>
         <h1>더 알고 싶은 것</h1>
@@ -515,7 +534,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
           update({ interests });
           void remember({ ...life, interests }, { kind: "interests", value: removed.label });
         }} />
-        <button className="menu-button" type="button" onClick={() => { void remember(life); setStep("photos"); }}><span>사진으로</span><span aria-hidden="true">↗</span></button>
+        <button className="menu-button" type="button" onClick={() => { void (async () => { const saved = await remember(life); if (saved.ok) setStep("photos"); })(); }}><span>사진으로</span><span aria-hidden="true">↗</span></button>
         <button className="utility" type="button" onClick={() => setStep("photos")}>건너뛰기</button>
       </>}
       {step === "photos" && <>

@@ -2,8 +2,8 @@ import { present, restore, serialize } from "../../poc/phase1b/005/engine/play.m
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { resumeDecision } from "../../poc/phase1b/005/engine/resume.mjs";
 import { localEntry, type Entry } from "./catalog";
-import { localResume } from "../../poc/phase1b/005/engine/guard.mjs";
-import { retiredState } from "./privacy";
+import { packageGate } from "./privacy";
+import { readEpoch, vaultGate } from "./vault";
 
 const SAVE_KEY = "nowhere.play.v1";
 const SETTINGS_KEY = "nowhere.settings.v1";
@@ -11,7 +11,7 @@ const SETTINGS_KEY = "nowhere.settings.v1";
 export type Settings = { mute: boolean; volume: number; textScale: number; reduceMotion: boolean };
 export const DEFAULT_SETTINGS: Settings = { mute: true, volume: 0.4, textScale: 1, reduceMotion: false };
 
-type StorageFailure = "access" | "quota" | "conflict" | "retired" | "uncertain";
+type StorageFailure = "access" | "quota" | "conflict" | "retired" | "uncertain" | "stale";
 type WriteResult = { ok: true; raw: string } | { ok: false; reason: StorageFailure };
 type ReadResult = { ok: true; raw: string | null } | { ok: false; reason: "access" };
 type Data = Record<string, unknown>;
@@ -155,13 +155,25 @@ async function stories() {
 
 export async function saveProgress(entry: Entry, session: Parameters<typeof serialize>[0], expected: string | null): Promise<WriteResult> {
   try {
+    let epoch: number | null = null;
     if (entry.local) {
-      const gate = localResume(retiredState(), entry.pkg.hash);
-      if (gate === "uncertain") return { ok: false, reason: "uncertain" };
-      if (gate === "retired") return { ok: false, reason: "retired" };
+      const clock = await readEpoch();
+      if (!clock.ok) return { ok: false, reason: "uncertain" };
+      epoch = clock.value;
+      const gate = await packageGate(entry.pkg.hash);
+      if (gate !== "ok") return { ok: false, reason: gate };
     }
     if (localStorage.getItem(SAVE_KEY) !== expected) return { ok: false, reason: "conflict" };
+    await vaultGate("saveProgress");
     const library = entry.local ? await stories() : null;
+    if (entry.local) {
+      const clock = await readEpoch();
+      if (!clock.ok) return { ok: false, reason: "uncertain" };
+      if (clock.value !== epoch) return { ok: false, reason: "stale" };
+      const gate = await packageGate(entry.pkg.hash);
+      if (gate !== "ok") return { ok: false, reason: gate };
+      if (localStorage.getItem(SAVE_KEY) !== expected) return { ok: false, reason: "conflict" };
+    }
     const state = serialize(session);
     const raw = JSON.stringify({
       entryId: entry.id, packageHash: entry.pkg.hash, storyId: entry.pkg.storyId,
@@ -212,11 +224,15 @@ export async function resumeSave(read = readSave()): Promise<
     const file: unknown = JSON.parse(read.raw);
     if (!object(file) || typeof file.entryId !== "string") return { ok: false, reason: "corrupt" };
     if (file.kind === "local" && typeof file.packageHash === "string") {
-      const gate = localResume(retiredState(), file.packageHash);
-      if (gate === "retired") return { ok: false, reason: "retired" };
-      if (gate === "uncertain") return { ok: false, reason: "uncertain" };
+      const gate = await packageGate(file.packageHash);
+      if (gate !== "ok") return { ok: false, reason: gate };
+      await vaultGate("resumeLoad");
     }
     const entry = file.kind === "local" ? await localPackage(file) : (await import("./catalog-samples")).findEntry(file.entryId);
+    if (file.kind === "local" && typeof file.packageHash === "string") {
+      const again = await packageGate(file.packageHash);
+      if (again !== "ok") return { ok: false, reason: again };
+    }
     if (entry === "mismatch" || !entry) return { ok: false, reason: file.kind === "local" && entry !== "mismatch" ? "corrupt" : "mismatch" };
     if (file.packageHash !== entry.pkg.hash || file.storyId !== entry.pkg.storyId
         || file.storyVersion !== entry.pkg.storyVersion || file.engineVersion !== entry.pkg.engineVersion) return { ok: false, reason: "mismatch" };

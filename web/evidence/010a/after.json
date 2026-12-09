@@ -1,0 +1,77 @@
+{
+  "phase": "after",
+  "results": [
+    {
+      "id": 1,
+      "title": "다른 탭이 추론 중 사진을 삭제",
+      "pass": true,
+      "detail": "cache empty, review closed"
+    },
+    {
+      "id": 2,
+      "title": "추론 중 다른 탭의 전체 삭제",
+      "pass": true,
+      "detail": "vault stayed empty"
+    },
+    {
+      "id": 3,
+      "title": "분석 화면을 떠난 뒤 늦은 결과",
+      "pass": true,
+      "detail": "late result was not stored"
+    },
+    {
+      "id": 4,
+      "title": "작품 저장 중 다른 탭의 사진 철회",
+      "pass": true,
+      "detail": "no package after withdrawal"
+    },
+    {
+      "id": 5,
+      "title": "프로필 저장 뒤 작품 삭제가 실패",
+      "pass": true,
+      "detail": "profile and package stayed on the previous life"
+    },
+    {
+      "id": 6,
+      "title": "같은 철회를 다시 시도",
+      "pass": true,
+      "detail": "retry retired the package and stored the new name"
+    },
+    {
+      "id": 7,
+      "title": "폐기 목록과 봉인이 모두 실패",
+      "pass": true,
+      "detail": "resume blocked by the indexed journal"
+    },
+    {
+      "id": 8,
+      "title": "이어하기 중 다른 탭이 작품을 삭제",
+      "pass": true,
+      "detail": "resume did not open"
+    },
+    {
+      "id": 9,
+      "title": "세이브 작성 중 전체 삭제",
+      "pass": true,
+      "detail": "late save did not restore the record"
+    },
+    {
+      "id": 10,
+      "title": "시작 직전 개인정보 철회",
+      "pass": true,
+      "detail": "prepared work did not start"
+    },
+    {
+      "id": 11,
+      "title": "두 탭이 서로 다른 작품을 동시에 폐기",
+      "pass": true,
+      "detail": "both retirements kept"
+    },
+    {
+      "id": 12,
+      "title": "정상 작품의 저장과 이어하기",
+      "pass": true,
+      "detail": "save and resume kept the same record"
+    }
+  ]
+}
