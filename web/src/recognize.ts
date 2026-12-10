@@ -1,3 +1,4 @@
+// Isolated experiment path. A normal new game does not import this module and does not call loadVision.
 // Image recognition is behind this module. Import, selection, fact sources, and assembly do not load the model.
 // Cache keys include the model version. A user's confirmation stays on the photo record, not in this cache.
 // The 300MB guard in the current loader is a limit of this build, not a final product requirement.

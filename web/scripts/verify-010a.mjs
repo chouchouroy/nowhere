@@ -189,60 +189,56 @@ async function record(id, title, run) {
 
 const photo = { id: "photo-race", name: "눈길" };
 
-await record(1, "다른 탭이 추론 중 사진을 삭제", async () => {
+await record(1, "이야기 찾기 중 인식 캐시를 쓰지 않고 다른 탭의 삭제가 사진을 지움", async () => {
   const { a, b, close } = await pages();
   try {
     await seed(a, { photos: [photo] });
     await openGame(a); await toPhotos(a);
     await openGame(b); await toPhotos(b);
-    await hold(a, "beforeCacheWrite");
     await a.getByRole("button", { name: "이야기를 찾는다", exact: true }).click();
-    await untilHeld(a, "beforeCacheWrite", 180000);
+    await a.getByRole("heading", { name: "확인할 장면", exact: true }).waitFor();
+    const opened = await snap(a);
+    if (opened.cache.length) throw new Error("인식 캐시가 생김 " + opened.cache.join(","));
+    if ((await a.locator("[data-model-calls]").getAttribute("data-model-calls")) !== "0") throw new Error("인식 호출이 기록됨");
     await photoRow(b, "눈길").getByRole("button", { name: "빼기", exact: true }).click();
     await photoRow(b, "눈길").waitFor({ state: "hidden", timeout: 15000 });
-    await release(a, "beforeCacheWrite");
-    await a.waitForTimeout(1000);
+    await a.waitForTimeout(500);
     const state = await snap(a);
     if (state.cache.length) throw new Error("삭제 뒤 분석 캐시가 저장됨 " + state.cache.join(","));
-    if (await a.getByRole("heading", { name: "확인할 장면" }).count()) throw new Error("삭제된 사진의 확인 화면이 열림");
-    return "cache empty, review closed";
+    if (state.photos.length) throw new Error("다른 탭이 뺀 사진이 남음");
+    return "no recognition cache; other tab removed the photo";
   } finally { await close(); }
 });
 
-await record(2, "추론 중 다른 탭의 전체 삭제", async () => {
+await record(2, "이야기 찾기 뒤 다른 탭의 전체 삭제", async () => {
   const { a, b, close } = await pages();
   try {
     await seed(a, { photos: [photo] });
     await openGame(a); await toPhotos(a);
     await openGame(b);
-    await hold(a, "beforeCacheWrite");
     await a.getByRole("button", { name: "이야기를 찾는다", exact: true }).click();
-    await untilHeld(a, "beforeCacheWrite", 180000);
+    await a.getByRole("heading", { name: "확인할 장면", exact: true }).waitFor();
     await b.getByRole("button", { name: "이 기기의 기록 지우기", exact: true }).click();
     await b.getByRole("status").waitFor({ timeout: 15000 });
-    await release(a, "beforeCacheWrite");
-    await a.waitForTimeout(1000);
+    await a.waitForTimeout(500);
     const state = await snap(a);
     if (state.cache.length || state.photos.length) throw new Error("전체 삭제 뒤 분석 또는 사진이 남음 " + JSON.stringify({ cache: state.cache, photos: state.photos }));
     return "vault stayed empty";
   } finally { await close(); }
 });
 
-await record(3, "분석 화면을 떠난 뒤 늦은 결과", async () => {
+await record(3, "확인 화면을 떠나도 인식 캐시가 생기지 않음", async () => {
   const { a, close } = await pages();
   try {
     await seed(a, { photos: [photo] });
     await openGame(a); await toPhotos(a);
-    await hold(a, "beforeCacheWrite");
     await a.getByRole("button", { name: "이야기를 찾는다", exact: true }).click();
-    await untilHeld(a, "beforeCacheWrite", 180000);
+    await a.getByRole("heading", { name: "확인할 장면", exact: true }).waitFor();
     await a.getByRole("button", { name: "돌아가기", exact: true }).click();
     await a.getByRole("button", { name: "새 게임", exact: true }).waitFor();
-    await release(a, "beforeCacheWrite");
-    await a.waitForTimeout(1000);
     const state = await snap(a);
-    if (state.cache.length) throw new Error("화면을 떠난 분석이 캐시에 기록됨 " + state.cache.join(","));
-    return "late result was not stored";
+    if (state.cache.length) throw new Error("화면을 떠난 뒤 인식 캐시가 남음 " + state.cache.join(","));
+    return "leaving the review stored no recognition cache";
   } finally { await close(); }
 });
 

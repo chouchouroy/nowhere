@@ -1,0 +1,4097 @@
+{
+  "disclosure": "009 코호트 생성기와 시드를 재사용했다. 장소와 태그는 합성이다. FREEZE.json, v0.5.0, 010-C 라벨과 점수는 바꾸지 않았다. 확인 0은 장소·태그·사물을 비운 경로다. 기준선은 생성기가 넣은 합성 장소를 그대로 둔 이전 매칭이다. 인식 정확도 0.90 게이트를 통과한 결과가 아니다.",
+  "libraryHash": "61a32845667b753c9ad7a2d08351177be52c40ab109d9720aaaea844c783e2c5",
+  "activeWorks": [
+    "MS01",
+    "MS02",
+    "MS03",
+    "MS04",
+    "MS05",
+    "MS06",
+    "MS07",
+    "MS08",
+    "MS09",
+    "MS10",
+    "MS11",
+    "MS12",
+    "MS13",
+    "MS14",
+    "MS15",
+    "MS16",
+    "MS17",
+    "MS18",
+    "MS19",
+    "MS21",
+    "MS22",
+    "MS23",
+    "MS24",
+    "MS25",
+    "MS26"
+  ],
+  "held": "MS20",
+  "baseline": {
+    "users": 60,
+    "playableUsers": 60,
+    "none": 0,
+    "recommended": {
+      "MS13": 12,
+      "MS26": 4,
+      "MS23": 10,
+      "MS22": 10,
+      "MS21": 13,
+      "MS18": 1,
+      "MS24": 4,
+      "MS14": 1,
+      "MS11": 3,
+      "MS25": 2
+    },
+    "playableByStory": {
+      "MS01": 0,
+      "MS02": 0,
+      "MS03": 0,
+      "MS04": 0,
+      "MS05": 0,
+      "MS06": 0,
+      "MS07": 0,
+      "MS08": 0,
+      "MS09": 0,
+      "MS10": 0,
+      "MS11": 58,
+      "MS12": 0,
+      "MS13": 56,
+      "MS14": 7,
+      "MS15": 0,
+      "MS16": 0,
+      "MS17": 0,
+      "MS18": 7,
+      "MS19": 4,
+      "MS21": 35,
+      "MS22": 54,
+      "MS23": 28,
+      "MS24": 16,
+      "MS25": 2,
+      "MS26": 7
+    },
+    "storiesThatAssemble": [
+      "MS11",
+      "MS13",
+      "MS14",
+      "MS18",
+      "MS19",
+      "MS21",
+      "MS22",
+      "MS23",
+      "MS24",
+      "MS25",
+      "MS26"
+    ],
+    "storiesWithNoAssembly": [
+      "MS01",
+      "MS02",
+      "MS03",
+      "MS04",
+      "MS05",
+      "MS06",
+      "MS07",
+      "MS08",
+      "MS09",
+      "MS10",
+      "MS12",
+      "MS15",
+      "MS16",
+      "MS17"
+    ],
+    "depths": {
+      "life": 37,
+      "conditioned": 17,
+      "name-only": 4,
+      "generic": 2
+    },
+    "recommendationsWithPhoto": 60,
+    "modelFactsInRecommendation": 14,
+    "heldAssembled": 0
+  },
+  "modes": {
+    "confirm0": {
+      "summary": {
+        "users": 60,
+        "playableUsers": 60,
+        "none": 0,
+        "recommended": {
+          "MS11": 8,
+          "MS23": 13,
+          "MS22": 32,
+          "MS18": 2,
+          "MS25": 2,
+          "MS14": 1,
+          "MS26": 2
+        },
+        "playableByStory": {
+          "MS01": 0,
+          "MS02": 0,
+          "MS03": 0,
+          "MS04": 0,
+          "MS05": 0,
+          "MS06": 0,
+          "MS07": 0,
+          "MS08": 0,
+          "MS09": 0,
+          "MS10": 0,
+          "MS11": 58,
+          "MS12": 0,
+          "MS13": 56,
+          "MS14": 7,
+          "MS15": 0,
+          "MS16": 0,
+          "MS17": 0,
+          "MS18": 7,
+          "MS19": 4,
+          "MS21": 0,
+          "MS22": 54,
+          "MS23": 28,
+          "MS24": 16,
+          "MS25": 2,
+          "MS26": 7
+        },
+        "storiesThatAssemble": [
+          "MS11",
+          "MS13",
+          "MS14",
+          "MS18",
+          "MS19",
+          "MS22",
+          "MS23",
+          "MS24",
+          "MS25",
+          "MS26"
+        ],
+        "storiesWithNoAssembly": [
+          "MS01",
+          "MS02",
+          "MS03",
+          "MS04",
+          "MS05",
+          "MS06",
+          "MS07",
+          "MS08",
+          "MS09",
+          "MS10",
+          "MS12",
+          "MS15",
+          "MS16",
+          "MS17",
+          "MS21"
+        ],
+        "depths": {
+          "name-only": 15,
+          "life": 20,
+          "generic": 10,
+          "conditioned": 15
+        },
+        "recommendationsWithPhoto": 60,
+        "modelFactsInRecommendation": 0,
+        "heldAssembled": 0
+      },
+      "users": [
+        {
+          "label": "G01",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G02",
+          "photos": 8,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS13",
+            "MS11",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G03",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS26",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G04",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G05",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "refused",
+            "children": "refused",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G06",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G07",
+          "photos": 5,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G08",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "granted"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G09",
+          "photos": 12,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "refused",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G10",
+          "photos": 1,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS18",
+          "depth": "life",
+          "playable": [
+            "MS18",
+            "MS22",
+            "MS23"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G11",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G12",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G13",
+          "photos": 5,
+          "undated": 4,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24",
+            "MS26"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G14",
+          "photos": 12,
+          "undated": 4,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G15",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G16",
+          "photos": 2,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "life",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G17",
+          "photos": 6,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS14",
+            "MS23",
+            "MS26",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G18",
+          "photos": 12,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "name-only",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G19",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G20",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G21",
+          "photos": 12,
+          "undated": 4,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G22",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "refused",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G23",
+          "photos": 8,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS18",
+            "MS22",
+            "MS19",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G24",
+          "photos": 12,
+          "undated": 6,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "granted",
+            "separation": "refused"
+          },
+          "recommended": "MS25",
+          "depth": "life",
+          "playable": [
+            "MS25",
+            "MS19",
+            "MS23",
+            "MS18",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G25",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS24",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G26",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G27",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS11",
+            "MS18",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G28",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G29",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G30",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "refused",
+            "separation": "refused"
+          },
+          "recommended": "MS14",
+          "depth": "conditioned",
+          "playable": [
+            "MS14",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G31",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "generic",
+          "playable": [
+            "MS23",
+            "MS26",
+            "MS14",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G32",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G33",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G34",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G35",
+          "photos": 6,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS25",
+          "depth": "life",
+          "playable": [
+            "MS25",
+            "MS23",
+            "MS22",
+            "MS18",
+            "MS19",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G36",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "refused",
+            "separation": "not_asked"
+          },
+          "recommended": "MS11",
+          "depth": "life",
+          "playable": [
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G37",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G38",
+          "photos": 12,
+          "undated": 3,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13",
+            "MS14",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G39",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G40",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G41",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G42",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS23",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G43",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G44",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS26",
+          "depth": "life",
+          "playable": [
+            "MS26",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G45",
+          "photos": 3,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS18",
+            "MS23",
+            "MS24",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G46",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS14",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G47",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G48",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G49",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G50",
+          "photos": 8,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS26",
+          "depth": "life",
+          "playable": [
+            "MS26",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G51",
+          "photos": 6,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G52",
+          "photos": 3,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G53",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS18",
+          "depth": "life",
+          "playable": [
+            "MS18",
+            "MS22",
+            "MS13",
+            "MS19",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G54",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G55",
+          "photos": 8,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G56",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G57",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS26",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G58",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G59",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "life",
+          "playable": [
+            "MS11",
+            "MS22",
+            "MS23"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G60",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "refused",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        }
+      ]
+    },
+    "confirm1": {
+      "summary": {
+        "users": 60,
+        "playableUsers": 60,
+        "none": 0,
+        "recommended": {
+          "MS13": 8,
+          "MS23": 11,
+          "MS22": 25,
+          "MS21": 2,
+          "MS18": 1,
+          "MS24": 5,
+          "MS11": 5,
+          "MS25": 2,
+          "MS26": 1
+        },
+        "playableByStory": {
+          "MS01": 0,
+          "MS02": 0,
+          "MS03": 0,
+          "MS04": 0,
+          "MS05": 0,
+          "MS06": 0,
+          "MS07": 0,
+          "MS08": 0,
+          "MS09": 0,
+          "MS10": 0,
+          "MS11": 58,
+          "MS12": 0,
+          "MS13": 56,
+          "MS14": 7,
+          "MS15": 0,
+          "MS16": 0,
+          "MS17": 0,
+          "MS18": 7,
+          "MS19": 4,
+          "MS21": 11,
+          "MS22": 54,
+          "MS23": 28,
+          "MS24": 16,
+          "MS25": 2,
+          "MS26": 7
+        },
+        "storiesThatAssemble": [
+          "MS11",
+          "MS13",
+          "MS14",
+          "MS18",
+          "MS19",
+          "MS21",
+          "MS22",
+          "MS23",
+          "MS24",
+          "MS25",
+          "MS26"
+        ],
+        "storiesWithNoAssembly": [
+          "MS01",
+          "MS02",
+          "MS03",
+          "MS04",
+          "MS05",
+          "MS06",
+          "MS07",
+          "MS08",
+          "MS09",
+          "MS10",
+          "MS12",
+          "MS15",
+          "MS16",
+          "MS17"
+        ],
+        "depths": {
+          "life": 29,
+          "generic": 9,
+          "conditioned": 13,
+          "name-only": 9
+        },
+        "recommendationsWithPhoto": 60,
+        "modelFactsInRecommendation": 0,
+        "heldAssembled": 0
+      },
+      "users": [
+        {
+          "label": "G01",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G02",
+          "photos": 8,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS13",
+            "MS11",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G03",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS26",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G04",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G05",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "refused",
+            "children": "refused",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G06",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G07",
+          "photos": 5,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G08",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "granted"
+          },
+          "recommended": "MS21",
+          "depth": "conditioned",
+          "playable": [
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G09",
+          "photos": 12,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "refused",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G10",
+          "photos": 1,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS18",
+          "depth": "life",
+          "playable": [
+            "MS18",
+            "MS21",
+            "MS22",
+            "MS23"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G11",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G12",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G13",
+          "photos": 5,
+          "undated": 4,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24",
+            "MS26"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G14",
+          "photos": 12,
+          "undated": 4,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS21",
+          "depth": "life",
+          "playable": [
+            "MS21",
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G15",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G16",
+          "photos": 2,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS11",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G17",
+          "photos": 6,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS14",
+            "MS23",
+            "MS26",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G18",
+          "photos": 12,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "name-only",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G19",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "conditioned",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G20",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G21",
+          "photos": 12,
+          "undated": 4,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS21",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G22",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "refused",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G23",
+          "photos": 8,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS18",
+            "MS22",
+            "MS19",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G24",
+          "photos": 12,
+          "undated": 6,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "granted",
+            "separation": "refused"
+          },
+          "recommended": "MS25",
+          "depth": "life",
+          "playable": [
+            "MS25",
+            "MS19",
+            "MS23",
+            "MS18",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G25",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G26",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS23",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G27",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS11",
+            "MS18",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G28",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G29",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G30",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "refused",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G31",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "conditioned",
+          "playable": [
+            "MS23",
+            "MS26",
+            "MS14",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G32",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G33",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G34",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G35",
+          "photos": 6,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS25",
+          "depth": "life",
+          "playable": [
+            "MS25",
+            "MS19",
+            "MS23",
+            "MS22",
+            "MS18",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G36",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "refused",
+            "separation": "not_asked"
+          },
+          "recommended": "MS11",
+          "depth": "life",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G37",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G38",
+          "photos": 12,
+          "undated": 3,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13",
+            "MS14"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G39",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G40",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G41",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G42",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS21",
+            "MS23",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G43",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS21",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G44",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS26",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G45",
+          "photos": 3,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS18",
+            "MS23",
+            "MS24",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G46",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS14",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G47",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G48",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G49",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G50",
+          "photos": 8,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS26",
+          "depth": "life",
+          "playable": [
+            "MS26",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G51",
+          "photos": 6,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G52",
+          "photos": 3,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G53",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS13",
+            "MS18",
+            "MS19",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G54",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G55",
+          "photos": 8,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS23",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G56",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G57",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS26",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G58",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G59",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "life",
+          "playable": [
+            "MS11",
+            "MS22",
+            "MS23"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G60",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "refused",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        }
+      ]
+    },
+    "confirm3": {
+      "summary": {
+        "users": 60,
+        "playableUsers": 60,
+        "none": 0,
+        "recommended": {
+          "MS13": 15,
+          "MS26": 2,
+          "MS22": 13,
+          "MS23": 10,
+          "MS21": 4,
+          "MS18": 1,
+          "MS24": 7,
+          "MS14": 2,
+          "MS11": 4,
+          "MS25": 2
+        },
+        "playableByStory": {
+          "MS01": 0,
+          "MS02": 0,
+          "MS03": 0,
+          "MS04": 0,
+          "MS05": 0,
+          "MS06": 0,
+          "MS07": 0,
+          "MS08": 0,
+          "MS09": 0,
+          "MS10": 0,
+          "MS11": 58,
+          "MS12": 0,
+          "MS13": 56,
+          "MS14": 7,
+          "MS15": 0,
+          "MS16": 0,
+          "MS17": 0,
+          "MS18": 7,
+          "MS19": 4,
+          "MS21": 27,
+          "MS22": 54,
+          "MS23": 28,
+          "MS24": 16,
+          "MS25": 2,
+          "MS26": 7
+        },
+        "storiesThatAssemble": [
+          "MS11",
+          "MS13",
+          "MS14",
+          "MS18",
+          "MS19",
+          "MS21",
+          "MS22",
+          "MS23",
+          "MS24",
+          "MS25",
+          "MS26"
+        ],
+        "storiesWithNoAssembly": [
+          "MS01",
+          "MS02",
+          "MS03",
+          "MS04",
+          "MS05",
+          "MS06",
+          "MS07",
+          "MS08",
+          "MS09",
+          "MS10",
+          "MS12",
+          "MS15",
+          "MS16",
+          "MS17"
+        ],
+        "depths": {
+          "life": 36,
+          "conditioned": 15,
+          "name-only": 6,
+          "generic": 3
+        },
+        "recommendationsWithPhoto": 60,
+        "modelFactsInRecommendation": 0,
+        "heldAssembled": 0
+      },
+      "users": [
+        {
+          "label": "G01",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G02",
+          "photos": 8,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS24",
+            "MS23",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G03",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS26",
+          "depth": "life",
+          "playable": [
+            "MS26",
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G04",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G05",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "refused",
+            "children": "refused",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G06",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G07",
+          "photos": 5,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G08",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "granted"
+          },
+          "recommended": "MS21",
+          "depth": "conditioned",
+          "playable": [
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G09",
+          "photos": 12,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "refused",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G10",
+          "photos": 1,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS18",
+          "depth": "life",
+          "playable": [
+            "MS18",
+            "MS21",
+            "MS22",
+            "MS23"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G11",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS21",
+          "depth": "conditioned",
+          "playable": [
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G12",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G13",
+          "photos": 5,
+          "undated": 4,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS26",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G14",
+          "photos": 12,
+          "undated": 4,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS21",
+            "MS23",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G15",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G16",
+          "photos": 2,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS11",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G17",
+          "photos": 6,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS14",
+          "depth": "conditioned",
+          "playable": [
+            "MS14",
+            "MS23",
+            "MS24",
+            "MS22",
+            "MS21",
+            "MS26",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G18",
+          "photos": 12,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "conditioned",
+          "playable": [
+            "MS13",
+            "MS23",
+            "MS21",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G19",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "conditioned",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G20",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "conditioned",
+          "playable": [
+            "MS23",
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G21",
+          "photos": 12,
+          "undated": 4,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS21",
+          "depth": "conditioned",
+          "playable": [
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G22",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "refused",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS21",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G23",
+          "photos": 8,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS18",
+            "MS22",
+            "MS19",
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G24",
+          "photos": 12,
+          "undated": 6,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "granted",
+            "separation": "refused"
+          },
+          "recommended": "MS25",
+          "depth": "life",
+          "playable": [
+            "MS25",
+            "MS19",
+            "MS21",
+            "MS23",
+            "MS18",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G25",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G26",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS21",
+            "MS23",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G27",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS11",
+            "MS18",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G28",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS22",
+            "MS21",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G29",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G30",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "refused",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS14"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G31",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "conditioned",
+          "playable": [
+            "MS23",
+            "MS24",
+            "MS26",
+            "MS21",
+            "MS14",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G32",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G33",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS13",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G34",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G35",
+          "photos": 6,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "granted",
+            "separation": "not_asked"
+          },
+          "recommended": "MS25",
+          "depth": "life",
+          "playable": [
+            "MS25",
+            "MS23",
+            "MS19",
+            "MS22",
+            "MS18",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G36",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "refused",
+            "separation": "not_asked"
+          },
+          "recommended": "MS11",
+          "depth": "life",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G37",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G38",
+          "photos": 12,
+          "undated": 3,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS14",
+          "depth": "conditioned",
+          "playable": [
+            "MS14",
+            "MS24",
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G39",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G40",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G41",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS23",
+            "MS11",
+            "MS13",
+            "MS21"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G42",
+          "photos": 2,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS21",
+            "MS23",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G43",
+          "photos": 4,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS21",
+            "MS23",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G44",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS26",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G45",
+          "photos": 3,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS18",
+            "MS23",
+            "MS21",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G46",
+          "photos": 3,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS22",
+            "MS14",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G47",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "name-only",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G48",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G49",
+          "photos": 1,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS11",
+          "depth": "name-only",
+          "playable": [
+            "MS11",
+            "MS13",
+            "MS24"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G50",
+          "photos": 8,
+          "undated": 3,
+          "consent": {
+            "parents": "refused",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS26",
+          "depth": "life",
+          "playable": [
+            "MS26",
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G51",
+          "photos": 6,
+          "undated": 2,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS23",
+            "MS22",
+            "MS11",
+            "MS13",
+            "MS14"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G52",
+          "photos": 3,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G53",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS13",
+            "MS18",
+            "MS19",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G54",
+          "photos": 5,
+          "undated": 1,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS21",
+          "depth": "life",
+          "playable": [
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G55",
+          "photos": 8,
+          "undated": 2,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS13",
+          "depth": "life",
+          "playable": [
+            "MS13",
+            "MS23",
+            "MS22",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G56",
+          "photos": 4,
+          "undated": 1,
+          "consent": {
+            "parents": "granted",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS24",
+          "depth": "life",
+          "playable": [
+            "MS24",
+            "MS21",
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G57",
+          "photos": 12,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "granted",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS26",
+            "MS22",
+            "MS13",
+            "MS11"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G58",
+          "photos": 2,
+          "undated": 1,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "conditioned",
+          "playable": [
+            "MS22",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G59",
+          "photos": 3,
+          "undated": 0,
+          "consent": {
+            "parents": "refused",
+            "partner": "not_asked",
+            "children": "not_asked",
+            "separation": "refused"
+          },
+          "recommended": "MS23",
+          "depth": "life",
+          "playable": [
+            "MS23",
+            "MS11",
+            "MS22"
+          ],
+          "photoInRecommendation": true
+        },
+        {
+          "label": "G60",
+          "photos": 5,
+          "undated": 2,
+          "consent": {
+            "parents": "not_asked",
+            "partner": "refused",
+            "children": "not_asked",
+            "separation": "not_asked"
+          },
+          "recommended": "MS22",
+          "depth": "generic",
+          "playable": [
+            "MS22",
+            "MS21",
+            "MS11",
+            "MS13"
+          ],
+          "photoInRecommendation": true
+        }
+      ]
+    }
+  },
+  "evalSets": {
+    "commons141": {
+      "confirm0": {
+        "photos": 141,
+        "labeledPlaces": 90,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm1": {
+        "photos": 141,
+        "labeledPlaces": 90,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm3": {
+        "photos": 141,
+        "labeledPlaces": 90,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      }
+    },
+    "new44": {
+      "confirm0": {
+        "photos": 44,
+        "labeledPlaces": 11,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm1": {
+        "photos": 44,
+        "labeledPlaces": 11,
+        "recommended": "MS21",
+        "depth": "conditioned",
+        "playable": [
+          "MS21",
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm3": {
+        "photos": 44,
+        "labeledPlaces": 11,
+        "recommended": "MS13",
+        "depth": "conditioned",
+        "playable": [
+          "MS13",
+          "MS21",
+          "MS11",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      }
+    }
+  }
+}

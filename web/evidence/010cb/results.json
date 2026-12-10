@@ -1,0 +1,35 @@
+{
+  "phase": "010-C-B",
+  "results": [
+    {
+      "id": 1,
+      "title": "사진 없이 이야기를 찾지 않음",
+      "pass": true,
+      "detail": "both actions stayed off"
+    },
+    {
+      "id": 2,
+      "title": "새 게임은 모델을 받지 않고 사진이 장면에 닿음",
+      "pass": true,
+      "detail": "offline re-recommend ok, 8640ms, questions 0, clicks 2, elapsed 566"
+    },
+    {
+      "id": 3,
+      "title": "대표 확인은 기본 3장이고 더 볼 수 있음",
+      "pass": true,
+      "detail": "shown 3 then 8"
+    },
+    {
+      "id": 4,
+      "title": "예전 모델 추정과 캐시와 옛 패키지를 새 사실로 쓰지 않음",
+      "pass": true,
+      "detail": "old package kept, cache keys 1, model requests 0"
+    },
+    {
+      "id": 5,
+      "title": "합성 10장과 100장의 추천까지 시간",
+      "pass": true,
+      "detail": "synthetic jpeg, not a phone camera. 10 import 129ms recommend 212ms. 100 import 981ms recommend 613ms"
+    }
+  ]
+}

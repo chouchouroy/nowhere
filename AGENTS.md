@@ -28,7 +28,9 @@ NOWHERE-010-B에서 일반 사용자의 게임 시작은 실제 사진 한 장 �
 
 NOWHERE-010-C에서 Cursor Grok이 같은 CLIP q8을 라이선스가 있는 Commons 141장으로 다시 측정했다. SigLIP 2는 이 브라우저의 tokenizer에서 점수를 내지 못했다. 홀드아웃 장소 정밀도는 사전 게이트 0.90보다 낮아 제품 모델을 바꾸지 않았다. 실험 로더는 게임 로더와 분리되어 있다. 사진을 빼면 그 사진이 묶인 저장 작품은 이어지지 않고, 확인한 필드는 모델 버전이 바뀌어도 남는다. 보고는 [010-C 보고](poc/phase1b/010/REPORT-010C.md)다. 새 Master Story와 새 이미지 모델은 없다. MS20은 계속 `held`다.
 
-NOWHERE-010-C-A에서 Cursor Grok이 Florence-2와 SmolVLM을 각 공식 생성 경로로 같은 Commons 사진에서 돌렸다. 장소 정밀도 0.90과 개발 커버리지 0.60에 둘 다 못 미쳐 제품 모델을 바꾸지 않았다. SigLIP 2는 tokenizer 최대 길이를 64로 바꾸지 못했고 다시 dtype을 돌리지 않았다. 보고는 [010-C-A 보고](poc/phase1b/010/REPORT-010CA.md)이고 화풍 변환 인계는 [010-D 인수인계](poc/phase1b/010/HANDOVER-010D.md)다. 캡션은 제품 사실로 저장하지 않는다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 NOWHERE-010-D와 정식 배포는 시작하지 않는다.
+NOWHERE-010-C-A에서 Cursor Grok이 Florence-2와 SmolVLM을 각 공식 생성 경로로 같은 Commons 사진에서 돌렸다. 장소 정밀도 0.90과 개발 커버리지 0.60에 둘 다 못 미쳐 제품 모델을 바꾸지 않았다. SigLIP 2는 tokenizer 최대 길이를 64로 바꾸지 못했고 다시 dtype을 돌리지 않았다. 보고는 [010-C-A 보고](poc/phase1b/010/REPORT-010CA.md)다. 캡션은 제품 사실로 저장하지 않는다.
+
+NOWHERE-010-C-B에서 일반 새 게임은 이미지 인식 모델을 부르지 않는다. 대표 사진은 날짜, 생애 단계, 중복, 선명도로 고르고, 확인 화면은 기본 3장이다. 사용자가 고른 장소와 짧은 기억만 새 조립의 사실이다. 저장돼 있던 모델 추정은 새 사실로 쓰지 않고, 옛 패키지는 재조립하거나 일괄 삭제하지 않는다. 보고는 [010-C-B 보고](poc/phase1b/010/REPORT-010CB.md)이고 화풍 변환 인계는 [010-D 인수인계](poc/phase1b/010/HANDOVER-010D.md)다. 인식 정밀도 0.90은 이번 경로의 통과 조건이 아니다. 작품성과 개인화 체감은 REVIEW REQUIRED다. ChatGPT 독립 검토 전 NOWHERE-010-D와 정식 배포는 시작하지 않는다.
 
 ## ChatGPT PM 인수인계
 

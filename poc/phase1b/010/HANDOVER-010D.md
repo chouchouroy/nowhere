@@ -2,7 +2,7 @@
 
 상태: 넘기는 메모. 화풍 변환은 시작하지 않았다. ChatGPT 독립 검토 전 NOWHERE-010-D를 시작하지 않는다. 작품성과 개인화 체감은 REVIEW REQUIRED다.
 
-010-C와 010-C-A는 인식 모델을 비교하고 어느 것도 채택하지 않았다. 게임 로더는 `Xenova/clip-vit-base-patch32` q8 WASM이다. 결과는 [010-C 보고](REPORT-010C.md)와 [010-C-A 보고](REPORT-010CA.md)다. 010-D는 인식 모델을 고르는 단계가 아니다.
+010-C와 010-C-A는 인식 모델을 비교하고 어느 것도 채택하지 않았다. 010-C-B에서 일반 새 게임은 그 로더를 부르지 않는다. `web/src/vision.ts`의 CLIP q8 WASM과 `web/src/recognize.ts`는 격리된 실험 파일로 남아 있고, 새 게임 화면은 불러오지 않는다. 결과는 [010-C 보고](REPORT-010C.md), [010-C-A 보고](REPORT-010CA.md), [010-C-B 보고](REPORT-010CB.md)다. 010-D는 인식 모델을 고르는 단계가 아니고, 이번 인수인계로 시작하지 않는다.
 
 ## 화풍 변환이 보게 될 파일
 

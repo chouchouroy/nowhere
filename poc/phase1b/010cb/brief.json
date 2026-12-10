@@ -1,0 +1,152 @@
+{
+  "active": 25,
+  "baselinePlayable": 60,
+  "baselineTop": {
+    "MS13": 12,
+    "MS26": 4,
+    "MS23": 10,
+    "MS22": 10,
+    "MS21": 13,
+    "MS18": 1,
+    "MS24": 4,
+    "MS14": 1,
+    "MS11": 3,
+    "MS25": 2
+  },
+  "confirm0": 60,
+  "confirm0Top": {
+    "MS11": 8,
+    "MS23": 13,
+    "MS22": 32,
+    "MS18": 2,
+    "MS25": 2,
+    "MS14": 1,
+    "MS26": 2
+  },
+  "confirm0Stories": [
+    "MS11",
+    "MS13",
+    "MS14",
+    "MS18",
+    "MS19",
+    "MS22",
+    "MS23",
+    "MS24",
+    "MS25",
+    "MS26"
+  ],
+  "confirm0Missing": [
+    "MS01",
+    "MS02",
+    "MS03",
+    "MS04",
+    "MS05",
+    "MS06",
+    "MS07",
+    "MS08",
+    "MS09",
+    "MS10",
+    "MS12",
+    "MS15",
+    "MS16",
+    "MS17",
+    "MS21"
+  ],
+  "confirm1": 60,
+  "confirm3": 60,
+  "confirm0ModelFacts": 0,
+  "confirm0Photo": 60,
+  "held": 0,
+  "eval": {
+    "commons141": {
+      "confirm0": {
+        "photos": 141,
+        "labeledPlaces": 90,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm1": {
+        "photos": 141,
+        "labeledPlaces": 90,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm3": {
+        "photos": 141,
+        "labeledPlaces": 90,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      }
+    },
+    "new44": {
+      "confirm0": {
+        "photos": 44,
+        "labeledPlaces": 11,
+        "recommended": "MS11",
+        "depth": "name-only",
+        "playable": [
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm1": {
+        "photos": 44,
+        "labeledPlaces": 11,
+        "recommended": "MS21",
+        "depth": "conditioned",
+        "playable": [
+          "MS21",
+          "MS11",
+          "MS13",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      },
+      "confirm3": {
+        "photos": 44,
+        "labeledPlaces": 11,
+        "recommended": "MS13",
+        "depth": "conditioned",
+        "playable": [
+          "MS13",
+          "MS21",
+          "MS11",
+          "MS22"
+        ],
+        "photoInRecommendation": true,
+        "modelFacts": 0,
+        "note": "촬영일은 2015-06-01로 지정한 합성 값이다. 확인 1장과 3장은 사람 주석의 장소만 사용자가 고른 것으로 넣었다. 인식 점수가 아니다."
+      }
+    }
+  }
+}
