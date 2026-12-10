@@ -1,0 +1,938 @@
+{
+  "photos": [
+    {
+      "id": "ffd9db28033720ad",
+      "role": "classroom",
+      "title": "A classroom of Boys College.JPG",
+      "author": "NoahOmarY",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_classroom_of_Boys_College.JPG",
+      "category": "Classrooms",
+      "input": "commons-2400-rendition",
+      "display": {
+        "width": 1600,
+        "height": 1200
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1600,
+          "height": 1200,
+          "file": "ffd9db28033720ad-grade.jpg"
+        },
+        "paint": {
+          "ms": 95.3999999910593,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1600,
+          "height": 1200,
+          "file": "ffd9db28033720ad-paint.jpg"
+        },
+        "line": {
+          "ms": 59.1000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1600,
+          "height": 1200,
+          "file": "ffd9db28033720ad-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "6f627520eb4c0722",
+      "role": "classroom-people",
+      "title": "199646564 - Flickr - yezi9713.jpg",
+      "author": "yezi9713",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:199646564_-_Flickr_-_yezi9713.jpg",
+      "category": "Classrooms",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1200,
+        "height": 1600
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1200,
+          "height": 1600,
+          "file": "6f627520eb4c0722-grade.jpg"
+        },
+        "paint": {
+          "ms": 96.59999999403954,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1200,
+          "height": 1600,
+          "file": "6f627520eb4c0722-paint.jpg"
+        },
+        "line": {
+          "ms": 64,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1200,
+          "height": 1600,
+          "file": "6f627520eb4c0722-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "a00bfb4168227add",
+      "role": "playground",
+      "title": "ASParis Lower School Playground.jpg",
+      "author": "sietsekierengoffard",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASParis_Lower_School_Playground.jpg",
+      "category": "School playgrounds",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "a00bfb4168227add-grade.jpg"
+        },
+        "paint": {
+          "ms": 70.5,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "a00bfb4168227add-paint.jpg"
+        },
+        "line": {
+          "ms": 47.80000001192093,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "a00bfb4168227add-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "b5fb980997dc5cfe",
+      "role": "apartment-playground",
+      "title": "Apartment Complex Child Playground 1.png",
+      "author": "TylerMascola",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apartment_Complex_Child_Playground_1.png",
+      "category": "Playgrounds",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 853
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 853,
+          "file": "b5fb980997dc5cfe-grade.jpg"
+        },
+        "paint": {
+          "ms": 56.20000000298023,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 853,
+          "file": "b5fb980997dc5cfe-paint.jpg"
+        },
+        "line": {
+          "ms": 42.70000000298023,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 853,
+          "file": "b5fb980997dc5cfe-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "d112c5510741cf8a",
+      "role": "park",
+      "title": "20120522-DSC00689-2 (7332396946).jpg",
+      "author": "Andrew Filer from Seattle (ex-Minneapolis)",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20120522-DSC00689-2_(7332396946).jpg",
+      "category": "Parks",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 817
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 817,
+          "file": "d112c5510741cf8a-grade.jpg"
+        },
+        "paint": {
+          "ms": 55.3999999910593,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 817,
+          "file": "d112c5510741cf8a-paint.jpg"
+        },
+        "line": {
+          "ms": 51.3999999910593,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 817,
+          "file": "d112c5510741cf8a-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "2cdf308ed77aad2f",
+      "role": "beach",
+      "title": "-i---i- (46683785792).jpg",
+      "author": "Thomas Woodtli from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:-i---i-_(46683785792).jpg",
+      "category": "Beaches",
+      "input": "commons-2400-rendition",
+      "display": {
+        "width": 1600,
+        "height": 1200
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1600,
+          "height": 1200,
+          "file": "2cdf308ed77aad2f-grade.jpg"
+        },
+        "paint": {
+          "ms": 115.5,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1600,
+          "height": 1200,
+          "file": "2cdf308ed77aad2f-paint.jpg"
+        },
+        "line": {
+          "ms": 73.1000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1600,
+          "height": 1200,
+          "file": "2cdf308ed77aad2f-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "e3b2016c5c4bce91",
+      "role": "seoul-street",
+      "title": "Around Samneung Park.jpg",
+      "author": "Jérôme Banal (Eden2004)",
+      "license": "CC BY-SA 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Samneung_Park.jpg",
+      "category": "Streets in Seoul",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "e3b2016c5c4bce91-grade.jpg"
+        },
+        "paint": {
+          "ms": 80,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "e3b2016c5c4bce91-paint.jpg"
+        },
+        "line": {
+          "ms": 54.29999999701977,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "e3b2016c5c4bce91-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "c23b7480d7955871",
+      "role": "seoul-exit",
+      "title": "628 Samgakji Exit 7.JPG",
+      "author": "주행거리계",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:628_Samgakji_Exit_7.JPG",
+      "category": "Streets in Seoul",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "c23b7480d7955871-grade.jpg"
+        },
+        "paint": {
+          "ms": 58.8999999910593,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "c23b7480d7955871-paint.jpg"
+        },
+        "line": {
+          "ms": 52.29999999701977,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "c23b7480d7955871-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "bce57ccb5c065a64",
+      "role": "living-room",
+      "title": "5הבית שלנו בירושלים.jpg",
+      "author": "Friedman Zohar",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:5%D7%94%D7%91%D7%99%D7%AA_%D7%A9%D7%9C%D7%A0%D7%95_%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.jpg",
+      "category": "Living rooms",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 512,
+        "height": 768
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 512,
+          "height": 768,
+          "file": "bce57ccb5c065a64-grade.jpg"
+        },
+        "paint": {
+          "ms": 30.5,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 512,
+          "height": 768,
+          "file": "bce57ccb5c065a64-paint.jpg"
+        },
+        "line": {
+          "ms": 21.399999991059303,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 512,
+          "height": 768,
+          "file": "bce57ccb5c065a64-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "f3a95991cd1ca8a9",
+      "role": "kitchen-window",
+      "title": "A couple stands by a window in a kitchen, preparing coffee with an espresso machine.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_couple_stands_by_a_window_in_a_kitchen,_preparing_coffee_with_an_espresso_machine.jpg",
+      "category": "Kitchens",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 852
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 852,
+          "file": "f3a95991cd1ca8a9-grade.jpg"
+        },
+        "paint": {
+          "ms": 68.29999999701977,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 852,
+          "file": "f3a95991cd1ca8a9-paint.jpg"
+        },
+        "line": {
+          "ms": 47.099999994039536,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 852,
+          "file": "f3a95991cd1ca8a9-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "db7f3662e7c56c8f",
+      "role": "kitchen",
+      "title": "8527-Brier-Dr-1.jpg",
+      "author": "ChrisCaparro",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:8527-Brier-Dr-1.jpg",
+      "category": "Kitchens",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 807
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 807,
+          "file": "db7f3662e7c56c8f-grade.jpg"
+        },
+        "paint": {
+          "ms": 61.20000000298023,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 807,
+          "file": "db7f3662e7c56c8f-paint.jpg"
+        },
+        "line": {
+          "ms": 47.400000005960464,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 807,
+          "file": "db7f3662e7c56c8f-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "206552c2bcf9983b",
+      "role": "cafe",
+      "title": "20070707 Intelligentsia.JPG",
+      "author": "User:TonyTheTiger",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20070707_Intelligentsia.JPG",
+      "category": "Cafés",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "206552c2bcf9983b-grade.jpg"
+        },
+        "paint": {
+          "ms": 81.3999999910593,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "206552c2bcf9983b-paint.jpg"
+        },
+        "line": {
+          "ms": 55.30000001192093,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "206552c2bcf9983b-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "0b0f6a7678c316a4",
+      "role": "restaurant",
+      "title": "Make me happy (24805200652).jpg",
+      "author": "Beni Arnold",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Make_me_happy_(24805200652).jpg",
+      "category": "Restaurants",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 853
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 853,
+          "file": "0b0f6a7678c316a4-grade.jpg"
+        },
+        "paint": {
+          "ms": 70.1000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 853,
+          "file": "0b0f6a7678c316a4-paint.jpg"
+        },
+        "line": {
+          "ms": 46.5,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 853,
+          "file": "0b0f6a7678c316a4-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "9686ebd6b62759e4",
+      "role": "birthday",
+      "title": "2003 11 28 50. Geburtstag 100 (51036467572).jpg",
+      "author": "János Korom Dr.  &gt;17 Million views from Wien, Austria",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_11_28_50._Geburtstag_100_(51036467572).jpg",
+      "category": "Birthday parties",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 962
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 962,
+          "file": "9686ebd6b62759e4-grade.jpg"
+        },
+        "paint": {
+          "ms": 75.59999999403954,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 962,
+          "file": "9686ebd6b62759e4-paint.jpg"
+        },
+        "line": {
+          "ms": 53.8999999910593,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 962,
+          "file": "9686ebd6b62759e4-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "7b8d7cd37f127f2f",
+      "role": "night-station",
+      "title": "150113 - Wigan North Western.jpg",
+      "author": "Michael D J Lamb",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:150113_-_Wigan_North_Western.jpg",
+      "category": "Night photography",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "7b8d7cd37f127f2f-grade.jpg"
+        },
+        "paint": {
+          "ms": 70.1000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "7b8d7cd37f127f2f-paint.jpg"
+        },
+        "line": {
+          "ms": 49.099999994039536,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "7b8d7cd37f127f2f-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "1af4edad154b97b0",
+      "role": "night-portrait",
+      "title": "2 Lighting Trees & Towers in Sacred Heart Cathedral in Canton, China (AUTO).jpg",
+      "author": "PQ77wd",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2_Lighting_Trees_%26_Towers_in_Sacred_Heart_Cathedral_in_Canton,_China_(AUTO).jpg",
+      "category": "Night photography",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 900,
+        "height": 1600
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 900,
+          "height": 1600,
+          "file": "1af4edad154b97b0-grade.jpg"
+        },
+        "paint": {
+          "ms": 85.29999999701977,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 900,
+          "height": 1600,
+          "file": "1af4edad154b97b0-paint.jpg"
+        },
+        "line": {
+          "ms": 64.09999999403954,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 900,
+          "height": 1600,
+          "file": "1af4edad154b97b0-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "f5542712efd9c5d3",
+      "role": "food",
+      "title": "2014-07-03 13.56.10 Locos Mayo.jpg",
+      "author": "Kely Ruz",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014-07-03_13.56.10_Locos_Mayo.jpg",
+      "category": "Food",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "f5542712efd9c5d3-grade.jpg"
+        },
+        "paint": {
+          "ms": 77.5,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "f5542712efd9c5d3-paint.jpg"
+        },
+        "line": {
+          "ms": 54.29999999701977,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "f5542712efd9c5d3-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "489080b7e1f53633",
+      "role": "bus",
+      "title": "2009 Orion VII NG 4359.jpg",
+      "author": "NYCNightFanner",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_Orion_VII_NG_4359.jpg",
+      "category": "Buses",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 720
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 720,
+          "file": "489080b7e1f53633-grade.jpg"
+        },
+        "paint": {
+          "ms": 60.400000005960464,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 720,
+          "file": "489080b7e1f53633-paint.jpg"
+        },
+        "line": {
+          "ms": 42.6000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 720,
+          "file": "489080b7e1f53633-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "c1a53aee73383157",
+      "role": "family-market",
+      "title": "A family sits around at Honiara Central Market. (10661698764).jpg",
+      "author": "Irene Scott/AusAID",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_family_sits_around_at_Honiara_Central_Market._(10661698764).jpg",
+      "category": "Markets",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 835
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 835,
+          "file": "c1a53aee73383157-grade.jpg"
+        },
+        "paint": {
+          "ms": 62.400000005960464,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 835,
+          "file": "c1a53aee73383157-paint.jpg"
+        },
+        "line": {
+          "ms": 45.6000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 835,
+          "file": "c1a53aee73383157-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "70ffa6e340234d4b",
+      "role": "snow",
+      "title": "Snowdrifts-1.jpg",
+      "author": "Sten Porse",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowdrifts-1.jpg",
+      "category": "Snowy landscapes",
+      "input": "commons-2400-rendition",
+      "display": {
+        "width": 1360,
+        "height": 908
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1360,
+          "height": 908,
+          "file": "70ffa6e340234d4b-grade.jpg"
+        },
+        "paint": {
+          "ms": 78.1000000089407,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1360,
+          "height": 908,
+          "file": "70ffa6e340234d4b-paint.jpg"
+        },
+        "line": {
+          "ms": 56.69999998807907,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1360,
+          "height": 908,
+          "file": "70ffa6e340234d4b-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "2651ea6419e3e913",
+      "role": "old-monochrome",
+      "title": "\"Waterfront U.S. Navy Yard, Mare Island Cal. as it appeared in 1870.\" - NARA - 296824.jpg",
+      "author": "\nUnknown authorUnknown author or not provided",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Waterfront_U.S._Navy_Yard,_Mare_Island_Cal._as_it_appeared_in_1870.%22_-_NARA_-_296824.jpg",
+      "category": "Black and white photographs",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 957
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 957,
+          "file": "2651ea6419e3e913-grade.jpg"
+        },
+        "paint": {
+          "ms": 80,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 957,
+          "file": "2651ea6419e3e913-paint.jpg"
+        },
+        "line": {
+          "ms": 47.29999999701977,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 957,
+          "file": "2651ea6419e3e913-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "d237b94aab531244",
+      "role": "office",
+      "title": "090902 PUREGRUPPE-Office.jpg",
+      "author": "Puregruppe",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:090902_PUREGRUPPE-Office.jpg",
+      "category": "Offices",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 840,
+        "height": 420
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 840,
+          "height": 420,
+          "file": "d237b94aab531244-grade.jpg"
+        },
+        "paint": {
+          "ms": 31.600000008940697,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 840,
+          "height": 420,
+          "file": "d237b94aab531244-paint.jpg"
+        },
+        "line": {
+          "ms": 22.799999997019768,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 840,
+          "height": 420,
+          "file": "d237b94aab531244-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "f219073cc0f08d00",
+      "role": "gathering",
+      "title": "120314-F-FR276-058 (7000036481).jpg",
+      "author": "NATO Training Mission-Afghanistan",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:120314-F-FR276-058_(7000036481).jpg",
+      "category": "Graduation ceremonies",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 853
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 853,
+          "file": "f219073cc0f08d00-grade.jpg"
+        },
+        "paint": {
+          "ms": 67.09999999403954,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 853,
+          "file": "f219073cc0f08d00-paint.jpg"
+        },
+        "line": {
+          "ms": 47.5,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 853,
+          "file": "f219073cc0f08d00-line.jpg"
+        }
+      }
+    },
+    {
+      "id": "608b551bf5eba838",
+      "role": "low-phone",
+      "title": "2010년 9월 제16기 소방간부후보생 최광모 개인 사진 675 최광모 iPhone 3GS.jpg",
+      "author": "최광모 (Choe Kwangmo)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010%EB%85%84_9%EC%9B%94_%EC%A0%9C16%EA%B8%B0_%EC%86%8C%EB%B0%A9%EA%B0%84%EB%B6%80%ED%9B%84%EB%B3%B4%EC%83%9D_%EC%B5%9C%EA%B4%91%EB%AA%A8_%EA%B0%9C%EC%9D%B8_%EC%82%AC%EC%A7%84_675_%EC%B5%9C%EA%B4%91%EB%AA%A8_iPhone_3GS.jpg",
+      "category": "Streets in Seoul",
+      "input": "commons-1280-rendition",
+      "display": {
+        "width": 1280,
+        "height": 960
+      },
+      "styles": {
+        "grade": {
+          "ms": null,
+          "path": "canvas-2d",
+          "width": 1280,
+          "height": 960,
+          "file": "608b551bf5eba838-grade.jpg"
+        },
+        "paint": {
+          "ms": 68.80000001192093,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "608b551bf5eba838-paint.jpg"
+        },
+        "line": {
+          "ms": 50.70000000298023,
+          "path": "webgl2-anisotropic-kuwahara",
+          "width": 1280,
+          "height": 960,
+          "file": "608b551bf5eba838-line.jpg"
+        }
+      }
+    }
+  ],
+  "timings": {
+    "desktop": "Edge headless",
+    "phone": null,
+    "webgl": true,
+    "sizes": {
+      "512": {
+        "coldMs": 42.20000000298023,
+        "warmMs": 22.299999997019768,
+        "width": 512,
+        "height": 327
+      },
+      "768": {
+        "coldMs": 39.70000000298023,
+        "warmMs": 33.29999999701977,
+        "width": 768,
+        "height": 490
+      },
+      "1024": {
+        "coldMs": 52.3999999910593,
+        "warmMs": 43.6000000089407,
+        "width": 1024,
+        "height": 654
+      },
+      "1600": {
+        "coldMs": 91.29999999701977,
+        "warmMs": 54.5,
+        "width": 1280,
+        "height": 817
+      }
+    },
+    "batches": {
+      "1": 111,
+      "3": 246,
+      "5": 447,
+      "10": 876
+    },
+    "memory": {
+      "used": 135991652,
+      "total": 201591588
+    }
+  },
+  "presets": {
+    "grade": "canvas contrast 1.08 saturate 1.06",
+    "paint": "anisotropic Kuwahara r4.2 then r2.3, elongation 1.55/1.3, warm grain 0.02",
+    "line": "anisotropic Kuwahara r2.6, elongation 1.25, ink 0.28"
+  }
+}

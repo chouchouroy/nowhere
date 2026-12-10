@@ -12,7 +12,7 @@ ChatGPT PM의 최신 진행 및 승인 상태는 [PM 운영](docs/pm/README.md),
 
 ## 현재 상태
 
-NOWHERE-010은 같은 18편을 유지한 채 개인정보 철회, 사실 출처, 선택적 관계 이력, 추천과 이어하기를 안정화했다. 010-B에서 일반 게임은 실제 사진 한 장 이상이 있어야 시작한다. 폴더로 가져올 수 있고, Google Photos 직접 연결은 켜 두지 않았다. 010-C와 010-C-A에서 이미지 이해를 다시 측정했고, 제품 모델은 바꾸지 않았다. 010-C-B에서 일반 새 게임은 이미지 인식 없이, 사용자가 확인한 정보와 사진의 날짜만으로 작품을 고른다. 개발용 샘플은 주소 끝에 `?dev`를 붙였을 때만 타이틀에 나온다. 부모·자녀·배우자 작품은 해당 주제를 허용했을 때만 고른다. 작품성과 개인화 체감은 REVIEW REQUIRED다. [010-C-B 보고](poc/phase1b/010/REPORT-010CB.md) · [010-C-A 보고](poc/phase1b/010/REPORT-010CA.md) · [010-C 보고](poc/phase1b/010/REPORT-010C.md) · [010-B 보고](poc/phase1b/010/REPORT-010B.md) · [010 보고](poc/phase1b/010/REPORT.md) · [009-A 보고](poc/phase1b/009a/REPORT.md)
+NOWHERE-010은 같은 18편을 유지한 채 개인정보 철회, 사실 출처, 선택적 관계 이력, 추천과 이어하기를 안정화했다. 010-B에서 일반 게임은 실제 사진 한 장 이상이 있어야 시작한다. 폴더로 가져올 수 있고, Google Photos 직접 연결은 켜 두지 않았다. 010-C와 010-C-A에서 이미지 이해를 다시 측정했고, 제품 모델은 바꾸지 않았다. 010-C-B에서 일반 새 게임은 이미지 인식 없이, 사용자가 확인한 정보와 사진의 날짜만으로 작품을 고른다. 010-D에서 사진 화풍 변환을 비교했고 채택하지 않았다. 일반 게임은 표시용 사진을 그대로 쓴다. 개발용 샘플은 주소 끝에 `?dev`를 붙였을 때만 타이틀에 나온다. 부모·자녀·배우자 작품은 해당 주제를 허용했을 때만 고른다. 작품성과 개인화 체감은 REVIEW REQUIRED다. [010-D 보고](poc/phase1b/010/REPORT-010D.md) · [010-C-B 보고](poc/phase1b/010/REPORT-010CB.md) · [010-C-A 보고](poc/phase1b/010/REPORT-010CA.md) · [010-C 보고](poc/phase1b/010/REPORT-010C.md) · [010-B 보고](poc/phase1b/010/REPORT-010B.md) · [010 보고](poc/phase1b/010/REPORT.md) · [009-A 보고](poc/phase1b/009a/REPORT.md)
 
 Phase 1 실험 단계다. NOWHERE-009는 개발 단계에 저작한 Master Story 열두 편(MS11–MS22)을 더했다. 열한 편이 활성이고 이별 주제 작품 하나는 보류다. 부모, 배우자, 자녀 작품은 사용자가 그 주제를 허락했을 때만 고른다. 사진 한두 장, 가족 정보 없음, 날짜 없는 사진으로도 할 수 있는 작품이 넷 있다. 생애 정보를 바꾸거나 지우면 그 값을 쓴 작품만 이어할 수 없게 된다. 작품성과 "내 이야기" 체감은 REVIEW REQUIRED다. [스토리 저작 규격](docs/STORY_AUTHORING.md) · [009 보고](poc/phase1b/009/REPORT.md) · [009 화면](web/evidence/009/README.md)
 
@@ -57,4 +57,4 @@ npm run dev
 
 ## 다음 단계
 
-ChatGPT 독립 검토 전 NOWHERE-010-D와 정식 배포는 시작하지 않는다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.
+ChatGPT의 독립 시각 검토 전 NOWHERE-011과 정식 배포는 시작하지 않는다. 실험 기록은 [docs/POC_PLAN.md](docs/POC_PLAN.md)에 있다.

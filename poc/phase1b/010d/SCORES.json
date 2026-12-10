@@ -1,0 +1,39 @@
+{
+  "rubric": "RUBRIC.json",
+  "scoredAfterLooking": true,
+  "developerScoresArePreliminary": true,
+  "adopted": null,
+  "candidates": {
+    "grade": {
+      "role": "baseline",
+      "preservation": 5,
+      "style": 1,
+      "gameFit": 3,
+      "note": "대비와 채도만 올렸다. 장소는 그대로다. 회화 후보가 아니다."
+    },
+    "paint": {
+      "role": "commercial-candidate",
+      "preservation": 4,
+      "style": 2,
+      "gameFit": 2,
+      "note": "구도와 얼굴은 남는다. 가까운 사람은 번지고 바위와 가장자리가 방향성 있게 뭉개진다. 애니메이션 배경으로 보이지 않는다."
+    },
+    "line": {
+      "role": "commercial-candidate",
+      "preservation": 4,
+      "style": 2,
+      "gameFit": 2,
+      "note": "생일 정물에서 선이 거의 보이지 않는다. 검은 테두리를 더한 결과가 아니다. 회화 완성도에도 못 미친다."
+    },
+    "animegan-shinkai-53": {
+      "role": "noncommercial-research",
+      "preservation": 4,
+      "style": 4,
+      "gameFit": 3,
+      "usable": false,
+      "note": "구름과 색면은 회화적으로 보이고 열차 번호와 구도는 남는다. 얼굴은 다시 그려지지만 같은 사람으로 남는다. 가중치가 신카이 화풍이고 상업 사용은 저자 허가서가 필요하다."
+    }
+  },
+  "target": "preservation, style, and gameFit each at least 4, with clear commercial rights",
+  "decision": "채택하지 않음. 제품은 표시용 사진을 그대로 쓴다."
+}

@@ -189,29 +189,36 @@ export async function boundPhotosPlayable(ids: string[]) {
   }));
 }
 
-export async function retireBoundPhoto(id: string) {
+export async function retireBoundPhoto(id: string, expectedEpoch?: number) {
   try { await vaultGate("retireBoundPhoto"); }
   catch (error) { return { ok: false as const, reason: reason(error) }; }
-  return run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<string[]>((resolve, reject) => {
+  return run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<{ retired: string[]; epoch: number }>((resolve, reject) => {
     const request = transaction.objectStore("packages").getAll();
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
-      const retired: string[] = [];
-      for (const item of request.result as PackageRow[]) {
-        const photos = item?.boundPhotos ?? item?.pkg?.records ?? [];
-        if (!photos.includes(id)) continue;
-        const hash = item.hash ?? item.pkg?.hash;
-        if (!hash) continue;
-        transaction.objectStore("packages").delete(hash);
-        retired.push(hash);
-      }
-      if (!retired.length) { resolve([]); return; }
       const epochRequest = transaction.objectStore("profile").get(EPOCH_KEY);
       epochRequest.onerror = () => reject(epochRequest.error);
       epochRequest.onsuccess = () => {
-        const put = transaction.objectStore("profile").put(epochOf(epochRequest.result) + 1, EPOCH_KEY);
+        const current = epochOf(epochRequest.result);
+        if (expectedEpoch !== undefined && current !== expectedEpoch) {
+          try { transaction.abort(); } catch { /* The abort rejects the transaction. */ }
+          reject(new DOMException("stale epoch", "InvalidStateError"));
+          return;
+        }
+        const retired: string[] = [];
+        for (const item of request.result as PackageRow[]) {
+          const photos = item?.boundPhotos ?? item?.pkg?.records ?? [];
+          if (!photos.includes(id)) continue;
+          const hash = item.hash ?? item.pkg?.hash;
+          if (!hash) continue;
+          transaction.objectStore("packages").delete(hash);
+          retired.push(hash);
+        }
+        if (!retired.length) { resolve({ retired, epoch: current }); return; }
+        const next = current + 1;
+        const put = transaction.objectStore("profile").put(next, EPOCH_KEY);
         put.onerror = () => reject(put.error);
-        put.onsuccess = () => { appendJournal(transaction, retired).then(() => resolve(retired), reject); };
+        put.onsuccess = () => { appendJournal(transaction, retired).then(() => resolve({ retired, epoch: next }), reject); };
       };
     };
   }));

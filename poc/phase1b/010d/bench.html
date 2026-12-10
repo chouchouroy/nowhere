@@ -1,0 +1,388 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>010-D style bench</title>
+<style>
+  :root { color-scheme: dark; --ink: #10191e; --paper: #f3eee2; --amber: #e7b984; --rule: #e7e1d750; --gutter: clamp(22px, 6.5vw, 106px); --sans: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; --serif: "Nanum Myeongjo", Batang, Georgia, serif; --text-scale: 1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); }
+  .projection { position: absolute; inset: 0; overflow: hidden; background: #25373c; }
+  .plate, .grade, .projection-edge { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .plate { object-fit: cover; object-position: center 48%; }
+  .grade { opacity: .38; background: linear-gradient(115deg, #183b4b, transparent 68%); }
+  [data-tone="night"] .grade { background: linear-gradient(120deg, #0b2447, transparent 70%); }
+  [data-tone="warm"] .grade { background: linear-gradient(120deg, #693523, transparent 65%, #d49b5442); }
+  .projection-edge { background: linear-gradient(180deg, #0b171cd9 0, #10191e30 19%, transparent 37%, #0d191d38 58%, #10191ee8 88%, #10191e 100%), radial-gradient(ellipse at 52% 43%, transparent 32%, #0a141bb6 110%); }
+  .stage { position: relative; overflow: hidden; }
+  .play-shell { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gutter) 22px; position: relative; z-index: 1; }
+  .reading { position: relative; align-self: center; width: min(100%, 930px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 25px; min-height: 148px; padding: 14px 0 2px; }
+  .reading::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--amber) 0 31px, #eae7d046 31px, transparent 95%); }
+  .line { color: var(--paper); margin: 7px 0 15px; text-shadow: 0 2px 12px #152022; font-family: var(--serif); font-size: clamp(18px, 2.45vw, 34px); line-height: 1.58; letter-spacing: -.045em; }
+  .continue { border: 0; color: var(--paper); background: #10191e59; padding: 10px 2px 10px 15px; min-height: 44px; min-width: 66px; font-size: 12px; }
+  .continue span { color: var(--amber); margin-left: 7px; font-size: 20px; }
+  .choices { grid-column: 1 / -1; width: min(100%, 780px); }
+  .choices button { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; min-height: 51px; width: 100%; border: 0; border-top: 1px solid var(--rule); background: #121e23b5; padding: 9px 11px 9px 0; color: var(--paper); text-align: left; font-size: 16px; }
+  .choices button:last-child { border-bottom: 1px solid var(--rule); }
+  .mock-tag { position: absolute; z-index: 2; top: 16px; left: 22px; font-size: 12px; letter-spacing: .08em; color: var(--amber); }
+</style>
+<canvas id="work" hidden></canvas>
+<div id="stage"></div>
+<script>
+const samples = [];
+for (let i = 0; i < 16; i += 1) {
+  const radius = Math.sqrt((i + 0.5) / 16);
+  const angle = i * 2.399963229728653;
+  samples.push([+(Math.cos(angle) * radius).toFixed(5), +(Math.sin(angle) * radius).toFixed(5)]);
+}
+const sampleList = samples.map(([x, y]) => `vec2(${x}, ${y})`).join(",\n");
+
+const vert = `#version 300 es
+layout(location=0) in vec2 aPos;
+out vec2 vUv;
+void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+const tensorFrag = `#version 300 es
+precision highp float;
+uniform sampler2D uImage;
+uniform vec2 uTexel;
+in vec2 vUv;
+out vec4 fragColor;
+void main() {
+  vec3 w = vec3(0.299, 0.587, 0.114);
+  float left = dot(texture(uImage, vUv - vec2(uTexel.x, 0.0)).rgb, w);
+  float right = dot(texture(uImage, vUv + vec2(uTexel.x, 0.0)).rgb, w);
+  float down = dot(texture(uImage, vUv - vec2(0.0, uTexel.y)).rgb, w);
+  float up = dot(texture(uImage, vUv + vec2(0.0, uTexel.y)).rgb, w);
+  float gx = right - left;
+  float gy = up - down;
+  fragColor = vec4(gx * gx, gx * gy, gy * gy, 1.0);
+}`;
+
+const blurFrag = `#version 300 es
+precision highp float;
+uniform sampler2D uImage;
+uniform vec2 uDir;
+in vec2 vUv;
+out vec4 fragColor;
+void main() {
+  float w[9] = float[](0.05, 0.09, 0.12, 0.15, 0.18, 0.15, 0.12, 0.09, 0.05);
+  vec4 sum = vec4(0.0);
+  for (int i = -4; i <= 4; i++) sum += texture(uImage, vUv + uDir * float(i) * 1.7) * w[i + 4];
+  fragColor = sum;
+}`;
+
+const paintFrag = `#version 300 es
+precision highp float;
+uniform sampler2D uImage;
+uniform sampler2D uTensor;
+uniform vec2 uTexel;
+uniform float uRadius;
+uniform float uSharpness;
+uniform float uElongation;
+in vec2 vUv;
+out vec4 fragColor;
+const vec2 SAMPLES[16] = vec2[](
+${sampleList}
+);
+void main() {
+  vec3 t = texture(uTensor, vUv).rgb;
+  float trace = t.x + t.z;
+  float det = t.x * t.z - t.y * t.y;
+  float root = sqrt(max(trace * trace * 0.25 - det, 0.0));
+  float l1 = 0.5 * trace + root;
+  float l2 = 0.5 * trace - root;
+  float phi = 0.5 * atan(2.0 * t.y, t.x - t.z);
+  float aniso = clamp((l1 - l2) / (l1 + l2 + 1e-4), 0.0, 1.0);
+  float stretch = mix(1.0, uElongation, aniso);
+  float cphi = cos(phi);
+  float sphi = sin(phi);
+  vec3 mean[8];
+  float energy[8];
+  float weight[8];
+  for (int s = 0; s < 8; s++) { mean[s] = vec3(0.0); energy[s] = 0.0; weight[s] = 0.0; }
+  for (int i = 0; i < 16; i++) {
+    vec2 p = SAMPLES[i];
+    vec2 aligned = vec2(p.x / stretch, p.y * stretch);
+    vec2 world = vec2(cphi * aligned.x - sphi * aligned.y, sphi * aligned.x + cphi * aligned.y);
+    vec3 color = texture(uImage, vUv + world * uRadius * uTexel).rgb;
+    float ang = atan(p.y, p.x);
+    float fall = exp(-dot(p, p) * 1.15);
+    for (int s = 0; s < 8; s++) {
+      float center = (float(s) + 0.5) * 0.78539816;
+      float delta = abs(atan(sin(ang - center), cos(ang - center)));
+      float sector = smoothstep(0.95, 0.12, delta) * fall;
+      mean[s] += color * sector;
+      energy[s] += dot(color, color) * sector;
+      weight[s] += sector;
+    }
+  }
+  vec3 result = vec3(0.0);
+  float norm = 0.0;
+  for (int s = 0; s < 8; s++) {
+    float safe = max(weight[s], 1e-4);
+    vec3 mu = mean[s] / safe;
+    float variance = max(energy[s] / safe - dot(mu, mu), 0.0);
+    float vote = exp(-uSharpness * variance);
+    result += mu * vote;
+    norm += vote;
+  }
+  fragColor = vec4(result / max(norm, 1e-4), 1.0);
+}`;
+
+const finishFrag = `#version 300 es
+precision highp float;
+uniform sampler2D uImage;
+uniform vec2 uTexel;
+uniform float uInk;
+uniform float uWarm;
+uniform float uGrain;
+in vec2 vUv;
+out vec4 fragColor;
+void main() {
+  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+  vec3 color = texture(uImage, uv).rgb;
+  vec3 w = vec3(0.299, 0.587, 0.114);
+  float luma = dot(color, w);
+  float edge = abs(dot(texture(uImage, uv + vec2(uTexel.x, 0.0)).rgb, w) - dot(texture(uImage, uv - vec2(uTexel.x, 0.0)).rgb, w));
+  edge += abs(dot(texture(uImage, uv + vec2(0.0, uTexel.y)).rgb, w) - dot(texture(uImage, uv - vec2(0.0, uTexel.y)).rgb, w));
+  color = mix(vec3(luma), color, 1.08);
+  color.r += uWarm;
+  color.b -= uWarm * 0.45;
+  color = pow(max(color, vec3(0.0)), vec3(0.96));
+  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  color *= mix(1.0 - uGrain, 1.0 + uGrain, grain);
+  color *= 1.0 - smoothstep(0.08, 0.42, edge) * uInk;
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}`;
+
+function compile(gl, type, source) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+  return shader;
+}
+function program(gl, fragment) {
+  const item = gl.createProgram();
+  gl.attachShader(item, compile(gl, gl.VERTEX_SHADER, vert));
+  gl.attachShader(item, compile(gl, gl.FRAGMENT_SHADER, fragment));
+  gl.linkProgram(item);
+  if (!gl.getProgramParameter(item, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(item));
+  return item;
+}
+const gpuTrash = [];
+function target(gl, width, height, floatTarget) {
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  const type = floatTarget ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+  const format = floatTarget ? gl.RGBA16F : gl.RGBA8;
+  gl.texImage2D(gl.TEXTURE_2D, 0, format, width, height, 0, gl.RGBA, type, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const buffer = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+  if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("framebuffer");
+  gpuTrash.push({ texture, buffer });
+  return { texture, buffer };
+}
+
+const canvas = document.querySelector("#work");
+const gl = canvas.getContext("webgl2", { premultipliedAlpha: false, preserveDrawingBuffer: true });
+let paintProgram = null;
+let tensorProgram = null;
+let blurProgram = null;
+let finishProgram = null;
+if (gl) {
+  paintProgram = program(gl, paintFrag);
+  tensorProgram = program(gl, tensorFrag);
+  blurProgram = program(gl, blurFrag);
+  finishProgram = program(gl, finishFrag);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+}
+
+function draw(glContext, prog, width, height, frame, setup) {
+  glContext.useProgram(prog);
+  glContext.bindFramebuffer(glContext.FRAMEBUFFER, frame);
+  glContext.viewport(0, 0, width, height);
+  setup(prog);
+  glContext.drawArrays(glContext.TRIANGLE_STRIP, 0, 4);
+}
+function bind(glContext, unit, texture) {
+  glContext.activeTexture(glContext.TEXTURE0 + unit);
+  glContext.bindTexture(glContext.TEXTURE_2D, texture);
+}
+
+async function bitmapOf(bytes) {
+  const blob = new Blob([bytes], { type: "image/jpeg" });
+  return createImageBitmap(blob);
+}
+function displaySize(width, height, maxEdge = 1600) {
+  const scale = Math.min(1, maxEdge / Math.max(width, height));
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+}
+async function jpeg(source, width, height, quality) {
+  const out = document.createElement("canvas");
+  out.width = width;
+  out.height = height;
+  out.getContext("2d").drawImage(source, 0, 0, width, height);
+  const blob = await new Promise(resolve => out.toBlob(resolve, "image/jpeg", quality));
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+async function gradeOnly(bytes, maxEdge) {
+  const image = await bitmapOf(bytes);
+  const size = displaySize(image.width, image.height, maxEdge);
+  const out = document.createElement("canvas");
+  out.width = size.width;
+  out.height = size.height;
+  const ctx = out.getContext("2d");
+  ctx.filter = "contrast(1.08) saturate(1.06)";
+  ctx.drawImage(image, 0, 0, size.width, size.height);
+  ctx.filter = "none";
+  const blob = await new Promise(resolve => out.toBlob(resolve, "image/jpeg", 0.85));
+  return { ok: true, bytes: new Uint8Array(await blob.arrayBuffer()), width: size.width, height: size.height, path: "canvas-2d" };
+}
+
+async function paint(bytes, preset, maxEdge) {
+  if (!gl) return { ok: false, reason: "no-webgl2" };
+  const started = performance.now();
+  const image = await bitmapOf(bytes);
+  const size = displaySize(image.width, image.height, maxEdge);
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const floatTarget = gl.getExtension("EXT_color_buffer_float");
+  const source = target(gl, size.width, size.height, false);
+  gl.bindTexture(gl.TEXTURE_2D, source.texture);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size.width, size.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  const passes = preset === "line" ? [{ radius: 2.6, sharpness: 26, elongation: 1.25 }] : [{ radius: 4.2, sharpness: 16, elongation: 1.55 }, { radius: 2.3, sharpness: 22, elongation: 1.3 }];
+  let current = source.texture;
+  for (const pass of passes) {
+    const tensor = target(gl, size.width, size.height, Boolean(floatTarget));
+    const blurA = target(gl, size.width, size.height, Boolean(floatTarget));
+    const blurB = target(gl, size.width, size.height, Boolean(floatTarget));
+    const painted = target(gl, size.width, size.height, false);
+    draw(gl, tensorProgram, size.width, size.height, tensor.buffer, prog => {
+      bind(gl, 0, current);
+      gl.uniform1i(gl.getUniformLocation(prog, "uImage"), 0);
+      gl.uniform2f(gl.getUniformLocation(prog, "uTexel"), 1 / size.width, 1 / size.height);
+    });
+    draw(gl, blurProgram, size.width, size.height, blurA.buffer, prog => {
+      bind(gl, 0, tensor.texture);
+      gl.uniform1i(gl.getUniformLocation(prog, "uImage"), 0);
+      gl.uniform2f(gl.getUniformLocation(prog, "uDir"), 1 / size.width, 0);
+    });
+    draw(gl, blurProgram, size.width, size.height, blurB.buffer, prog => {
+      bind(gl, 0, blurA.texture);
+      gl.uniform1i(gl.getUniformLocation(prog, "uImage"), 0);
+      gl.uniform2f(gl.getUniformLocation(prog, "uDir"), 0, 1 / size.height);
+    });
+    draw(gl, paintProgram, size.width, size.height, painted.buffer, prog => {
+      bind(gl, 0, current);
+      bind(gl, 1, blurB.texture);
+      gl.uniform1i(gl.getUniformLocation(prog, "uImage"), 0);
+      gl.uniform1i(gl.getUniformLocation(prog, "uTensor"), 1);
+      gl.uniform2f(gl.getUniformLocation(prog, "uTexel"), 1 / size.width, 1 / size.height);
+      gl.uniform1f(gl.getUniformLocation(prog, "uRadius"), pass.radius);
+      gl.uniform1f(gl.getUniformLocation(prog, "uSharpness"), pass.sharpness);
+      gl.uniform1f(gl.getUniformLocation(prog, "uElongation"), pass.elongation);
+    });
+    current = painted.texture;
+  }
+  const frame = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, current, 0);
+  draw(gl, finishProgram, size.width, size.height, null, prog => {
+    bind(gl, 0, current);
+    gl.uniform1i(gl.getUniformLocation(prog, "uImage"), 0);
+    gl.uniform2f(gl.getUniformLocation(prog, "uTexel"), 1 / size.width, 1 / size.height);
+    gl.uniform1f(gl.getUniformLocation(prog, "uInk"), preset === "line" ? 0.28 : 0.0);
+    gl.uniform1f(gl.getUniformLocation(prog, "uWarm"), preset === "line" ? 0.015 : 0.035);
+    gl.uniform1f(gl.getUniformLocation(prog, "uGrain"), preset === "line" ? 0.012 : 0.02);
+  });
+  const error = gl.getError();
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.85));
+  for (const item of gpuTrash) {
+    gl.deleteTexture(item.texture);
+    gl.deleteFramebuffer(item.buffer);
+  }
+  gpuTrash.length = 0;
+  return { ok: error === gl.NO_ERROR, reason: error === gl.NO_ERROR ? "" : String(error), bytes: new Uint8Array(await blob.arrayBuffer()), width: size.width, height: size.height, ms: performance.now() - started, path: "webgl2-anisotropic-kuwahara" };
+}
+
+window.nowhereStyle = {
+  webgl: Boolean(gl),
+  async display(bytes) {
+    const image = await bitmapOf(bytes);
+    const size = displaySize(image.width, image.height, 1600);
+    const encoded = await jpeg(image, size.width, size.height, 0.85);
+    return { bytes: encoded, width: size.width, height: size.height };
+  },
+  async run(bytes, preset, maxEdge) {
+    if (preset === "grade") return gradeOnly(bytes, maxEdge || 1600);
+    return paint(bytes, preset, maxEdge || 1600);
+  },
+  async pair(leftBytes, rightBytes) {
+    const left = await bitmapOf(leftBytes);
+    const right = await bitmapOf(rightBytes);
+    const height = Math.max(left.height, right.height);
+    const out = document.createElement("canvas");
+    out.width = left.width + right.width + 16;
+    out.height = height;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = "#10191e";
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(left, 0, 0);
+    ctx.drawImage(right, left.width + 16, 0);
+    const blob = await new Promise(resolve => out.toBlob(resolve, "image/jpeg", 0.84));
+    return new Uint8Array(await blob.arrayBuffer());
+  },
+  async sheet(items) {
+    const columns = 4;
+    const cell = 320;
+    const rows = Math.ceil(items.length / columns);
+    const out = document.createElement("canvas");
+    out.width = columns * cell;
+    out.height = rows * cell * 2;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = "#10191e";
+    ctx.fillRect(0, 0, out.width, out.height);
+    for (let index = 0; index < items.length; index += 1) {
+      const x = (index % columns) * cell;
+      const y = Math.floor(index / columns) * cell * 2;
+      const before = await bitmapOf(items[index].before);
+      const after = await bitmapOf(items[index].after);
+      ctx.drawImage(before, x, y, cell, cell);
+      ctx.drawImage(after, x, y + cell, cell, cell);
+    }
+    const blob = await new Promise(resolve => out.toBlob(resolve, "image/jpeg", 0.82));
+    return new Uint8Array(await blob.arrayBuffer());
+  },
+  mock(spec) {
+    const stage = document.querySelector("#stage");
+    stage.innerHTML = "";
+    const root = document.createElement("div");
+    root.className = "stage";
+    root.style.width = `${spec.width}px`;
+    root.style.height = `${spec.height}px`;
+    root.dataset.tone = spec.tone;
+    root.innerHTML = `<div class="projection"><img class="plate" alt=""><div class="grade"></div><div class="projection-edge"></div></div><div class="mock-tag">개발 시안</div><div class="play-shell"><div class="reading"><p class="line"></p><button class="continue" type="button">계속<span>▸</span></button><div class="choices"></div></div></div>`;
+    root.querySelector(".plate").src = spec.url;
+    root.querySelector(".line").textContent = spec.line;
+    const choices = root.querySelector(".choices");
+    for (const label of spec.choices) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = `<span></span><span>${label}</span>`;
+      choices.appendChild(button);
+    }
+    stage.appendChild(root);
+    return root;
+  },
+};
+</script>

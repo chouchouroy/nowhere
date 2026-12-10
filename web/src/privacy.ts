@@ -126,14 +126,14 @@ export async function retireLifeRefs(changed: string[]) {
   return retireWhere((_bound, _photos, row) => (row.pkg?.lifeRefs ?? []).some(ref => ids.has(ref)));
 }
 
-export async function excludePhoto(id: string) {
-  const removed = await retireBoundPhoto(id);
-  if (!removed.ok) return { ok: false as const, retired: [] as string[], reason: removed.reason, partial: false as const };
-  if (removed.value.length) {
-    await markRetired(removed.value);
-    announce(removed.value);
+export async function excludePhoto(id: string, expectedEpoch?: number) {
+  const removed = await retireBoundPhoto(id, expectedEpoch);
+  if (!removed.ok) return { ok: false as const, retired: [] as string[], epoch: expectedEpoch ?? 0, reason: removed.reason, partial: false as const };
+  if (removed.value.retired.length) {
+    await markRetired(removed.value.retired);
+    announce(removed.value.retired);
   }
-  return { ok: true as const, retired: removed.value, partial: false as const };
+  return { ok: true as const, retired: removed.value.retired, epoch: removed.value.epoch, partial: false as const };
 }
 
 export async function forgetPhoto(id: string) {

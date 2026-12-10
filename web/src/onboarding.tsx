@@ -312,14 +312,14 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     const clock = await readEpoch();
     if (!alive(token)) return;
     if (!clock.ok) { setNotice("저장 상태를 확인하지 못해 진행하지 않습니다."); return; }
-    const epochAtStart = clock.value;
+    let epochForLife = clock.value;
     const usable = drafts.filter(item => item.status === "ready" && item.blob);
     for (const draft of usable) {
       if (!alive(token)) return;
       const saved = await savePhoto({
         id: draft.id, blob: draft.blob as Blob,
         meta: { id: draft.id, name: draft.name, capturedAt: draft.capturedAt ?? null, capturedClock: draft.capturedClock ?? null, timePrecision: draft.timePrecision ?? "missing", dateUncertainty: draft.dateUncertainty ?? "missing", dateSource: draft.dateSource ?? "missing", edit: edits[draft.id] ? playableEdit(edits[draft.id]) : null },
-      }, epochAtStart);
+      }, epochForLife);
       if (!alive(token)) return;
       if (!saved.ok) {
         setNotice(saved.reason === "stale" ? "기록이 지워져 이 사진은 다시 저장하지 않았습니다." : saved.reason === "quota" ? "저장 공간이 부족합니다. 사진 수를 줄여 다시 시도해 주세요." : "이 브라우저에 사진을 저장할 수 없습니다.");
@@ -329,22 +329,21 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     const withdrawn: string[] = [];
     for (const draft of usable) {
       if (!edits[draft.id]?.excluded) continue;
-      const removed = await excludePhoto(draft.id);
+      const removed = await excludePhoto(draft.id, epochForLife);
       if (!alive(token)) return;
       if (!removed.ok) {
-        setNotice("사진을 이야기에서 빼는 중 저장이 끝나지 않았습니다. 다시 시도해 주세요.");
+        setNotice(removed.reason === "stale" ? "다른 곳에서 기록이 바뀌어 이 사진은 빼지 않았습니다." : "사진을 이야기에서 빼는 중 저장이 끝나지 않았습니다. 다시 시도해 주세요.");
         return;
       }
+      epochForLife = removed.epoch;
       withdrawn.push(...removed.retired);
     }
     if (withdrawn.length) {
       const play = await onWithdraw([...new Set(withdrawn)]);
       if (alive(token)) setNotice(play && "ok" in play && !play.ok ? "사진은 빼 두었지만 진행 기록은 남아 있습니다." : "그 사진이 들어간 작품은 이어할 수 없게 지웠습니다.");
     }
-    const clockAfter = await readEpoch();
     if (!alive(token)) return;
-    if (!clockAfter.ok) { setNotice("저장 상태를 확인하지 못해 진행하지 않습니다."); return; }
-    const profileSaved = await remember(life, undefined, clockAfter.value);
+    const profileSaved = await remember(life, undefined, epochForLife);
     if (!alive(token)) return;
     if (!profileSaved.ok) {
       if (profileSaved.reason !== "stale") setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
