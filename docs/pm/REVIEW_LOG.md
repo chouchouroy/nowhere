@@ -5,6 +5,9 @@
 ## 2026-12-10 — GitHub PM 연속성
 사용자 요청: 세션이 바뀌어도 진행·결정·지시·아이디어를 GitHub에서 이어받을 수 있도록 PM 전용 문서 관리. 이전 쓰기 403의 원인 미확정. 이번 일반 ChatGPT 세션에서 docs/pm/README.md 생성 성공 c92e124cf35f0c77e5053d533e0d5f020cbb9258, 재조회 성공. 사용자 GitHub 설치 앱에 code read/write, All repositories 표시. 과거 읽기 전용 단정 정정. 지속 갱신 규칙: [README](README.md).
 
+## 010-C — 안정성 개선 승인, 이미지 품질 실패, 010-C-A 지시
+SHA 633131d10edb82f293e7f3559d5ccaf2ef0f464f. 원격 커밋, [보고](../../poc/phase1b/010/REPORT-010C.md), GATES, dev-eval, probe-siglip, observation-merge, privacy/vault 관련 코드, 결과 JSON, 010-D 인수인계 확인. 직접 브라우저/모델 실행 아님. 개발자 실행 105/105, 12/12, 10/10, 4/4, tsc 통과. 사진 활용 제외 및 폐기, 확인 필드와 거부 태그·사물 병합, Takeout 제목 확인 개선 승인 범위. 단색 12MP 입력과 16×16 대량 벤치는 실카메라/모바일 성능 아님. CLIP 홀드아웃 장소 정밀도 0.452(14/31), coverage 0.633, 사물 0.065(4/62), 상황 0.400. 목표 0.90 실패. 최종 모델로 채택하지 않음; 현재 로더 자체는 아직 바뀌지 않음. SigLIP2 0장 실행/토크나이저 오류는 호환 실패, Florence-2/SmolVLM 미실행은 품질 실패 아님. 공식 Florence-2 ONNX 직접 호출 예제 및 HuggingFaceTB SmolVLM 웹 벤치마크 존재 확인. PM 판단: 010-C-A 한 차례 추가, 분류 API에 캡션을 억지로 끼우지 않고 격리 실험/사실 분리/동일 평가/실기기 확인, 기준 미달이면 모델 비의존 대안 비교. 010-D는 보류. [지시](NEXT_TASK.md). 실제 개인화/작품성/출시 미승인.
+
 ## 010-B — 기술 범위 승인, 제한 및 잔여 확인
 SHA ce7bda0aa96b7f605ee4fd54847a4d83ff986024. REPORT-010B, HANDOVER-010C, 결과 JSON, privacy.ts, photos.ts, recognize.ts, import-policy.mjs, import-photos.ts, onboarding.tsx, vault.ts, save.ts, personalize.mjs 원격 정적 확인. 102/102 엔진, 10/10 브라우저, 12/12 경합은 개발자 실행. 무사진/실존 패키지 및 blob 확인 개선, 로컬 폴더/Takeout 승인 범위. Google Photos OFF 승인(정책 허용 미확정). 실제 앨범/모바일 미검증, 5,000장 16×16 합성 결과를 실사진 성능으로 보지 않음. 표시용 1600px JPEG만 보관. 기존 작품에 쓰인 사진 활용 제외가 blob 실존 검증을 통과할 가능성, Takeout title 누락의 보고 불일치, userLocked의 전체 잠금은 010-C에 회귀 및 수정 지시. 직접 재현/테스트 재실행 아님. 이미지 모델·개인화 체감·작품성/출시 미승인. 다음 010-C.
 
