@@ -1,0 +1,1818 @@
+{
+  "which": "florence",
+  "measured": "2026-12-10T02:59:52.540Z",
+  "deviceInfo": {
+    "webgpu": true,
+    "gpu": "adapter"
+  },
+  "opened": {
+    "ok": true,
+    "device": "webgpu",
+    "bytes": 359667094,
+    "files": [
+      {
+        "file": "config.json",
+        "total": 5432
+      },
+      {
+        "file": "generation_config.json",
+        "total": 292
+      },
+      {
+        "file": "onnx/encoder_model_q4.onnx",
+        "total": 30058778
+      },
+      {
+        "file": "onnx/decoder_model_merged_q4.onnx",
+        "total": 64393474
+      },
+      {
+        "file": "onnx/embed_tokens_fp16.onnx",
+        "total": 78780290
+      },
+      {
+        "file": "onnx/vision_encoder_fp16.onnx",
+        "total": 183930536
+      },
+      {
+        "file": "preprocessor_config.json",
+        "total": 2673
+      },
+      {
+        "file": "tokenizer_config.json",
+        "total": 197658
+      },
+      {
+        "file": "tokenizer.json",
+        "total": 2297961
+      }
+    ]
+  },
+  "input": "commons thumburl width 1280",
+  "rows": [
+    {
+      "id": "85a2b99ae727205c",
+      "caption": "A map of the world with red and yellow colors.",
+      "detailed": "In this image we can see a map of the world.",
+      "objects": [
+        "poster"
+      ],
+      "ms": 7707,
+      "split": "dev"
+    },
+    {
+      "id": "68c1becb436b434e",
+      "caption": "A poster with information about the use of Wikipedia.",
+      "detailed": "In this image we can see a poster with some text.",
+      "objects": [
+        "poster"
+      ],
+      "ms": 5891,
+      "split": "dev"
+    },
+    {
+      "id": "ffc8d792fc86acd3",
+      "caption": "A large stack of books is shown in a room.",
+      "detailed": "In this image we can see a group of books placed on the surface.",
+      "objects": [
+        "book"
+      ],
+      "ms": 10949,
+      "split": "dev"
+    },
+    {
+      "id": "2f8b85cc46190c73",
+      "caption": "A bookcase with red books is open with a door knob.",
+      "detailed": "In this image we can see a door with a handle. In the background, we can also see some books in the racks.",
+      "objects": [
+        "book",
+        "cabinetry"
+      ],
+      "ms": 7496,
+      "split": "holdout"
+    },
+    {
+      "id": "37622dc299c608b4",
+      "caption": "this empty room looks like a school",
+      "detailed": "In this image we can see the inner view of a building. In the building we can also see the doors, some objects on the wall, some chairs and some tables. At the top we can some ceiling lights.",
+      "objects": [
+        "chair",
+        "desk",
+        "door",
+        "lamp"
+      ],
+      "ms": 6664,
+      "split": "holdout"
+    },
+    {
+      "id": "b6903291010a191d",
+      "caption": "A room with a blue couch and a brown table.",
+      "detailed": "In this image I can see a sofa and a bottle on the table. In the background I can a rack with books.",
+      "objects": [
+        "book",
+        "bottle",
+        "cabinetry",
+        "chair",
+        "desk"
+      ],
+      "ms": 10046,
+      "split": "dev"
+    },
+    {
+      "id": "206552c2bcf9983b",
+      "caption": "A group of people sitting outside of a building.",
+      "detailed": "In this image we can see a building with windows, doors, name boards, grills, plants, flowers, chairs, tables, dustbin, trees and a car on the road.",
+      "objects": [
+        "building",
+        "car",
+        "flower",
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 7941,
+      "split": "holdout"
+    },
+    {
+      "id": "576916d654d0123d",
+      "caption": "Two men sitting on a couch drinking coffee.",
+      "detailed": "In this image we can see two persons sitting on the sofa and holding the glasses. In the background we can also see the wall with some text on it.",
+      "objects": [
+        "coffee cup",
+        "human face",
+        "person",
+        "studio couch"
+      ],
+      "ms": 6943,
+      "split": "dev"
+    },
+    {
+      "id": "8953fc4790dd0269",
+      "caption": "A restaurant with wooden tables and chairs and a staircase.",
+      "detailed": "In this image I can see number of chairs and tables. I can also see few people are standing. Here I can a number of stairs.",
+      "objects": [
+        "bottle",
+        "bowl",
+        "chair",
+        "coffee cup",
+        "desk"
+      ],
+      "ms": 9527,
+      "split": "dev"
+    },
+    {
+      "id": "702786bddb90e123",
+      "caption": "A room with blue chairs and a Christmas tree.",
+      "detailed": "In this image I can see the inner view of the room. In the room I can few chairs and the table. On the table I can also see few objects. In front I can a person is standing. In-front of the person I can the plant and the wall.",
+      "objects": [
+        "chair",
+        "coffee cup",
+        "desk",
+        "house",
+        "houseplant",
+        "lamp",
+        "person",
+        "stool",
+        "vase"
+      ],
+      "ms": 9529,
+      "split": "dev"
+    },
+    {
+      "id": "e41817ef31f8d645",
+      "caption": "A white building with lots of windows and a door.",
+      "detailed": "In this image we can see a building with windows and doors. On the right side of the image we have a vehicle. On that we can a board with some text.",
+      "objects": [
+        "car",
+        "door",
+        "house",
+        "van",
+        "window"
+      ],
+      "ms": 8166,
+      "split": "dev"
+    },
+    {
+      "id": "a7b1aa85a047f30f",
+      "caption": "A street scene at night with people sitting under umbrellas.",
+      "detailed": "In this image we can see a group of people sitting on the chairs under the umbrellas. We can also see some poles, a group on the ground, some trees, a building with windows and some lights.",
+      "objects": [
+        "building",
+        "person"
+      ],
+      "ms": 7070,
+      "split": "dev"
+    },
+    {
+      "id": "0b0f6a7678c316a4",
+      "caption": "A storefront with a white awning that says Le Midi.",
+      "detailed": "In this image we can see a building with a name board and a window. We can also see some plants.",
+      "objects": [
+        "awning",
+        "houseplant",
+        "window"
+      ],
+      "ms": 5942,
+      "split": "holdout"
+    },
+    {
+      "id": "3df7bd41a88946e7",
+      "caption": "A large white house with two trees in front of it.",
+      "detailed": "In this image we can see a building with windows, door, lights, plants and sky with clouds.",
+      "objects": [
+        "flowerpot",
+        "house",
+        "houseplant",
+        "lamp",
+        "window"
+      ],
+      "ms": 7392,
+      "split": "holdout"
+    },
+    {
+      "id": "2b70c0fc0d103001",
+      "caption": "A white house with a fence in front of it.",
+      "detailed": "In this image we can see a few houses, there are some trees, poles, lights, plants, vehicles, also we can the sky.",
+      "objects": [
+        "car",
+        "house",
+        "street light",
+        "suv"
+      ],
+      "ms": 6763,
+      "split": "holdout"
+    },
+    {
+      "id": "927f1df2b7620ae7",
+      "caption": "A postcard of a village with the words \"Schmiedebach im Thuringer Schiefergebirge\" on it.",
+      "detailed": "In this image we can see a collage of pictures. In the pictures we can also see some houses, trees, grass and also the sky. We can also some text on the image.",
+      "objects": [
+        "house"
+      ],
+      "ms": 8165,
+      "split": "dev"
+    },
+    {
+      "id": "3d2a1a54d80a7a34",
+      "caption": "A group of people sitting at a table in a parking lot.",
+      "detailed": "In this image I can see few people are sitting on the chairs. I can also see few tables, few vehicles, few trees, few poles, few wires, few buildings and the sky.",
+      "objects": [
+        "building",
+        "car",
+        "chair",
+        "desk",
+        "houseplant",
+        "person",
+        "street light",
+        "suv",
+        "trash bin/can",
+        "wheel"
+      ],
+      "ms": 10269,
+      "split": "holdout"
+    },
+    {
+      "id": "85dd669199f5c6c1",
+      "caption": "A picture of a man in a suit and tie with the caption \"The Meeting Place of the World\"",
+      "detailed": "In this image we can see a poster. On the poster we can also see a person, some text and some objects.",
+      "objects": [
+        "human face",
+        "man",
+        "poster"
+      ],
+      "ms": 7448,
+      "split": "dev"
+    },
+    {
+      "id": "d112c5510741cf8a",
+      "caption": "A garden with lots of trees and flowers.",
+      "detailed": "In this image we can see some trees, plants, flowers, fence and a pole. At the top of the image we see the sky.",
+      "objects": [
+        "flower"
+      ],
+      "ms": 6006,
+      "split": "dev"
+    },
+    {
+      "id": "f990ac0144f357d5",
+      "caption": "A person walking through a park with birds flying around.",
+      "detailed": "In this image we can see a person walking on the ground. We can also see some birds on the grass, a group of trees and the sky which looks cloudy.",
+      "objects": [
+        "person"
+      ],
+      "ms": 7073,
+      "split": "dev"
+    },
+    {
+      "id": "5b41fa786b5a8947",
+      "caption": "People are standing outside of a green tent that says \"Orsegi NEMZETI PARK\".",
+      "detailed": "In this image we can see a few people, there are some tents, there is a tree, there we can also see some text on the tent, there some objects on the ground, also we can the sky.",
+      "objects": [
+        "footwear",
+        "human face",
+        "jacket",
+        "man",
+        "tent",
+        "woman"
+      ],
+      "ms": 8243,
+      "split": "dev"
+    },
+    {
+      "id": "403b4a08f3866fa4",
+      "caption": "A group of people sitting on the grass near a tree.",
+      "detailed": "In this image we can see a few people, among them some are sitting and some are standing, there are some trees, buildings, plants and grass on the ground, in the background we can also see the sky.",
+      "objects": [
+        "person"
+      ],
+      "ms": 7469,
+      "split": "dev"
+    },
+    {
+      "id": "4c7c0f50591aa51b",
+      "caption": "A green sign with a bird on it that says Schron zostal.",
+      "detailed": "In this image we can see a poster with some text and a logo.",
+      "objects": [
+        "poster"
+      ],
+      "ms": 7193,
+      "split": "dev"
+    },
+    {
+      "id": "2429d51add885f85",
+      "caption": "A postcard of a town with lots of buildings.",
+      "detailed": "In this image we can see a poster. In the poster we can also see some buildings, trees, grass, poles and some text. At the top we can some clouds in the sky.",
+      "objects": [
+        "building"
+      ],
+      "ms": 6610,
+      "split": "holdout"
+    },
+    {
+      "id": "2cdf308ed77aad2f",
+      "caption": "A beach with lots of sand and lots of clouds.",
+      "detailed": "In this image we can see the ground. In the background, we can also see the sky with clouds.",
+      "objects": [],
+      "ms": 5783,
+      "split": "holdout"
+    },
+    {
+      "id": "0bee3391fbec6ea3",
+      "caption": "A lone starfish is walking along the beach.",
+      "detailed": "In this image we can see a starfish on the sand. In the background we can also see water and sky with clouds.",
+      "objects": [
+        "starfish"
+      ],
+      "ms": 5340,
+      "split": "holdout"
+    },
+    {
+      "id": "efe2b6a51da57a40",
+      "caption": "A beach with trees and sand and water in the background.",
+      "detailed": "In this image we can see trees, sand and water. In the background there is sky.",
+      "objects": [
+        "palm tree"
+      ],
+      "ms": 9056,
+      "split": "dev"
+    },
+    {
+      "id": "10659d8584120158",
+      "caption": "A round object is shown in the middle of the sky.",
+      "detailed": "In this image we can see a round shape. In the background there is sky with clouds.",
+      "objects": [
+        "wheel"
+      ],
+      "ms": 6037,
+      "split": "holdout"
+    },
+    {
+      "id": "bd63fca22ecf98f2",
+      "caption": "A beach scene with boats and people on the shore.",
+      "detailed": "In this image we can see a few people, vehicles, buildings, poles, water, and few objects. In the background, we can the sky.",
+      "objects": [
+        "boat",
+        "car",
+        "person",
+        "suv"
+      ],
+      "ms": 6404,
+      "split": "dev"
+    },
+    {
+      "id": "09a84a2b8937f5e7",
+      "caption": "A large body of water under a blue sky.",
+      "detailed": "In this image we can see the sun in the sky.",
+      "objects": [
+        "sunlight"
+      ],
+      "ms": 6511,
+      "split": "holdout"
+    },
+    {
+      "id": "d237b94aab531244",
+      "caption": "A white room with a staircase and a table.",
+      "detailed": "In this image I can see the inner view of the building. In the building I can few windows, the railing, the wall and the floor.",
+      "objects": [
+        "house",
+        "window"
+      ],
+      "ms": 5212,
+      "split": "dev"
+    },
+    {
+      "id": "a069d1eb472b6c4e",
+      "caption": "A black billboard with the words \"new image, cosmetic & medical centre\" on it.",
+      "detailed": "In this image we can see a black color object with some text on it.",
+      "objects": [
+        "billboard"
+      ],
+      "ms": 4977,
+      "split": "dev"
+    },
+    {
+      "id": "862951d9ab2713a5",
+      "caption": "A white door and some stairs in a room.",
+      "detailed": "In this image we can see a door, windows, stairs and a wall.",
+      "objects": [
+        "door",
+        "stairs",
+        "window"
+      ],
+      "ms": 6205,
+      "split": "dev"
+    },
+    {
+      "id": "f16f370b86c8192b",
+      "caption": "A black and white photo of three men sitting in a room.",
+      "detailed": "In this image I can see two persons sitting on the chairs. I can also see a piano, a lamp, a frame attached to the wall, a curtain and a plant.",
+      "objects": [
+        "chair",
+        "desk",
+        "house",
+        "human face",
+        "lamp",
+        "person",
+        "picture frame",
+        "piano",
+        "vase",
+        "walking shoe"
+      ],
+      "ms": 8780,
+      "split": "dev"
+    },
+    {
+      "id": "64bf13173f7ffd42",
+      "caption": "A group of men sitting around a table in a room.",
+      "detailed": "In this image I can see few people are sitting on the chairs. I can also see few objects on the table.",
+      "objects": [
+        "chair",
+        "desk",
+        "human face",
+        "person"
+      ],
+      "ms": 7288,
+      "split": "dev"
+    },
+    {
+      "id": "23a64ca34bdf955b",
+      "caption": "A group of people sitting around a table in a room.",
+      "detailed": "In this image I can see number of people are sitting on chairs. I can also see few tables and on these tables I can few things. Here I can a light.",
+      "objects": [
+        "chair",
+        "desk",
+        "human face",
+        "person",
+        "table"
+      ],
+      "ms": 8099,
+      "split": "holdout"
+    },
+    {
+      "id": "ffd9db28033720ad",
+      "caption": "A classroom with many empty desks and chairs.",
+      "detailed": "In this image I can see number of tables and number of chairs. I can also see few windows, few fans and the wall is in cream color.",
+      "objects": [
+        "building",
+        "table",
+        "window"
+      ],
+      "ms": 6219,
+      "split": "dev"
+    },
+    {
+      "id": "6f627520eb4c0722",
+      "caption": "A classroom full of students sitting in front of a blackboard.",
+      "detailed": "In this image we can see a group of people sitting on the chairs. We can also see some bottles, a board and a door. On the top we can also a roof with some ceiling lights.",
+      "objects": [
+        "building",
+        "human face",
+        "woman"
+      ],
+      "ms": 7902,
+      "split": "dev"
+    },
+    {
+      "id": "5eea4da292ebfc42",
+      "caption": "A laptop computer sitting on top of a table.",
+      "detailed": "In this image I can see a laptop and a steering. I can also see few lights on the ceiling.",
+      "objects": [
+        "laptop",
+        "person"
+      ],
+      "ms": 5172,
+      "split": "dev"
+    },
+    {
+      "id": "0a6ca3993911898f",
+      "caption": "A room filled with lots of wooden furniture.",
+      "detailed": "In this image we can see some chairs and tables. On the backside we can a wall with some text on it.",
+      "objects": [
+        "chair",
+        "desk"
+      ],
+      "ms": 7335,
+      "split": "holdout"
+    },
+    {
+      "id": "a6ff2be7194249c9",
+      "caption": "A classroom with a chalkboard and a clock.",
+      "detailed": "In this image I can see a room. There are tables and chairs. There is a board, a television, a clock and a window.",
+      "objects": [
+        "chair",
+        "clock",
+        "desk",
+        "loudspeaker",
+        "television",
+        "whiteboard"
+      ],
+      "ms": 7618,
+      "split": "dev"
+    },
+    {
+      "id": "2d8c5de7579f5b3b",
+      "caption": "A man reading a book in front of a group of people.",
+      "detailed": "In this image we can see a person wearing black color dress is standing and holding a book in his hands. In the background, we can also see a projector screen and a wall.",
+      "objects": [
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 6408,
+      "split": "holdout"
+    },
+    {
+      "id": "a00bfb4168227add",
+      "caption": "A playground with a slide and swings and trees.",
+      "detailed": "In this image we can see some metal rods and some slides, there are some trees, vehicles and some other objects.",
+      "objects": [
+        "car"
+      ],
+      "ms": 6749,
+      "split": "dev"
+    },
+    {
+      "id": "0332750dd6a4517f",
+      "caption": "A courtyard with trees and benches in front of a building.",
+      "detailed": "In this image we can see a building, trees, benches and a person walking on the road. In the background there is sky.",
+      "objects": [
+        "building"
+      ],
+      "ms": 7061,
+      "split": "holdout"
+    },
+    {
+      "id": "854465a6b85a3356",
+      "caption": "A tennis court with tables and a building in the background.",
+      "detailed": "In this image I can see few tables and few trees. In the background I can few buildings and the sky.",
+      "objects": [
+        "building",
+        "table"
+      ],
+      "ms": 6122,
+      "split": "dev"
+    },
+    {
+      "id": "317f6a94787731f4",
+      "caption": "A field with several houses in the background.",
+      "detailed": "In this image we can see some houses, plants, grass, trees and the sky which looks cloudy.",
+      "objects": [
+        "house"
+      ],
+      "ms": 5878,
+      "split": "holdout"
+    },
+    {
+      "id": "228400512505cf6a",
+      "caption": "A green poster with a silhouette of a person on it.",
+      "detailed": "In this image we can see a banner with some text and images on it. We can also see a fence, grass and a wall.",
+      "objects": [
+        "person",
+        "poster"
+      ],
+      "ms": 6261,
+      "split": "holdout"
+    },
+    {
+      "id": "2482bbc068df1823",
+      "caption": "A black and white photo of a courtyard with people walking around.",
+      "detailed": "In this image we can see a group of people standing on the ground. We can also see some poles, flags, a group group of trees and the sky which looks cloudy.",
+      "objects": [
+        "building"
+      ],
+      "ms": 6208,
+      "split": "holdout"
+    },
+    {
+      "id": "489080b7e1f53633",
+      "caption": "A bus driving down a snowy street in the city.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some buildings, trees, poles, boards and the sky in the background.",
+      "objects": [
+        "bus",
+        "car",
+        "person",
+        "traffic light",
+        "truck"
+      ],
+      "ms": 6730,
+      "split": "dev"
+    },
+    {
+      "id": "9eaf66c95fd765a5",
+      "caption": "A bus is parked on the side of the road.",
+      "detailed": "In this image we can see a bus on the road. On the left side of the image we have a footpath and a pole. In the background we can also see some buildings, poles, lights, vehicles and the sky.",
+      "objects": [
+        "bus",
+        "car",
+        "glasses",
+        "handbag",
+        "person",
+        "street light",
+        "traffic light",
+        "walking shoe"
+      ],
+      "ms": 7516,
+      "split": "dev"
+    },
+    {
+      "id": "0ceac3864adc180d",
+      "caption": "A bus that is parked in the street.",
+      "detailed": "In this image we can see a bus on the road. On the left side of the image we have a group of people walking on the footpath. In the background we can also see some buildings, poles, street lights and sky.",
+      "objects": [
+        "bus",
+        "handbag",
+        "hat",
+        "person",
+        "sneakers",
+        "street light",
+        "trash bin/can",
+        "walking shoe"
+      ],
+      "ms": 8254,
+      "split": "holdout"
+    },
+    {
+      "id": "2eb0ca17969d1b47",
+      "caption": "A bus is driving down the street in the city.",
+      "detailed": "In this image we can see a few people, among them some are holding bags, there are some vehicles on the road, there is a pole, there we can also see some buildings, boards with some text, poles, wires and the sky.",
+      "objects": [
+        "bus",
+        "handbag",
+        "hat",
+        "person",
+        "sneakers",
+        "street light",
+        "walking shoe"
+      ],
+      "ms": 9221,
+      "split": "holdout"
+    },
+    {
+      "id": "3892e492feba881e",
+      "caption": "A bus with foreign writing on the side of it.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some buildings, trees and the sky in the background.",
+      "objects": [
+        "bus",
+        "car",
+        "wheel"
+      ],
+      "ms": 6497,
+      "split": "holdout"
+    },
+    {
+      "id": "059f1eda5a5ae4e0",
+      "caption": "A blue bus driving down a street past a tall building.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some trees, poles and a building, also we can the sky.",
+      "objects": [
+        "bus",
+        "wheel"
+      ],
+      "ms": 8749,
+      "split": "holdout"
+    },
+    {
+      "id": "c1a53aee73383157",
+      "caption": "A group of people sitting together in a room.",
+      "detailed": "In this image we can see a few people sitting on the chairs, there is a fence, also we can also see the wall.",
+      "objects": [
+        "boy",
+        "fancy dress",
+        "human face",
+        "man",
+        "woman"
+      ],
+      "ms": 6832,
+      "split": "dev"
+    },
+    {
+      "id": "172d2f6c637eb870",
+      "caption": "A group of people sitting around each other.",
+      "detailed": "In this image we can see a few people, among them some are sitting and some are standing, in the background, we can also see a fence.",
+      "objects": [
+        "boy",
+        "fancy dress",
+        "girl",
+        "human face",
+        "man"
+      ],
+      "ms": 7350,
+      "split": "holdout"
+    },
+    {
+      "id": "971e53145cb20e7a",
+      "caption": "A large room filled with lots of boxes of food.",
+      "detailed": "In this image we can see a group of people standing on the floor. We can also see some baskets containing some vegetables, a fan, some lights and some bags hanged to a roof.",
+      "objects": [
+        "boots",
+        "person"
+      ],
+      "ms": 7187,
+      "split": "dev"
+    },
+    {
+      "id": "3e5aa468030db16a",
+      "caption": "A man standing in front of a bunch of bags of food.",
+      "detailed": "In this image we can see a person standing on the right side. There are boxes with fishes in it. There is a basket with food items. There some text on the boxes. There looks like a cloth in the image.",
+      "objects": [
+        "human face",
+        "person"
+      ],
+      "ms": 6691,
+      "split": "holdout"
+    },
+    {
+      "id": "383baedd2cdea8c6",
+      "caption": "A night view of a city street at night.",
+      "detailed": "In this image we can see a collage picture of a road, fence, light poles, trees and a train.",
+      "objects": [
+        "street light"
+      ],
+      "ms": 6535,
+      "split": "holdout"
+    },
+    {
+      "id": "2d33f1c1caa175d3",
+      "caption": "A group of people standing around a market.",
+      "detailed": "In this image we can see a group of people standing on the ground. On the right side of the image we have some objects placed on the surface. In the background, we can also see some buildings with windows, plants and the sky.",
+      "objects": [
+        "building",
+        "man",
+        "woman"
+      ],
+      "ms": 8049,
+      "split": "holdout"
+    },
+    {
+      "id": "610d5fc37c9a1bd2",
+      "caption": "A green building with a metal roof and a fence around it.",
+      "detailed": "In this image we can see a building, there are some trees, plants, grass, poles, wires, and the sky.",
+      "objects": [
+        "house",
+        "window"
+      ],
+      "ms": 5935,
+      "split": "dev"
+    },
+    {
+      "id": "8a45990a8357d264",
+      "caption": "A store with refrigerators and fruit on the sidewalk.",
+      "detailed": "In this image I can see few refrigerators, few bottles in the refrigerators and I can also see few fruits in the boxes.",
+      "objects": [
+        "drink"
+      ],
+      "ms": 6404,
+      "split": "dev"
+    },
+    {
+      "id": "dccec2f0e42d1634",
+      "caption": "A group of cars parked in front of a building.",
+      "detailed": "In this image we can see a few people, there are some vehicles, there is a building, there we can also see a banner with some text on it.",
+      "objects": [
+        "car",
+        "human face",
+        "person",
+        "walking shoe",
+        "wheel"
+      ],
+      "ms": 7107,
+      "split": "dev"
+    },
+    {
+      "id": "f728dfb3c7edd684",
+      "caption": "A store front with people standing outside of it.",
+      "detailed": "In this image we can see a building with some text on it, there are some people standing, there is a tree, also we can also see the sky.",
+      "objects": [
+        "building",
+        "footwear",
+        "person"
+      ],
+      "ms": 6408,
+      "split": "dev"
+    },
+    {
+      "id": "1fa6bed930e19de4",
+      "caption": "A gas station with cars parked in front of it.",
+      "detailed": "In this image we can see some vehicles on the road, there are some buildings, trees, poles, traffic lights, wires and the sky.",
+      "objects": [
+        "car",
+        "pickup truck",
+        "street light",
+        "suv",
+        "traffic light",
+        "van",
+        "walking shoe"
+      ],
+      "ms": 7291,
+      "split": "holdout"
+    },
+    {
+      "id": "c4fddc2aa1513b87",
+      "caption": "A woman standing in front of a store filled with lots of items.",
+      "detailed": "In this image we can see a person standing on the floor. In the background we can also see some containers, boxes, clothes and some objects placed in the racks.",
+      "objects": [
+        "human face",
+        "person"
+      ],
+      "ms": 8555,
+      "split": "dev"
+    },
+    {
+      "id": "ca4748f4cf2e573a",
+      "caption": "A painting of men in a kitchen with a table.",
+      "detailed": "In this image I can see a painting of a group of people sitting on the chairs. I can also see few tables and on it I can few clothes. I see few objects on the floor.",
+      "objects": [
+        "human face",
+        "man"
+      ],
+      "ms": 7543,
+      "split": "dev"
+    },
+    {
+      "id": "251bd86434ef19fd",
+      "caption": "A painting of a group of men sitting around a table.",
+      "detailed": "In this image I can see a painting of a group of people sitting on the chairs. I can also see few tables and on it I can few things.",
+      "objects": [
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 7470,
+      "split": "holdout"
+    },
+    {
+      "id": "00811daeb9cfb77b",
+      "caption": "A group of young girls sitting around a table.",
+      "detailed": "In this image we can see a group of children sitting on the chairs around a table containing a cake and some candles. On the backside we can also see some balloons and a wall.",
+      "objects": [
+        "cake",
+        "desk",
+        "girl",
+        "human face",
+        "person"
+      ],
+      "ms": 7588,
+      "split": "holdout"
+    },
+    {
+      "id": "9686ebd6b62759e4",
+      "caption": "A table with a bunch of wine bottles and boxes.",
+      "detailed": "In this image I can see few bottles, few boxes and few other objects on the table. I can also see few curtains and the wall is in black color.",
+      "objects": [
+        "book",
+        "bottle",
+        "wine"
+      ],
+      "ms": 7154,
+      "split": "dev"
+    },
+    {
+      "id": "2a19c30804bdf21a",
+      "caption": "A collection of wine bottles and boxes with a ribbon.",
+      "detailed": "In this image we can see a few bottles, boxes, boxes and other objects on the table. There is a cloth on the floor. There are few objects on a wooden object.",
+      "objects": [
+        "bottle",
+        "wine"
+      ],
+      "ms": 6899,
+      "split": "holdout"
+    },
+    {
+      "id": "ad50d7c8de6f924d",
+      "caption": "A table with a bunch of champagne and gifts.",
+      "detailed": "In this image I can see few bottles, few boxes, a glass and few other objects on the table. In the background I can few books in the rack.",
+      "objects": [
+        "book",
+        "bottle",
+        "human face",
+        "wine"
+      ],
+      "ms": 6777,
+      "split": "dev"
+    },
+    {
+      "id": "34385b7a020b477d",
+      "caption": "A snowy forest with bare trees and snow",
+      "detailed": "In this image we can see trees and snow.",
+      "objects": [
+        "bird"
+      ],
+      "ms": 6333,
+      "split": "holdout"
+    },
+    {
+      "id": "b409acbce269dd43",
+      "caption": "A man standing on top of a tank under a night sky.",
+      "detailed": "In this image we can see a person standing on the tank. In the background we can also see some trees and sky.",
+      "objects": [
+        "person",
+        "tank"
+      ],
+      "ms": 6129,
+      "split": "dev"
+    },
+    {
+      "id": "1af4edad154b97b0",
+      "caption": "A group of people standing around a lit up Christmas tree.",
+      "detailed": "In this image we can see a few people, there are some trees, lights, and a building, also we can also see the sky.",
+      "objects": [
+        "christmas tree",
+        "man",
+        "woman"
+      ],
+      "ms": 7627,
+      "split": "holdout"
+    },
+    {
+      "id": "9280d4863b0dca09",
+      "caption": "A group of people walking down a street under a bridge.",
+      "detailed": "In this image we can see a few people, there are some decorative lights, trees, buildings and the dark sky in the background.",
+      "objects": [
+        "christmas tree",
+        "footwear",
+        "person"
+      ],
+      "ms": 9885,
+      "split": "dev"
+    },
+    {
+      "id": "7b8d7cd37f127f2f",
+      "caption": "A train at a train station at night.",
+      "detailed": "In this image we can see a train on the railway track. On the right side of the image we have a platform and a building. In the background we can also see some people standing on the platform.",
+      "objects": [
+        "backpack",
+        "bench",
+        "handbag",
+        "human face",
+        "person",
+        "trash bin/can",
+        "walking shoe"
+      ],
+      "ms": 8126,
+      "split": "dev"
+    },
+    {
+      "id": "17ce0076ecd9a3ac",
+      "caption": "A dark view of a street at night.",
+      "detailed": "In this image we can see a door. In the background, we can also see some trees and a building.",
+      "objects": [
+        "door"
+      ],
+      "ms": 5035,
+      "split": "holdout"
+    },
+    {
+      "id": "03bc26f3afe3ba3c",
+      "caption": "night time scene of trees",
+      "detailed": "In this image we can see some trees and lights.",
+      "objects": [
+        "window"
+      ],
+      "ms": 4672,
+      "split": "holdout"
+    },
+    {
+      "id": "f5542712efd9c5d3",
+      "caption": "A plate of food with a lot of vegetables.",
+      "detailed": "In this image we can see food items on a plate.",
+      "objects": [
+        "green vegetables",
+        "plate"
+      ],
+      "ms": 5466,
+      "split": "dev"
+    },
+    {
+      "id": "778b5416aa74febf",
+      "caption": "A table with a black cloth and various plants on it.",
+      "detailed": "In this image we can see a table covered with a cloth. On the table we can also see some plants, boxes and some other objects. On that we can a white color cloth. In the background we can some objects and a wall.",
+      "objects": [
+        "box",
+        "desk",
+        "houseplant"
+      ],
+      "ms": 6822,
+      "split": "dev"
+    },
+    {
+      "id": "d33dab18f95fcf94",
+      "caption": "A plate of food with a few small pieces of fish on it.",
+      "detailed": "In this image we can see a plate with some food item.",
+      "objects": [
+        "plate"
+      ],
+      "ms": 5837,
+      "split": "dev"
+    },
+    {
+      "id": "89cfcb9cde4d5bed",
+      "caption": "A plate of food next to two bowls of food.",
+      "detailed": "In this image we can see a plate with food items. On the left side of the image we have a bowl with food item.",
+      "objects": [
+        "bowl",
+        "dessert",
+        "plate"
+      ],
+      "ms": 7304,
+      "split": "dev"
+    },
+    {
+      "id": "deebbac6030882ce",
+      "caption": "A pan of food with a spoon in it.",
+      "detailed": "In this image we can see a bowl with food item and a spoon.",
+      "objects": [
+        "bowl",
+        "spoon"
+      ],
+      "ms": 5550,
+      "split": "dev"
+    },
+    {
+      "id": "1159b60e45cdccbf",
+      "caption": "A computer screen with a list of events on it.",
+      "detailed": "In this image we can see a screen with some text.",
+      "objects": [
+        "computer monitor"
+      ],
+      "ms": 6684,
+      "split": "holdout"
+    },
+    {
+      "id": "7c27a1a73a599cac",
+      "caption": "A screen shot of a page with the words coinbase on it.",
+      "detailed": "In this image we can see a screen with some text.",
+      "objects": [
+        "poster"
+      ],
+      "ms": 4884,
+      "split": "dev"
+    },
+    {
+      "id": "2651ea6419e3e913",
+      "caption": "A black and white photo of a harbor.",
+      "detailed": "In this image we can see a black and white picture of a shipyard. In the background, we can also see some houses, trees and mountains. At the top we can a sky.",
+      "objects": [
+        "boat"
+      ],
+      "ms": 6960,
+      "split": "holdout"
+    },
+    {
+      "id": "9c1b7e877df2a7eb",
+      "caption": "A close up of a car emblem with a clock in the background.",
+      "detailed": "In this image we can see a logo and a clock.",
+      "objects": [
+        "land vehicle"
+      ],
+      "ms": 5448,
+      "split": "dev"
+    },
+    {
+      "id": "7aa866dfaea81dd5",
+      "caption": "A person standing on a sidewalk with a foot in a box.",
+      "detailed": "In this image we can see a person's leg and there is a box on the floor.",
+      "objects": [
+        "footwear",
+        "person"
+      ],
+      "ms": 5964,
+      "split": "dev"
+    },
+    {
+      "id": "019721a7cb8ed70e",
+      "caption": "A statue of Jesus is on a pole in the dark.",
+      "detailed": "In this image we can see a statue of a person. In the background, we can also see some trees and the sky.",
+      "objects": [
+        "human face",
+        "person",
+        "statue (sculpture)"
+      ],
+      "ms": 7516,
+      "split": "holdout"
+    },
+    {
+      "id": "667ed86d8493a644",
+      "caption": "Two girls are standing on the edge of the water.",
+      "detailed": "In this image we can see two girls standing on the ground. In the background we can also see a river, bridge, trees and sky.",
+      "objects": [
+        "footwear",
+        "person",
+        "sneakers"
+      ],
+      "ms": 5855,
+      "split": "dev"
+    },
+    {
+      "id": "28b755a26b31c1b7",
+      "caption": "A black and white photo of a structure made of metal.",
+      "detailed": "In this image we can see a metal structure. In the background of the image there is water. At the bottom of the picture there is sand.",
+      "objects": [
+        "wheel"
+      ],
+      "ms": 5588,
+      "split": "holdout"
+    },
+    {
+      "id": "e3b2016c5c4bce91",
+      "caption": "A city street with cars parked on the side of the road.",
+      "detailed": "In this image we can see some vehicles on the road, there are some buildings, poles, wires, trees and some people standing on the ground, also we can also see the sky.",
+      "objects": [
+        "building",
+        "car",
+        "land vehicle",
+        "vehicle registration plate",
+        "wheel"
+      ],
+      "ms": 8475,
+      "split": "dev"
+    },
+    {
+      "id": "c23b7480d7955871",
+      "caption": "A city street with cars parked on the side of the road.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some trees, poles, lights, buildings, boards, mountains and the sky in the background.",
+      "objects": [
+        "bus",
+        "car",
+        "person",
+        "street light",
+        "suv",
+        "umbrella",
+        "van",
+        "wheel"
+      ],
+      "ms": 8288,
+      "split": "dev"
+    },
+    {
+      "id": "026c7002dff62241",
+      "caption": "Bicycles are parked on the side of the road.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some poles, lights, boards, trees, buildings, and the sky.",
+      "objects": [
+        "bicycle",
+        "bicycle wheel",
+        "bus",
+        "car",
+        "chair",
+        "motorcycle",
+        "street light",
+        "traffic light",
+        "truck",
+        "walking shoe"
+      ],
+      "ms": 8518,
+      "split": "holdout"
+    },
+    {
+      "id": "931ffa29673ecb20",
+      "caption": "A city with lots of tall buildings and lots of traffic.",
+      "detailed": "In this image we can see a road, there are some vehicles, poles, lights, buildings, trees, also we can also see the sky.",
+      "objects": [
+        "bus",
+        "car",
+        "human face",
+        "person",
+        "skyscraper",
+        "street light",
+        "traffic light"
+      ],
+      "ms": 8478,
+      "split": "dev"
+    },
+    {
+      "id": "addd0e7c02b7704e",
+      "caption": "A dark street with buildings on both sides.",
+      "detailed": "In this image we can see buildings, windows, stairs, light poles, vehicles and sky.",
+      "objects": [
+        "house",
+        "van",
+        "window"
+      ],
+      "ms": 7239,
+      "split": "dev"
+    },
+    {
+      "id": "608b551bf5eba838",
+      "caption": "A group of people walking in the grass in front of buildings.",
+      "detailed": "In this image we can see a group of people standing on the ground. In the background, we can also see some vehicles, trees, buildings and the sky which looks cloudy.",
+      "objects": [
+        "car",
+        "handbag",
+        "hat",
+        "human face",
+        "person"
+      ],
+      "ms": 9032,
+      "split": "dev"
+    },
+    {
+      "id": "905f5f812db3fb08",
+      "caption": "A page of foreign text with a circle in the middle.",
+      "detailed": "In this image we can see a paper with some text and a picture of a ball.",
+      "objects": [
+        "ball"
+      ],
+      "ms": 10434,
+      "split": "dev"
+    },
+    {
+      "id": "0804ee1cdd0c89d1",
+      "caption": "A road is shown in the middle of a forest.",
+      "detailed": "In this image we can see some trees, houses, poles and grass.",
+      "objects": [
+        "person"
+      ],
+      "ms": 7377,
+      "split": "holdout"
+    },
+    {
+      "id": "424accb750e5da30",
+      "caption": "A street with a building in the background.",
+      "detailed": "In this image we can see buildings, trees, poles, lights, boards, vehicles and sky.",
+      "objects": [
+        "car",
+        "house",
+        "street light"
+      ],
+      "ms": 6460,
+      "split": "dev"
+    },
+    {
+      "id": "13b200847f441c98",
+      "caption": "A city street at night with cars driving down it.",
+      "detailed": "In this image we can see buildings, trees, street lights, poles, boards, vehicles and sky.",
+      "objects": [
+        "bench",
+        "bus",
+        "car",
+        "house",
+        "motorcycle",
+        "person",
+        "street light",
+        "walking shoe"
+      ],
+      "ms": 8926,
+      "split": "holdout"
+    },
+    {
+      "id": "86bba85febd73250",
+      "caption": "A road with power lines running across it.",
+      "detailed": "In this image we can see the road, grass, plants, trees, poles, wires, buildings and also the sky.",
+      "objects": [
+        "building"
+      ],
+      "ms": 5909,
+      "split": "dev"
+    },
+    {
+      "id": "69696a49241dab2b",
+      "caption": "A road with power lines running across it.",
+      "detailed": "In this image we can see a road, there are some houses, poles, wires, trees, plants, grass, also we can also see the sky.",
+      "objects": [
+        "car",
+        "street light"
+      ],
+      "ms": 6289,
+      "split": "dev"
+    },
+    {
+      "id": "bce57ccb5c065a64",
+      "caption": "A room with a chair, a couch and a shelf.",
+      "detailed": "In this image I can see a chair and a pillow. I can also see a plant in a pot, a frame on a wall, a rack with books and few other objects.",
+      "objects": [
+        "book",
+        "bottle",
+        "chair",
+        "cushion",
+        "houseplant",
+        "picture frame",
+        "pillow",
+        "vase"
+      ],
+      "ms": 6549,
+      "split": "dev"
+    },
+    {
+      "id": "f359636bf0fd627c",
+      "caption": "A living room with a fireplace, couch and chairs.",
+      "detailed": "In this image I can see a table, few chairs, a sofa, a fireplace, few curtains, few frames attached to the wall and a chandelier.",
+      "objects": [
+        "bottle",
+        "cabinetry",
+        "chair",
+        "coffee cup",
+        "curtain",
+        "desk",
+        "hat",
+        "house",
+        "lamp",
+        "picture frame",
+        "pillow",
+        "studio couch",
+        "vase"
+      ],
+      "ms": 9071,
+      "split": "dev"
+    },
+    {
+      "id": "8dbd8178b8714a1b",
+      "caption": "A living room filled with furniture and a rug.",
+      "detailed": "In this image I can see a table, few chairs, a sofa and few cushions on it. I can also see few objects on the table. In the background I can a wall, few frames attached to the wall, a curtain and few other objects.",
+      "objects": [
+        "cabinetry",
+        "carpet",
+        "chair",
+        "coffee cup",
+        "curtain",
+        "desk",
+        "house",
+        "lamp",
+        "picture frame",
+        "pillow",
+        "plate",
+        "studio couch",
+        "vase"
+      ],
+      "ms": 9495,
+      "split": "dev"
+    },
+    {
+      "id": "1ecea6958ed7ece9",
+      "caption": "A couch with a top hat on it and a book on the couch.",
+      "detailed": "In this image I can see a couch, a book, a black colour hat and a black pillow. I can also see a black and brown colour thing over here.",
+      "objects": [
+        "book",
+        "furniture",
+        "hat"
+      ],
+      "ms": 8571,
+      "split": "holdout"
+    },
+    {
+      "id": "331970d46e187c58",
+      "caption": "A room with a fireplace, chairs, and a table.",
+      "detailed": "In this image I can see a table, a chair, a fireplace, a mirror, a curtain, a chandelier and a wall.",
+      "objects": [
+        "cabinetry",
+        "chair",
+        "coffee cup",
+        "desk",
+        "fireplace",
+        "house",
+        "lamp",
+        "mirror",
+        "plate",
+        "vase"
+      ],
+      "ms": 9253,
+      "split": "holdout"
+    },
+    {
+      "id": "d19ff52340e7469f",
+      "caption": "A black and white photo of a living room.",
+      "detailed": "In this image I can see few people are sitting on the chairs. I can also see few frames attached to the wall. I think this is a black and white image.",
+      "objects": [
+        "bottle",
+        "bowl",
+        "cabinetry",
+        "chair",
+        "coffee cup",
+        "desk",
+        "house",
+        "person",
+        "picture frame"
+      ],
+      "ms": 9686,
+      "split": "dev"
+    },
+    {
+      "id": "70ffa6e340234d4b",
+      "caption": "A snowy area with trees and snow on the ground.",
+      "detailed": "In this image we can see snow, grass, trees and sky.",
+      "objects": [],
+      "ms": 5699,
+      "split": "dev"
+    },
+    {
+      "id": "06a0a8e8b4246008",
+      "caption": "A blue screen shot of a snowy landscape.",
+      "detailed": "In this image we can see a graphical image.",
+      "objects": [
+        "vehicle"
+      ],
+      "ms": 5389,
+      "split": "holdout"
+    },
+    {
+      "id": "629d63c870f9299d",
+      "caption": "A trail in the snow with trees in the background.",
+      "detailed": "In this image we can see snow, plants, trees and sky.",
+      "objects": [],
+      "ms": 5769,
+      "split": "dev"
+    },
+    {
+      "id": "7989957a4f0e5d9b",
+      "caption": "A snowy landscape with trees and houses in the background.",
+      "detailed": "In this image we can see some houses, trees and plants. On the ground there is snow. In the background there is sky.",
+      "objects": [
+        "house"
+      ],
+      "ms": 6623,
+      "split": "dev"
+    },
+    {
+      "id": "964a9e53833b7b4b",
+      "caption": "A black and white photo of a path in the snow.",
+      "detailed": "In this image we can see the ground, plants, trees and also the path.",
+      "objects": [],
+      "ms": 6372,
+      "split": "dev"
+    },
+    {
+      "id": "dd3eb6e486575746",
+      "caption": "A snowy field with trees and shrubs in the foreground.",
+      "detailed": "In this image we can see snow, plants, trees and sky.",
+      "objects": [],
+      "ms": 5675,
+      "split": "dev"
+    },
+    {
+      "id": "3cd8d85e9ed405bd",
+      "caption": "Two girls are standing on wooden posts in the grass.",
+      "detailed": "In this image we can see a few people, there are some objects on the table, there is a bench, there we can also see some grass on the ground.",
+      "objects": [
+        "footwear",
+        "girl",
+        "person"
+      ],
+      "ms": 7426,
+      "split": "holdout"
+    },
+    {
+      "id": "73466e9cae800e17",
+      "caption": "A slide is shown in a park setting.",
+      "detailed": "In this image we can see a slide, there are some objects, there is a person standing, there we can also see some trees, poles, grills and the sky.",
+      "objects": [
+        "bench",
+        "person",
+        "slide",
+        "walking shoe"
+      ],
+      "ms": 7082,
+      "split": "dev"
+    },
+    {
+      "id": "549a055996f7a2c2",
+      "caption": "A black and white photo of a playground.",
+      "detailed": "In this image we can see a playground, there are some slides, there is a board, there we can also see some trees, poles, wires, and the sky.",
+      "objects": [
+        "bench",
+        "slide"
+      ],
+      "ms": 6210,
+      "split": "dev"
+    },
+    {
+      "id": "ca79c0cd1463d96f",
+      "caption": "Three children are peeking out of a toy house.",
+      "detailed": "In this image I can see few toys which are in red, blue and brown color. I can also see few people in the toy house. Background I can a wall in white color.",
+      "objects": [
+        "human face",
+        "person",
+        "toy"
+      ],
+      "ms": 7145,
+      "split": "dev"
+    },
+    {
+      "id": "b5fb980997dc5cfe",
+      "caption": "A playground with a slide and swings in front of a building.",
+      "detailed": "In this image we can see a playground, there are some slides, there is a bench, there we can also see some cars, there some trees, plants, grass, there's a building, and in the background we can find the sky.",
+      "objects": [
+        "bench",
+        "car",
+        "house",
+        "slide",
+        "street light",
+        "suv"
+      ],
+      "ms": 15363,
+      "split": "dev"
+    },
+    {
+      "id": "19f1b8b431f9c5ce",
+      "caption": "A playground area with swings and trees in the background.",
+      "detailed": "In this image we can see some trees, there are some swings, there is a wall, there may be a building, also we can also see the ground.",
+      "objects": [
+        "bench"
+      ],
+      "ms": 7700,
+      "split": "holdout"
+    },
+    {
+      "id": "2348f758886fa44b",
+      "caption": "A black and white photo of a bar with men in the background.",
+      "detailed": "In this image I can see a black and white picture in which I can also see number of people are standing. I can a table on which I see number boxes and on it I can few things. I see a machine over here and I can something is written on it.",
+      "objects": [
+        "human face",
+        "man"
+      ],
+      "ms": 8213,
+      "split": "holdout"
+    },
+    {
+      "id": "8fd6be956812e627",
+      "caption": "A restaurant with a tall tower in the middle of the park.",
+      "detailed": "In this image we can see a house, there are some trees, there is a person standing, there we can also see some benches, there some tables and chairs, there at the top we can find the sky.",
+      "objects": [
+        "bench",
+        "bottle",
+        "chair",
+        "desk",
+        "person"
+      ],
+      "ms": 7456,
+      "split": "dev"
+    },
+    {
+      "id": "ffbfa8c7538939d3",
+      "caption": "A restaurant with a pink sign that says \"Auelini Postres\"",
+      "detailed": "In this image I can see few people are sitting on the chairs. I can also see few tables and few objects on it. I think this is a glass door. I see something is written on it and I can a board over here.",
+      "objects": [
+        "balloon",
+        "cabinetry",
+        "chair",
+        "coffee cup",
+        "desk",
+        "human face",
+        "person",
+        "sneakers",
+        "table",
+        "walking shoe"
+      ],
+      "ms": 10601,
+      "split": "dev"
+    },
+    {
+      "id": "4ce041f60d35a45a",
+      "caption": "A colorful outdoor patio with chairs and a vase painted on the pillars.",
+      "detailed": "In this image we can see some paintings on the pillars. On the right side of the image we have some chairs and plants. In the background, we can also see a wall, trees and the sky.",
+      "objects": [
+        "chair"
+      ],
+      "ms": 8465,
+      "split": "dev"
+    },
+    {
+      "id": "aa12ed8b79c5a33b",
+      "caption": "A group of people sitting outside of a store.",
+      "detailed": "In this image I can see few people are sitting on the chairs. I can also see few stalls, few vehicles, buildings, few poles and few boards.",
+      "objects": [
+        "building",
+        "footwear",
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 7942,
+      "split": "dev"
+    },
+    {
+      "id": "59c0241a19c65a0e",
+      "caption": "A group of people sitting in chairs in a room.",
+      "detailed": "In this image I can see few people are sitting on the chairs. I can also see few tables, few people, balloons, a ladder, a wall and few lights.",
+      "objects": [
+        "chair",
+        "human face",
+        "person",
+        "sneakers"
+      ],
+      "ms": 7285,
+      "split": "dev"
+    },
+    {
+      "id": "db7f3662e7c56c8f",
+      "caption": "A kitchen with a stove, refrigerator, and two chairs.",
+      "detailed": "In this image I can see the inner view of the room. In the room I can few chairs, a stove, a kettle, a flower vase and the refrigerator. I can also see the glass doors and the wall. Through the glass I can can see many trees.",
+      "objects": [
+        "cabinetry",
+        "chair",
+        "clock",
+        "desk",
+        "drawer",
+        "faucet",
+        "gas stove",
+        "houseplant",
+        "lamp",
+        "oven",
+        "sink"
+      ],
+      "ms": 8923,
+      "split": "dev"
+    },
+    {
+      "id": "baeba60c9275162f",
+      "caption": "A black and white photo of a kitchen with a lot of appliances.",
+      "detailed": "In this image I can see few machines, few boxes, few lights and few objects on the wall.",
+      "objects": [
+        "cabinetry",
+        "furniture",
+        "house",
+        "lamp"
+      ],
+      "ms": 6500,
+      "split": "dev"
+    },
+    {
+      "id": "adddf1ecf5a50d03",
+      "caption": "A woman is washing dishes in a kitchen.",
+      "detailed": "In this image we can see a woman standing and holding a bowl. We can also see a bucket, a bottle, a container and a tap. On the backside we can a wall and a person standing. We also see some objects on the floor.",
+      "objects": [
+        "bottle",
+        "bowl",
+        "human face",
+        "person"
+      ],
+      "ms": 6583,
+      "split": "dev"
+    },
+    {
+      "id": "a6fc8210f537819c",
+      "caption": "A large kitchen with a lot of furniture in it.",
+      "detailed": "This is an animated image. In this image we can see a table, chairs, refrigerator, cupboards, plants, wall, roof and some objects.",
+      "objects": [
+        "chair",
+        "desk",
+        "house",
+        "table"
+      ],
+      "ms": 6526,
+      "split": "dev"
+    },
+    {
+      "id": "8414362a4897961f",
+      "caption": "A kitchen with a refrigerator, table and chairs.",
+      "detailed": "This is an animated image. In this image we can see a table and chairs. On the right side of the image we have a refrigerator and a clock. On that we have some plants and a microwave oven.",
+      "objects": [
+        "cabinetry",
+        "chair",
+        "clock",
+        "desk",
+        "house",
+        "houseplant",
+        "refrigerator"
+      ],
+      "ms": 10440,
+      "split": "dev"
+    },
+    {
+      "id": "f3a95991cd1ca8a9",
+      "caption": "A man and a woman standing next to each other.",
+      "detailed": "In this image we can see a man and a woman standing. On the right side of the image we have a machine and a cup placed on the table. In the background we can also see a window.",
+      "objects": [
+        "coffee cup",
+        "human face",
+        "person"
+      ],
+      "ms": 5938,
+      "split": "dev"
+    },
+    {
+      "id": "f219073cc0f08d00",
+      "caption": "A group of men in uniform are gathered together.",
+      "detailed": "In this image we can see a group of people wearing blue color dress and blue color caps. In the background, we can also see a fence and a shed.",
+      "objects": [
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 9318,
+      "split": "dev"
+    },
+    {
+      "id": "de0bd8c94c5a39fb",
+      "caption": "Two men shaking hands in front of a group of soldiers.",
+      "detailed": "In this image we can see a group of people standing on the ground. One person is holding a paper in his hand. In the center of the image we see a table containing a bottle and a cloth placed on it. In that a person is standing and holding a camera in his hands. In front of him we can also see a water bottle and some objects placed on the surface. In background we can a fence, a house and a dish.",
+      "objects": [
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 9502,
+      "split": "dev"
+    },
+    {
+      "id": "d2b05ef309ce8dbb",
+      "caption": "Two men shaking hands in front of a group of men.",
+      "detailed": "In this image we can see a group of people standing on the ground. One person is holding a paper in his hand. In the background, we can also see a table with a cloth on it, a fence, a wall and some stones.",
+      "objects": [
+        "belt",
+        "boots",
+        "camera",
+        "desk",
+        "glasses",
+        "hat",
+        "human face",
+        "man",
+        "person"
+      ],
+      "ms": 9988,
+      "split": "dev"
+    },
+    {
+      "id": "65b7747aff086734",
+      "caption": "A large group of military men lined up in rows.",
+      "detailed": "In this image we can see a group of people standing on the ground. In that a person is holding a camera. We can also see some chairs, a table with a cloth on it, a building with windows, a group pole, a hill and the sky.",
+      "objects": [
+        "chair",
+        "human face",
+        "person"
+      ],
+      "ms": 8941,
+      "split": "dev"
+    },
+    {
+      "id": "3b81c7b23539867b",
+      "caption": "A man in a hat is speaking into a microphone.",
+      "detailed": "In this image I can see a person standing and holding a microphone. I can also see a flag, a pole and in the background I can a sky.",
+      "objects": [
+        "flag",
+        "hat",
+        "human face",
+        "microphone",
+        "person"
+      ],
+      "ms": 6277,
+      "split": "holdout"
+    },
+    {
+      "id": "db9069e437fee610",
+      "caption": "A soldier in camouflage is standing in front of a microphone.",
+      "detailed": "In this image we can see a person wearing cap and goggles. In front of him there is a table. On the table there is an object. In the background there are sheds and sky.",
+      "objects": [
+        "hat",
+        "human face",
+        "man",
+        "microphone",
+        "sunglasses"
+      ],
+      "ms": 7138,
+      "split": "dev"
+    },
+    {
+      "id": "77f24fcd84cb85c3",
+      "caption": "A group of people walking down a road next to trees.",
+      "detailed": "In this image we can see a group of people walking on the road. We can also see some carts, a group on the path, some plants with flowers, a building with windows, a hill and the sky which looks cloudy.",
+      "objects": [
+        "bicycle",
+        "box",
+        "building",
+        "handbag",
+        "hat",
+        "person",
+        "sneakers"
+      ],
+      "ms": 9158,
+      "split": "dev"
+    }
+  ]
+}

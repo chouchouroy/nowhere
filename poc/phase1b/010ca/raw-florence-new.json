@@ -1,0 +1,551 @@
+{
+  "which": "florence",
+  "measured": "2026-12-10T04:04:00.810Z",
+  "deviceInfo": {
+    "webgpu": true,
+    "gpu": "adapter"
+  },
+  "opened": {
+    "ok": true,
+    "device": "webgpu",
+    "bytes": 359667094,
+    "files": [
+      {
+        "file": "config.json",
+        "total": 5432
+      },
+      {
+        "file": "onnx/decoder_model_merged_q4.onnx",
+        "total": 64393474
+      },
+      {
+        "file": "generation_config.json",
+        "total": 292
+      },
+      {
+        "file": "onnx/embed_tokens_fp16.onnx",
+        "total": 78780290
+      },
+      {
+        "file": "onnx/encoder_model_q4.onnx",
+        "total": 30058778
+      },
+      {
+        "file": "onnx/vision_encoder_fp16.onnx",
+        "total": 183930536
+      },
+      {
+        "file": "preprocessor_config.json",
+        "total": 2673
+      },
+      {
+        "file": "tokenizer_config.json",
+        "total": 197658
+      },
+      {
+        "file": "tokenizer.json",
+        "total": 2297961
+      }
+    ]
+  },
+  "input": "commons thumburl width 1280",
+  "rows": [
+    {
+      "id": "c1d419251a4edcc8",
+      "caption": "A group of people sitting in front of a picture.",
+      "detailed": "In this image I can see a group of people sitting on chairs. I can also see few people are wearing white color dresses. In the background I can a wall, a photo frame and a light.",
+      "objects": [
+        "person"
+      ],
+      "ms": 6065
+    },
+    {
+      "id": "856b79c7ef8a921a",
+      "caption": "A group of people walking down a street.",
+      "detailed": "In this image we can see a group of people standing on the ground. One person is riding a vehicle. On the right side of the image we have a group group of trees and some boxes placed on the surface. In that some people are holding bags. On that we can also see some fruits and some objects placed in the boxes. On left side of this image there is a fence. In the background we can a group on the road, some trees and a building.",
+      "objects": [
+        "backpack",
+        "footwear",
+        "human face",
+        "land vehicle",
+        "man",
+        "person",
+        "trousers"
+      ],
+      "ms": 11689
+    },
+    {
+      "id": "eadc3f9c35c7ce6b",
+      "caption": "A large group of people sitting in chairs.",
+      "detailed": "In this image I can see number of people are sitting on chairs. I can also see few of them are wearing specs. I see few are wearing jackets and few are holding flowers. I think this is a pillar.",
+      "objects": [
+        "person",
+        "suit"
+      ],
+      "ms": 7568
+    },
+    {
+      "id": "5151afa918977135",
+      "caption": "A group of people in orange vests are standing around a large black object.",
+      "detailed": "In this image we can see a group of people standing on the ground. One person is holding a wooden object in his hands. In the background, we can also see a banner with some text on it, a wall and some objects.",
+      "objects": [
+        "baseball glove",
+        "glasses",
+        "hat",
+        "human face",
+        "person"
+      ],
+      "ms": 8493
+    },
+    {
+      "id": "30a41755aa1ce66b",
+      "caption": "A young boy in a suit holding a pillow.",
+      "detailed": "In this image I can see a boy is standing and holding few objects. I can also see few people are sitting on chairs. In the background I can a table, few objects, an umbrella, a speaker, few trees and a building.",
+      "objects": [
+        "chair",
+        "human face",
+        "loudspeaker",
+        "man",
+        "person",
+        "suit",
+        "umbrella",
+        "watch",
+        "woman"
+      ],
+      "ms": 7972
+    },
+    {
+      "id": "6a09dba5f10a14a0",
+      "caption": "A large group of people are standing on the steps of a church.",
+      "detailed": "In this image we can see a group of people standing on the stairs.",
+      "objects": [
+        "man",
+        "woman"
+      ],
+      "ms": 8395
+    },
+    {
+      "id": "34f339920d2b8cc6",
+      "caption": "A group of people in uniform stand around a table.",
+      "detailed": "In this image we can see a few people standing, among them one person is holding a paper, there are some plants, flowers and a wall.",
+      "objects": [
+        "human face",
+        "man",
+        "suit"
+      ],
+      "ms": 6826
+    },
+    {
+      "id": "61418e9d4dc89ae0",
+      "caption": "A young boy in a suit holding a pair of shoes.",
+      "detailed": "In this image I can see a boy is standing and holding a shoe. In the background I can a group of people are sitting on chairs and I can also see a tree.",
+      "objects": [
+        "bracelet",
+        "chair",
+        "desk",
+        "fancy dress",
+        "human face",
+        "loudspeaker",
+        "person",
+        "suit",
+        "tie",
+        "woman"
+      ],
+      "ms": 8153
+    },
+    {
+      "id": "666653454e412dcd",
+      "caption": "An old man sitting at a table with a cake.",
+      "detailed": "In this image I can see a person sitting on the chair. In front of the person there is a table. On the table there are glasses, plates, flower pots and a cake. In the background there is another table and on it there are some objects.",
+      "objects": [
+        "cake",
+        "chair",
+        "coffee cup",
+        "flowerpot",
+        "fork",
+        "houseplant",
+        "human face",
+        "necklace",
+        "person",
+        "picnic basket",
+        "plate"
+      ],
+      "ms": 8913
+    },
+    {
+      "id": "f1c6ec3a59d98ca4",
+      "caption": "A person is blowing out the candles on a cake.",
+      "detailed": "In this image I can see a person is standing in front of a table. On the table I can also see a cake, a plate and a box. In the background I can a wall, a pillar, a plant, a door and few balloons.",
+      "objects": [
+        "balloon",
+        "cake",
+        "desk",
+        "flowerpot",
+        "houseplant",
+        "person"
+      ],
+      "ms": 9870
+    },
+    {
+      "id": "accbe112c06ee2aa",
+      "caption": "A black and white image of a building with the words Happy on it.",
+      "detailed": "In this image we can see a building and a light. There is a sky in the image. There are some letters in the top right of the image and the image is in black and white color.",
+      "objects": [
+        "building"
+      ],
+      "ms": 5914
+    },
+    {
+      "id": "50e86674d645ade3",
+      "caption": "A table with various items on it including champagne.",
+      "detailed": "In this image I can see a table on which there are few bottles, few glasses and few other objects. In the background I can also see few boxes and few objects.",
+      "objects": [
+        "bottle",
+        "table"
+      ],
+      "ms": 6809
+    },
+    {
+      "id": "83f198c05b99398d",
+      "caption": "A crowd of people walking down a street past a building.",
+      "detailed": "In this image we can see a group of people standing on the ground. We can also see some trees, a building with windows, a pole and some grass.",
+      "objects": [
+        "person"
+      ],
+      "ms": 8268
+    },
+    {
+      "id": "fafa67ffdc28a3ae",
+      "caption": "A group of people standing in front of a bus.",
+      "detailed": "In this image we can see a group of people standing on the ground. In that a person is sitting. We can also see a bus with some text on it, a building, a group pole, a tree and the sky which looks cloudy.",
+      "objects": [
+        "bus",
+        "human face",
+        "person"
+      ],
+      "ms": 8541
+    },
+    {
+      "id": "75f1bf23903b8bbd",
+      "caption": "A group of people holding flags in front of a building.",
+      "detailed": "In this image we can see a group of people standing on the ground holding flags in their hands. In the background, we can also see a glass wall.",
+      "objects": [
+        "flag",
+        "human face",
+        "man",
+        "woman"
+      ],
+      "ms": 9389
+    },
+    {
+      "id": "87861280eda86e11",
+      "caption": "A group of women pose for a picture together.",
+      "detailed": "In this image we can see a group of people standing on the floor. In that a woman is sitting on a chair. On the backside we can a wall.",
+      "objects": [
+        "bracelet",
+        "fancy dress",
+        "human face",
+        "person",
+        "ring",
+        "woman"
+      ],
+      "ms": 9407
+    },
+    {
+      "id": "b0c6be0bffeea667",
+      "caption": "A crowd of people walking down a street at night.",
+      "detailed": "In this image we can see a group of people standing on the ground. On the backside we can a group buildings with some lights and the sky which looks cloudy.",
+      "objects": [
+        "building",
+        "human face",
+        "woman"
+      ],
+      "ms": 8166
+    },
+    {
+      "id": "6e5421e41e7c5b0b",
+      "caption": "A crowd of people walking down a street at night.",
+      "detailed": "In this image we can see a group of people standing on the ground. In that a woman is holding a bag. We can also see some clothes on a table. On the backside we can a building with some text on it, a group group of trees and some lights.",
+      "objects": [
+        "human face",
+        "man",
+        "woman"
+      ],
+      "ms": 8141
+    },
+    {
+      "id": "743cedd8542289c0",
+      "caption": "A crowd of people walking down a street at night.",
+      "detailed": "In this image we can see a group of people standing on the ground. In the background, we can also see some buildings, trees, poles and the sky.",
+      "objects": [
+        "human face",
+        "man",
+        "woman"
+      ],
+      "ms": 7662
+    },
+    {
+      "id": "83424b546c7a3655",
+      "caption": "A city street filled with traffic at night.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some poles, lights, boards, and buildings.",
+      "objects": [
+        "bus",
+        "car",
+        "person",
+        "street light",
+        "traffic light"
+      ],
+      "ms": 7819
+    },
+    {
+      "id": "e9fe8c81be50fc0e",
+      "caption": "A city with lots of buildings and lots of trees.",
+      "detailed": "In this image I can see number of buildings, number of trees, few poles, few vehicles and I can also see few people.",
+      "objects": [
+        "person"
+      ],
+      "ms": 5466
+    },
+    {
+      "id": "ae06a4cf1f87993b",
+      "caption": "A building with scaffolding around it and a man on the scaffolding.",
+      "detailed": "In this image we can see a building with windows, railings, balconies, air conditioners, plants and a banner.",
+      "objects": [
+        "house",
+        "window"
+      ],
+      "ms": 8829
+    },
+    {
+      "id": "fee9e179ca16aece",
+      "caption": "A very tall building with lots of windows.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some trees, poles, wires, buildings and the sky in the background.",
+      "objects": [
+        "skyscraper"
+      ],
+      "ms": 6359
+    },
+    {
+      "id": "e09299af25bfbaa9",
+      "caption": "A large house with a lot of windows on the side of it.",
+      "detailed": "In this image we can see a building with windows. On the right side of the image we have a group of trees. On top of the building we can a dish antenna. On bottom of the picture we can find grass. On left side of this picture we have two buildings.",
+      "objects": [
+        "house"
+      ],
+      "ms": 7144
+    },
+    {
+      "id": "9e16f7db49e89eb3",
+      "caption": "A basket of radishes on a white background.",
+      "detailed": "In this image we can see a basket containing vegetables.",
+      "objects": [
+        "radish"
+      ],
+      "ms": 12939
+    },
+    {
+      "id": "8154fe2fd9b74bfa",
+      "caption": "A bunch of leafy vegetables are in plastic containers.",
+      "detailed": "In this image we can see some leafy vegetables placed in the boxes.",
+      "objects": [
+        "box",
+        "chair",
+        "green vegetables"
+      ],
+      "ms": 8417
+    },
+    {
+      "id": "2b1d6df7340c6657",
+      "caption": "Several boxes of lettuce are shown in a bin.",
+      "detailed": "In this image we can see some leafy vegetables placed in the boxes.",
+      "objects": [
+        "green vegetables"
+      ],
+      "ms": 7184
+    },
+    {
+      "id": "87c392fbbb0800fb",
+      "caption": "unanswerable",
+      "detailed": "In this image we can see boxes with leaves.",
+      "objects": [
+        "green vegetables"
+      ],
+      "ms": 5817
+    },
+    {
+      "id": "ef483a3fe769d921",
+      "caption": "A man pulling two sleds across a snow covered field.",
+      "detailed": "In this image we can see a person walking on the snow. We can also see some objects on the ground. On the backside we can a group of mountains and the sky which looks cloudy.",
+      "objects": [
+        "baseball glove",
+        "footwear",
+        "person",
+        "sneakers"
+      ],
+      "ms": 6594
+    },
+    {
+      "id": "9ca708d068485ac8",
+      "caption": "A group of people with backpacks walking through the woods.",
+      "detailed": "In this image we can see a group of people wearing bags. On the right side of the image we have some trees. On both sides of the trees we can also see some wooden poles. At the top of the picture we can a sky.",
+      "objects": [
+        "backpack",
+        "baseball glove",
+        "hat",
+        "human face",
+        "person",
+        "sneakers"
+      ],
+      "ms": 9650
+    },
+    {
+      "id": "fea91122240c59f6",
+      "caption": "A woman and a child are on a yellowstone national park.",
+      "detailed": "In this image we can see a screenshot of a mobile phone. In the background of the image there are people. At the bottom of the screen there is some text.",
+      "objects": [
+        "human face",
+        "person",
+        "poster"
+      ],
+      "ms": 8058
+    },
+    {
+      "id": "e6a5d6e9c7c2bb45",
+      "caption": "A poster of a man hiking in the yellowstone national park.",
+      "detailed": "In this image we can see a person wearing black color dress is climbing the road. Here we can also see some text, grass, trees and sky.",
+      "objects": [
+        "person",
+        "poster"
+      ],
+      "ms": 9785
+    },
+    {
+      "id": "16cc85f7a71297c1",
+      "caption": "A family of three dressed in black and white.",
+      "detailed": "In this image I can see a black and white picture of a man, woman and a baby.",
+      "objects": [
+        "human face",
+        "person",
+        "suit",
+        "woman"
+      ],
+      "ms": 5710
+    },
+    {
+      "id": "b4738bd7978a7268",
+      "caption": "A group of people posing for a photo in front of a door.",
+      "detailed": "In this image we can see a photo frame. In the photo frame we can also see some people sitting on the ground.",
+      "objects": [
+        "human face",
+        "man",
+        "person",
+        "picture frame",
+        "woman"
+      ],
+      "ms": 8091
+    },
+    {
+      "id": "d0f2ccf297eb4e2f",
+      "caption": "Two people in colorful costumes are posing for a photo.",
+      "detailed": "In this image we can see a man and a woman are sitting on the wooden object. In the background, we can also see a wooden pole, water and trees.",
+      "objects": [
+        "human face",
+        "man",
+        "woman"
+      ],
+      "ms": 7657
+    },
+    {
+      "id": "eb8d1aba110fc193",
+      "caption": "A group of people standing next to each other.",
+      "detailed": "In this image we can see a group of people standing.",
+      "objects": [
+        "human face",
+        "man",
+        "person",
+        "suit",
+        "tie"
+      ],
+      "ms": 6591
+    },
+    {
+      "id": "18ecd4a79ac14aba",
+      "caption": "A busy highway with lots of traffic on it.",
+      "detailed": "In this image we can see a few vehicles on the road, there are some trees, poles, lights, boards, buildings and the sky in the background.",
+      "objects": [
+        "car",
+        "person",
+        "street light",
+        "suv",
+        "traffic sign",
+        "truck",
+        "van"
+      ],
+      "ms": 9480
+    },
+    {
+      "id": "dbc8ac3774a76403",
+      "caption": "A person walking in the dark at night.",
+      "detailed": "In this image we can see a person walking on the road. In the background we can also see a fence, trees and a light.",
+      "objects": [
+        "man"
+      ],
+      "ms": 5536
+    },
+    {
+      "id": "f5bdd025ee4b5f99",
+      "caption": "A wet street with trees on both sides.",
+      "detailed": "In this image we can see the road, on the road we can also see some vehicles, trees, street poles, street lights and the sky.",
+      "objects": [
+        "car",
+        "street light",
+        "suv",
+        "traffic light"
+      ],
+      "ms": 7650
+    },
+    {
+      "id": "168c94b8ece97a2d",
+      "caption": "A view of a mountain with trees and power lines.",
+      "detailed": "In this image we can see trees, hills and sky.",
+      "objects": [],
+      "ms": 6461
+    },
+    {
+      "id": "1762eac19fe867e5",
+      "caption": "A computer screen showing a program with a black background.",
+      "detailed": "In this image we can see a screen with some text.",
+      "objects": [
+        "computer monitor"
+      ],
+      "ms": 4719
+    },
+    {
+      "id": "f28eb26f95350909",
+      "caption": "A computer screen showing a program with different windows.",
+      "detailed": "In this image we can see a screenshot of a monitor.",
+      "objects": [
+        "computer monitor"
+      ],
+      "ms": 5412
+    },
+    {
+      "id": "7741459fc3aafa92",
+      "caption": "A graph showing the frequency of an audio signal.",
+      "detailed": "In this image we can see a screen with some text.",
+      "objects": [
+        "ruler"
+      ],
+      "ms": 4562
+    },
+    {
+      "id": "c82797a25e1f82c6",
+      "caption": "A projector screen showing a presentation on a wall.",
+      "detailed": "In this image we can see a screen with some text.",
+      "objects": [
+        "poster"
+      ],
+      "ms": 4935
+    }
+  ]
+}

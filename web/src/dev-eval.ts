@@ -51,6 +51,34 @@ export async function probeSiglip(bytes: number[]) {
   return out;
 }
 
+export async function probeSiglipLength(bytes: number[]) {
+  const { pipeline } = await import("@huggingface/transformers");
+  const out: Record<string, unknown> = { modelMaxBefore: null };
+  const classifier = await pipeline("zero-shot-image-classification", "onnx-community/siglip2-base-patch16-224-ONNX", { dtype: "uint8", device: "wasm" }) as {
+    tokenizer?: { model_max_length?: number };
+    model?: { tokenizer?: { model_max_length?: number } };
+    (image: string, labels: string[], options?: Record<string, unknown>): Promise<unknown>;
+  };
+  const tokenizer = classifier.tokenizer ?? classifier.model?.tokenizer;
+  out.hasTokenizer = Boolean(tokenizer);
+  out.modelMaxBefore = tokenizer?.model_max_length ?? null;
+  try {
+    if (tokenizer) tokenizer.model_max_length = 64;
+    out.assigned = true;
+  } catch (error) {
+    out.assignError = error instanceof Error ? error.message : String(error);
+  }
+  const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: "image/jpeg" }));
+  try {
+    out.one = await classifier(url, ["a photo inside a library"], { max_length: 64, truncation: true, padding: "max_length" });
+  } catch (error) {
+    out.oneError = error instanceof Error ? error.message : String(error);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+  return out;
+}
+
 export async function deviceInfo() {
   const nav = navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } };
   const gpu = nav.gpu ? await nav.gpu.requestAdapter() : null;

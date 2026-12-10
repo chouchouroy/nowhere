@@ -1,0 +1,24 @@
+[
+  {
+    "ok": true,
+    "device": "webgpu",
+    "bytes": 488321480,
+    "describe": "User:\n\n\n\nCan you describe this image?\nAssistant: The image depicts an interior setting, focusing on a well-lit and cozy-looking room. The room features a combination of modern and traditional elements. The walls are painted in a light blue color, which provides a calming and neutral backdrop. The ceiling is also painted in a light blue color, contributing to the overall aesthetic.\n\nThe room is furnished with several pieces of furniture, including a dining table and chairs. The dining table is rectangular and has a dark wood finish,",
+    "id": "702786bddb90e123",
+    "ms": 34035
+  },
+  {
+    "ok": true,
+    "device": "webgpu",
+    "describe": "User:\n\n\n\nCan you describe this image?\nAssistant: The image depicts a classroom setting with a focus on a large, large-scale display of laminated posters on the wall. The posters are arranged in a grid-like manner, with each poster featuring a different national flag, which includes images of flags, colors, and symbols. The posters are arranged in a neat and orderly manner, with each poster being slightly larger than the one next to it.\n\nThe wall behind the posters is painted in a light yellow color. On the",
+    "id": "a6ff2be7194249c9",
+    "ms": 14228
+  },
+  {
+    "ok": true,
+    "device": "webgpu",
+    "describe": "User:\n\n\n\nCan you describe this image?\nAssistant: The image depicts a classroom setting with a focus on the rows of desks arranged in a neat and orderly manner. The desks are made of wood with a dark finish, and they are placed in a well-lit room with large windows providing ample natural light. The windows have a white frame and are framed with white glass. The walls of the room are painted in a light color, which contrasts with the white of the windows.\n\nThe ceiling of the room features a white fan",
+    "id": "ffd9db28033720ad",
+    "ms": 13710
+  }
+]

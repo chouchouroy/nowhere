@@ -1,0 +1,45 @@
+{
+  "siglip": {
+    "modelMaxBefore": 1e+30,
+    "hasTokenizer": true,
+    "assignError": "Cannot set property model_max_length of #<PreTrainedTokenizer> which has only a getter",
+    "oneError": "Invalid array length"
+  },
+  "wasm": {
+    "ok": true,
+    "bytes": 359667094,
+    "ms": 46528,
+    "caption": {
+      "<CAPTION>": "A room with blue chairs and a Christmas tree."
+    }
+  },
+  "display": [
+    {
+      "id": "702786bddb90e123",
+      "width": 1280,
+      "height": 960,
+      "jpegWidth": 1280,
+      "jpegBytes": 302342,
+      "before": "A room with blue chairs and a Christmas tree.",
+      "after": "A room with blue chairs and a Christmas tree."
+    },
+    {
+      "id": "a6ff2be7194249c9",
+      "width": 1280,
+      "height": 720,
+      "jpegWidth": 1280,
+      "jpegBytes": 179379,
+      "before": "A classroom with a chalkboard and a clock.",
+      "after": "A classroom with a chalkboard and a clock."
+    },
+    {
+      "id": "ffd9db28033720ad",
+      "width": 1280,
+      "height": 960,
+      "jpegWidth": 1280,
+      "jpegBytes": 170713,
+      "before": "A classroom with many empty desks and chairs.",
+      "after": "A classroom with many empty desks and chairs."
+    }
+  ]
+}

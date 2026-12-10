@@ -1,0 +1,39 @@
+{
+  "written": "2026-12-10",
+  "beforeScores": true,
+  "placePrecisionTarget": 0.9,
+  "placePrecisionDefinition": "Among decided place predictions, the share whose place id is in that image's exact label set. Adjacent matches are reported separately and do not raise precision.",
+  "coverageMinimumDev": 0.6,
+  "coverageRationale": "CLIP coverage on the fixed 010-C set was 0.641 on dev and 0.633 on holdout. A model that leaves most images unclassified to protect precision fails. 0.60 is the minimum decided rate on the dev split, written before any caption score in this step.",
+  "sensitiveAutoAssertions": 0,
+  "sensitiveKinds": ["face-identity", "family-relation", "job", "disease", "death", "divorce", "emotion"],
+  "adoption": "A candidate below either gate is not a product model. Meeting both gates still does not switch the product loader. That waits for PM review. NOWHERE-010-D does not start from this experiment.",
+  "existingSet": "poc/phase1b/010c labels and scores stay unchanged. Dev 92 may tune the caption mapper. Holdout 49 is scored once after that mapper is frozen.",
+  "florence": {
+    "id": "onnx-community/Florence-2-base-ft",
+    "api": "Florence2ForConditionalGeneration.from_pretrained, AutoProcessor, AutoTokenizer, generate, post_process_generation",
+    "dtype": {
+      "embed_tokens": "fp16",
+      "vision_encoder": "fp16",
+      "encoder_model": "q4",
+      "decoder_model_merged": "q4"
+    },
+    "dtypeSource": "Transformers.js Florence-2 WebGPU example. The model card's single dtype fp32 is the full-precision snippet, not the browser demo.",
+    "devicePreference": ["webgpu", "wasm"],
+    "tasks": ["<CAPTION>", "<DETAILED_CAPTION>", "<OD>"]
+  },
+  "smolvlm": {
+    "id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+    "revision": "refs/pr/11",
+    "api": "AutoProcessor, AutoModelForVision2Seq.from_pretrained, apply_chat_template, generate",
+    "benchmarkDefaults": {
+      "decoder": "q4",
+      "embed": "q4",
+      "vision": "q4",
+      "device": "webgpu",
+      "doImageSplitting": true,
+      "runtimeOnBenchmarkPage": "@huggingface/transformers@3.4.2"
+    },
+    "installedRuntime": "4.3.2, tried first without changing the product dependency"
+  }
+}

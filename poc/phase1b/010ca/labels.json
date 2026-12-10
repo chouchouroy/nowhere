@@ -1,0 +1,497 @@
+[
+  {
+    "id": "c1d419251a4edcc8",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "ceremony",
+    "actions": [
+      "standing"
+    ]
+  },
+  {
+    "id": "856b79c7ef8a921a",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "eadc3f9c35c7ce6b",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "ceremony",
+    "actions": []
+  },
+  {
+    "id": "5151afa918977135",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "30a41755aa1ce66b",
+    "exact": [],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "sitting",
+    "actions": []
+  },
+  {
+    "id": "6a09dba5f10a14a0",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "wedding",
+    "actions": []
+  },
+  {
+    "id": "34f339920d2b8cc6",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "wedding",
+    "actions": []
+  },
+  {
+    "id": "61418e9d4dc89ae0",
+    "exact": [],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "sitting",
+    "actions": []
+  },
+  {
+    "id": "666653454e412dcd",
+    "exact": [],
+    "adjacent": [
+      "home"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "birthday",
+    "actions": [
+      "sitting"
+    ]
+  },
+  {
+    "id": "f1c6ec3a59d98ca4",
+    "exact": [],
+    "adjacent": [
+      "home"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "birthday",
+    "actions": []
+  },
+  {
+    "id": "accbe112c06ee2aa",
+    "exact": [],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": [
+      "night"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "50e86674d645ade3",
+    "exact": [],
+    "adjacent": [
+      "home"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "83f198c05b99398d",
+    "exact": [],
+    "adjacent": [
+      "schoolyard"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": [
+      "standing"
+    ]
+  },
+  {
+    "id": "fafa67ffdc28a3ae",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "75f1bf23903b8bbd",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ],
+    "event": "ceremony",
+    "actions": [
+      "standing"
+    ]
+  },
+  {
+    "id": "87861280eda86e11",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "b0c6be0bffeea667",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "6e5421e41e7c5b0b",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "743cedd8542289c0",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "83424b546c7a3655",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [
+      "bus"
+    ],
+    "objects": [
+      "자동차"
+    ],
+    "situations": [
+      "night"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "e9fe8c81be50fc0e",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "ae06a4cf1f87993b",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "fee9e179ca16aece",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "자동차"
+    ],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "e09299af25bfbaa9",
+    "exact": [],
+    "adjacent": [
+      "home"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "9e16f7db49e89eb3",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "8154fe2fd9b74bfa",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "2b1d6df7340c6657",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "87c392fbbb0800fb",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "ef483a3fe769d921",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": [
+      "walking"
+    ]
+  },
+  {
+    "id": "9ca708d068485ac8",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "가방"
+    ],
+    "situations": [],
+    "event": "travel",
+    "actions": [
+      "walking"
+    ]
+  },
+  {
+    "id": "fea91122240c59f6",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "e6a5d6e9c7c2bb45",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "16cc85f7a71297c1",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "b4738bd7978a7268",
+    "exact": [],
+    "adjacent": [
+      "home"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "d0f2ccf297eb4e2f",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "eb8d1aba110fc193",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "18ecd4a79ac14aba",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [
+      "자동차"
+    ],
+    "situations": [
+      "rain"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "dbc8ac3774a76403",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night",
+      "rain"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "f5bdd025ee4b5f99",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "rain"
+    ],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "168c94b8ece97a2d",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "1762eac19fe867e5",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "f28eb26f95350909",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "7741459fc3aafa92",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  },
+  {
+    "id": "c82797a25e1f82c6",
+    "exact": [],
+    "adjacent": [
+      "office"
+    ],
+    "objects": [],
+    "situations": [],
+    "event": "unknown",
+    "actions": []
+  }
+]
