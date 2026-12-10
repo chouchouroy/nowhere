@@ -26,6 +26,10 @@ NOWHERE-010-A에서 Cursor Grok이 개인정보 철회의 비동기 경합만 �
 
 NOWHERE-010-B에서 일반 사용자의 게임 시작은 실제 사진 한 장 이상이 필요하다. 폴더 가져오기와 Takeout 촬영 시각은 로컬에서 읽고, Google Photos 직접 연결은 공식 허용 사례가 확인되지 않아 켜 두지 않았다. 이미지 인식 모델은 바꾸지 않았다. 가져오기와 인식은 분리되어 있고, 사용자 확인은 모델 캐시와 따로 남는다. 보고는 [010-B 보고](poc/phase1b/010/REPORT-010B.md), 다음 모델 검토는 [010-C 인수인계](poc/phase1b/010/HANDOVER-010C.md)다. 기존 작품은 창작 목적으로 고치지 않았다. ChatGPT 독립 검토 전 NOWHERE-010-C와 정식 배포는 시작하지 않는다.
 
+## ChatGPT PM 인수인계
+
+ChatGPT PM의 현재 승인 상태, 다음 작업, 독립 검토 기록은 [docs/pm/README.md](docs/pm/README.md)부터 확인한다. 개발 에이전트는 최신 main의 PM 문서를 보존하고 현재 단계의 지시만 수행한다. 개발 완료와 PM 승인은 구분하며 후속 단계는 PM 검토 후 착수한다. 제품 정책 충돌 시 DECISIONS의 최신 확정 결정을 따른다.
+
 ## 문서 읽는 순서
 
 1. `README.md`
