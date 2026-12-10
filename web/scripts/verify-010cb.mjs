@@ -133,8 +133,9 @@ await record(2, "새 게임은 모델을 받지 않고 사진이 장면에 닿�
     await page.locator(".play-shell").waitFor();
     let src = null;
     for (let step = 0; step < 80 && !src; step++) {
-      const image = page.locator(".memory-image img").first();
-      if (await image.count()) {
+      if (await page.locator(".photo-reveal").count()) {
+        const image = page.locator(".photo-reveal img");
+        await image.waitFor();
         src = await image.getAttribute("src");
         break;
       }
@@ -163,8 +164,15 @@ await record(2, "새 게임은 모델을 받지 않고 사진이 장면에 닿�
     }
     if (!src) throw new Error("재생 화면에 사진이 없음 " + (await page.locator(".play-shell").innerText()).slice(0, 240));
     if (!src.startsWith("blob:")) throw new Error("가져온 사진이 장면에 없음 " + src);
-    const card = await page.locator(".memory-card").innerText();
-    if (!card.includes("확인되지 않은 장면")) throw new Error("확인하지 않은 사진이 특정 장소로 적힘 " + card.slice(0, 180));
+    const visual = await page.evaluate(() => {
+      const pkg = JSON.parse(localStorage.getItem("nowhere.play.v1"))?.pkg;
+      return pkg?.frame.finale.flatMap(beat => beat.blocks)
+        .flatMap(block => block.credits?.entries ?? [])
+        .find(entry => pkg.records.includes(entry.photoRef))?.visual;
+    });
+    if (visual !== "확인되지 않은 장면") throw new Error("확인하지 않은 사진이 특정 장소로 저장됨 " + visual);
+    const reveal = await page.locator(".photo-reveal").innerText();
+    if (/미분류|확인되지 않은 장면/.test(reveal)) throw new Error("사진 공개에 내부 분류가 표시됨");
     await page.screenshot({ path: join(out, "play.png") });
     return `offline re-recommend ok, ${Date.now() - started}ms, questions ${meter.questions}, clicks ${meter.clicks}, elapsed ${meter.elapsed}`;
   } finally {

@@ -295,12 +295,15 @@ export async function countVault(): Promise<{ ok: true; value: Record<string, nu
 
 const openUrls: string[] = [];
 
+let photoUrlGeneration = 0;
+
 export async function photoUrlsFor(ids: string[]) {
-  for (const url of openUrls) URL.revokeObjectURL(url);
-  openUrls.length = 0;
+  releasePhotoUrls();
+  const generation = photoUrlGeneration;
   const urls: Record<string, string> = {};
   for (const id of ids) {
     const row = await readPhoto(id);
+    if (generation !== photoUrlGeneration) return {};
     if (!row?.blob || photoExcluded(row)) continue;
     const url = URL.createObjectURL(row.blob);
     openUrls.push(url);
@@ -317,6 +320,7 @@ export type PackageRow = {
 };
 
 export function releasePhotoUrls() {
+  photoUrlGeneration++;
   for (const url of openUrls) URL.revokeObjectURL(url);
   openUrls.length = 0;
 }

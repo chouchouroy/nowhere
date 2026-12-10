@@ -1,0 +1,708 @@
+{
+  "browser": "158.0.4370.61",
+  "runs": [
+    {
+      "name": "MS23-paper",
+      "package": "67a1098753d8563e5265ba7b908764deb94a614535b53f74a31992f19d72ab9c",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 157,
+      "chosen": [
+        "loud",
+        "admit",
+        "ordinary",
+        "let",
+        "tell",
+        "look",
+        "fine",
+        "side",
+        "well"
+      ],
+      "cues": [
+        "black",
+        "title",
+        "foyer",
+        "slot:day",
+        "school",
+        "wide",
+        "close",
+        "paper",
+        "slot:again",
+        "alley"
+      ],
+      "photos": [
+        {
+          "record": "fa2-yard",
+          "sha": "54b9c3528ef7a1af4cd7d5047f9f43bc82f72b869f99c7170ff9bdea690054e6",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "record": "fa2-street",
+          "sha": "c8862d993b0438ca068f19be2a05258c4221609c39a3864413b06e1dd35ee7d7",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "name": "MS23-eyes",
+      "package": "67a1098753d8563e5265ba7b908764deb94a614535b53f74a31992f19d72ab9c",
+      "legacy": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": 147,
+      "chosen": [
+        "quiet",
+        "lend",
+        "make",
+        "no",
+        "hold",
+        "keep",
+        "eyes",
+        "same",
+        "ahead",
+        "quiet"
+      ],
+      "cues": [
+        "black",
+        "title",
+        "foyer",
+        "slot:day",
+        "school",
+        "wide",
+        "close",
+        "eyes",
+        "slot:again",
+        "alley"
+      ],
+      "photos": [
+        {
+          "record": "fa2-yard",
+          "sha": "54b9c3528ef7a1af4cd7d5047f9f43bc82f72b869f99c7170ff9bdea690054e6",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "record": "fa2-street",
+          "sha": "c8862d993b0438ca068f19be2a05258c4221609c39a3864413b06e1dd35ee7d7",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "name": "MS23-back",
+      "package": "444532cb1103f34c81a5faf2ce443ac3964946ac9ccbcc4f79b34671f08be31e",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 106,
+      "chosen": [
+        "unsure",
+        "search",
+        "one",
+        "first",
+        "half",
+        "back",
+        "well"
+      ],
+      "cues": [
+        "black",
+        "title",
+        "foyer",
+        "slot:day",
+        "yard",
+        "close",
+        "wide"
+      ],
+      "photos": [
+        {
+          "record": "fa1-park",
+          "sha": "349b5345d5d0f675638c3bea97660202cf3f18c34797475ec2d3557ec8bbb525",
+          "width": 1280,
+          "height": 853
+        }
+      ]
+    },
+    {
+      "name": "MS24-early",
+      "package": "0308d2e5ffd88e1a600b39da337c1d849795c4c6f81778bc84f0bf01856e82e5",
+      "legacy": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 80,
+      "chosen": [
+        "meal",
+        "mom",
+        "music",
+        "gave",
+        "give",
+        "friend"
+      ],
+      "cues": [
+        "title",
+        "foyer",
+        "slot:photo",
+        "earlyRoom",
+        "close",
+        "booth",
+        "alley",
+        "station",
+        "wide",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fb1-market",
+          "sha": "607f5f15f5710e00615abaeac949f76331984dfa928299fc6d8f97f58fa8cb6c",
+          "width": 900,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "name": "MS24-cassette",
+      "package": "352868470d20beadf2f27ce6a410f551425b05f857ffcd3ec3ee2961752fe48b",
+      "legacy": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": 79,
+      "chosen": [
+        "slow",
+        "dad",
+        "sea",
+        "laugh",
+        "half",
+        "nothing"
+      ],
+      "cues": [
+        "title",
+        "foyer",
+        "slot:photo",
+        "cassetteRoom",
+        "close",
+        "home",
+        "alley",
+        "station",
+        "wide",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fb2-home",
+          "sha": "c8862d993b0438ca068f19be2a05258c4221609c39a3864413b06e1dd35ee7d7",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "name": "MS24-radio",
+      "package": "5c4d28faf2d3ce76d7bfaee0f81f08c749a086244832b30b8f38816e5b880d29",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 80,
+      "chosen": [
+        "safe",
+        "other",
+        "shoes",
+        "gave",
+        "half",
+        "friend"
+      ],
+      "cues": [
+        "title",
+        "foyer",
+        "slot:photo",
+        "home",
+        "close",
+        "booth",
+        "alley",
+        "station",
+        "wide",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fb1-market",
+          "sha": "349b5345d5d0f675638c3bea97660202cf3f18c34797475ec2d3557ec8bbb525",
+          "width": 1280,
+          "height": 853
+        }
+      ]
+    },
+    {
+      "name": "MS24-phone",
+      "package": "908e59baae1bc155eda0cd995eab1aae04fa4bcff5878fc67dbf3c6cbcdc5732",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 80,
+      "chosen": [
+        "okay",
+        "dad",
+        "music",
+        "laugh",
+        "give",
+        "wish"
+      ],
+      "cues": [
+        "title",
+        "foyer",
+        "slot:photo",
+        "recentRoom",
+        "close",
+        "booth",
+        "alley",
+        "station",
+        "wide",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fb1-market",
+          "sha": "607f5f15f5710e00615abaeac949f76331984dfa928299fc6d8f97f58fa8cb6c",
+          "width": 900,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "name": "MS24-none",
+      "package": "41df663b601b6d80726721060095bbd5f80aa67d1941cf4dfd8cc47f9b9562b2",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 78,
+      "chosen": [
+        "none",
+        "none",
+        "camera",
+        "firm",
+        "keep",
+        "wish"
+      ],
+      "cues": [
+        "title",
+        "foyer",
+        "slot:photo",
+        "earlyRoom",
+        "close",
+        "booth",
+        "alley",
+        "station",
+        "wide",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fb1-market",
+          "sha": "607f5f15f5710e00615abaeac949f76331984dfa928299fc6d8f97f58fa8cb6c",
+          "width": 900,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "name": "MS25-home",
+      "package": "7a2a18f8fda56dc71d0b84dc27a7ad60a22a2d01e1f348f85d2b90600e7c3a5d",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 46,
+      "chosen": [
+        "game",
+        "let",
+        "up",
+        "swap"
+      ],
+      "cues": [
+        "home",
+        "close",
+        "foyer",
+        "slot:photo",
+        "adult",
+        "lowHome",
+        "child",
+        "mark-high",
+        "marks",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fc2-home",
+          "sha": "349b5345d5d0f675638c3bea97660202cf3f18c34797475ec2d3557ec8bbb525",
+          "width": 1280,
+          "height": 853
+        }
+      ]
+    },
+    {
+      "name": "MS25-mine-first",
+      "package": "6ccb8281563bc909185df716fb4a94f4cf7aeb9b5229c605e3775d8c087f8e64",
+      "legacy": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": 59,
+      "chosen": [
+        "down",
+        "near",
+        "hold",
+        "around",
+        "date"
+      ],
+      "cues": [
+        "home",
+        "close",
+        "foyer",
+        "slot:mine",
+        "lowHome",
+        "child",
+        "slot:photo",
+        "yard",
+        "adult",
+        "store",
+        "mark",
+        "marks",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fc1-park",
+          "sha": "54b9c3528ef7a1af4cd7d5047f9f43bc82f72b869f99c7170ff9bdea690054e6",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "record": "fc1-me",
+          "sha": "349b5345d5d0f675638c3bea97660202cf3f18c34797475ec2d3557ec8bbb525",
+          "width": 1280,
+          "height": 853
+        }
+      ]
+    },
+    {
+      "name": "MS25-street",
+      "package": "b7237f440d164982aa68c466ceb26151f2454e8ba64c93c0e68ef7ed0e427a92",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 49,
+      "chosen": [
+        "snack",
+        "follow",
+        "ahead",
+        "plain"
+      ],
+      "cues": [
+        "home",
+        "close",
+        "foyer",
+        "slot:photo",
+        "alley",
+        "adult",
+        "child",
+        "mark",
+        "marks",
+        "black"
+      ],
+      "photos": [
+        {
+          "record": "fc3-street",
+          "sha": "c8862d993b0438ca068f19be2a05258c4221609c39a3864413b06e1dd35ee7d7",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "name": "MS26-pool",
+      "package": "d80dc3d0d06cc411276de7bc02787b5923ea8fa75dbcb6b8baa2a3d576dd0129",
+      "legacy": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": 53,
+      "chosen": [
+        "wait",
+        "learn",
+        "bold",
+        "laugh",
+        "laugh"
+      ],
+      "cues": [
+        "black",
+        "title",
+        "foyer",
+        "slot:year",
+        "yard",
+        "waiting",
+        "split",
+        "phoneRoom",
+        "right",
+        "close",
+        "left",
+        "joined",
+        "alley",
+        "wide"
+      ],
+      "photos": [
+        {
+          "record": "fd2-yard",
+          "sha": "54b9c3528ef7a1af4cd7d5047f9f43bc82f72b869f99c7170ff9bdea690054e6",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "name": "MS26-office",
+      "package": "8a216cc50c05903ab7e5d569f71cdbc494665a5856c807cfe076bb95717bcece",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 53,
+      "chosen": [
+        "work",
+        "quit",
+        "light",
+        "name",
+        "who"
+      ],
+      "cues": [
+        "black",
+        "title",
+        "foyer",
+        "slot:year",
+        "alley",
+        "waiting",
+        "split",
+        "phoneRoom",
+        "right",
+        "close",
+        "left",
+        "joined",
+        "wide"
+      ],
+      "photos": [
+        {
+          "record": "fd1-cafe",
+          "sha": "c8862d993b0438ca068f19be2a05258c4221609c39a3864413b06e1dd35ee7d7",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "name": "MS26-outside",
+      "package": "8a216cc50c05903ab7e5d569f71cdbc494665a5856c807cfe076bb95717bcece",
+      "legacy": false,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": 52,
+      "chosen": [
+        "walk",
+        "care",
+        "steady",
+        "sorry",
+        "fine"
+      ],
+      "cues": [
+        "black",
+        "title",
+        "foyer",
+        "slot:year",
+        "alley",
+        "waiting",
+        "split",
+        "phoneRoom",
+        "right",
+        "close",
+        "left",
+        "joined",
+        "wide"
+      ],
+      "photos": [
+        {
+          "record": "fd1-cafe",
+          "sha": "c8862d993b0438ca068f19be2a05258c4221609c39a3864413b06e1dd35ee7d7",
+          "width": 1280,
+          "height": 960
+        }
+      ]
+    }
+  ],
+  "privacy": [
+    {
+      "action": "exclude",
+      "pending": false,
+      "detached": true,
+      "revoke": true,
+      "blockedResume": true
+    },
+    {
+      "action": "exclude",
+      "pending": true,
+      "detached": true,
+      "revoke": null,
+      "blockedResume": true
+    },
+    {
+      "action": "delete",
+      "pending": false,
+      "detached": true,
+      "revoke": true,
+      "blockedResume": true
+    },
+    {
+      "action": "delete",
+      "pending": true,
+      "detached": true,
+      "revoke": null,
+      "blockedResume": true
+    },
+    {
+      "action": "erase",
+      "pending": false,
+      "detached": true,
+      "revoke": true,
+      "blockedResume": true
+    },
+    {
+      "action": "erase",
+      "pending": true,
+      "detached": true,
+      "revoke": null,
+      "blockedResume": true
+    }
+  ],
+  "ordinary": {
+    "result": {
+      "chosen": [],
+      "cues": [
+        "title",
+        "close",
+        "foyer",
+        "slot:day"
+      ]
+    },
+    "story": "MS11",
+    "photoRequired": true,
+    "undated": true,
+    "reducedMotion": true,
+    "muted": true,
+    "consentRefused": true
+  },
+  "fallback": {
+    "fallback": true,
+    "keyboardAdvance": true,
+    "repeatedResume": true,
+    "landscape": [
+      844,
+      390
+    ],
+    "chosen": [
+      "meal",
+      "mom",
+      "music",
+      "gave",
+      "give",
+      "wish"
+    ],
+    "cues": [
+      "title",
+      "foyer",
+      "slot:photo",
+      "earlyRoom",
+      "close",
+      "booth",
+      "alley",
+      "station",
+      "wide",
+      "black"
+    ]
+  },
+  "performance": {
+    "cold": {
+      "loadMs": 45,
+      "resources": [
+        {
+          "path": "/assets/index-C4RHKkzO.js",
+          "transfer": 132397,
+          "encoded": 132097
+        },
+        {
+          "path": "/assets/index-Ds13sOwh.css",
+          "transfer": 7172,
+          "encoded": 6872
+        },
+        {
+          "path": "/art/011/foyer.webp",
+          "transfer": 134098,
+          "encoded": 133798
+        },
+        {
+          "path": "/favicon.ico",
+          "transfer": 300,
+          "encoded": 0
+        }
+      ]
+    },
+    "warm": {
+      "loadMs": 25,
+      "resources": [
+        {
+          "path": "/assets/index-C4RHKkzO.js",
+          "transfer": 300,
+          "encoded": 0
+        },
+        {
+          "path": "/assets/index-Ds13sOwh.css",
+          "transfer": 300,
+          "encoded": 0
+        },
+        {
+          "path": "/art/011/foyer.webp",
+          "transfer": 300,
+          "encoded": 0
+        }
+      ]
+    },
+    "frameCount": 90,
+    "p95FrameMs": 17.200000000000273,
+    "jsHeapBytes": 20184976
+  },
+  "errors": [],
+  "outgoing": [],
+  "missing": []
+}

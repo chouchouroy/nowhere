@@ -1,6 +1,6 @@
 # 장면 연출 저작 규격
 
-NOWHERE-007 기준이며 작품의 장면을 저작하는 Opus와 편집자가 사용한다. Story Package의 `variant`가 연출 주소다. `web/src/direction-data.json`에 작품 ID를 만들고 각 변형 ID를 정확히 적는다. `.scene` 원고와 연출표는 같은 변경으로 제출한다. 현재 네 패키지의 본문, 해시, 플레이 큐는 연출 설정의 영향을 받지 않는다.
+NOWHERE-011 기준. 작품의 장면을 저작하는 작가와 편집자가 사용한다. Story Package의 `variant`가 연출 주소다. `web/src/direction-data.json`에 작품 ID와 변형 ID를 적는다. 새 작품은 `.scene` 원고와 연출표를 함께 검증한다. 연출표는 웹에서 읽으며 패키지 본문, 해시, 플레이 큐와 세이브 규격에 들어가지 않는다.
 
 ## 구조
 
@@ -38,19 +38,34 @@ NOWHERE-007 기준이며 작품의 장면을 저작하는 Opus와 편집자가 �
 
 | 필드 | 값과 동작 |
 | --- | --- |
-| `asset` | `title`, `library`, `yard`, `gym`, `alley`, `warehouse`, `booth`, `print`, `office`. 자산을 추가할 때는 `direction.ts`의 카탈로그, 로컬 WebP, 아트 출처 표를 갱신한다. |
+| `asset` | `direction.ts`의 카탈로그에 있는 로컬 WebP. 배경을 추가할 때 카탈로그와 [제작 및 권리 기록](../web/evidence/011/ASSETS.md)을 함께 갱신한다. |
 | `place`, `time` | 장면의 촬영 장소·시간을 위한 짧은 한국어 표기. 둘 다 생략하면 작품 제목만 표시된다. 실제 사진 기록의 날짜와 장소는 기록 카드에 원문으로 표시한다. |
 | `tone` | `still` 청회색의 고요, `rain` 잿빛 청색, `night` 깊은 남색, `plum` 적자색, `warm` 따뜻한 갈색, `bright` 햇빛. 감정의 용도는 작품이 정한다. |
 | `season`, `weather` | `spring/summer/autumn/winter`, `clear/rain/snow`. 계절은 색 보정에, 날씨는 절차적 움직임에 쓰인다. |
 | `light` | `window` 창빛, `fluorescent` 형광등, `practical` 실내 조명. |
-| `camera` | `wide`와 `close`. 같은 원판에서 크롭과 중심점을 바꾼다. |
+| `camera` | `wide`와 `close`는 기존 크롭이다. `adult`와 `child`는 시점 높이를 구분한다. 집에는 같은 문틀을 낮은 카메라로 다시 그린 `lowHome`을 쓴다. 전용 낮은 원화가 없는 공간은 크롭 중심을 내린다. |
 | `effect` | `dust` 또는 `haze`. 적은 수의 합성 레이어로 깊이를 더한다. |
-| `sound` | `title/room/rain/air/machinery/radio/silence/final`. 대사는 합성하지 않는다. `silence`는 환경음과 베드를 빠르게 감쇠한다. |
+| `sound` | `title/room/rain/air/machinery/radio/silence/final`. `silence`는 베드와 음악을 빠르게 감쇠한다. 이때 지정한 단발 효과음은 재생할 수 있다. |
+| `score` | `audience/phrase/height/parallel/off`. 각 작품의 짧은 반복곡이다. 변경 시 페이드하고 타이틀에서 재개하면 현재 구간의 곡 처음부터 재생한다. 크레디트에는 작품의 동기가 돌아온다. |
+| `foley` | 단발 소리. `audio.ts`와 [음향 큐 시트](../web/evidence/011/ASSETS.md)를 함께 갱신한다. 실제 진행 때만 발생한다. 이어하기와 음소거 해제에는 이미 지난 단발음을 다시 울리지 않는다. |
+| `framing` | `open/paper/eyes/mark/mark-high/marks/black`. 종이 마스크, 감은 눈, 눈금, 암전은 사진과 별개의 연출 레이어다. |
+| `parallel` | `waiting/split/left/right/joined/off`. `leftAsset`과 `rightAsset`에 공간을 건다. `waiting`은 한쪽 공간을 비워 두고, `left/right`는 소리가 나는 쪽을 밝힌다. `joined`는 경계를 지운다. 좁은 화면에서는 위와 아래로 표시한다. |
+| `roomAsset/returnRoom` | 시대별 방을 정해 둔 뒤 시간대가 바뀐 같은 방으로 돌아갈 때 사용한다. |
 | `cast` | 작품 표의 `cast`는 원고의 발화자 이름을 `clerk/guest/witness/porter`에 매핑한다. 장면별로 최대 두 윤곽을 배열로 고정하거나 `"off"`로 끈다. 평소에는 발화자에 맞춘다. |
 | `cut` | `dissolve/black/hard`. 배경·톤·카메라 등의 시각 설정이 바뀌는 지점에 적용한다. 동일 설정의 대사 사이에는 배경 컷이 없다. |
 | `scope` | 기본 `hold`는 다음 명시 설정으로 덮을 때까지 같은 프롤로그·챕터·히든·엔딩 안에서 지속한다. `beat`는 현재 변형의 모든 블록에만 적용한다. 이어하기도 같은 범위를 복원한다. |
 
-작품 기본값에서 시작해 현재 변형까지 값별로 덮는다. 각 섹션이 새로 시작하면 이전 섹션의 연출을 물려받지 않는다. 명시 자산이 없는 섹션은 첫 변형의 첫 연출 문구에 한 번만 장소 단어 검사 호환 규칙을 적용한다. 대사와 선택 문장은 장소를 바꾸지 않는다. 타이틀과 최종 제목 큐는 플레이어의 공통 연출이다.
+작품 기본값에서 시작해 현재 변형까지 값별로 덮는다. 각 섹션이 새로 시작하면 이전 섹션의 연출 값을 초기화한다. 명시 자산이 없는 옛 작품에는 공통 중립 화면을 사용한다. 변형 ID 외에 장소 단어를 검색해 배경을 고르는 규칙은 사용하지 않는다.
+
+## 같은 변형 안의 큐
+
+`cues` 항목에는 `phase`, `variant`, `kind`, `line`, `direction`을 넣는다. 예를 들어 MS23의 `chapter` / `aud.eraser` / `narration` / “아이가 종이를 들어 구멍에 한쪽 눈을 댄다. 망원경처럼. 사진기처럼.”에 `framing: "paper"`를 건다. `line`은 저작된 정적 문장 전체가 일치해야 한다. 치환 토큰이 있는 문장이나 장소 키워드를 주소로 쓰지 않는다. `hold: true`는 해당 변형의 다음 큐 또는 변형 끝까지 유지한다. 이벤트가 지나면 `foley`는 유지하지 않는다. 이어하기는 저장된 표시 이력의 현재 변형에서 지속 범위를 복원한다. 원고 편집 시 주소를 대조하고, 이미 배포한 정적 문장을 고칠 때는 옛 세이브의 주소도 함께 고려한다.
+
+## 실제 사진
+
+기존 `record` 비트 → 기존 기억의 `photoRef` → 해당 패키지의 `records` → 검증된 로컬 blob 순서로 연결한다. 화면을 어둡게 비운 뒤 표시용 JPEG를 색 필터 없는 `contain`으로 보여 준다. 사용자는 공개 중에도 바로 계속하거나 기록과 멈춤을 열 수 있다. 날짜가 제공된 경우에만 표시한다. 작중 장소 정보와 분류 문구는 공개 화면에 표시하지 않는다. 사진이 없거나 디코드할 수 없으면 짧은 안내를 표시한다. 이후 크레디트의 기록 카드도 열 수 있다.
+
+공개 직전과 탭 복귀 때 패키지의 IndexedDB 철회 기록 및 실제 사진을 확인한다. 다른 탭에서 철회된 패키지는 현재 화면을 닫고 사진 URL을 회수한다. 화면이 닫힌 뒤 완료된 확인은 사진을 다시 표시하지 못한다. 이미지 공개는 기존 표시용 복사본을 사용하며 사진을 추가로 저장하지 않는다.
 
 ## 제출 전 확인
 

@@ -94,18 +94,25 @@ export function App() {
   entryRef.current = entry;
   const focusProgress = useRef(false);
   const nextChoice = useRef(false);
+  const opening = useRef(false);
   const view = session ? present(session) : null;
   const showing = screen === "play" && view && entry;
   const beat = view?.presented as Beat | null;
   const memories = useMemo(() => entry ? memoryIndex(entry.pkg) : new Map<string, MemoryCard>(), [entry]);
   const direction = showing ? directionFor(entry, view) : titleDirection;
-  const sound = overlay || (screen === "settings" && settingsBack === "play") ? "silence" : direction.sound;
+  const quiet = Boolean(overlay || (screen === "settings" && settingsBack === "play") || direction.sound === "silence");
+  const sound = quiet ? "silence" : direction.sound;
+  const score = quiet ? undefined : direction.score;
+  const isReveal = showing && !view.pendingChoice && beat?.kind === "record";
 
   useEffect(() => {
     audio.configure(settings);
     document.documentElement.style.setProperty("--text-scale", String(settings.textScale));
   }, [settings]);
-  useEffect(() => { audio.cue(sound); }, [sound]);
+  useEffect(() => { audio.cue(sound, score); }, [sound, score]);
+  useEffect(() => {
+    if (overlay || screen !== "play") audio.clearFoley();
+  }, [screen, overlay]);
   useEffect(() => {
     const reactToStorage = () => {
       const read = readSave();
@@ -175,7 +182,10 @@ export function App() {
     focusProgress.current = true;
     setTick(n => n + 1);
     if (!restored) persist(item, next);
-    if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
+    if (!restored) {
+      const first = directionFor(item, present(next));
+      if (first.foley) audio.foley(first.foley);
+    }
   }
 
   function hasPhoto(item: Entry) {
@@ -199,27 +209,43 @@ export function App() {
     begin(item, raw, restored);
   }
 
-  async function continueGame() {
+  async function openOnce(action: () => Promise<void>) {
+    if (opening.current) return;
+    opening.current = true;
+    try { await action(); }
+    finally { opening.current = false; }
+  }
+
+  async function resumeGame() {
     audio.unlock();
-    if (entry?.local) {
-      const gate = await packageGate(entry.pkg.hash);
-      if (gate !== "ok") {
-        releasePhotoUrls();
-        setEntry(null);
-        setSession(null);
-        setNotice(readMessages[gate]);
-        return;
-      }
-    }
     if (entry && session) {
-      setResuming(true);
-      navigate("play");
+      if (entry.local) {
+        const photoUrls = await photoUrlsFor(entry.pkg.records ?? []);
+        await startIfAllowed({ ...entry, photoUrls }, expectedSave.current, session);
+      } else {
+        setResuming(true);
+        navigate("play");
+      }
       return;
     }
     const resumed = await resumeSave();
     if (!resumed.ok) { setNotice(readMessages[resumed.reason]); return; }
     const photoUrls = resumed.entry.local ? await photoUrlsFor(resumed.entry.pkg.records ?? []) : resumed.entry.photoUrls;
     await startIfAllowed({ ...resumed.entry, photoUrls }, resumed.raw, resumed.session);
+  }
+
+  async function playPrepared(item: Entry) {
+    const gate = await packageGate(item.pkg.hash);
+    if (gate !== "ok") { setNotice(readMessages[gate]); return; }
+    const photoUrls = await photoUrlsFor(item.pkg.records ?? []);
+    await vaultGate("openPrepared");
+    const again = await packageGate(item.pkg.hash);
+    const next = { ...item, photoUrls };
+    if (again !== "ok" || !hasPhoto(next)) { releasePhotoUrls(); setNotice(readMessages[again === "ok" ? "absent" : again]); return; }
+    const existing = readSave();
+    if (existing.ok && existing.raw !== null) setConfirm({ item: next, raw: existing.raw });
+    else if (session) setConfirm({ item: next, raw: existing.ok ? null : undefined });
+    else begin(next, existing.ok ? null : undefined);
   }
 
   function releaseLocalPlay() {
@@ -278,16 +304,19 @@ export function App() {
     if (!entry || !session) return;
     const before = directionFor(entry, present(session));
     audio.unlock();
+    audio.clearFoley();
     action(session);
     const next = present(session);
     const after = directionFor(entry, next);
+    audio.cue(after.sound, after.score);
     persist(entry, session);
     setResuming(false);
     focusProgress.current = true;
     setTick(n => n + 1);
-    if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
-    else if (effect === "choice" && after.sound !== "silence") audio.accent("choice");
-    else if (after.sound !== "silence" && (effect || before.asset !== after.asset || next.phase === "map")) audio.accent("transition");
+    if ((next.presented as Beat | null)?.kind === "title" && !after.score) audio.accent("final");
+    else if (after.foley) audio.foley(after.foley);
+    else if (!before.score && !after.score && effect === "choice" && after.sound !== "silence") audio.accent("choice");
+    else if (!before.score && !after.score && after.sound !== "silence" && (effect || before.asset !== after.asset || next.phase === "map")) audio.accent("transition");
   }
 
   function pick(id: string) {
@@ -325,6 +354,10 @@ export function App() {
   useEffect(() => {
     function drop(notice: string) {
       releasePhotoUrls();
+      window.clearTimeout(choiceTimer.current);
+      nextChoice.current = false;
+      selectChoice(null);
+      setOverlay(null);
       setEntry(null);
       setSession(null);
       setConfirm(null);
@@ -335,7 +368,9 @@ export function App() {
       if (event.key !== "nowhere.retired.v1" && event.key !== "nowhere.play.v1") return;
       const current = entryRef.current;
       if (!current?.local) return;
-      void packageGate(current.pkg.hash).then(gate => { if (gate !== "ok") drop(readMessages[gate]); });
+      void packageGate(current.pkg.hash).then(gate => {
+        if (gate !== "ok" && entryRef.current === current) drop(readMessages[gate]);
+      });
     }
     const channel = new BroadcastChannel("nowhere.privacy");
     channel.onmessage = (event: MessageEvent<{ hashes?: string[]; hold?: boolean; tab?: string }>) => {
@@ -367,7 +402,7 @@ export function App() {
             <h1><Mark /></h1>
             <nav className="title-menu" aria-label="타이틀 메뉴">
               <MenuButton onClick={() => navigate("profile")}>새 게임</MenuButton>
-              <MenuButton onClick={continueGame}>이어하기{hasSave && <i className="saved-dot" aria-hidden="true" />}</MenuButton>
+              <MenuButton onClick={() => void openOnce(resumeGame)}>이어하기{hasSave && <i className="saved-dot" aria-hidden="true" />}</MenuButton>
               <MenuButton onClick={() => openSettings("title")}>설정</MenuButton>
               {new URLSearchParams(window.location.search).has("dev") && <MenuButton onClick={() => navigate("library")}>개발용 샘플</MenuButton>}
             </nav>
@@ -376,20 +411,8 @@ export function App() {
           <span className="format-line" aria-hidden="true" />
         </section>
       )}
-      {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")} onErase={eraseLocal} onWithdraw={withdrawSaves} onPlay={async item => {
-        const gate = await packageGate(item.pkg.hash);
-        if (gate !== "ok") { setNotice(readMessages[gate]); return; }
-        const photoUrls = await photoUrlsFor(item.pkg.records ?? []);
-        await vaultGate("openPrepared");
-        const again = await packageGate(item.pkg.hash);
-        const next = { ...item, photoUrls };
-        const records = item.pkg.records ?? [];
-        if (again !== "ok" || !records.length || !records.every(id => photoUrls[id])) { releasePhotoUrls(); setNotice(readMessages[again === "ok" ? "absent" : again]); return; }
-        const existing = readSave();
-        if (existing.ok && existing.raw !== null) setConfirm({ item: next, raw: existing.raw });
-        else if (session) setConfirm({ item: next, raw: existing.ok ? null : undefined });
-        else begin(next, existing.ok ? null : undefined);
-      }} />}
+      {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")}
+        onErase={eraseLocal} onWithdraw={withdrawSaves} onPlay={item => openOnce(() => playPrepared(item))} />}
       {screen === "library" && (
         <section className="foyer">
           <FoyerHeader onBack={() => navigate("title")} />
@@ -427,8 +450,9 @@ export function App() {
         </section>
       )}
       {showing && (
-        <section className={`play-shell ${view.phase === "map" ? "is-map" : ""} ${beat?.kind === "title" || view.phase === "ended" ? "is-finale" : ""}`}
-          data-phase={view.phase} data-beat={beat?.kind ?? ""} data-resuming={resuming || undefined}>
+        <section className={`play-shell ${view.phase === "map" ? "is-map" : ""} ${beat?.kind === "title" || view.phase === "ended" ? "is-finale" : ""} ${isReveal ? "is-reveal" : ""}`}
+          data-phase={view.phase} data-beat={beat?.kind ?? ""} data-scene={view.presented?.scene ?? undefined}
+          data-resuming={resuming || undefined}>
           <header className="play-head">
             <div className="play-identity"><Sigil /><div><p>{entry.title}</p>
               {(direction.place || direction.time) && <small>{[direction.place, direction.time].filter(Boolean).join(" / ")}</small>}
@@ -446,7 +470,7 @@ export function App() {
             <div className="ended"><Mark ending /><MenuButton onClick={() => navigate("title")}>타이틀로</MenuButton></div>
           ) : (
             <>
-              <div className="stage-space" onClick={() => { if (!view.pendingChoice) run(advance); }} aria-hidden="true" />
+              {!isReveal && <div className="stage-space" onClick={() => { if (!view.pendingChoice) run(advance); }} aria-hidden="true" />}
               {beat?.kind === "title" && <div key={tick} className="ending-sequence"><Mark ending /></div>}
               <div className={`reading reading-${beat?.kind ?? "empty"}`}>
                 {resuming && <p className="resume-label">이어하는 장면</p>}
@@ -456,7 +480,9 @@ export function App() {
                     <button key={option.id} data-option={option.id} data-picked={choice === option.id} type="button" disabled={Boolean(choice)} onClick={() => pick(option.id)}>
                       <span className="choice-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{option.label}</span><span aria-hidden="true">↗</span>
                     </button>)}
-                </div> : beat?.kind !== "title" && <div key={tick} className="beat" aria-live="polite">{beat && <BeatView beat={beat} entry={entry} memories={memories} photos={entry.photoUrls} />}</div>}
+                </div> : beat?.kind !== "title" && <div className="beat-live" aria-live="polite">
+                  <div key={tick} className="beat">{beat && <BeatView beat={beat} entry={entry} memories={memories} photos={entry.photoUrls} />}</div>
+                </div>}
                 {!view.pendingChoice && <button ref={progressButton} className="continue" type="button" onClick={() => run(advance)}>
                   {beat?.kind === "title" ? "마치기" : "계속"} <span aria-hidden="true">⌄</span>
                 </button>}
@@ -483,6 +509,7 @@ export function App() {
         <p className="confirm-copy">이 브라우저에서 이어할 수 있는 진행 기록을 지웁니다.</p>
         <MenuButton onClick={() => {
           if (deleteSave(deleteRecord)) {
+            if (entry?.local) releasePhotoUrls();
             setSession(null);
             setEntry(null);
             setHasSave(false);
@@ -491,9 +518,12 @@ export function App() {
           setDeleteRecord(null);
         }}>기록 삭제</MenuButton>
       </Modal>}
-      {confirm && <Modal title="새 게임을 시작할까요?" onClose={() => setConfirm(null)}>
+      {confirm && <Modal title="새 게임을 시작할까요?" onClose={() => {
+        if (confirm.item.local) releasePhotoUrls();
+        setConfirm(null);
+      }}>
         <p className="confirm-copy">새 게임을 시작하면 기존 진행이 이 작품의 새 기록으로 바뀝니다.</p>
-        <MenuButton onClick={() => { void (async () => {
+        <MenuButton onClick={() => { void openOnce(async () => {
           const read = readSave();
           if (read.ok && read.raw === confirm.raw) await startIfAllowed(confirm.item, read.raw);
           else if (!read.ok && confirm.raw === undefined) await startIfAllowed(confirm.item, undefined);
@@ -501,7 +531,7 @@ export function App() {
             setConfirm(null);
             setNotice("저장 기록이 바뀌었습니다. 작품을 다시 선택해 주세요.");
           }
-        })(); }}>새 게임 시작</MenuButton>
+        }); }}>새 게임 시작</MenuButton>
       </Modal>}
     </main>
   );
@@ -551,28 +581,85 @@ function ChapterMap({ entry, view, onOpen, onHidden, onFinale }: { entry: Entry;
   );
 }
 
-function RecordCard({ item, caption, scene }: { item?: MemoryCard; caption?: string; scene?: string }) {
+function RecordCard({ item, scene }: { item?: MemoryCard; scene?: string }) {
   const [failed, setFailed] = useState(false);
   const localPhoto = item?.photoUrl && /^(blob:|data:image\/(?:webp|png|jpeg);base64,)/i.test(item.photoUrl) ? item.photoUrl : null;
+  const place = recordLabel(item?.place);
+  const visual = recordLabel(item?.visual);
   return (
     <figure className="memory-card">
       <div className="memory-image">
-        {localPhoto && !failed ? <img src={localPhoto} alt={item?.visual ?? ""} onError={() => setFailed(true)} />
+        {localPhoto && !failed ? <img src={localPhoto} alt="이야기에 연결된 사진" onError={() => setFailed(true)} />
           : <><Sigil /><span>사진 없음</span></>}
       </div>
       <figcaption>
-        {caption && <div className="memory-caption">{caption}</div>}
-        <div className="memory-date">{[item?.date, item?.age != null ? `${item.age}세` : undefined, item?.place].filter(Boolean).join(" / ")}</div>
-        {item?.visual && <p>{item.visual}</p>}
+        <div className="memory-date">{[item?.date, item?.age != null ? `${item.age}세` : undefined, place].filter(Boolean).join(" / ")}</div>
+        {visual && visual !== place && <p>{visual}</p>}
         {scene && <span className="memory-scene">지나온 장면 / {scene}</span>}
       </figcaption>
     </figure>
   );
 }
 
-function shown(item: MemoryCard | undefined, photos?: Record<string, string>) {
-  if (!item?.photoRef || !photos?.[item.photoRef]) return item;
-  return { ...item, photoUrl: photos[item.photoRef] };
+function recordLabel(label?: string) {
+  return label === "미분류" || label === "확인되지 않은 장면" ? undefined : label;
+}
+
+function shown(item: MemoryCard | undefined, entry: Entry, photos?: Record<string, string>) {
+  if (!item) return undefined;
+  const ref = item.photoRef;
+  const bound = ref && entry.pkg.records?.includes(ref) ? photos?.[ref] : undefined;
+  return { ...item, photoUrl: entry.local ? bound : bound ?? item.photoUrl };
+}
+
+function PhotoReveal({ item, caption, hash }: { item?: MemoryCard; caption?: string; hash?: string }) {
+  const url = item?.photoUrl;
+  const [allowed, setAllowed] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!url?.startsWith("blob:") || !hash) return;
+    let alive = true;
+    let check = 0;
+    const verify = async () => {
+      const attempt = ++check;
+      setAllowed(false);
+      try {
+        await vaultGate("photoReveal");
+        const gate = await packageGate(hash);
+        if (!alive || attempt !== check) return;
+        setAllowed(gate === "ok");
+        if (gate !== "ok") setFailed(true);
+      } catch {
+        if (alive && attempt === check) setFailed(true);
+      }
+    };
+    const recheck = () => {
+      if (!document.hidden) void verify();
+      else { check++; setAllowed(false); }
+    };
+    void verify();
+    document.addEventListener("visibilitychange", recheck);
+    window.addEventListener("focus", recheck);
+    return () => {
+      alive = false;
+      document.removeEventListener("visibilitychange", recheck);
+      window.removeEventListener("focus", recheck);
+    };
+  }, [hash, url]);
+
+  const showPhoto = Boolean(allowed && !failed && url);
+  return (
+    <figure className="photo-reveal" data-reveal={showPhoto ? "photo" : url && !failed ? "waiting" : "unavailable"}>
+      <div className="memory-image">
+        {showPhoto ? <img src={url} alt="이 장면에 연결된 사진" draggable={false} onError={() => setFailed(true)} />
+          : (!url || failed) && <span>사진을 볼 수 없습니다.</span>}
+      </div>
+      <figcaption>
+        {caption && <div className="memory-caption">{caption}</div>}
+        {item?.date && <div className="memory-date">{item.date}</div>}
+      </figcaption>
+    </figure>
+  );
 }
 
 function BeatView({ beat, entry, memories, photos }: { beat: Beat; entry: Entry; memories: Map<string, MemoryCard>; photos?: Record<string, string> }) {
@@ -581,11 +668,11 @@ function BeatView({ beat, entry, memories, photos }: { beat: Beat; entry: Entry;
     case "narration": return <p className="line narration">{beat.text}</p>;
     case "cue": return <p className="line cue">{beat.text}</p>;
     case "clue": return <><p className="speaker">발견한 단서</p><p className="line clue">{clueLabel(entry.story, beat.clue ?? "")}</p></>;
-    case "record": return <RecordCard item={shown(memories.get(beat.record ?? ""), photos)} caption={beat.caption} />;
+    case "record": return <PhotoReveal item={shown(memories.get(beat.record ?? ""), entry, photos)} caption={beat.caption} hash={entry.local ? entry.pkg.hash : undefined} />;
     case "caselist": return <ul className="cases">{(beat.cases ?? []).map((item, i) => <li key={i}><span>{item.date} / {item.place}</span>{item.label}</li>)}</ul>;
     case "credits": return <div className="credits">{(beat.credits?.entries ?? []).map(item => {
       const chapter = entry.pkg.chapters.find(c => c.memoryId === item.memoryId && !c.withdrawn);
-      return <RecordCard key={item.memoryId} item={shown(item, photos)} scene={chapter ? chapterDirection(entry, chapter.slot).place : undefined} />;
+      return <RecordCard key={item.memoryId} item={shown(item, entry, photos)} scene={chapter ? chapterDirection(entry, chapter.slot).place : undefined} />;
     })}</div>;
     default: return null;
   }

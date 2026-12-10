@@ -23,28 +23,44 @@ function Figure({ role, index }: { role: Role; index: number }) {
 }
 
 export function Projection({ direction, speaker, title = false }: { direction: Direction; speaker?: Role; title?: boolean }) {
-  const [loaded, setLoaded] = useState<Direction["asset"] | null>(null);
-  const [last, setLast] = useState(direction.asset);
-  const [under, setUnder] = useState<Direction["asset"] | null>(null);
-  if (last !== direction.asset) {
-    setUnder(last);
-    setLast(direction.asset);
-  }
+  const [lastDecoded, setLastDecoded] = useState<Direction["asset"]>();
   const cast = direction.cast === "off" ? [] : direction.cast ?? (speaker ? [speaker] : []);
   const lighting = [direction.light, direction.season, direction.weather, direction.effect, direction.camera].filter(Boolean).join(" ");
   const key = [direction.asset, direction.tone, lighting, direction.cut].join("/");
+  const parallel = direction.parallel && direction.parallel !== "off" ? direction.parallel : undefined;
+  const framing = direction.framing;
+  const marks = framing === "marks" || framing === "mark" || framing === "mark-high";
+  const waiting = lastDecoded !== direction.asset;
+  const previous = !parallel && waiting && direction.cut !== "black" && direction.cut !== "hard" ? lastDecoded : undefined;
+
   return (
-    <div className={`projection ${title ? "projection-title" : ""}`} aria-hidden="true" data-asset={direction.asset} data-tone={direction.tone}>
-      {under && under !== direction.asset && <img className="plate plate-under" src={assetUrl(under)} alt="" />}
-      <div key={key} className={`exposure ${lighting} cut-${direction.cut ?? "dissolve"} ${loaded === direction.asset ? "" : "exposure-waiting"}`}>
-        <img className="plate" src={assetUrl(direction.asset)} alt="" fetchPriority={title ? "high" : "auto"} draggable={false} onLoad={() => setLoaded(direction.asset)} />
+    <div className={`projection ${title ? "projection-title" : ""}`} aria-hidden="true"
+      data-asset={direction.asset} data-tone={direction.tone} data-camera={direction.camera}
+      data-framing={framing} data-parallel={parallel}>
+      {previous && <img className="plate" alt="" src={assetUrl(previous)} draggable={false} />}
+      {parallel ? <div className="parallel-frame">
+        <div className="parallel-half parallel-left">
+          <img className="plate" alt="" src={assetUrl(direction.leftAsset ?? direction.asset)} draggable={false} />
+        </div>
+        <div className="parallel-half parallel-right">
+          {parallel !== "waiting" && <img className="plate" alt="" src={assetUrl(direction.rightAsset ?? direction.asset)} draggable={false} />}
+        </div>
+        <div className="parallel-seam" />
+      </div> : <div key={key} className={`exposure ${lighting} cut-${direction.cut ?? "dissolve"} ${waiting ? "exposure-waiting" : ""}`}>
+        <img className="plate" src={assetUrl(direction.asset)} alt="" fetchPriority={title ? "high" : "auto"} draggable={false}
+          onLoad={() => setLastDecoded(direction.asset)} />
         <div className="grade" />
         {direction.weather === "rain" && <div className="rain-fall" />}
         {direction.weather === "snow" && <div className="snow-fall" />}
         {direction.effect === "dust" && <div className="dust-drift" />}
         {direction.effect === "haze" && <div className="haze" />}
-      </div>
-      {cast.map((role, index) => <Figure key={`${role}-${index}`} role={role} index={index} />)}
+      </div>}
+      {!parallel && cast.map((role, index) => <Figure key={`${role}-${index}`} role={role} index={index} />)}
+      {marks && <div key={framing} className="pencil-marks">
+        {Array.from({ length: framing === "marks" ? 5 : 1 }, (_, index) => <i key={index} />)}
+      </div>}
+      {framing === "paper" && <div className="paper-aperture" />}
+      {(framing === "black" || framing === "eyes") && <div className="dark-frame" />}
       <div className="projection-edge" />
     </div>
   );

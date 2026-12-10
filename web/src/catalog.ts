@@ -56,7 +56,7 @@ export function clueLabel(story: Story, id: string) {
   return story.clues?.[id]?.label ?? id;
 }
 
-export type MemoryCard = { date?: string; age?: number; place?: string; visual?: string; photoRef?: string; photoUrl?: string };
+export type MemoryCard = { date?: string; age?: number | null; place?: string; visual?: string; photoRef?: string; photoUrl?: string };
 
 export function memoryIndex(pkg: Package) {
   const index = new Map<string, MemoryCard>();

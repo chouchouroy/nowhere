@@ -1,0 +1,220 @@
+{
+  "010-A": {
+    "passed": 12,
+    "total": 12,
+    "cases": [
+      {
+        "id": 1,
+        "title": "이야기 찾기 중 인식 캐시를 쓰지 않고 다른 탭의 삭제가 사진을 지움",
+        "pass": true,
+        "detail": "no recognition cache; other tab removed the photo"
+      },
+      {
+        "id": 2,
+        "title": "이야기 찾기 뒤 다른 탭의 전체 삭제",
+        "pass": true,
+        "detail": "vault stayed empty"
+      },
+      {
+        "id": 3,
+        "title": "확인 화면을 떠나도 인식 캐시가 생기지 않음",
+        "pass": true,
+        "detail": "leaving the review stored no recognition cache"
+      },
+      {
+        "id": 4,
+        "title": "작품 저장 중 다른 탭의 사진 철회",
+        "pass": true,
+        "detail": "no package after withdrawal"
+      },
+      {
+        "id": 5,
+        "title": "프로필 저장 뒤 작품 삭제가 실패",
+        "pass": true,
+        "detail": "profile and package stayed on the previous life"
+      },
+      {
+        "id": 6,
+        "title": "같은 철회를 다시 시도",
+        "pass": true,
+        "detail": "retry retired the package and stored the new name"
+      },
+      {
+        "id": 7,
+        "title": "폐기 목록과 봉인이 모두 실패",
+        "pass": true,
+        "detail": "resume blocked by the indexed journal"
+      },
+      {
+        "id": 8,
+        "title": "이어하기 중 다른 탭이 작품을 삭제",
+        "pass": true,
+        "detail": "resume did not open"
+      },
+      {
+        "id": 9,
+        "title": "세이브 작성 중 전체 삭제",
+        "pass": true,
+        "detail": "late save did not restore the record"
+      },
+      {
+        "id": 10,
+        "title": "시작 직전 개인정보 철회",
+        "pass": true,
+        "detail": "prepared work did not start"
+      },
+      {
+        "id": 11,
+        "title": "두 탭이 서로 다른 작품을 동시에 폐기",
+        "pass": true,
+        "detail": "both retirements kept"
+      },
+      {
+        "id": 12,
+        "title": "정상 작품의 저장과 이어하기",
+        "pass": true,
+        "detail": "save and resume kept the same record"
+      }
+    ]
+  },
+  "010-B": {
+    "passed": 10,
+    "total": 10,
+    "cases": [
+      {
+        "id": 1,
+        "title": "사진 없이 이야기를 찾지 않음",
+        "pass": true,
+        "detail": "find story stayed disabled"
+      },
+      {
+        "id": 2,
+        "title": "열리지 않는 파일만 있으면 시작하지 않음",
+        "pass": true,
+        "detail": "unsupported file did not start a game"
+      },
+      {
+        "id": 3,
+        "title": "Takeout 촬영 시각과 파일 수정 시각을 구분",
+        "pass": true,
+        "detail": "2015-12-15"
+      },
+      {
+        "id": 4,
+        "title": "모든 사진을 빼면 작품을 저장하지 않음",
+        "pass": true,
+        "detail": "excluded photos did not start"
+      },
+      {
+        "id": 5,
+        "title": "세이브만 남은 작품과 사진 없는 패키지를 열지 않음",
+        "pass": true,
+        "detail": "local save alone did not restore a work"
+      },
+      {
+        "id": 6,
+        "title": "전체 삭제 뒤 오래된 세이브로 시작하지 않음",
+        "pass": true,
+        "detail": "erased package stayed closed"
+      },
+      {
+        "id": 7,
+        "title": "가져오기 취소와 다른 탭의 삭제가 사진을 남기지 않음",
+        "pass": true,
+        "detail": "cancel and erase dropped the import"
+      },
+      {
+        "id": 8,
+        "title": "날짜 없는 사진 한 장과 주제 거부로도 사진 관문을 통과",
+        "pass": true,
+        "detail": "오늘의 손님"
+      },
+      {
+        "id": 9,
+        "title": "폴더와 앨범과 Google Photos를 구분해서 안내",
+        "pass": true,
+        "detail": "desktop guidance matched the supported inputs"
+      },
+      {
+        "id": 10,
+        "title": "대량 읽기 시간",
+        "pass": true,
+        "detail": "[{\"count\":10,\"inspectedMs\":80,\"selectMs\":5,\"representatives\":10,\"unique\":10,\"failed\":0,\"storedBytes\":7736,\"maxGapMs\":58,\"heap\":7103919},{\"count\":100,\"inspectedMs\":461,\"selectMs\":1,\"representatives\":24,\"unique\":100,\"failed\":0,\"storedBytes\":77787,\"maxGapMs\":64,\"heap\":10600425},{\"count\":500,\"inspectedMs\":3691,\"selectMs\":4,\"representatives\":36,\"unique\":500,\"failed\":0,\"storedBytes\":388380,\"maxGapMs\":56,\"heap\":22357213},{\"count\":1000,\"inspectedMs\":6365,\"selectMs\":9,\"representatives\":48,\"unique\":1000,\"failed\":0,\"storedBytes\":776154,\"maxGapMs\":67,\"heap\":14930714},{\"count\":5000,\"inspectedMs\":37358,\"selectMs\":283,\"representatives\":48,\"unique\":5000,\"failed\":0,\"storedBytes\":3875938,\"maxGapMs\":64,\"heap\":40227667}]"
+      }
+    ]
+  },
+  "010-C": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      {
+        "id": 1,
+        "title": "묶인 사진을 빼면 기존 세이브가 이어지지 않음",
+        "pass": true,
+        "detail": "excluded photo retired its package only"
+      },
+      {
+        "id": 2,
+        "title": "다른 탭이 뺀 사진의 작품은 오래된 화면에서 시작하지 않음",
+        "pass": true,
+        "detail": "other tab exclusion blocked the old save"
+      },
+      {
+        "id": 3,
+        "title": "HEIC는 지원되는 형식처럼 열리지 않음",
+        "pass": true,
+        "detail": "heic stayed out of the start path"
+      },
+      {
+        "id": 4,
+        "title": "12MP급 합성 JPEG의 표시용 변환",
+        "pass": true,
+        "detail": "[{\"count\":1,\"ms\":369,\"failed\":0,\"originalBytes\":73359,\"storedBytes\":12396,\"width\":4000,\"heap\":5584529},{\"count\":4,\"ms\":731,\"failed\":0,\"originalBytes\":292442,\"storedBytes\":49207,\"width\":4000,\"heap\":5925587}]"
+      }
+    ]
+  },
+  "010-C-B": {
+    "passed": 5,
+    "total": 5,
+    "cases": [
+      {
+        "id": 1,
+        "title": "사진 없이 이야기를 찾지 않음",
+        "pass": true,
+        "detail": "both actions stayed off"
+      },
+      {
+        "id": 2,
+        "title": "새 게임은 모델을 받지 않고 사진이 장면에 닿음",
+        "pass": true,
+        "detail": "offline re-recommend ok, 7845ms, questions 0, clicks 2, elapsed 548"
+      },
+      {
+        "id": 3,
+        "title": "대표 확인은 기본 3장이고 더 볼 수 있음",
+        "pass": true,
+        "detail": "shown 3 then 8"
+      },
+      {
+        "id": 4,
+        "title": "예전 모델 추정과 캐시와 옛 패키지를 새 사실로 쓰지 않음",
+        "pass": true,
+        "detail": "old package kept, cache keys 1, model requests 0"
+      },
+      {
+        "id": 5,
+        "title": "합성 10장과 100장의 추천까지 시간",
+        "pass": true,
+        "detail": "synthetic jpeg, not a phone camera. 10 import 143ms recommend 183ms. 100 import 1010ms recommend 583ms"
+      }
+    ]
+  },
+  "010-D": {
+    "passed": 2,
+    "total": 2,
+    "checks": [
+      "case 1 pass: epoch 9 name erased",
+      "case 2 pass: kept erased at 9"
+    ]
+  }
+}

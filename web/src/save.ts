@@ -58,7 +58,7 @@ function cases(value: unknown) {
 function credits(value: unknown) {
   return object(value) && Array.isArray(value.entries) && value.entries.every(item => object(item)
     && typeof item.memoryId === "string" && optionalStrings(item, ["date", "place", "visual", "photoRef", "photoUrl"])
-    && (item.age === undefined || typeof item.age === "number"));
+    && (item.age == null || typeof item.age === "number"));
 }
 function block(value: unknown): value is Data {
   if (!object(value) || !optionalStrings(value, ["s", "n", "t", "cue", "clue", "payoff", "record", "caption", "readsChapter"])) return false;

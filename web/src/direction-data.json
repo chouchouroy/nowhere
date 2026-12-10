@@ -304,13 +304,13 @@
         "camera": "close"
       },
       "guest.arrive.cafe": {
-        "asset": "office",
+        "asset": "store",
         "place": "가게 안",
         "light": "window",
         "time": "점심 무렵"
       },
       "guest.arrive.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "집 안",
         "light": "practical",
         "tone": "warm",
@@ -375,7 +375,7 @@
         "weather": "clear"
       },
       "hw.meet.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "집 현관",
         "light": "practical",
         "tone": "warm",
@@ -428,7 +428,7 @@
         "place": "거리"
       },
       "fork.step.table": {
-        "asset": "office",
+        "asset": "store",
         "place": "가게",
         "light": "window",
         "sound": "room"
@@ -485,7 +485,7 @@
         "tone": "bright"
       },
       "cam.shot.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "집 안",
         "light": "practical",
         "camera": "close"
@@ -540,7 +540,7 @@
         "asset": "yard"
       },
       "kid.door.home": {
-        "asset": "office",
+        "asset": "home",
         "light": "practical"
       },
       "kid.door.ride": {
@@ -575,7 +575,7 @@
   },
   "MS16": {
     "default": {
-      "asset": "office",
+      "asset": "home",
       "tone": "bright",
       "sound": "room",
       "camera": "close",
@@ -583,7 +583,7 @@
     },
     "scenes": {
       "low.look.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "집 안",
         "light": "practical"
       },
@@ -620,7 +620,7 @@
   },
   "MS17": {
     "default": {
-      "asset": "office",
+      "asset": "home",
       "tone": "warm",
       "light": "practical",
       "sound": "room",
@@ -629,7 +629,8 @@
     "scenes": {
       "eve.start.out": {
         "place": "가게",
-        "light": "window"
+        "light": "window",
+        "asset": "store"
       },
       "eve.one": {
         "cut": "hard"
@@ -671,7 +672,7 @@
         "cut": "black"
       },
       "near.far.table": {
-        "asset": "office",
+        "asset": "store",
         "place": "가게",
         "light": "window",
         "sound": "room"
@@ -854,7 +855,8 @@
       "asset": "yard",
       "tone": "bright",
       "sound": "air",
-      "time": "사진 찍히기 전의 오후"
+      "time": "사진 찍히기 전의 오후",
+      "score": "audience"
     },
     "cast": {
       "아이": "witness"
@@ -867,12 +869,13 @@
         "cut": "black"
       },
       "aud.meet.school": {
-        "asset": "yard",
+        "asset": "school",
         "place": "학교",
-        "weather": "clear"
+        "weather": "clear",
+        "camera": "wide"
       },
       "aud.meet.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "집",
         "light": "practical",
         "tone": "warm",
@@ -898,32 +901,38 @@
       },
       "aud.eraser": {
         "camera": "close",
-        "sound": "room"
+        "sound": "room",
+        "score": "off"
       },
       "aud.question": {
         "camera": "close",
-        "tone": "plum"
+        "tone": "plum",
+        "score": "audience"
       },
       "aud.stage": {
         "camera": "wide",
         "tone": "warm",
-        "sound": "room"
+        "sound": "silence",
+        "score": "off"
       },
       "aud.speech": {
         "camera": "close",
         "tone": "warm",
-        "sound": "room"
+        "sound": "silence",
+        "score": "off"
       },
       "aud.last": {
         "camera": "close",
         "tone": "still",
         "sound": "silence",
-        "cut": "hard"
+        "cut": "hard",
+        "score": "off"
       },
       "aud.part": {
         "tone": "plum",
         "sound": "air",
-        "time": "해 질 무렵"
+        "time": "해 질 무렵",
+        "score": "audience"
       },
       "again.meet": {
         "asset": "alley",
@@ -945,18 +954,126 @@
       "finale.photo": {
         "asset": "title",
         "tone": "still",
-        "sound": "final",
-        "cut": "black"
+        "sound": "silence",
+        "cut": "black",
+        "score": "off"
       }
-    }
+    },
+    "cues": [
+      {
+        "phase": "prologue",
+        "variant": "prologue.hour",
+        "kind": "cue",
+        "line": "어둠. 연필 깎는 소리. 사각, 사각.",
+        "hold": true,
+        "direction": {
+          "framing": "black",
+          "foley": "pencil"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.eraser",
+        "kind": "narration",
+        "line": "마침내 종이에 구멍이 난다. 동전만 한 구멍이다.",
+        "direction": {
+          "foley": "paper"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.eraser",
+        "kind": "narration",
+        "line": "아이가 종이를 들어 구멍에 한쪽 눈을 댄다. 망원경처럼. 사진기처럼.",
+        "hold": true,
+        "direction": {
+          "framing": "paper",
+          "cast": [
+            "guest"
+          ],
+          "cut": "hard",
+          "foley": "paper"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.eraser",
+        "kind": "narration",
+        "line": "아이는 한참 그러고 있다. 그 사이에 무언가 생각났는지, 구멍 옆에 빠르게 쓰기 시작한다. 이번에는 지우지 않는다.",
+        "hold": true,
+        "direction": {
+          "framing": "open",
+          "cut": "hard"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.speech",
+        "kind": "cue",
+        "line": "아이가 헛기침을 한다. 종이가 조금 떨린다.",
+        "direction": {
+          "foley": "paper"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.speech",
+        "kind": "narration",
+        "line": "당신 등 뒤에서 목소리가 시작된다.",
+        "hold": true,
+        "direction": {
+          "camera": "wide",
+          "cast": "off"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.speech",
+        "kind": "narration",
+        "line": "어둠 속에서 목소리가 시작된다.",
+        "hold": true,
+        "direction": {
+          "framing": "eyes",
+          "cast": "off",
+          "cut": "hard"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.last",
+        "kind": "narration",
+        "line": "당신은 박수를 친다. 서른 명 몫으로.",
+        "direction": {
+          "foley": "applause"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "aud.part",
+        "kind": "cue",
+        "line": "어딘가에서 셔터 소리가 한 번 난다. 찰칵.",
+        "direction": {
+          "foley": "shutter"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.photo",
+        "kind": "cue",
+        "line": "검은 화면. 아무 소리도 없다.",
+        "direction": {
+          "framing": "black"
+        }
+      }
+    ]
   },
   "MS24": {
     "default": {
       "asset": "alley",
       "tone": "warm",
       "sound": "radio",
-      "effect": "dust",
-      "time": "어느 하루"
+      "time": "어느 하루",
+      "score": "phrase"
     },
     "cast": {
       "깡통": "guest",
@@ -970,33 +1087,40 @@
         "cut": "black"
       },
       "say.morning.early": {
-        "asset": "office",
+        "asset": "earlyRoom",
         "light": "window",
         "sound": "radio",
-        "time": "아침"
+        "time": "아침",
+        "roomAsset": "earlyRoom"
       },
       "say.morning.mid": {
-        "asset": "office",
+        "asset": "home",
         "light": "window",
         "sound": "radio",
-        "time": "아침"
+        "time": "아침",
+        "roomAsset": "home"
       },
       "say.morning.late": {
-        "asset": "office",
+        "asset": "cassetteRoom",
         "light": "window",
         "sound": "radio",
-        "time": "아침"
+        "time": "아침",
+        "roomAsset": "cassetteRoom"
       },
       "say.morning.recent": {
-        "asset": "office",
+        "asset": "recentRoom",
         "light": "window",
         "sound": "room",
-        "time": "아침"
+        "time": "아침",
+        "roomAsset": "recentRoom"
       },
       "say.door": {
         "asset": "alley",
-        "tone": "bright",
-        "sound": "air"
+        "tone": "warm",
+        "sound": "room",
+        "camera": "close",
+        "returnRoom": true,
+        "scope": "beat"
       },
       "say.work.market": {
         "asset": "booth",
@@ -1009,7 +1133,7 @@
         "sound": "machinery"
       },
       "say.work.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "부업 하는 방",
         "light": "practical",
         "sound": "room"
@@ -1020,7 +1144,7 @@
         "sound": "air"
       },
       "say.work.other": {
-        "asset": "warehouse",
+        "asset": "kitchen",
         "place": "식당 주방",
         "sound": "machinery"
       },
@@ -1031,48 +1155,105 @@
         "sound": "air"
       },
       "say.station": {
-        "asset": "warehouse",
+        "asset": "station",
         "place": "역",
         "tone": "night",
         "sound": "machinery",
-        "camera": "wide"
+        "camera": "wide",
+        "light": "fluorescent",
+        "score": "phrase"
       },
       "say.night": {
-        "asset": "office",
         "tone": "night",
         "light": "practical",
         "sound": "silence",
-        "camera": "close"
+        "camera": "close",
+        "score": "off",
+        "time": "밤",
+        "returnRoom": true
       },
       "finale.phrase": {
         "asset": "title",
         "tone": "still",
-        "sound": "final",
-        "cut": "black"
+        "sound": "silence",
+        "cut": "black",
+        "score": "off"
       }
-    }
+    },
+    "cues": [
+      {
+        "phase": "chapter",
+        "variant": "say.door",
+        "kind": "cue",
+        "line": "문 두드리는 소리. 쾅쾅쾅. 친구가 두드리는 소리다. 주인집 사람은 저렇게 안 두드린다.",
+        "direction": {
+          "foley": "knock"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "say.station",
+        "kind": "cue",
+        "line": "기차가 움직인다. 창문 하나에 깡통 얼굴이 붙어 있다가, 지나간다.",
+        "direction": {
+          "foley": "train"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "say.station",
+        "kind": "cue",
+        "line": "기차 소리가 멀어진다. 대합실 형광등 소리만 남는다.",
+        "hold": true,
+        "direction": {
+          "sound": "room",
+          "score": "off"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.phrase",
+        "kind": "cue",
+        "line": "검은 화면. 라디오 잡음이 아주 작게, 그리고 끊긴다.",
+        "direction": {
+          "framing": "black"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.phrase",
+        "kind": "cue",
+        "line": "아무 소리도 없다.",
+        "direction": {
+          "framing": "black"
+        }
+      }
+    ]
   },
   "MS25": {
     "default": {
-      "asset": "office",
+      "asset": "home",
       "tone": "warm",
       "sound": "room",
       "light": "practical",
-      "time": "한 시간"
+      "time": "한 시간",
+      "camera": "adult",
+      "score": "height"
     },
     "cast": {
       "아이": "witness"
     },
     "scenes": {
       "prologue.door": {
-        "asset": "title",
+        "asset": "home",
         "tone": "still",
         "sound": "silence",
         "cut": "black",
-        "camera": "close"
+        "camera": "close",
+        "score": "off"
       },
       "hgt.open.home": {
-        "asset": "office",
+        "asset": "home",
         "place": "집",
         "light": "window"
       },
@@ -1093,51 +1274,139 @@
         "tone": "still"
       },
       "hgt.go.small": {
-        "camera": "wide",
+        "camera": "adult",
         "sound": "air"
       },
       "hgt.go.mid": {
-        "asset": "booth",
-        "camera": "wide",
+        "asset": "store",
+        "camera": "adult",
         "sound": "air"
       },
       "hgt.go.big": {
         "asset": "alley",
-        "camera": "wide",
+        "camera": "adult",
         "sound": "air"
       },
       "hgt.low": {
-        "camera": "close",
+        "camera": "child",
         "tone": "bright",
-        "sound": "air"
+        "sound": "air",
+        "cut": "hard",
+        "cast": "off"
       },
       "hgt.back": {
-        "camera": "wide",
+        "camera": "adult",
         "tone": "plum",
-        "time": "저녁"
+        "time": "저녁",
+        "cut": "hard"
       },
       "mine.wall": {
-        "asset": "office",
+        "asset": "lowHome",
         "tone": "warm",
         "light": "window",
-        "camera": "close",
+        "camera": "child",
         "sound": "silence",
-        "time": "아주 오래전"
+        "time": "아주 오래전",
+        "score": "off"
       },
       "finale.marks": {
-        "asset": "title",
+        "asset": "home",
         "tone": "still",
-        "sound": "final",
-        "cut": "dissolve"
+        "sound": "silence",
+        "cut": "dissolve",
+        "camera": "adult",
+        "framing": "marks",
+        "score": "off",
+        "time": "그 사이"
       }
-    }
+    },
+    "cues": [
+      {
+        "phase": "chapter",
+        "variant": "hgt.low",
+        "kind": "cue",
+        "line": "화면이 내려간다. 천천히. 당신의 무릎 아래까지.",
+        "direction": {
+          "foley": "step"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "hgt.back",
+        "kind": "cue",
+        "line": "저녁. 어느 집 문틀 앞.",
+        "hold": true,
+        "direction": {
+          "asset": "home",
+          "camera": "adult",
+          "sound": "silence",
+          "score": "off",
+          "cast": "off"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "hgt.back",
+        "kind": "narration",
+        "line": "연필로 줄을 긋는다. 옆에 날짜를 적는다. 글씨가 작다. 다음 줄이 들어갈 자리를 남겨 둔다.",
+        "hold": true,
+        "direction": {
+          "framing": "mark",
+          "foley": "pencil"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "hgt.back",
+        "kind": "narration",
+        "line": "줄만 긋는다. 날짜는 적지 않는다. 그 날짜는 사진이 기억한다.",
+        "hold": true,
+        "direction": {
+          "framing": "mark",
+          "foley": "pencil"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "hgt.back",
+        "kind": "narration",
+        "line": "문틀 맨 위에 줄이 하나 생긴다. 숫자는 아이가 마음대로 적는다. 아주 큰 숫자다.",
+        "hold": true,
+        "direction": {
+          "framing": "mark-high",
+          "foley": "pencil"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.marks",
+        "kind": "cue",
+        "line": "줄이 멈춘다. 소리가 빠진다.",
+        "hold": true,
+        "direction": {
+          "framing": "black"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.marks",
+        "kind": "cue",
+        "line": "문틀. 연필 줄이 위로 하나씩 올라간다. 빠르게. 한 해에 하나씩.",
+        "direction": {
+          "foley": "pencil"
+        }
+      }
+    ]
   },
   "MS26": {
     "default": {
       "asset": "alley",
       "tone": "plum",
       "sound": "air",
-      "time": "같은 해"
+      "time": "같은 해",
+      "score": "parallel",
+      "leftAsset": "phoneStreet",
+      "rightAsset": "phoneRoom"
     },
     "scenes": {
       "prologue.two": {
@@ -1149,46 +1418,209 @@
       "two.you.teens": {
         "asset": "yard",
         "place": "운동장",
-        "time": "저녁"
+        "time": "저녁",
+        "leftAsset": "yard"
       },
       "two.you.twenties": {
         "asset": "alley",
-        "place": "그 해의 저녁"
+        "place": "그 해의 저녁",
+        "leftAsset": "alley"
       },
       "two.you.later": {
         "asset": "alley",
-        "place": "그 해의 저녁"
+        "place": "그 해의 저녁",
+        "leftAsset": "alley"
       },
       "two.switch": {
         "asset": "title",
         "tone": "still",
         "cut": "hard",
-        "sound": "silence"
+        "sound": "silence",
+        "parallel": "waiting",
+        "score": "off"
       },
       "two.them": {
-        "asset": "office",
+        "asset": "phoneRoom",
         "tone": "night",
         "light": "fluorescent",
         "sound": "room",
-        "place": "다른 곳"
+        "place": "다른 곳",
+        "parallel": "split",
+        "cut": "hard",
+        "score": "parallel"
       },
       "two.call": {
         "camera": "close",
         "tone": "night",
-        "sound": "silence"
+        "sound": "silence",
+        "asset": "phoneRoom",
+        "leftAsset": "alley",
+        "rightAsset": "phoneRoom",
+        "parallel": "right",
+        "score": "off"
       },
       "two.night": {
         "asset": "alley",
         "tone": "night",
         "camera": "wide",
-        "sound": "air"
+        "sound": "air",
+        "parallel": "split",
+        "leftAsset": "alley",
+        "rightAsset": "phoneRoom",
+        "score": "parallel"
       },
       "finale.year": {
         "asset": "title",
         "tone": "still",
-        "sound": "final",
-        "cut": "black"
+        "sound": "silence",
+        "cut": "black",
+        "parallel": "off",
+        "score": "off"
       }
-    }
+    },
+    "cues": [
+      {
+        "phase": "prologue",
+        "variant": "prologue.two",
+        "kind": "cue",
+        "line": "어둠. 전화 다이얼 돌아가는 소리. 혹은 버튼 누르는 소리.",
+        "hold": true,
+        "direction": {
+          "framing": "black",
+          "foley": "dial"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.them",
+        "kind": "cue",
+        "line": "오른쪽 화면. 문 닫은 뒤의 작은 가게. 셔터 반쯤 내려간 아르바이트 자리. 그 사람만 남았다.",
+        "hold": true,
+        "direction": {
+          "rightAsset": "store",
+          "sound": "room"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.them",
+        "kind": "cue",
+        "line": "오른쪽 화면. 형광등 아래의 사무실. 아무도 없다. 그 사람만 남았다.",
+        "hold": true,
+        "direction": {
+          "rightAsset": "office",
+          "sound": "room"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.them",
+        "kind": "cue",
+        "line": "오른쪽 화면. 저녁 산책길. 개 목줄이 팽팽하다.",
+        "hold": true,
+        "direction": {
+          "rightAsset": "phoneStreet",
+          "sound": "air"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.them",
+        "kind": "cue",
+        "line": "오른쪽 화면. 밤의 수영장. 물소리. 염소 냄새. 레인 끝의 시계.",
+        "hold": true,
+        "direction": {
+          "rightAsset": "pool",
+          "sound": "air"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.call",
+        "kind": "cue",
+        "line": "오른쪽 화면. 그 사람이 전화를 건다.",
+        "direction": {
+          "foley": "dial"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.call",
+        "kind": "cue",
+        "line": "왼쪽 화면. 당신 옆의 공중전화가 울린다.",
+        "hold": true,
+        "direction": {
+          "parallel": "left",
+          "leftAsset": "phoneStreet",
+          "foley": "ring-left"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.call",
+        "kind": "cue",
+        "line": "왼쪽 화면. 당신의 전화가 울린다.",
+        "hold": true,
+        "direction": {
+          "parallel": "left",
+          "foley": "ring-left"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.call",
+        "kind": "cue",
+        "line": "화면이 다시 하나로 붙는다. 두 사람이 같은 화면에 있다. 서로는 서로를 볼 수 없다.",
+        "hold": true,
+        "direction": {
+          "parallel": "joined",
+          "foley": "connect"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.call",
+        "kind": "cue",
+        "line": "전화가 끊긴다. 화면이 다시 반으로 갈라진다.",
+        "hold": true,
+        "direction": {
+          "parallel": "split",
+          "foley": "hangup"
+        }
+      },
+      {
+        "phase": "chapter",
+        "variant": "two.night",
+        "kind": "narration",
+        "line": "양쪽에서 거의 동시에 불이 꺼진다.",
+        "hold": true,
+        "direction": {
+          "framing": "black",
+          "sound": "silence",
+          "score": "off"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.year",
+        "kind": "cue",
+        "line": "검은 화면. 아무 소리도 없다.",
+        "direction": {
+          "framing": "black"
+        }
+      },
+      {
+        "phase": "finale",
+        "variant": "finale.year",
+        "kind": "cue",
+        "line": "화면이 천천히 하나로 붙는다.",
+        "direction": {
+          "parallel": "joined",
+          "leftAsset": "alley",
+          "rightAsset": "phoneRoom",
+          "score": "parallel"
+        }
+      }
+    ]
   }
 }

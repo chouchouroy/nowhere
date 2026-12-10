@@ -1,0 +1,12 @@
+{
+  "durationMs": 12112,
+  "video": {
+    "width": 390,
+    "height": 844,
+    "frameRate": 25,
+    "displaySurface": "browser"
+  },
+  "maxRms": 0.0623747960249829,
+  "quietSamples": 105,
+  "bytes": 835032
+}

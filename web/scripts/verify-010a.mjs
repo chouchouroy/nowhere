@@ -457,6 +457,7 @@ await record(12, "정상 작품의 저장과 이어하기", async () => {
     await assemble(a);
     await a.getByRole("button", { name: "이야기를 시작한다", exact: true }).click();
     await a.locator(".play-shell").waitFor();
+    await a.waitForFunction(() => localStorage.getItem("nowhere.play.v1") !== null);
     const first = await snap(a);
     if (!first.save) throw new Error("시작 직후 저장이 없음");
     for (let index = 0; index < 3; index++) {
