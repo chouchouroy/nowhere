@@ -2,6 +2,10 @@
 
 2026-12-10 초기 복원 및 이후 누적. 개발자 자체 보고와 PM 승인 분리. 브라우저 직접 재실행하지 않은 검토는 정적 검토로 명시.
 
+## 2026-12-10 — dev/main 자동 배포 차단
+사용자 결정(2026-12-10): NOWHERE의 dev/main Git push에 따른 Vercel 자동 배포를 금지한다. 저장소 루트와 web/vercel.json의 git.deploymentEnabled에서 두 브랜치를 false로 유지한다. 수동 배포는 사용자 별도 승인 시에만 수행한다. dev가 생성되면 최신 main의 설정을 포함해야 한다. 다른 브랜치 정책 및 기존 CI는 변경하지 않는다.
+GitHub 설정 커밋 web 1f39989, 루트 f92bceb. NOWHERE Vercel 프로젝트 조회 불가, 실배포 검증 미완료. 기존 배포/앱 코드/CI 변경 없음.
+
 ## 2026-12-10 — GitHub PM 연속성
 사용자 요청: 세션이 바뀌어도 진행·결정·지시·아이디어를 GitHub에서 이어받을 수 있도록 PM 전용 문서 관리. 이전 쓰기 403의 원인 미확정. 이번 일반 ChatGPT 세션에서 docs/pm/README.md 생성 성공 c92e124cf35f0c77e5053d533e0d5f020cbb9258, 재조회 성공. 사용자 GitHub 설치 앱에 code read/write, All repositories 표시. 과거 읽기 전용 단정 정정. 지속 갱신 규칙: [README](README.md).
 
