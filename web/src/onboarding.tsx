@@ -10,10 +10,10 @@ import { verifyPackage } from "../../poc/phase1b/005/engine/verify.mjs";
 import { localEntry, type Entry } from "./catalog";
 import { browserImportSupport, filesFromList, importImages, readDirectory, type DirHandle, type Incoming } from "./import-photos";
 import type { PhotoDraft } from "./photos";
-import { beginErase, boundLifeOf, clearRetired, forgetPhoto, samePrivacyTab, saveLifeAndRetire } from "./privacy";
-import { recognizePhotos, userLocked, VISION_VERSION } from "./recognize";
+import { beginErase, boundLifeOf, clearRetired, excludePhoto, forgetPhoto, samePrivacyTab, saveLifeAndRetire } from "./privacy";
+import { recognizePhotos, VISION_VERSION } from "./recognize";
+import { mergeObservation } from "../../poc/phase1b/005/engine/observation-merge.mjs";
 import { anyPhotoBlob, clearVault, listPackages, listPhotoRows, readEpoch, readProfile, savePackage, savePhoto, vaultGate } from "./vault";
-
 type Life = ReturnType<typeof blankLife>;
 type Step = "birth" | "more" | "photos" | "review" | "result";
 type Progress = { label: string; done: number; total: number } | null;
@@ -21,6 +21,7 @@ type Edit = {
   placeType: string; placeLabel: string; placeSource: "model_estimate" | "user_confirmed" | "unknown";
   tags: { tag: string; source: "model_estimate" | "user_confirmed" }[];
   objects: { value: string; source: string }[]; note: string; excluded: boolean; decided: boolean; modelVersion?: string;
+  dismissedTags: string[]; dismissedObjects: string[];
 };
 const placeChoices = PLACES.filter(item => item.id !== "unspecified");
 const objectChoices = OBJECTS.filter(item => item.id !== "none");
@@ -37,12 +38,14 @@ const RELATION_LABEL: Record<string, string> = {
   unanswered: "답하지 않음", current: "지금 함께", past: "지난 관계", separated: "별거", divorced: "이혼", parted: "이별",
 };
 function blankEdit(): Edit {
-  return { placeType: "unspecified", placeLabel: "미분류", placeSource: "unknown", tags: [], objects: [], note: "", excluded: false, decided: false };
+  return { placeType: "unspecified", placeLabel: "미분류", placeSource: "unknown", tags: [], objects: [], note: "", excluded: false, decided: false, dismissedTags: [], dismissedObjects: [] };
 }
 function normalizeEdit(raw: Partial<Edit> & { tags?: Array<string | { tag: string; source: "model_estimate" | "user_confirmed" }>; confirmed?: boolean }): Edit {
   const source = raw.confirmed ? "user_confirmed" as const : "model_estimate" as const;
   const tags = (raw.tags ?? []).map(tag => typeof tag === "string" ? { tag, source } : tag);
-  return { ...blankEdit(), ...raw, tags, placeSource: raw.placeSource ?? (raw.confirmed ? "user_confirmed" : "unknown"), note: raw.note ?? "" };
+  const dismissedTags = (raw.dismissedTags ?? []).filter(tag => typeof tag === "string");
+  const dismissedObjects = (raw.dismissedObjects ?? []).filter(value => typeof value === "string");
+  return { ...blankEdit(), ...raw, tags, dismissedTags, dismissedObjects, placeSource: raw.placeSource ?? (raw.confirmed ? "user_confirmed" : "unknown"), note: raw.note ?? "" };
 }
 
 function today() {
@@ -291,14 +294,14 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         tags: (observation.explicitTags ?? []).map(tag => ({ tag, source: "model_estimate" as const })),
         objects: (observation.objects ?? []).map(item => ({ ...item, source: item.source || "model_estimate" })),
         note: "", excluded: false, decided: Boolean(observation.decided), modelVersion: VISION_VERSION,
+        dismissedTags: [], dismissedObjects: [],
       };
     }
     setEdits(current => {
       const next = { ...current };
       for (const [id, fresh] of Object.entries(nextEdits)) {
         const existing = current[id];
-        if (existing && (userLocked(existing) || existing.modelVersion === VISION_VERSION)) continue;
-        next[id] = fresh;
+        next[id] = existing ? mergeObservation(existing, fresh) as Edit : fresh;
       }
       return next;
     });
@@ -326,7 +329,25 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         return;
       }
     }
-    const profileSaved = await remember(life, undefined, epochAtStart);
+    const withdrawn: string[] = [];
+    for (const draft of usable) {
+      if (!edits[draft.id]?.excluded) continue;
+      const removed = await excludePhoto(draft.id);
+      if (!alive(token)) return;
+      if (!removed.ok) {
+        setNotice("사진을 이야기에서 빼는 중 저장이 끝나지 않았습니다. 다시 시도해 주세요.");
+        return;
+      }
+      withdrawn.push(...removed.retired);
+    }
+    if (withdrawn.length) {
+      const play = await onWithdraw([...new Set(withdrawn)]);
+      if (alive(token)) setNotice(play && "ok" in play && !play.ok ? "사진은 빼 두었지만 진행 기록은 남아 있습니다." : "그 사진이 들어간 작품은 이어할 수 없게 지웠습니다.");
+    }
+    const clockAfter = await readEpoch();
+    if (!alive(token)) return;
+    if (!clockAfter.ok) { setNotice("저장 상태를 확인하지 못해 진행하지 않습니다."); return; }
+    const profileSaved = await remember(life, undefined, clockAfter.value);
     if (!alive(token)) return;
     if (!profileSaved.ok) {
       if (profileSaved.reason !== "stale") setNotice(profileSaved.reason === "quota" ? "저장 공간이 부족합니다." : "프로필을 이 기기에 저장할 수 없습니다.");
@@ -576,7 +597,8 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         {support.folder && <button className="utility" type="button" onClick={() => { void addFolder(); }}>폴더 더하기</button>}
         <input className="folder-input" data-import="folder" type="file" multiple tabIndex={-1} aria-hidden="true" ref={folderInput} onChange={event => { void addIncoming(filesFromList(event.target.files ?? [])); event.target.value = ""; }} {...{ webkitdirectory: "", directory: "" }} />
         <p className="section-note">{ready.length}장{years.length ? ` / ${years[0]}–${years[years.length - 1]}` : ""} / 대표로 살펴볼 사진 {Math.min(ready.length, analysisBudget(ready.length))}장. 나머지 사진도 지워지지 않습니다.</p>
-        {(drafts.some(item => item.status !== "ready") || passedOver > 0) && <p className="section-note">열 수 없는 파일 {drafts.filter(item => item.status !== "ready").length + passedOver}개는 건너뜁니다. JPEG, PNG, WebP를 읽습니다.</p>}
+        {(drafts.some(item => item.status !== "ready") || passedOver > 0) && <p className="section-note">열 수 없는 파일 {drafts.filter(item => item.status !== "ready").length + passedOver}개는 건너뜁니다. 이 화면이 여는 형식은 JPEG, PNG, WebP입니다.</p>}
+        {drafts.some(item => /\.(heic|heif)$/i.test(item.name)) && <p className="section-note">HEIC와 HEIF는 이 브라우저가 열지 못하면 건너뜁니다. JPEG, PNG, WebP로 다시 보낼 수 있습니다.</p>}
         {drafts.some(item => item.dateUncertainty && item.dateUncertainty !== "exact") && <p className="section-note">날짜를 확인할 수 없는 사진이 있습니다. 비워 두면 날짜가 필요 없는 작품에만 쓰고, 날짜나 나이를 지어 넣지 않습니다.</p>}
         <ul className="photo-list">{drafts.slice(Math.min(photoPage, Math.max(0, Math.ceil(drafts.length / PHOTO_PAGE) - 1)) * PHOTO_PAGE, Math.min(photoPage, Math.max(0, Math.ceil(drafts.length / PHOTO_PAGE) - 1)) * PHOTO_PAGE + PHOTO_PAGE).map(item => <li key={item.id}>
           <span>{item.name}</span>
@@ -620,13 +642,22 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
                 if (!tagId) return null;
                 const selected = edit.tags.some(item => item.tag === tagId);
                 return <button key={tag.id} type="button" className="utility" aria-pressed={selected} onClick={() => {
+                  const current = edit.tags.find(item => item.tag === tagId);
                   const tags = selected ? edit.tags.filter(item => item.tag !== tagId) : [...edit.tags, { tag: tagId, source: "user_confirmed" as const }];
-                  patchEdit(id, { tags });
+                  const dismissedTags = selected
+                    ? current?.source === "user_confirmed" ? edit.dismissedTags : [...edit.dismissedTags, tagId]
+                    : edit.dismissedTags.filter(item => item !== tagId);
+                  patchEdit(id, { tags, dismissedTags });
                 }}>{tag.ko}</button>;
               })}</div>
               <p className="section-note">{edit.objects.length ? edit.objects.map(item => item.value).join(", ") : "표시할 사물이 없습니다."}</p>
               <label className="quiet-field"><span>사물 빼기</span>
-                <select aria-label="사물 빼기" value="" onChange={event => { if (event.target.value) patchEdit(id, { objects: edit.objects.filter(item => item.value !== event.target.value) }); }}>
+                <select aria-label="사물 빼기" value="" onChange={event => {
+                  const found = edit.objects.find(item => item.value === event.target.value);
+                  if (!found) return;
+                  const dismissedObjects = found.source === "user_confirmed" ? edit.dismissedObjects : [...edit.dismissedObjects, found.value];
+                  patchEdit(id, { objects: edit.objects.filter(item => item.value !== found.value), dismissedObjects });
+                }}>
                   <option value="">유지</option>
                   {edit.objects.map(item => <option key={item.value} value={item.value}>{item.value}</option>)}
                 </select>

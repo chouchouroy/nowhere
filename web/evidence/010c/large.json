@@ -1,0 +1,20 @@
+[
+  {
+    "count": 1,
+    "ms": 265,
+    "failed": 0,
+    "originalBytes": 73359,
+    "storedBytes": 12396,
+    "width": 4000,
+    "heap": 5771960
+  },
+  {
+    "count": 4,
+    "ms": 629,
+    "failed": 0,
+    "originalBytes": 292442,
+    "storedBytes": 49207,
+    "width": 4000,
+    "heap": 6120598
+  }
+]

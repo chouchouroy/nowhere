@@ -36,7 +36,7 @@ export function planImport(items) {
 
 export function readTakeoutDate(json, imageName) {
   if (!json || typeof json !== "object") return { status: "uncertain" };
-  if (typeof json.title === "string" && json.title !== imageName) return { status: "uncertain" };
+  if (typeof json.title !== "string" || json.title !== imageName) return { status: "uncertain" };
   const stamp = json.photoTakenTime?.timestamp;
   if (stamp == null || json.photoTakenTime?.timestamp === "") return { status: "uncertain" };
   const seconds = Number(stamp);

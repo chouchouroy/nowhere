@@ -1,0 +1,2056 @@
+{
+  "measured": "2026-12-10T02:21:41.046Z",
+  "machine": "windows-desktop-edge-wasm",
+  "mobile": "not measured",
+  "device": {
+    "webgpu": true,
+    "gpu": "adapter"
+  },
+  "input": "commons thumburl width 1280, same file for every model, not the 1600px display JPEG",
+  "runs": [
+    {
+      "model": "clip-vit-base-patch32-q8",
+      "id": "Xenova/clip-vit-base-patch32",
+      "dtype": "q8",
+      "device": "wasm",
+      "browser": "desktop-edge",
+      "loadMs": 8740,
+      "bytes": 155925640,
+      "files": [
+        {
+          "file": "config.json",
+          "total": 4524
+        },
+        {
+          "file": "tokenizer_config.json",
+          "total": 775
+        },
+        {
+          "file": "preprocessor_config.json",
+          "total": 520
+        },
+        {
+          "file": "tokenizer.json",
+          "total": 2224119
+        },
+        {
+          "file": "onnx/model_quantized.onnx",
+          "total": 153695702
+        }
+      ],
+      "metrics": {
+        "dev": {
+          "images": 92,
+          "decided": 59,
+          "exact": 33,
+          "adjacent": 5,
+          "wrong": 21,
+          "unclassified": 33,
+          "placePrecision": 0.559322033898305,
+          "coverage": 0.6413043478260869,
+          "tagPrecision": 0.6,
+          "tagRecall": 1,
+          "objectPrecision": 0.1326530612244898,
+          "objectRecall": 0.7647058823529411,
+          "hospital": 0,
+          "forbiddenIdentity": 0,
+          "corrections": 21,
+          "p50Ms": 1355,
+          "p95Ms": 1517,
+          "stories": {
+            "MS11": 71,
+            "MS21": 14,
+            "MS13": 7
+          }
+        },
+        "holdout": {
+          "images": 49,
+          "decided": 31,
+          "exact": 14,
+          "adjacent": 2,
+          "wrong": 15,
+          "unclassified": 18,
+          "placePrecision": 0.45161290322580644,
+          "coverage": 0.6326530612244898,
+          "tagPrecision": 0.4,
+          "tagRecall": 0.6,
+          "objectPrecision": 0.06451612903225806,
+          "objectRecall": 0.4444444444444444,
+          "hospital": 1,
+          "forbiddenIdentity": 0,
+          "corrections": 15,
+          "p50Ms": 1386,
+          "p95Ms": 1508,
+          "stories": {
+            "MS11": 36,
+            "none": 1,
+            "MS21": 7,
+            "MS13": 5
+          }
+        },
+        "all": {
+          "images": 141,
+          "decided": 90,
+          "exact": 47,
+          "adjacent": 7,
+          "wrong": 36,
+          "unclassified": 51,
+          "placePrecision": 0.5222222222222223,
+          "coverage": 0.6382978723404256,
+          "tagPrecision": 0.5333333333333333,
+          "tagRecall": 0.8571428571428571,
+          "objectPrecision": 0.10625,
+          "objectRecall": 0.6538461538461539,
+          "hospital": 1,
+          "forbiddenIdentity": 0,
+          "corrections": 36,
+          "p50Ms": 1360,
+          "p95Ms": 1509,
+          "stories": {
+            "MS11": 107,
+            "none": 1,
+            "MS21": 21,
+            "MS13": 12
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "85a2b99ae727205c",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1549,
+          "hospital": false
+        },
+        {
+          "id": "68c1becb436b434e",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "책"
+          ],
+          "ms": 1513,
+          "hospital": false
+        },
+        {
+          "id": "ffc8d792fc86acd3",
+          "split": "dev",
+          "place": "library",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "책"
+          ],
+          "ms": 1473,
+          "hospital": false
+        },
+        {
+          "id": "2f8b85cc46190c73",
+          "split": "holdout",
+          "place": "library",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [],
+          "objects": [
+            "책",
+            "운동용품"
+          ],
+          "ms": 1448,
+          "hospital": false
+        },
+        {
+          "id": "37622dc299c608b4",
+          "split": "holdout",
+          "place": "hospital_corridor",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1420,
+          "hospital": true
+        },
+        {
+          "id": "b6903291010a191d",
+          "split": "dev",
+          "place": "library",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "책"
+          ],
+          "ms": 1466,
+          "hospital": false
+        },
+        {
+          "id": "206552c2bcf9983b",
+          "split": "holdout",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "자전거"
+          ],
+          "ms": 1509,
+          "hospital": false
+        },
+        {
+          "id": "576916d654d0123d",
+          "split": "dev",
+          "place": "cafe",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "컵"
+          ],
+          "ms": 1372,
+          "hospital": false
+        },
+        {
+          "id": "8953fc4790dd0269",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1365,
+          "hospital": false
+        },
+        {
+          "id": "702786bddb90e123",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1371,
+          "hospital": false
+        },
+        {
+          "id": "e41817ef31f8d645",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [],
+          "ms": 1356,
+          "hospital": false
+        },
+        {
+          "id": "a7b1aa85a047f30f",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [],
+          "ms": 1306,
+          "hospital": false
+        },
+        {
+          "id": "0b0f6a7678c316a4",
+          "split": "holdout",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식",
+            "가방",
+            "사진첩"
+          ],
+          "ms": 1313,
+          "hospital": false
+        },
+        {
+          "id": "3df7bd41a88946e7",
+          "split": "holdout",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [],
+          "ms": 1394,
+          "hospital": false
+        },
+        {
+          "id": "2b70c0fc0d103001",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1380,
+          "hospital": false
+        },
+        {
+          "id": "927f1df2b7620ae7",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "편지"
+          ],
+          "ms": 1378,
+          "hospital": false
+        },
+        {
+          "id": "3d2a1a54d80a7a34",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1342,
+          "hospital": false
+        },
+        {
+          "id": "85dd669199f5c6c1",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "컵"
+          ],
+          "ms": 1325,
+          "hospital": false
+        },
+        {
+          "id": "d112c5510741cf8a",
+          "split": "dev",
+          "place": "park",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1345,
+          "hospital": false
+        },
+        {
+          "id": "f990ac0144f357d5",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1382,
+          "hospital": false
+        },
+        {
+          "id": "5b41fa786b5a8947",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1428,
+          "hospital": false
+        },
+        {
+          "id": "403b4a08f3866fa4",
+          "split": "dev",
+          "place": "park",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1355,
+          "hospital": false
+        },
+        {
+          "id": "4c7c0f50591aa51b",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1550,
+          "hospital": false
+        },
+        {
+          "id": "2429d51add885f85",
+          "split": "holdout",
+          "place": "school_gym",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "편지",
+            "사진첩"
+          ],
+          "ms": 1416,
+          "hospital": false
+        },
+        {
+          "id": "2cdf308ed77aad2f",
+          "split": "holdout",
+          "place": "beach",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1353,
+          "hospital": false
+        },
+        {
+          "id": "0bee3391fbec6ea3",
+          "split": "holdout",
+          "place": "beach",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1427,
+          "hospital": false
+        },
+        {
+          "id": "efe2b6a51da57a40",
+          "split": "dev",
+          "place": "beach",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1503,
+          "hospital": false
+        },
+        {
+          "id": "10659d8584120158",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "자전거"
+          ],
+          "ms": 1413,
+          "hospital": false
+        },
+        {
+          "id": "bd63fca22ecf98f2",
+          "split": "dev",
+          "place": "beach",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1303,
+          "hospital": false
+        },
+        {
+          "id": "09a84a2b8937f5e7",
+          "split": "holdout",
+          "place": "beach",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1471,
+          "hospital": false
+        },
+        {
+          "id": "d237b94aab531244",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1256,
+          "hospital": false
+        },
+        {
+          "id": "a069d1eb472b6c4e",
+          "split": "dev",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [],
+          "ms": 1316,
+          "hospital": false
+        },
+        {
+          "id": "862951d9ab2713a5",
+          "split": "dev",
+          "place": "home",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1355,
+          "hospital": false
+        },
+        {
+          "id": "f16f370b86c8192b",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "악기"
+          ],
+          "ms": 1347,
+          "hospital": false
+        },
+        {
+          "id": "64bf13173f7ffd42",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "편지",
+            "책",
+            "사진첩"
+          ],
+          "ms": 1399,
+          "hospital": false
+        },
+        {
+          "id": "23a64ca34bdf955b",
+          "split": "holdout",
+          "place": "library",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "책",
+            "운동용품",
+            "사진첩",
+            "편지"
+          ],
+          "ms": 1386,
+          "hospital": false
+        },
+        {
+          "id": "ffd9db28033720ad",
+          "split": "dev",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1341,
+          "hospital": false
+        },
+        {
+          "id": "6f627520eb4c0722",
+          "split": "dev",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1471,
+          "hospital": false
+        },
+        {
+          "id": "5eea4da292ebfc42",
+          "split": "dev",
+          "place": "office",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [],
+          "ms": 1250,
+          "hospital": false
+        },
+        {
+          "id": "0a6ca3993911898f",
+          "split": "holdout",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "악기"
+          ],
+          "ms": 1435,
+          "hospital": false
+        },
+        {
+          "id": "a6ff2be7194249c9",
+          "split": "dev",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1287,
+          "hospital": false
+        },
+        {
+          "id": "2d8c5de7579f5b3b",
+          "split": "holdout",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "책",
+            "악기",
+            "사진첩"
+          ],
+          "ms": 1322,
+          "hospital": false
+        },
+        {
+          "id": "a00bfb4168227add",
+          "split": "dev",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "자전거"
+          ],
+          "ms": 1371,
+          "hospital": false
+        },
+        {
+          "id": "0332750dd6a4517f",
+          "split": "holdout",
+          "place": "school_gym",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "rain",
+            "snow"
+          ],
+          "objects": [],
+          "ms": 1421,
+          "hospital": false
+        },
+        {
+          "id": "854465a6b85a3356",
+          "split": "dev",
+          "place": "school_gym",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "사진첩"
+          ],
+          "ms": 1309,
+          "hospital": false
+        },
+        {
+          "id": "317f6a94787731f4",
+          "split": "holdout",
+          "place": "school_gym",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "사진첩"
+          ],
+          "ms": 1432,
+          "hospital": false
+        },
+        {
+          "id": "228400512505cf6a",
+          "split": "holdout",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "티켓"
+          ],
+          "ms": 1394,
+          "hospital": false
+        },
+        {
+          "id": "2482bbc068df1823",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1335,
+          "hospital": false
+        },
+        {
+          "id": "489080b7e1f53633",
+          "split": "dev",
+          "place": "bus",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1425,
+          "hospital": false
+        },
+        {
+          "id": "9eaf66c95fd765a5",
+          "split": "dev",
+          "place": "bus",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1294,
+          "hospital": false
+        },
+        {
+          "id": "0ceac3864adc180d",
+          "split": "holdout",
+          "place": "bus",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1306,
+          "hospital": false
+        },
+        {
+          "id": "2eb0ca17969d1b47",
+          "split": "holdout",
+          "place": "bus",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1418,
+          "hospital": false
+        },
+        {
+          "id": "3892e492feba881e",
+          "split": "holdout",
+          "place": "bus",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1375,
+          "hospital": false
+        },
+        {
+          "id": "059f1eda5a5ae4e0",
+          "split": "holdout",
+          "place": "bus",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자동차",
+            "자전거"
+          ],
+          "ms": 1387,
+          "hospital": false
+        },
+        {
+          "id": "c1a53aee73383157",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1414,
+          "hospital": false
+        },
+        {
+          "id": "172d2f6c637eb870",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1455,
+          "hospital": false
+        },
+        {
+          "id": "971e53145cb20e7a",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "가방",
+            "음식"
+          ],
+          "ms": 1324,
+          "hospital": false
+        },
+        {
+          "id": "3e5aa468030db16a",
+          "split": "holdout",
+          "place": "market",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "가방",
+            "음식"
+          ],
+          "ms": 1321,
+          "hospital": false
+        },
+        {
+          "id": "383baedd2cdea8c6",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "자전거",
+            "자동차"
+          ],
+          "ms": 1313,
+          "hospital": false
+        },
+        {
+          "id": "2d33f1c1caa175d3",
+          "split": "holdout",
+          "place": "market",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식",
+            "악기"
+          ],
+          "ms": 1340,
+          "hospital": false
+        },
+        {
+          "id": "610d5fc37c9a1bd2",
+          "split": "dev",
+          "place": "school_gym",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1360,
+          "hospital": false
+        },
+        {
+          "id": "8a45990a8357d264",
+          "split": "dev",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "night"
+          ],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1364,
+          "hospital": false
+        },
+        {
+          "id": "dccec2f0e42d1634",
+          "split": "dev",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "자동차",
+            "티켓",
+            "사진첩",
+            "운동용품"
+          ],
+          "ms": 1299,
+          "hospital": false
+        },
+        {
+          "id": "f728dfb3c7edd684",
+          "split": "dev",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "가방"
+          ],
+          "ms": 1377,
+          "hospital": false
+        },
+        {
+          "id": "1fa6bed930e19de4",
+          "split": "holdout",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "자동차",
+            "사진첩"
+          ],
+          "ms": 1351,
+          "hospital": false
+        },
+        {
+          "id": "c4fddc2aa1513b87",
+          "split": "dev",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "가방",
+            "사진첩",
+            "운동용품",
+            "장난감"
+          ],
+          "ms": 1565,
+          "hospital": false
+        },
+        {
+          "id": "ca4748f4cf2e573a",
+          "split": "dev",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "악기"
+          ],
+          "ms": 1406,
+          "hospital": false
+        },
+        {
+          "id": "251bd86434ef19fd",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "악기"
+          ],
+          "ms": 1376,
+          "hospital": false
+        },
+        {
+          "id": "00811daeb9cfb77b",
+          "split": "holdout",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "장난감",
+            "사진첩"
+          ],
+          "ms": 1427,
+          "hospital": false
+        },
+        {
+          "id": "9686ebd6b62759e4",
+          "split": "dev",
+          "place": "home",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "가방",
+            "책"
+          ],
+          "ms": 1334,
+          "hospital": false
+        },
+        {
+          "id": "2a19c30804bdf21a",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "장난감",
+            "가방"
+          ],
+          "ms": 1338,
+          "hospital": false
+        },
+        {
+          "id": "ad50d7c8de6f924d",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "가방",
+            "책"
+          ],
+          "ms": 1347,
+          "hospital": false
+        },
+        {
+          "id": "34385b7a020b477d",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1341,
+          "hospital": false
+        },
+        {
+          "id": "b409acbce269dd43",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "night"
+          ],
+          "objects": [],
+          "ms": 1315,
+          "hospital": false
+        },
+        {
+          "id": "1af4edad154b97b0",
+          "split": "holdout",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "night"
+          ],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1465,
+          "hospital": false
+        },
+        {
+          "id": "9280d4863b0dca09",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "night"
+          ],
+          "objects": [],
+          "ms": 1524,
+          "hospital": false
+        },
+        {
+          "id": "7b8d7cd37f127f2f",
+          "split": "dev",
+          "place": "station",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "night"
+          ],
+          "objects": [],
+          "ms": 1321,
+          "hospital": false
+        },
+        {
+          "id": "17ce0076ecd9a3ac",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "night"
+          ],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1335,
+          "hospital": false
+        },
+        {
+          "id": "03bc26f3afe3ba3c",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "night"
+          ],
+          "objects": [],
+          "ms": 1312,
+          "hospital": false
+        },
+        {
+          "id": "f5542712efd9c5d3",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식"
+          ],
+          "ms": 1342,
+          "hospital": false
+        },
+        {
+          "id": "778b5416aa74febf",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식"
+          ],
+          "ms": 1317,
+          "hospital": false
+        },
+        {
+          "id": "d33dab18f95fcf94",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식"
+          ],
+          "ms": 1443,
+          "hospital": false
+        },
+        {
+          "id": "89cfcb9cde4d5bed",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식"
+          ],
+          "ms": 1323,
+          "hospital": false
+        },
+        {
+          "id": "deebbac6030882ce",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식"
+          ],
+          "ms": 1296,
+          "hospital": false
+        },
+        {
+          "id": "1159b60e45cdccbf",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1387,
+          "hospital": false
+        },
+        {
+          "id": "7c27a1a73a599cac",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1297,
+          "hospital": false
+        },
+        {
+          "id": "2651ea6419e3e913",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1359,
+          "hospital": false
+        },
+        {
+          "id": "9c1b7e877df2a7eb",
+          "split": "dev",
+          "place": "cafe",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "컵",
+            "장난감"
+          ],
+          "ms": 1292,
+          "hospital": false
+        },
+        {
+          "id": "7aa866dfaea81dd5",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1353,
+          "hospital": false
+        },
+        {
+          "id": "019721a7cb8ed70e",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1508,
+          "hospital": false
+        },
+        {
+          "id": "667ed86d8493a644",
+          "split": "dev",
+          "place": "beach",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "rain"
+          ],
+          "objects": [],
+          "ms": 1309,
+          "hospital": false
+        },
+        {
+          "id": "28b755a26b31c1b7",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1395,
+          "hospital": false
+        },
+        {
+          "id": "e3b2016c5c4bce91",
+          "split": "dev",
+          "place": "street",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1434,
+          "hospital": false
+        },
+        {
+          "id": "c23b7480d7955871",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "자동차",
+            "사진첩"
+          ],
+          "ms": 1354,
+          "hospital": false
+        },
+        {
+          "id": "026c7002dff62241",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "자전거"
+          ],
+          "ms": 1319,
+          "hospital": false
+        },
+        {
+          "id": "931ffa29673ecb20",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1357,
+          "hospital": false
+        },
+        {
+          "id": "addd0e7c02b7704e",
+          "split": "dev",
+          "place": "street",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "night"
+          ],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1437,
+          "hospital": false
+        },
+        {
+          "id": "608b551bf5eba838",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "사진첩",
+            "운동용품"
+          ],
+          "ms": 1359,
+          "hospital": false
+        },
+        {
+          "id": "905f5f812db3fb08",
+          "split": "dev",
+          "place": "school_gym",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "티켓",
+            "편지"
+          ],
+          "ms": 1505,
+          "hospital": false
+        },
+        {
+          "id": "0804ee1cdd0c89d1",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "자전거"
+          ],
+          "ms": 1447,
+          "hospital": false
+        },
+        {
+          "id": "424accb750e5da30",
+          "split": "dev",
+          "place": "street",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [
+            "night"
+          ],
+          "objects": [],
+          "ms": 1325,
+          "hospital": false
+        },
+        {
+          "id": "13b200847f441c98",
+          "split": "holdout",
+          "place": "street",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1371,
+          "hospital": false
+        },
+        {
+          "id": "86bba85febd73250",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1355,
+          "hospital": false
+        },
+        {
+          "id": "69696a49241dab2b",
+          "split": "dev",
+          "place": "street",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자전거"
+          ],
+          "ms": 1367,
+          "hospital": false
+        },
+        {
+          "id": "bce57ccb5c065a64",
+          "split": "dev",
+          "place": "home",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1229,
+          "hospital": false
+        },
+        {
+          "id": "f359636bf0fd627c",
+          "split": "dev",
+          "place": "home",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1390,
+          "hospital": false
+        },
+        {
+          "id": "8dbd8178b8714a1b",
+          "split": "dev",
+          "place": "home",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1349,
+          "hospital": false
+        },
+        {
+          "id": "1ecea6958ed7ece9",
+          "split": "holdout",
+          "place": "warehouse",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1488,
+          "hospital": false
+        },
+        {
+          "id": "331970d46e187c58",
+          "split": "holdout",
+          "place": "home",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩",
+            "악기",
+            "운동용품",
+            "책"
+          ],
+          "ms": 1570,
+          "hospital": false
+        },
+        {
+          "id": "d19ff52340e7469f",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "악기",
+            "사진첩"
+          ],
+          "ms": 1312,
+          "hospital": false
+        },
+        {
+          "id": "70ffa6e340234d4b",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [],
+          "ms": 1322,
+          "hospital": false
+        },
+        {
+          "id": "06a0a8e8b4246008",
+          "split": "holdout",
+          "place": "beach",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "자동차"
+          ],
+          "ms": 1338,
+          "hospital": false
+        },
+        {
+          "id": "629d63c870f9299d",
+          "split": "dev",
+          "place": "park",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "사진첩",
+            "자전거"
+          ],
+          "ms": 1400,
+          "hospital": false
+        },
+        {
+          "id": "7989957a4f0e5d9b",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1360,
+          "hospital": false
+        },
+        {
+          "id": "964a9e53833b7b4b",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [],
+          "ms": 1356,
+          "hospital": false
+        },
+        {
+          "id": "dd3eb6e486575746",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "snow"
+          ],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1354,
+          "hospital": false
+        },
+        {
+          "id": "3cd8d85e9ed405bd",
+          "split": "holdout",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1342,
+          "hospital": false
+        },
+        {
+          "id": "73466e9cae800e17",
+          "split": "dev",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "장난감"
+          ],
+          "ms": 1361,
+          "hospital": false
+        },
+        {
+          "id": "549a055996f7a2c2",
+          "split": "dev",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1327,
+          "hospital": false
+        },
+        {
+          "id": "ca79c0cd1463d96f",
+          "split": "dev",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "rain"
+          ],
+          "objects": [
+            "장난감",
+            "사진첩"
+          ],
+          "ms": 1298,
+          "hospital": false
+        },
+        {
+          "id": "b5fb980997dc5cfe",
+          "split": "dev",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1517,
+          "hospital": false
+        },
+        {
+          "id": "19f1b8b431f9c5ce",
+          "split": "holdout",
+          "place": "schoolyard",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "자전거",
+            "악기"
+          ],
+          "ms": 1367,
+          "hospital": false
+        },
+        {
+          "id": "2348f758886fa44b",
+          "split": "holdout",
+          "place": "convenience_store",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "사진첩",
+            "운동용품"
+          ],
+          "ms": 1389,
+          "hospital": false
+        },
+        {
+          "id": "8fd6be956812e627",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1375,
+          "hospital": false
+        },
+        {
+          "id": "ffbfa8c7538939d3",
+          "split": "dev",
+          "place": "restaurant",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "음식",
+            "컵",
+            "사진첩"
+          ],
+          "ms": 1508,
+          "hospital": false
+        },
+        {
+          "id": "4ce041f60d35a45a",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1505,
+          "hospital": false
+        },
+        {
+          "id": "aa12ed8b79c5a33b",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "adjacent",
+          "tags": [
+            "meal"
+          ],
+          "objects": [],
+          "ms": 1296,
+          "hospital": false
+        },
+        {
+          "id": "59c0241a19c65a0e",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "meal"
+          ],
+          "objects": [],
+          "ms": 1309,
+          "hospital": false
+        },
+        {
+          "id": "db7f3662e7c56c8f",
+          "split": "dev",
+          "place": "home",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [],
+          "ms": 1350,
+          "hospital": false
+        },
+        {
+          "id": "baeba60c9275162f",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1429,
+          "hospital": false
+        },
+        {
+          "id": "adddf1ecf5a50d03",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "사진첩"
+          ],
+          "ms": 1376,
+          "hospital": false
+        },
+        {
+          "id": "a6fc8210f537819c",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "운동용품",
+            "장난감",
+            "사진첩",
+            "음식"
+          ],
+          "ms": 1300,
+          "hospital": false
+        },
+        {
+          "id": "8414362a4897961f",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [
+            "meal"
+          ],
+          "objects": [
+            "사진첩",
+            "음식",
+            "운동용품"
+          ],
+          "ms": 1327,
+          "hospital": false
+        },
+        {
+          "id": "f3a95991cd1ca8a9",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "컵"
+          ],
+          "ms": 1326,
+          "hospital": false
+        },
+        {
+          "id": "f219073cc0f08d00",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "사진첩",
+            "악기"
+          ],
+          "ms": 1373,
+          "hospital": false
+        },
+        {
+          "id": "de0bd8c94c5a39fb",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "티켓"
+          ],
+          "ms": 1383,
+          "hospital": false
+        },
+        {
+          "id": "d2b05ef309ce8dbb",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "티켓",
+            "컵",
+            "사진첩"
+          ],
+          "ms": 1370,
+          "hospital": false
+        },
+        {
+          "id": "65b7747aff086734",
+          "split": "dev",
+          "place": "classroom",
+          "decided": true,
+          "verdict": "wrong",
+          "tags": [],
+          "objects": [
+            "컵",
+            "악기",
+            "사진첩"
+          ],
+          "ms": 1388,
+          "hospital": false
+        },
+        {
+          "id": "3b81c7b23539867b",
+          "split": "holdout",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [],
+          "ms": 1295,
+          "hospital": false
+        },
+        {
+          "id": "db9069e437fee610",
+          "split": "dev",
+          "place": "unspecified",
+          "decided": false,
+          "verdict": "unclassified",
+          "tags": [],
+          "objects": [
+            "운동용품"
+          ],
+          "ms": 1327,
+          "hospital": false
+        },
+        {
+          "id": "77f24fcd84cb85c3",
+          "split": "dev",
+          "place": "market",
+          "decided": true,
+          "verdict": "exact",
+          "tags": [],
+          "objects": [
+            "자전거"
+          ],
+          "ms": 1315,
+          "hospital": false
+        }
+      ]
+    },
+    {
+      "name": "siglip2-base-patch16-224-uint8",
+      "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+      "dtype": "uint8",
+      "device": "wasm",
+      "browser": "desktop-edge",
+      "loadMs": 14566,
+      "bytes": 412411243,
+      "files": [
+        {
+          "file": "config.json",
+          "total": 435
+        },
+        {
+          "file": "preprocessor_config.json",
+          "total": 394
+        },
+        {
+          "file": "tokenizer_config.json",
+          "total": 47240
+        },
+        {
+          "file": "tokenizer.json",
+          "total": 34363039
+        },
+        {
+          "file": "onnx/model_uint8.onnx",
+          "total": 378000135
+        }
+      ],
+      "error": "page.evaluate: RangeError: Invalid array length\n    at padHelper (http://127.0.0.1:5173/node_modules/@huggingface/transformers/dist/transformers.web.js?v=7a988aff:11275:21)\n    at closure._call (http://127.0.0.1:5173/node_modules/@huggingface/transformers/dist/transformers.web.js?v=7a988aff:11476:13)\n    at closure [as tokenizer] (http://127.0.0.1:5173/node_modules/@huggingface/transformers/dist/transformers.web.js?v=7a988aff:165:24)\n    at closure._call (http://127.0.0.1:5173/node_modules/@huggingface/transformers/dist/transformers.web.js?v=7a988aff:30229:30)\n    at async Object.classify (http://127.0.0.1:5173/src/dev-eval.ts:22:23)\n    at async eval (eval at evaluate (:370:30), <anonymous>:4:29)\n    at async <anonymous>:381:23",
+      "completed": 0
+    }
+  ]
+}

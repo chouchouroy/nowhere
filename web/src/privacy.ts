@@ -1,7 +1,7 @@
 import { localResume, readRetired } from "../../poc/phase1b/005/engine/guard.mjs";
 import { changedLifeRefs } from "../../poc/phase1b/005/engine/life.mjs";
 import { packagePhotoIds } from "../../poc/phase1b/005/engine/import-policy.mjs";
-import { anyPhotoBlob, commitProfile, deleteMatchingPackages, forgetStoredPhoto, raiseHold, readPackage, readWithdrawal, vaultGate, type PackageRow } from "./vault";
+import { boundPhotosPlayable, commitProfile, deleteMatchingPackages, forgetStoredPhoto, raiseHold, readPackage, readWithdrawal, retireBoundPhoto, vaultGate, type PackageRow } from "./vault";
 
 type BoundLife = {
   name?: string | null;
@@ -90,7 +90,7 @@ export async function packageGate(hash: string): Promise<"ok" | "retired" | "unc
   if (!row.value) return "absent";
   const ids = packagePhotoIds(row.value);
   if (!ids.length) return "absent";
-  const present = await anyPhotoBlob(ids);
+  const present = await boundPhotosPlayable(ids);
   if (!present.ok) return "uncertain";
   if (!present.value) return "absent";
   return "ok";
@@ -124,6 +124,16 @@ export async function retireLifeRefs(changed: string[]) {
   if (!changed.length) return { ok: true as const, retired: [] as string[] };
   const ids = new Set(changed);
   return retireWhere((_bound, _photos, row) => (row.pkg?.lifeRefs ?? []).some(ref => ids.has(ref)));
+}
+
+export async function excludePhoto(id: string) {
+  const removed = await retireBoundPhoto(id);
+  if (!removed.ok) return { ok: false as const, retired: [] as string[], reason: removed.reason, partial: false as const };
+  if (removed.value.length) {
+    await markRetired(removed.value);
+    announce(removed.value);
+  }
+  return { ok: true as const, retired: removed.value, partial: false as const };
 }
 
 export async function forgetPhoto(id: string) {

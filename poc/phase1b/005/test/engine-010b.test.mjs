@@ -10,6 +10,8 @@ test("Takeout photoTakenTime is distinct from EXIF and file time", () => {
   assert.deepEqual(chooseCapture({ exif: "2014-01-02", takeout, fileModified: "2020-01-01" }), { capturedAt: "2014-01-02", dateSource: "exif" });
   assert.deepEqual(chooseCapture({ takeout, fileModified: "2020-01-01" }), { capturedAt: "2015-12-15", dateSource: "takeout_photo_taken" });
   assert.equal(readTakeoutDate({ title: "other.jpg", photoTakenTime: { timestamp: "1450137600" } }, "door.jpg").status, "uncertain");
+  assert.equal(readTakeoutDate({ photoTakenTime: { timestamp: "1450137600" } }, "door.jpg").status, "uncertain");
+  assert.equal(readTakeoutDate({ title: "", photoTakenTime: { timestamp: "1450137600" } }, "door.jpg").status, "uncertain");
   assert.equal(readTakeoutDate({ title: "door.jpg", creationTime: { timestamp: "1450137600" } }, "door.jpg").status, "uncertain");
   assert.deepEqual(chooseCapture({ fileModified: "2020-01-01" }), { capturedAt: null, dateSource: "missing" });
 });

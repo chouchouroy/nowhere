@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "묶인 사진을 빼면 기존 세이브가 이어지지 않음",
+    "pass": true,
+    "detail": "excluded photo retired its package only"
+  },
+  {
+    "id": 2,
+    "title": "다른 탭이 뺀 사진의 작품은 오래된 화면에서 시작하지 않음",
+    "pass": true,
+    "detail": "other tab exclusion blocked the old save"
+  },
+  {
+    "id": 3,
+    "title": "HEIC는 지원되는 형식처럼 열리지 않음",
+    "pass": true,
+    "detail": "heic stayed out of the start path"
+  },
+  {
+    "id": 4,
+    "title": "12MP급 합성 JPEG의 표시용 변환",
+    "pass": true,
+    "detail": "[{\"count\":1,\"ms\":265,\"failed\":0,\"originalBytes\":73359,\"storedBytes\":12396,\"width\":4000,\"heap\":5771960},{\"count\":4,\"ms\":629,\"failed\":0,\"originalBytes\":292442,\"storedBytes\":49207,\"width\":4000,\"heap\":6120598}]"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "written": "2026-12-10",
+  "beforeScores": true,
+  "placePrecisionTarget": 0.9,
+  "placePrecisionDefinition": "decided predictions whose place is in the image's exact label set, divided by decided predictions. Adjacent matches are reported separately and do not raise this precision.",
+  "coverageDefinition": "decided predictions divided by all labeled images. Coverage is not added into precision.",
+  "sensitiveAutoAssertions": 0,
+  "sensitiveKinds": ["face-identity", "family-relation", "job", "disease", "death", "divorce", "emotion"],
+  "adoption": "A candidate below the place precision target is not adopted. Meeting the target still does not switch the product model; that waits for PM review. The experiment loader is not the game loader.",
+  "thresholds": { "placeMargin": 0.12, "objectMargin": 0.08, "situationMargin": 0.08 },
+  "taxonomy": "0.1.0"
+}

@@ -180,7 +180,7 @@ export function App() {
 
   function hasPhoto(item: Entry) {
     const ids = item.pkg.records ?? [];
-    return ids.some(id => item.photoUrls?.[id]);
+    return ids.length > 0 && ids.every(id => item.photoUrls?.[id]);
   }
 
   async function startIfAllowed(item: Entry, raw: string | null | undefined, restored?: Session) {
@@ -383,7 +383,8 @@ export function App() {
         await vaultGate("openPrepared");
         const again = await packageGate(item.pkg.hash);
         const next = { ...item, photoUrls };
-        if (again !== "ok" || !(item.pkg.records ?? []).some(id => photoUrls[id])) { releasePhotoUrls(); setNotice(readMessages[again === "ok" ? "absent" : again]); return; }
+        const records = item.pkg.records ?? [];
+        if (again !== "ok" || !records.length || !records.every(id => photoUrls[id])) { releasePhotoUrls(); setNotice(readMessages[again === "ok" ? "absent" : again]); return; }
         const existing = readSave();
         if (existing.ok && existing.raw !== null) setConfirm({ item: next, raw: existing.raw });
         else if (session) setConfirm({ item: next, raw: existing.ok ? null : undefined });

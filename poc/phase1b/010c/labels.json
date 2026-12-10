@@ -1,0 +1,1380 @@
+[
+  {
+    "id": "85a2b99ae727205c",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "68c1becb436b434e",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "ffc8d792fc86acd3",
+    "exact": [
+      "library"
+    ],
+    "adjacent": [],
+    "objects": [
+      "책"
+    ],
+    "situations": []
+  },
+  {
+    "id": "2f8b85cc46190c73",
+    "exact": [
+      "office"
+    ],
+    "adjacent": [
+      "library"
+    ],
+    "objects": [
+      "책"
+    ],
+    "situations": []
+  },
+  {
+    "id": "37622dc299c608b4",
+    "exact": [],
+    "adjacent": [
+      "office"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "b6903291010a191d",
+    "exact": [
+      "library"
+    ],
+    "adjacent": [],
+    "objects": [
+      "책",
+      "가방"
+    ],
+    "situations": []
+  },
+  {
+    "id": "206552c2bcf9983b",
+    "exact": [
+      "cafe"
+    ],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "576916d654d0123d",
+    "exact": [
+      "cafe"
+    ],
+    "adjacent": [],
+    "objects": [
+      "컵"
+    ],
+    "situations": []
+  },
+  {
+    "id": "8953fc4790dd0269",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "cafe"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "702786bddb90e123",
+    "exact": [
+      "cafe"
+    ],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "e41817ef31f8d645",
+    "exact": [],
+    "adjacent": [
+      "cafe",
+      "street"
+    ],
+    "objects": [
+      "자동차"
+    ],
+    "situations": []
+  },
+  {
+    "id": "a7b1aa85a047f30f",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "cafe",
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "0b0f6a7678c316a4",
+    "exact": [
+      "cafe"
+    ],
+    "adjacent": [
+      "restaurant",
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "3df7bd41a88946e7",
+    "exact": [],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2b70c0fc0d103001",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "927f1df2b7620ae7",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "3d2a1a54d80a7a34",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "cafe"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "85dd669199f5c6c1",
+    "exact": [
+      "library"
+    ],
+    "adjacent": [],
+    "objects": [
+      "책"
+    ],
+    "situations": []
+  },
+  {
+    "id": "d112c5510741cf8a",
+    "exact": [
+      "park"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "f990ac0144f357d5",
+    "exact": [
+      "park"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "5b41fa786b5a8947",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "403b4a08f3866fa4",
+    "exact": [
+      "park"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "4c7c0f50591aa51b",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2429d51add885f85",
+    "exact": [
+      "park"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2cdf308ed77aad2f",
+    "exact": [
+      "beach"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "0bee3391fbec6ea3",
+    "exact": [
+      "beach"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "efe2b6a51da57a40",
+    "exact": [
+      "beach"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "10659d8584120158",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "bd63fca22ecf98f2",
+    "exact": [
+      "beach"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "09a84a2b8937f5e7",
+    "exact": [
+      "beach"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "d237b94aab531244",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "a069d1eb472b6c4e",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "862951d9ab2713a5",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "f16f370b86c8192b",
+    "exact": [
+      "office"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "64bf13173f7ffd42",
+    "exact": [
+      "office"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "23a64ca34bdf955b",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "office"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "ffd9db28033720ad",
+    "exact": [
+      "classroom"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "6f627520eb4c0722",
+    "exact": [
+      "classroom"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "5eea4da292ebfc42",
+    "exact": [],
+    "adjacent": [
+      "classroom",
+      "home"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "0a6ca3993911898f",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "장난감"
+    ],
+    "situations": []
+  },
+  {
+    "id": "a6ff2be7194249c9",
+    "exact": [
+      "classroom"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2d8c5de7579f5b3b",
+    "exact": [
+      "classroom"
+    ],
+    "adjacent": [],
+    "objects": [
+      "책"
+    ],
+    "situations": []
+  },
+  {
+    "id": "a00bfb4168227add",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "0332750dd6a4517f",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "854465a6b85a3356",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "317f6a94787731f4",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "228400512505cf6a",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2482bbc068df1823",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "489080b7e1f53633",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "9eaf66c95fd765a5",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "0ceac3864adc180d",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2eb0ca17969d1b47",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "3892e492feba881e",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "059f1eda5a5ae4e0",
+    "exact": [
+      "bus"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "c1a53aee73383157",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "172d2f6c637eb870",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "971e53145cb20e7a",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "3e5aa468030db16a",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "383baedd2cdea8c6",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "2d33f1c1caa175d3",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "610d5fc37c9a1bd2",
+    "exact": [
+      "convenience_store"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "8a45990a8357d264",
+    "exact": [
+      "convenience_store"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "dccec2f0e42d1634",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [
+      "자동차"
+    ],
+    "situations": []
+  },
+  {
+    "id": "f728dfb3c7edd684",
+    "exact": [
+      "convenience_store"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "1fa6bed930e19de4",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [
+      "자동차"
+    ],
+    "situations": []
+  },
+  {
+    "id": "c4fddc2aa1513b87",
+    "exact": [
+      "convenience_store"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "ca4748f4cf2e573a",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "251bd86434ef19fd",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "00811daeb9cfb77b",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "9686ebd6b62759e4",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2a19c30804bdf21a",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "ad50d7c8de6f924d",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "34385b7a020b477d",
+    "exact": [],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "b409acbce269dd43",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "1af4edad154b97b0",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "9280d4863b0dca09",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "7b8d7cd37f127f2f",
+    "exact": [
+      "station"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "17ce0076ecd9a3ac",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "03bc26f3afe3ba3c",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "f5542712efd9c5d3",
+    "exact": [],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "778b5416aa74febf",
+    "exact": [],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "d33dab18f95fcf94",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "89cfcb9cde4d5bed",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "deebbac6030882ce",
+    "exact": [],
+    "adjacent": [],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "1159b60e45cdccbf",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "7c27a1a73a599cac",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2651ea6419e3e913",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "9c1b7e877df2a7eb",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "7aa866dfaea81dd5",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "019721a7cb8ed70e",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "667ed86d8493a644",
+    "exact": [
+      "beach"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "28b755a26b31c1b7",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "e3b2016c5c4bce91",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [
+      "자동차"
+    ],
+    "situations": []
+  },
+  {
+    "id": "c23b7480d7955871",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [
+      "자동차"
+    ],
+    "situations": []
+  },
+  {
+    "id": "026c7002dff62241",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [
+      "자전거"
+    ],
+    "situations": []
+  },
+  {
+    "id": "931ffa29673ecb20",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "addd0e7c02b7704e",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "608b551bf5eba838",
+    "exact": [
+      "park"
+    ],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "905f5f812db3fb08",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "0804ee1cdd0c89d1",
+    "exact": [
+      "park"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "424accb750e5da30",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "night"
+    ]
+  },
+  {
+    "id": "13b200847f441c98",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "86bba85febd73250",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "69696a49241dab2b",
+    "exact": [
+      "street"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "bce57ccb5c065a64",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "f359636bf0fd627c",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "8dbd8178b8714a1b",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "1ecea6958ed7ece9",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [
+      "책"
+    ],
+    "situations": []
+  },
+  {
+    "id": "331970d46e187c58",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "d19ff52340e7469f",
+    "exact": [],
+    "adjacent": [
+      "home",
+      "office"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "70ffa6e340234d4b",
+    "exact": [],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "06a0a8e8b4246008",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "629d63c870f9299d",
+    "exact": [],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "7989957a4f0e5d9b",
+    "exact": [],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "964a9e53833b7b4b",
+    "exact": [],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "dd3eb6e486575746",
+    "exact": [],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": [
+      "snow"
+    ]
+  },
+  {
+    "id": "3cd8d85e9ed405bd",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [
+      "장난감"
+    ],
+    "situations": []
+  },
+  {
+    "id": "73466e9cae800e17",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "549a055996f7a2c2",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "ca79c0cd1463d96f",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [
+      "classroom"
+    ],
+    "objects": [
+      "장난감"
+    ],
+    "situations": []
+  },
+  {
+    "id": "b5fb980997dc5cfe",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "19f1b8b431f9c5ce",
+    "exact": [
+      "schoolyard"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "2348f758886fa44b",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "8fd6be956812e627",
+    "exact": [],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "ffbfa8c7538939d3",
+    "exact": [
+      "cafe"
+    ],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "4ce041f60d35a45a",
+    "exact": [],
+    "adjacent": [
+      "street"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "aa12ed8b79c5a33b",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "market",
+      "cafe"
+    ],
+    "objects": [
+      "음식"
+    ],
+    "situations": [
+      "meal"
+    ]
+  },
+  {
+    "id": "59c0241a19c65a0e",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "cafe"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "db7f3662e7c56c8f",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "baeba60c9275162f",
+    "exact": [
+      "restaurant"
+    ],
+    "adjacent": [
+      "home"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "adddf1ecf5a50d03",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "a6fc8210f537819c",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [
+      "classroom"
+    ],
+    "objects": [
+      "장난감"
+    ],
+    "situations": []
+  },
+  {
+    "id": "8414362a4897961f",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [
+      "restaurant"
+    ],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "f3a95991cd1ca8a9",
+    "exact": [
+      "home"
+    ],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "f219073cc0f08d00",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "de0bd8c94c5a39fb",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "d2b05ef309ce8dbb",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "65b7747aff086734",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "3b81c7b23539867b",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "db9069e437fee610",
+    "exact": [],
+    "adjacent": [],
+    "objects": [],
+    "situations": []
+  },
+  {
+    "id": "77f24fcd84cb85c3",
+    "exact": [
+      "market"
+    ],
+    "adjacent": [
+      "park"
+    ],
+    "objects": [],
+    "situations": []
+  }
+]

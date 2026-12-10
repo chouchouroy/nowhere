@@ -156,13 +156,67 @@ export async function anyPhotoBlob(ids: string[]) {
       request.onerror = () => reject(request.error);
       request.onsuccess = () => {
         const row = request.result as PhotoRow | undefined;
-        if (row?.blob) resolve(true);
+        if (row?.blob && !photoExcluded(row)) resolve(true);
         else next();
       };
     };
     next();
   }));
 }
+function photoExcluded(row: PhotoRow | undefined) {
+  const edit = row?.meta && typeof row.meta.edit === "object" && row.meta.edit ? row.meta.edit as { excluded?: boolean } : undefined;
+  return edit?.excluded === true;
+}
+
+export async function boundPhotosPlayable(ids: string[]) {
+  const wanted = [...new Set(ids.filter(id => typeof id === "string" && id.length > 0))];
+  if (!wanted.length) return { ok: true as const, value: false };
+  return run("photos", "readonly", (_store, transaction) => new Promise<boolean>((resolve, reject) => {
+    let index = 0;
+    const store = transaction.objectStore("photos");
+    const next = () => {
+      if (index >= wanted.length) { resolve(true); return; }
+      const request = store.get(wanted[index]);
+      index += 1;
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const row = request.result as PhotoRow | undefined;
+        if (!row?.blob || photoExcluded(row)) resolve(false);
+        else next();
+      };
+    };
+    next();
+  }));
+}
+
+export async function retireBoundPhoto(id: string) {
+  try { await vaultGate("retireBoundPhoto"); }
+  catch (error) { return { ok: false as const, reason: reason(error) }; }
+  return run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<string[]>((resolve, reject) => {
+    const request = transaction.objectStore("packages").getAll();
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const retired: string[] = [];
+      for (const item of request.result as PackageRow[]) {
+        const photos = item?.boundPhotos ?? item?.pkg?.records ?? [];
+        if (!photos.includes(id)) continue;
+        const hash = item.hash ?? item.pkg?.hash;
+        if (!hash) continue;
+        transaction.objectStore("packages").delete(hash);
+        retired.push(hash);
+      }
+      if (!retired.length) { resolve([]); return; }
+      const epochRequest = transaction.objectStore("profile").get(EPOCH_KEY);
+      epochRequest.onerror = () => reject(epochRequest.error);
+      epochRequest.onsuccess = () => {
+        const put = transaction.objectStore("profile").put(epochOf(epochRequest.result) + 1, EPOCH_KEY);
+        put.onerror = () => reject(put.error);
+        put.onsuccess = () => { appendJournal(transaction, retired).then(() => resolve(retired), reject); };
+      };
+    };
+  }));
+}
+
 export async function readPhoto(id: string) {
   const result = await run<PhotoRow | undefined>("photos", "readonly", store => store.get(id));
   return result.ok ? result.value ?? null : null;
@@ -240,7 +294,7 @@ export async function photoUrlsFor(ids: string[]) {
   const urls: Record<string, string> = {};
   for (const id of ids) {
     const row = await readPhoto(id);
-    if (!row?.blob) continue;
+    if (!row?.blob || photoExcluded(row)) continue;
     const url = URL.createObjectURL(row.blob);
     openUrls.push(url);
     urls[id] = url;
