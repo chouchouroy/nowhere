@@ -4,7 +4,7 @@ NOWHERE는 사용자의 사진과 생애에서 가져온 기억을 무대로 여
 
 초기 플랫폼은 웹이다. 장기 플랫폼은 웹과 Android, iOS다. 주요 사용자는 한국어 사용자다.
 
-작품마다 궁금증, 관계, 웃음, 설렘처럼 플레이를 이어 가는 힘이 다르다. 자신의 삶을 다른 관점에서 보게 되는 감정은 작품의 목적이며, 초반에 직접 설명하지 않는다.
+작품마다 궁금증, 관계, 웃음, 설렘처럼 플레이를 이어 가는 힘이 다르다. 자신의 삶을 다른 관점에서 보게 되는 감정은 작품의 목적이며, 초반에 직접 설명하지 않는다. 그 시선은 [서사 철학](docs/STORY_PHILOSOPHY.md)에 있다.
 
 ## 현재 상태
 
@@ -30,6 +30,7 @@ npm run dev
 - [docs/PRD.md](docs/PRD.md)
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)
 - [docs/NARRATIVE_DESIGN.md](docs/NARRATIVE_DESIGN.md)
+- [docs/STORY_PHILOSOPHY.md](docs/STORY_PHILOSOPHY.md)
 - [docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md)
 - [docs/AI_STRATEGY.md](docs/AI_STRATEGY.md)
 - [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md)

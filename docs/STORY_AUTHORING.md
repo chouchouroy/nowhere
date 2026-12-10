@@ -1,6 +1,6 @@
 # STORY AUTHORING
 
-상태: NOWHERE-009-A까지의 작품 저작과 양산 기준. 2026-12-08. **확정**은 민감 주제 보호 규칙과 엔진이 실제로 강제하는 필드다. 작품 수, 주제 비율, 평가 기준선은 **후보**다. 작품성과 개인화 체감은 **미확정**이며 REVIEW REQUIRED다. [콘텐츠 아키텍처](CONTENT_ARCHITECTURE.md) · [장면 연출 저작 규격](SCENE_DIRECTION.md) · [009-A 보고](../poc/phase1b/009a/REPORT.md)
+상태: NOWHERE-009-A까지의 작품 저작과 양산 기준. 2026-12-08. **확정**은 민감 주제 보호 규칙과 엔진이 실제로 강제하는 필드다. 작품 수, 주제 비율, 평가 기준선은 **후보**다. 작품성과 개인화 체감은 **미확정**이며 REVIEW REQUIRED다. 작품이 공유하는 시선은 [서사 철학](STORY_PHILOSOPHY.md)을 따른다. [콘텐츠 아키텍처](CONTENT_ARCHITECTURE.md) · [장면 연출 저작 규격](SCENE_DIRECTION.md) · [009-A 보고](../poc/phase1b/009a/REPORT.md)
 
 ## 1. 콘텐츠 철학
 

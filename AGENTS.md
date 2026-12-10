@@ -31,13 +31,14 @@ NOWHERE-010-A에서 Cursor Grok이 개인정보 철회의 비동기 경합만 �
 3. `docs/PRD.md`
 4. `docs/GAME_DESIGN.md`
 5. `docs/NARRATIVE_DESIGN.md`
-6. `docs/TECHNICAL_DESIGN.md`
-7. `docs/AI_STRATEGY.md`
-8. `docs/ART_DIRECTION.md`
-9. `docs/POC_PLAN.md`
-10. `docs/ROADMAP.md`
-11. `docs/CONTENT_ARCHITECTURE.md`
-12. `docs/STORY_AUTHORING.md`
+6. `docs/STORY_PHILOSOPHY.md`
+7. `docs/TECHNICAL_DESIGN.md`
+8. `docs/AI_STRATEGY.md`
+9. `docs/ART_DIRECTION.md`
+10. `docs/POC_PLAN.md`
+11. `docs/ROADMAP.md`
+12. `docs/CONTENT_ARCHITECTURE.md`
+13. `docs/STORY_AUTHORING.md`
 
 ## 상태 용어
 
@@ -71,7 +72,7 @@ ChatGPT는 제품 기획, 설계 책임, 구현 지시서 작성, 결과물 QA�
 
 ## 창작과 구현의 경계
 
-2026-12-08부터 작가 역할은 개발 단계의 고성능 AI와 편집자가 맡는다. 런타임 엔진은 저작된 작품을 고르고 조립하고 검증한다. 아래 문단의 LLM 작가 원칙은 개발 단계 저작에 적용한다. 장면 변형은 장소 명사만 바꾸는 치환이 아니어야 한다.
+2026-12-08부터 작가 역할은 개발 단계의 고성능 AI와 편집자가 맡는다. 런타임 엔진은 저작된 작품을 고르고 조립하고 검증한다. 아래 문단의 LLM 작가 원칙은 개발 단계 저작에 적용한다. 장면 변형은 장소 명사만 바꾸는 치환이 아니어야 한다. 작품이 공유하는 시선은 `docs/STORY_PHILOSOPHY.md`를 따른다.
 
 LLM은 대사 치환기가 아니다. 감독이자 작가다. 소프트웨어 엔진은 기억을 구조화하고, 허구와 사실을 구분하고, 인과와 복선과 중복과 이미 플레이한 내용의 불변성을 검증한다.
 
