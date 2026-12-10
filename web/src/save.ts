@@ -11,7 +11,7 @@ const SETTINGS_KEY = "nowhere.settings.v1";
 export type Settings = { mute: boolean; volume: number; textScale: number; reduceMotion: boolean };
 export const DEFAULT_SETTINGS: Settings = { mute: true, volume: 0.4, textScale: 1, reduceMotion: false };
 
-type StorageFailure = "access" | "quota" | "conflict" | "retired" | "uncertain" | "stale";
+type StorageFailure = "access" | "quota" | "conflict" | "retired" | "uncertain" | "stale" | "absent";
 type WriteResult = { ok: true; raw: string } | { ok: false; reason: StorageFailure };
 type ReadResult = { ok: true; raw: string | null } | { ok: false; reason: "access" };
 type Data = Record<string, unknown>;
@@ -217,7 +217,7 @@ async function localPackage(file: Data): Promise<Entry | "mismatch" | null> {
 
 export async function resumeSave(read = readSave()): Promise<
   { ok: true; entry: Entry; session: ReturnType<typeof restore>; raw: string }
-  | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" | "retired" | "uncertain" }> {
+  | { ok: false; reason: "empty" | "mismatch" | "corrupt" | "access" | "retired" | "uncertain" | "absent" }> {
   if (!read.ok) return read;
   if (!read.raw) return { ok: false, reason: read.raw === null ? "empty" : "corrupt" };
   try {

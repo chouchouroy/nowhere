@@ -138,6 +138,31 @@ export async function readEpoch() {
 export function savePhoto(row: PhotoRow, epoch: number) {
   return gated("savePhoto", () => writeIfEpoch("photos", epoch, store => store.put(row, row.id)));
 }
+export async function readPackage(hash: string) {
+  const result = await run<PackageRow | undefined>("packages", "readonly", store => store.get(hash));
+  if (!result.ok) return result;
+  return { ok: true as const, value: result.value ?? null };
+}
+export async function anyPhotoBlob(ids: string[]) {
+  const wanted = [...new Set(ids.filter(id => typeof id === "string" && id.length > 0))];
+  if (!wanted.length) return { ok: true as const, value: false };
+  return run("photos", "readonly", (_store, transaction) => new Promise<boolean>((resolve, reject) => {
+    let index = 0;
+    const store = transaction.objectStore("photos");
+    const next = () => {
+      if (index >= wanted.length) { resolve(false); return; }
+      const request = store.get(wanted[index]);
+      index += 1;
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const row = request.result as PhotoRow | undefined;
+        if (row?.blob) resolve(true);
+        else next();
+      };
+    };
+    next();
+  }));
+}
 export async function readPhoto(id: string) {
   const result = await run<PhotoRow | undefined>("photos", "readonly", store => store.get(id));
   return result.ok ? result.value ?? null : null;

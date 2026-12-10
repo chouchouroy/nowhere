@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "사진 없이 이야기를 찾지 않음",
+    "pass": true,
+    "detail": "find story stayed disabled"
+  },
+  {
+    "id": 2,
+    "title": "열리지 않는 파일만 있으면 시작하지 않음",
+    "pass": true,
+    "detail": "unsupported file did not start a game"
+  },
+  {
+    "id": 3,
+    "title": "Takeout 촬영 시각과 파일 수정 시각을 구분",
+    "pass": true,
+    "detail": "2015-12-15"
+  },
+  {
+    "id": 4,
+    "title": "모든 사진을 빼면 작품을 저장하지 않음",
+    "pass": true,
+    "detail": "excluded photos did not start"
+  },
+  {
+    "id": 5,
+    "title": "세이브만 남은 작품과 사진 없는 패키지를 열지 않음",
+    "pass": true,
+    "detail": "local save alone did not restore a work"
+  },
+  {
+    "id": 6,
+    "title": "전체 삭제 뒤 오래된 세이브로 시작하지 않음",
+    "pass": true,
+    "detail": "erased package stayed closed"
+  },
+  {
+    "id": 7,
+    "title": "가져오기 취소와 다른 탭의 삭제가 사진을 남기지 않음",
+    "pass": true,
+    "detail": "cancel and erase dropped the import"
+  },
+  {
+    "id": 8,
+    "title": "날짜 없는 사진 한 장과 주제 거부로도 사진 관문을 통과",
+    "pass": true,
+    "detail": "오늘의 손님"
+  },
+  {
+    "id": 9,
+    "title": "폴더와 앨범과 Google Photos를 구분해서 안내",
+    "pass": true,
+    "detail": "desktop guidance matched the supported inputs"
+  },
+  {
+    "id": 10,
+    "title": "대량 읽기 시간",
+    "pass": true,
+    "detail": "[{\"count\":10,\"inspectedMs\":85,\"selectMs\":4,\"representatives\":10,\"unique\":10,\"failed\":0,\"storedBytes\":7736,\"maxGapMs\":53,\"heap\":7013658},{\"count\":100,\"inspectedMs\":395,\"selectMs\":1,\"representatives\":24,\"unique\":100,\"failed\":0,\"storedBytes\":77787,\"maxGapMs\":61,\"heap\":10289316},{\"count\":500,\"inspectedMs\":3513,\"selectMs\":4,\"representatives\":36,\"unique\":500,\"failed\":0,\"storedBytes\":388380,\"maxGapMs\":54,\"heap\":22881896},{\"count\":1000,\"inspectedMs\":8704,\"selectMs\":14,\"representatives\":48,\"unique\":1000,\"failed\":0,\"storedBytes\":776154,\"maxGapMs\":106,\"heap\":20699564},{\"count\":5000,\"inspectedMs\":37732,\"selectMs\":330,\"representatives\":48,\"unique\":5000,\"failed\":0,\"storedBytes\":3875938,\"maxGapMs\":64,\"heap\":38769011}]"
+  }
+]

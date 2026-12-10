@@ -2,6 +2,7 @@ import exifr from "exifr";
 import { sha256Bytes } from "../../poc/phase1b/005/engine/sha256.mjs";
 import { dHash, laplacianVariance } from "../../poc/phase1b/005/engine/select.mjs";
 import { interpretCapture } from "../../poc/phase1b/005/engine/life.mjs";
+import { chooseCapture } from "../../poc/phase1b/005/engine/import-policy.mjs";
 
 export type PhotoDraft = {
   id: string;
@@ -16,7 +17,7 @@ export type PhotoDraft = {
   stage?: string | null;
   age?: number | null;
   ownLife?: boolean;
-  dateSource?: "exif" | "user_confirmed" | "missing";
+  dateSource?: "exif" | "user_confirmed" | "takeout_photo_taken" | "missing";
   phash?: string;
   sharpness?: number;
   hash?: string;
@@ -75,7 +76,7 @@ async function displayBlob(image: ImageBitmap) {
   return blob;
 }
 
-export async function inspectFile(file: File, birthDate: string, today: string): Promise<PhotoDraft> {
+export async function inspectFile(file: File, birthDate: string, today: string, takeout: { status?: string; capturedAt?: string } | null = null): Promise<PhotoDraft> {
   const type = fileType(file);
   if (!SUPPORTED.has(type)) return { id: "unsupported:" + file.name + ":" + file.size, name: file.name, status: "unsupported", type: type || "unknown" };
   if (file.size > MAX_BYTES) return { id: "large:" + file.name, name: file.name, status: "too_large", type };
@@ -88,7 +89,8 @@ export async function inspectFile(file: File, birthDate: string, today: string):
       const exif = await exifr.parse(bytes, { pick: ["DateTimeOriginal", "CreateDate"] });
       clock = exifClock(exif?.DateTimeOriginal) ?? exifClock(exif?.CreateDate);
     } catch { clock = null; }
-    const when = interpretCapture({ exifDate: clock?.capturedAt ?? null, birthDate, today, mtime: null });
+    const chosen = chooseCapture({ exif: clock?.capturedAt ?? null, takeout, fileModified: new Date(file.lastModified).toISOString() });
+    const when = interpretCapture({ exifDate: chosen.capturedAt, birthDate, today, mtime: null });
     const bitmap = await createImageBitmap(new Blob([bytes], { type }), { imageOrientation: "from-image" });
     const tiny = gray(bitmap, 9, 8);
     const sample = gray(bitmap, 64, 64);
@@ -99,7 +101,7 @@ export async function inspectFile(file: File, birthDate: string, today: string):
     if (!tiny || !sample || !blob) return { id, name: file.name, status: "decode_error", type };
     return {
       id, name: file.name, status: "ready", type, hash, width, height, blob,
-      capturedAt: when.capturedAt, capturedClock: clock?.capturedClock ?? null, timePrecision: clock?.timePrecision ?? (when.dateUncertainty === "year" ? "year" : "missing"), timeZone: "unspecified", dateUncertainty: when.dateUncertainty, dateSource: when.dateUncertainty === "exact" ? "exif" : "missing", stage: when.stage,
+      capturedAt: when.capturedAt, capturedClock: chosen.dateSource === "exif" ? clock?.capturedClock ?? null : null, timePrecision: chosen.dateSource === "exif" ? clock?.timePrecision ?? "missing" : when.dateUncertainty === "exact" ? "day" : when.dateUncertainty === "year" ? "year" : "missing", timeZone: "unspecified", dateUncertainty: when.dateUncertainty, dateSource: when.dateUncertainty === "exact" ? chosen.dateSource === "takeout_photo_taken" ? "takeout_photo_taken" : "exif" : "missing", stage: when.stage,
       age: when.age, ownLife: when.ownLife, phash: dHash(tiny), sharpness: laplacianVariance(sample, 64, 64),
     };
   } catch {

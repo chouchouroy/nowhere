@@ -205,6 +205,7 @@ export function datasetFrom(input) {
   const memories = photos.filter(photo => !photo.excluded).map(photo => {
     const when = interpretCapture({ exifDate: photo.capturedAt ?? null, birthDate: life.birthDate, today, mtime: photo.mtime ?? null });
     const confirmed = photo.dateSource === "user_confirmed" && when.dateUncertainty === "exact";
+    const captureSource = confirmed ? "user_confirmed" : when.dateUncertainty === "exact" && photo.dateSource === "takeout_photo_taken" ? "takeout_photo_taken" : when.dateUncertainty === "exact" ? "photo_metadata" : "unknown";
     const placeSource = photo.placeSource ?? (photo.placeType && photo.placeType !== "unspecified" ? "model_estimate" : "unknown");
     const own = confirmed || when.ownLife;
     return {
@@ -222,7 +223,7 @@ export function datasetFrom(input) {
       explicitTags: own ? (photo.explicitTags ?? []).filter(tag => !["work", "work_direct", "family", "spouse", "child"].includes(tag)) : [],
       tagSources: photo.tagSources ?? {},
       fieldSources: {
-        capturedAt: confirmed ? "user_confirmed" : (when.dateUncertainty === "exact" ? "photo_metadata" : "unknown"),
+        capturedAt: captureSource,
         placeType: photo.placeConfirmed ? "user_confirmed" : placeSource,
         placeLabel: photo.placeConfirmed ? "user_confirmed" : placeSource,
         visual: photo.placeConfirmed ? "user_confirmed" : placeSource,

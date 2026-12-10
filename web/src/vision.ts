@@ -1,6 +1,7 @@
 import { MODEL_DTYPE, MODEL_ID, OBJECTS, PLACES, SITUATIONS, TAXONOMY_VERSION, readObservation } from "../../poc/phase1b/005/engine/labels.mjs";
 
 export const VISION_VERSION = `${MODEL_ID}:${MODEL_DTYPE}:${TAXONOMY_VERSION}`;
+// Current build guard for this model file. NOWHERE-010-C measures the next model before any new cap is final.
 const BUDGET = 300 * 1024 * 1024;
 
 type Progress = { loaded: number; total: number };

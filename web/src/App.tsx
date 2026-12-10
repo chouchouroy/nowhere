@@ -28,6 +28,7 @@ const readMessages = {
   access: "브라우저 저장소에 접근할 수 없습니다.",
   retired: "지운 정보가 들어간 작품이라 이어할 수 없습니다.",
   uncertain: "개인정보 철회 기록을 확인하지 못해 이 기기의 작품을 열지 않습니다.",
+  absent: "이 기기에 작품과 사진이 함께 남아 있지 않아 열지 않습니다.",
 };
 const writeMessages = {
   access: "이 브라우저에 현재 진행을 저장할 수 없습니다.",
@@ -36,6 +37,7 @@ const writeMessages = {
   retired: "지운 정보가 들어간 진행은 저장하지 않습니다.",
   uncertain: "개인정보 철회 기록을 확인하지 못해 진행을 저장하지 않습니다.",
   stale: "다른 곳에서 기록이 지워져 이 진행은 저장하지 않습니다.",
+  absent: "이 기기에 작품과 사진이 함께 남아 있지 않아 진행을 저장하지 않습니다.",
 };
 
 function Mark({ ending = false }: { ending?: boolean }) {
@@ -140,7 +142,7 @@ export function App() {
         setSaveWarning("");
       } else {
         setSaveWarning(writeMessages[result.reason]);
-        if (item.local && (result.reason === "retired" || result.reason === "stale" || result.reason === "uncertain")) {
+        if (item.local && (result.reason === "retired" || result.reason === "stale" || result.reason === "uncertain" || result.reason === "absent")) {
           releasePhotoUrls();
           setEntry(null);
           setSession(null);
@@ -176,15 +178,20 @@ export function App() {
     if ((next.presented as Beat | null)?.kind === "title") audio.accent("final");
   }
 
+  function hasPhoto(item: Entry) {
+    const ids = item.pkg.records ?? [];
+    return ids.some(id => item.photoUrls?.[id]);
+  }
+
   async function startIfAllowed(item: Entry, raw: string | null | undefined, restored?: Session) {
     if (item.local) {
       const gate = await packageGate(item.pkg.hash);
-      if (gate !== "ok") {
+      if (gate !== "ok" || !hasPhoto(item)) {
         releasePhotoUrls();
         setConfirm(null);
         setEntry(null);
         setSession(null);
-        setNotice(readMessages[gate]);
+        setNotice(readMessages[gate === "ok" ? "absent" : gate]);
         setScreen("title");
         return;
       }
@@ -375,8 +382,8 @@ export function App() {
         const photoUrls = await photoUrlsFor(item.pkg.records ?? []);
         await vaultGate("openPrepared");
         const again = await packageGate(item.pkg.hash);
-        if (again !== "ok") { releasePhotoUrls(); setNotice(readMessages[again]); return; }
         const next = { ...item, photoUrls };
+        if (again !== "ok" || !(item.pkg.records ?? []).some(id => photoUrls[id])) { releasePhotoUrls(); setNotice(readMessages[again === "ok" ? "absent" : again]); return; }
         const existing = readSave();
         if (existing.ok && existing.raw !== null) setConfirm({ item: next, raw: existing.raw });
         else if (session) setConfirm({ item: next, raw: existing.ok ? null : undefined });

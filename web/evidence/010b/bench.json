@@ -1,0 +1,57 @@
+[
+  {
+    "count": 10,
+    "inspectedMs": 85,
+    "selectMs": 4,
+    "representatives": 10,
+    "unique": 10,
+    "failed": 0,
+    "storedBytes": 7736,
+    "maxGapMs": 53,
+    "heap": 7013658
+  },
+  {
+    "count": 100,
+    "inspectedMs": 395,
+    "selectMs": 1,
+    "representatives": 24,
+    "unique": 100,
+    "failed": 0,
+    "storedBytes": 77787,
+    "maxGapMs": 61,
+    "heap": 10289316
+  },
+  {
+    "count": 500,
+    "inspectedMs": 3513,
+    "selectMs": 4,
+    "representatives": 36,
+    "unique": 500,
+    "failed": 0,
+    "storedBytes": 388380,
+    "maxGapMs": 54,
+    "heap": 22881896
+  },
+  {
+    "count": 1000,
+    "inspectedMs": 8704,
+    "selectMs": 14,
+    "representatives": 48,
+    "unique": 1000,
+    "failed": 0,
+    "storedBytes": 776154,
+    "maxGapMs": 106,
+    "heap": 20699564
+  },
+  {
+    "count": 5000,
+    "inspectedMs": 37732,
+    "selectMs": 330,
+    "representatives": 48,
+    "unique": 5000,
+    "failed": 0,
+    "storedBytes": 3875938,
+    "maxGapMs": 64,
+    "heap": 38769011
+  }
+]

@@ -1,6 +1,7 @@
 import { localResume, readRetired } from "../../poc/phase1b/005/engine/guard.mjs";
 import { changedLifeRefs } from "../../poc/phase1b/005/engine/life.mjs";
-import { commitProfile, deleteMatchingPackages, forgetStoredPhoto, raiseHold, readWithdrawal, vaultGate, type PackageRow } from "./vault";
+import { packagePhotoIds } from "../../poc/phase1b/005/engine/import-policy.mjs";
+import { anyPhotoBlob, commitProfile, deleteMatchingPackages, forgetStoredPhoto, raiseHold, readPackage, readWithdrawal, vaultGate, type PackageRow } from "./vault";
 
 type BoundLife = {
   name?: string | null;
@@ -78,12 +79,21 @@ export async function saveLifeAndRetire(epoch: number, next: unknown, today: str
   return { ok: true as const, epoch: result.value.epoch, retired: result.value.retired };
 }
 
-export async function packageGate(hash: string): Promise<"ok" | "retired" | "uncertain"> {
+export async function packageGate(hash: string): Promise<"ok" | "retired" | "uncertain" | "absent"> {
   const journal = await readWithdrawal();
   if (!journal.ok) return "uncertain";
   if (journal.value.hold || journal.value.hashes.includes(hash)) return "retired";
   const local = localResume(retiredState(), hash);
-  return local;
+  if (local !== "ok") return local;
+  const row = await readPackage(hash);
+  if (!row.ok) return "uncertain";
+  if (!row.value) return "absent";
+  const ids = packagePhotoIds(row.value);
+  if (!ids.length) return "absent";
+  const present = await anyPhotoBlob(ids);
+  if (!present.ok) return "uncertain";
+  if (!present.value) return "absent";
+  return "ok";
 }
 
 export async function beginErase() {

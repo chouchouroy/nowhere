@@ -5,11 +5,14 @@ import { analysisBudget, chooseRepresentatives } from "../../poc/phase1b/005/eng
 import { buildProfile } from "../../poc/phase1b/005/engine/profile.mjs";
 import { OBJECTS, PLACES, SITUATIONS } from "../../poc/phase1b/005/engine/labels.mjs";
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
+import { boundPhotoGap, photoStartGap } from "../../poc/phase1b/005/engine/import-policy.mjs";
+import { verifyPackage } from "../../poc/phase1b/005/engine/verify.mjs";
 import { localEntry, type Entry } from "./catalog";
-import { inspectFile, type PhotoDraft } from "./photos";
+import { browserImportSupport, filesFromList, importImages, readDirectory, type DirHandle, type Incoming } from "./import-photos";
+import type { PhotoDraft } from "./photos";
 import { beginErase, boundLifeOf, clearRetired, forgetPhoto, samePrivacyTab, saveLifeAndRetire } from "./privacy";
-import { clearVault, listPackages, listPhotoRows, readCache, readEpoch, readProfile, saveCache, savePackage, savePhoto, vaultGate } from "./vault";
-import { VISION_VERSION, loadVision } from "./vision";
+import { recognizePhotos, userLocked, VISION_VERSION } from "./recognize";
+import { anyPhotoBlob, clearVault, listPackages, listPhotoRows, readEpoch, readProfile, savePackage, savePhoto, vaultGate } from "./vault";
 
 type Life = ReturnType<typeof blankLife>;
 type Step = "birth" | "more" | "photos" | "review" | "result";
@@ -17,10 +20,8 @@ type Progress = { label: string; done: number; total: number } | null;
 type Edit = {
   placeType: string; placeLabel: string; placeSource: "model_estimate" | "user_confirmed" | "unknown";
   tags: { tag: string; source: "model_estimate" | "user_confirmed" }[];
-  objects: { value: string; source: string }[]; note: string; excluded: boolean; decided: boolean;
+  objects: { value: string; source: string }[]; note: string; excluded: boolean; decided: boolean; modelVersion?: string;
 };
-type Observation = { placeType?: string; placeLabel?: string; explicitTags?: string[]; objects?: { value: string; source: string }[]; decided?: boolean; visual?: string; sensitive?: unknown };
-
 const placeChoices = PLACES.filter(item => item.id !== "unspecified");
 const objectChoices = OBJECTS.filter(item => item.id !== "none");
 const tagChoices = SITUATIONS.filter(item => item.tag);
@@ -54,6 +55,13 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function freshLife() {
   return blankLife("local-" + crypto.randomUUID());
 }
+function gapNotice(gap: string) {
+  if (gap === "excluded") return "모든 사진을 이야기에서 빼 두었습니다. 이야기를 시작하려면 사진 한 장이 필요합니다.";
+  if (gap === "metadata") return "사진 파일 없이 기록만 남아 있습니다. 이야기를 시작하려면 사진 한 장이 필요합니다.";
+  if (gap === "unusable") return "고른 파일을 사진으로 열지 못했습니다. JPEG, PNG, WebP 한 장이 필요합니다.";
+  return "이야기를 시작하려면 사진 한 장이 필요합니다.";
+}
+const PHOTO_PAGE = 40;
 
 export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   onPlay: (entry: Entry) => void;
@@ -72,7 +80,11 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
   const [prepared, setPrepared] = useState<Entry | null>(null);
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [representatives, setRepresentatives] = useState<string[]>([]);
+  const [photoPage, setPhotoPage] = useState(0);
+  const [passedOver, setPassedOver] = useState(0);
   const generation = useRef(0);
+  const support = useRef(browserImportSupport()).current;
+  const folderInput = useRef<HTMLInputElement>(null);
   const savedLife = useRef<Life | null>(null);
   const previews = useRef(new Map<string, string>());
   const stamp = today();
@@ -95,6 +107,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         for (const url of previews.current.values()) URL.revokeObjectURL(url);
         previews.current.clear();
         setDrafts([]);
+        setPassedOver(0);
         setEdits({});
         setLife(freshLife());
         setProgress(null);
@@ -127,7 +140,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       const restored: Record<string, Edit> = {};
       setDrafts(rows.value.map(row => {
         const meta = row.meta as PhotoDraft & { edit?: Edit };
-        if (meta.edit) restored[row.id] = normalizeEdit(meta.edit);
+        if (meta.edit) restored[row.id] = { ...normalizeEdit(meta.edit), modelVersion: meta.edit.modelVersion ?? VISION_VERSION };
         return { ...meta, id: row.id, blob: row.blob, status: "ready" as const, name: String(meta.name ?? "사진") };
       }));
       setEdits(restored);
@@ -177,25 +190,36 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     return stored;
   }
 
-  async function addFiles(files: FileList | null) {
-    if (!files?.length) return;
-    const token = ++generation.current;
-    const list = [...files];
-    setProgress({ label: "사진을 읽고 있습니다", done: 0, total: list.length });
-    const next: PhotoDraft[] = [];
-    for (let index = 0; index < list.length; index++) {
-      if (!alive(token)) break;
-      next.push(await inspectFile(list[index], life.birthDate ?? "", stamp));
-      if (!alive(token)) break;
-      setProgress({ label: "사진을 읽고 있습니다", done: index + 1, total: list.length });
-      await new Promise(resolve => setTimeout(resolve, 0));
-    }
-    if (!alive(token)) return;
+  async function addIncoming(items: Incoming[], token = ++generation.current) {
+    if (!items.length) { setProgress(null); return; }
+    setNotice("");
+    let imported: Awaited<ReturnType<typeof importImages>>;
+    try { imported = await importImages(items, life.birthDate ?? "", stamp, () => alive(token), progress => { if (alive(token)) setProgress(progress); }); }
+    catch { if (alive(token)) { setNotice("사진을 읽지 못했습니다. 다시 골라 주세요."); setProgress(null); } return; }
+    if (!alive(token)) { setProgress(null); return; }
+    let empty = false;
     setDrafts(current => {
       const seen = new Set(current.map(item => item.id));
-      return [...current, ...next.filter(item => !seen.has(item.id))];
+      const next = [...current, ...imported.drafts.filter(item => !seen.has(item.id))];
+      empty = !next.some(item => item.status === "ready" && item.blob);
+      return next;
     });
+    setPassedOver(count => count + imported.skipped);
     setProgress(null);
+    if (empty) setNotice(gapNotice(photoStartGap({ rejected: imported.drafts.filter(item => item.status !== "ready").length + imported.skipped, metadataOnly: imported.drafts.filter(item => item.status === "ready" && !item.blob).length }) ?? "none"));
+  }
+  async function addFolder() {
+    const picker = (window as Window & { showDirectoryPicker?: () => Promise<DirHandle> }).showDirectoryPicker;
+    if (typeof picker !== "function") { folderInput.current?.click(); return; }
+    let handle: DirHandle;
+    try { handle = await picker(); }
+    catch (error) { if ((error as { name?: string }).name !== "AbortError") setNotice("폴더를 열지 못했습니다."); return; }
+    const token = ++generation.current;
+    setNotice("");
+    setProgress({ label: "폴더를 살펴보고 있습니다", done: 0, total: 0 });
+    const items = await readDirectory(handle, () => alive(token));
+    if (!alive(token)) return;
+    await addIncoming(items, token);
   }
 
   function setCapture(id: string, value: string) {
@@ -226,69 +250,56 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     const token = ++generation.current;
     setNotice("");
     setPrepared(null);
+    const withFile = drafts.filter(item => item.status === "ready" && item.blob);
+    const usable = withFile.filter(item => !edits[item.id]?.excluded);
+    const gap = photoStartGap({
+      ready: usable.length,
+      excluded: withFile.length - usable.length,
+      metadataOnly: drafts.filter(item => item.status === "ready" && !item.blob).length,
+      rejected: drafts.filter(item => item.status !== "ready").length,
+    });
+    if (gap) { setNotice(gapNotice(gap)); setProgress(null); return; }
     const clock = await readEpoch();
     if (!alive(token)) return;
     if (!clock.ok) { setNotice("저장 상태를 확인하지 못해 진행하지 않습니다."); setProgress(null); return; }
     const epochAtStart = clock.value;
-    const usable = drafts.filter(item => item.status === "ready" && item.blob);
     const selected = chooseRepresentatives(usable.map(item => ({
       id: item.id, hash: item.hash, phash: item.phash, stage: item.stage ?? undefined,
       capturedAt: item.timePrecision === "instant" && item.capturedClock ? `${item.capturedAt}T${item.capturedClock}` : item.capturedAt ?? undefined,
       timePrecision: item.timePrecision, sharpness: item.sharpness,
     })));
     setRepresentatives(selected.analyzed);
-    const cachedById: Record<string, Observation> = {};
-    let missing = false;
-    for (const id of selected.analyzed) {
-      if (!alive(token)) return;
-      const cached = await readCache(`${id}:${VISION_VERSION}`) as Observation | null;
-      if (cached) cachedById[id] = cached;
-      else missing = true;
+    const recognized = await recognizePhotos({
+      ids: selected.analyzed,
+      blobFor: id => usable.find(item => item.id === id)?.blob,
+      epoch: epochAtStart,
+      alive: () => alive(token),
+      onProgress: progress => { if (alive(token)) setProgress(progress); },
+    });
+    if (!alive(token)) return;
+    if (!recognized.ok) {
+      if (recognized.reason !== "cancelled") setNotice(recognized.reason === "stale" ? "기록이 지워져 이 분석은 저장하지 않았습니다." : "분석 결과를 저장할 수 없습니다.");
+      setProgress(null);
+      return;
     }
-    let vision: Awaited<ReturnType<typeof loadVision>> = null;
-    if (missing) {
-      setProgress({ label: "인식 모델을 준비하고 있습니다", done: 0, total: 1 });
-      vision = await loadVision(state => { if (alive(token)) setProgress({ label: "인식 모델을 받고 있습니다", done: state.loaded, total: state.total }); });
-      if (!alive(token)) return;
-      if (!vision) setModelNote("이 브라우저에서 사진 인식 모델을 열지 못했습니다. 촬영 날짜와 직접 확인한 정보만 사용합니다.");
-    }
+    if (recognized.modelUnavailable) setModelNote("이 브라우저에서 사진 인식 모델을 열지 못했습니다. 촬영 날짜와 직접 확인한 정보만 사용합니다.");
     const nextEdits: Record<string, Edit> = {};
-    let seen = 0;
-    for (const id of selected.analyzed) {
-      if (!alive(token)) return;
-      const draft = usable.find(item => item.id === id);
-      seen += 1;
-      setProgress({ label: "대표 사진을 보고 있습니다", done: seen, total: selected.analyzed.length });
-      if (!draft?.blob) continue;
-      const key = `${id}:${VISION_VERSION}`;
-      const cached = cachedById[id] ?? null;
-      if (!cached && !vision) continue;
-      if (!alive(token)) return;
-      const observation = cached ?? await vision!(draft.blob);
-      if (!alive(token)) return;
-      if (!cached) {
-        await vaultGate("beforeCacheWrite");
-        if (!alive(token)) return;
-        const saved = await saveCache(key, observation, epochAtStart);
-        if (!alive(token)) return;
-        if (!saved.ok) {
-          setNotice(saved.reason === "stale" ? "기록이 지워져 이 분석은 저장하지 않았습니다." : "분석 결과를 저장할 수 없습니다.");
-          setProgress(null);
-          return;
-        }
-      }
+    for (const [id, observation] of Object.entries(recognized.observations)) {
       nextEdits[id] = {
         placeType: observation.placeType ?? "unspecified", placeLabel: observation.placeLabel ?? "미분류",
         placeSource: observation.placeType && observation.placeType !== "unspecified" ? "model_estimate" : "unknown",
         tags: (observation.explicitTags ?? []).map(tag => ({ tag, source: "model_estimate" as const })),
         objects: (observation.objects ?? []).map(item => ({ ...item, source: item.source || "model_estimate" })),
-        note: "", excluded: false, decided: Boolean(observation.decided),
+        note: "", excluded: false, decided: Boolean(observation.decided), modelVersion: VISION_VERSION,
       };
     }
-    if (!alive(token)) return;
     setEdits(current => {
       const next = { ...current };
-      for (const [id, fresh] of Object.entries(nextEdits)) if (!current[id]) next[id] = fresh;
+      for (const [id, fresh] of Object.entries(nextEdits)) {
+        const existing = current[id];
+        if (existing && (userLocked(existing) || existing.modelVersion === VISION_VERSION)) continue;
+        next[id] = fresh;
+      }
       return next;
     });
     setProgress(null);
@@ -339,8 +350,11 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
         situationSource: "unknown",
       };
     });
+    const included = photos.filter(photo => !photo.excluded);
+    const gap = photoStartGap({ ready: included.length, excluded: photos.length - included.length });
+    if (gap) { setNotice(gapNotice(gap)); return; }
     let profile;
-    try { profile = buildProfile(datasetFrom({ life, photos, today: stamp })); }
+    try { profile = buildProfile(datasetFrom({ life, photos: included, today: stamp })); }
     catch { setNotice("생년월일을 확인해 주세요."); return; }
     const previous = await listPackages();
     if (!alive(token)) return;
@@ -349,10 +363,18 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       const row = item as { storyId?: string; twist?: string };
       return { storyId: row.storyId, twist: row.twist };
     }).filter(item => item.storyId);
+    const photoIds = new Set(included.map(photo => photo.id));
     const { library } = await import("./bundle");
-    const result = personalize({ library, profile, presentYear: Number(stamp.slice(0, 4)), history, today: stamp });
+    const result = personalize({
+      library, profile, presentYear: Number(stamp.slice(0, 4)), history, today: stamp,
+      verify: (pkg: { records?: string[] }, story: object, facts: object, options: object) => {
+        const base = verifyPackage(pkg, story, facts, options);
+        if (!base.ok) return base;
+        return boundPhotoGap(pkg.records, photoIds) ? { ok: false, errors: [{ code: "photo_required" }] } : base;
+      },
+    });
     if (!alive(token)) return;
-    if (!result.pkg || !result.story) {
+    if (!result.pkg || !result.story || boundPhotoGap(result.pkg.records, photoIds)) {
       setPrepared(null);
       setStoryTitle("");
       setStep("result");
@@ -360,6 +382,13 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     }
     await vaultGate("beforePackageWrite");
     if (!alive(token)) return;
+    const present = await anyPhotoBlob(result.pkg.records ?? []);
+    if (!alive(token)) return;
+    if (!present.ok || !present.value) {
+      setPrepared(null);
+      setNotice(present.ok ? "사진이 빠져 이 작품은 저장하지 않았습니다." : "사진이 이 기기에 있는지 확인하지 못했습니다.");
+      return;
+    }
     const stored = await savePackage(result.pkg.hash, {
       hash: result.pkg.hash, storyId: result.story.id, storyVersion: result.story.version, storyHash: hashOf(result.story),
       twist: result.story.taxonomy?.twist ?? null, pkg: result.pkg, boundPhotos: result.pkg.records ?? [], boundLife: boundLifeOf(life),
@@ -395,6 +424,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     for (const url of previews.current.values()) URL.revokeObjectURL(url);
     previews.current.clear();
     setDrafts([]);
+    setPassedOver(0);
     setPrepared(null);
     setEdits({});
     setLife(freshLife());
@@ -421,7 +451,7 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
     <div className="foyer-inner">
       {step === "birth" && <>
         <h1>당신의 시간</h1>
-        <p className="section-note">이름과 생일만 적어도 됩니다. 사진과 적은 내용은 이 기기에만 있습니다.</p>
+        <p className="section-note">생년월일만 적어도 이 화면은 지나갑니다. 이야기를 시작하려면 사진이 한 장 이상 필요합니다. 사진과 적은 내용은 이 기기에만 있습니다.</p>
         <div className="quiet-form">
           <Field label="이름 또는 별명"><input value={life.name ?? ""} onChange={event => update({ name: event.target.value || null })} autoComplete="nickname" /></Field>
           <Field label="생년월일"><input type="date" value={life.birthDate ?? ""} onChange={event => update({ birthDate: event.target.value || null })} required /></Field>
@@ -539,17 +569,24 @@ export function Onboarding({ onPlay, onSamples, onBack, onErase, onWithdraw }: {
       </>}
       {step === "photos" && <>
         <h1>사진</h1>
-        <p className="section-note">고른 사진만 읽습니다. 기기 전체의 사진 보관함은 열지 않습니다.</p>
-        <label className="menu-button file-pick">사진 고르기<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,.heic" multiple onChange={event => { void addFiles(event.target.files); event.target.value = ""; }} /></label>
-        <label className="utility file-pick">폴더<input type="file" multiple onChange={event => { void addFiles(event.target.files); event.target.value = ""; }} {...{ webkitdirectory: "", directory: "" }} /></label>
-        <p className="section-note">{ready.length}장{years.length ? ` / ${years[0]}–${years[years.length - 1]}` : ""} / 분석 후보 {Math.min(ready.length, analysisBudget(ready.length))}장</p>
-        {drafts.some(item => item.status !== "ready") && <p className="section-note">열 수 없는 파일 {drafts.filter(item => item.status !== "ready").length}개는 건너뜁니다.</p>}
+        <p className="section-note">이야기를 시작하려면 사진이 한 장 이상 필요합니다. 날짜가 없거나 장면을 알아보지 못해도, 가족 정보를 적지 않아도, 민감한 주제를 켜지 않아도 맞는 작품이 있으면 플레이할 수 있습니다. 고른 사진만 읽습니다.</p>
+        <p className="section-note">{support.subfolders === "walked" ? "폴더를 고르면 하위 폴더까지 살펴봅니다. 폴더를 여러 번 더할 수 있습니다." : support.subfolders === "browser" ? "이 브라우저가 폴더 안의 파일을 보내 주면 하위 폴더의 사진도 읽습니다. 폴더를 여러 번 더할 수 있습니다." : "이 브라우저에서는 폴더 전체를 고를 수 없습니다. 사진 여러 장을 직접 고르세요."} 사진첩의 앨범과 파일 폴더는 다릅니다. 사진 선택기가 앨범을 보여 주면 그 안에서 고른 사진만 받으며, 앨범 전체를 항상 가져오지는 않습니다.</p>
+        <p className="section-note">Google Photos 직접 연결은 켜 두지 않았습니다. 공식 허용 사용 사례가 이 게임의 사진 이용으로 확인되지 않았습니다. Takeout으로 받은 폴더는 압축을 푼 뒤 고릅니다. 사진 옆 기록의 촬영 시각만 구분하고, 파일 수정 시각은 촬영일로 쓰지 않습니다.</p>
+        <label className="menu-button file-pick">사진 고르기<input data-import="files" type="file" accept="image/jpeg,image/png,image/webp,image/*,.jpg,.jpeg,.png,.webp,.heic" multiple onChange={event => { void addIncoming(filesFromList(event.target.files ?? [])); event.target.value = ""; }} /></label>
+        {support.folder && <button className="utility" type="button" onClick={() => { void addFolder(); }}>폴더 더하기</button>}
+        <input className="folder-input" data-import="folder" type="file" multiple tabIndex={-1} aria-hidden="true" ref={folderInput} onChange={event => { void addIncoming(filesFromList(event.target.files ?? [])); event.target.value = ""; }} {...{ webkitdirectory: "", directory: "" }} />
+        <p className="section-note">{ready.length}장{years.length ? ` / ${years[0]}–${years[years.length - 1]}` : ""} / 대표로 살펴볼 사진 {Math.min(ready.length, analysisBudget(ready.length))}장. 나머지 사진도 지워지지 않습니다.</p>
+        {(drafts.some(item => item.status !== "ready") || passedOver > 0) && <p className="section-note">열 수 없는 파일 {drafts.filter(item => item.status !== "ready").length + passedOver}개는 건너뜁니다. JPEG, PNG, WebP를 읽습니다.</p>}
         {drafts.some(item => item.dateUncertainty && item.dateUncertainty !== "exact") && <p className="section-note">날짜를 확인할 수 없는 사진이 있습니다. 비워 두면 날짜가 필요 없는 작품에만 쓰고, 날짜나 나이를 지어 넣지 않습니다.</p>}
-        <ul className="photo-list">{drafts.map(item => <li key={item.id}>
+        <ul className="photo-list">{drafts.slice(Math.min(photoPage, Math.max(0, Math.ceil(drafts.length / PHOTO_PAGE) - 1)) * PHOTO_PAGE, Math.min(photoPage, Math.max(0, Math.ceil(drafts.length / PHOTO_PAGE) - 1)) * PHOTO_PAGE + PHOTO_PAGE).map(item => <li key={item.id}>
           <span>{item.name}</span>
           {item.status === "ready" && <input type="date" aria-label="촬영 날짜" value={item.dateUncertainty === "exact" && item.capturedAt ? item.capturedAt : ""} onChange={event => setCapture(item.id, event.target.value)} />}
           <button className="utility" type="button" onClick={() => { void removeDraft(item.id); }}>빼기</button>
         </li>)}</ul>
+        {drafts.length > PHOTO_PAGE && <p className="section-note">{drafts.length}장 중 {Math.min(photoPage, Math.ceil(drafts.length / PHOTO_PAGE) - 1) * PHOTO_PAGE + 1}–{Math.min(drafts.length, (Math.min(photoPage, Math.ceil(drafts.length / PHOTO_PAGE) - 1) + 1) * PHOTO_PAGE)}
+          <button className="utility" type="button" onClick={() => setPhotoPage(page => Math.max(0, page - 1))}>이전</button>
+          <button className="utility" type="button" onClick={() => setPhotoPage(page => Math.min(page + 1, Math.ceil(drafts.length / PHOTO_PAGE) - 1))}>다음</button>
+        </p>}
         {progress && <p role="status" className="section-note">{progress.label} {progress.done} / {progress.total}</p>}
         <button className="menu-button" type="button" disabled={!ready.length || Boolean(progress)} onClick={() => { void classify(); }}><span>이야기를 찾는다</span><span aria-hidden="true">↗</span></button>
         {progress && <button className="utility" type="button" onClick={cancel}>취소</button>}

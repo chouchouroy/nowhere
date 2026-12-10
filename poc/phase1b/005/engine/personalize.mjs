@@ -3,7 +3,7 @@ import { rankStories, matchStory } from "./match.mjs";
 import { assemble, assignmentCovers } from "./assemble.mjs";
 import { verifyPackage } from "./verify.mjs";
 
-/** @param {{ library: any, profile: any, presentYear?: number, seed?: string, history?: any[], frozen?: any, played?: any[], today?: string | null, includeHeld?: boolean, only?: string[] | null }} input
+/** @param {{ library: any, profile: any, presentYear?: number, seed?: string, history?: any[], frozen?: any, played?: any[], today?: string | null, includeHeld?: boolean, only?: string[] | null, verify?: Function }} input
  * @returns {any} */
 export function personalize(input) {
   const { library, profile, presentYear = 2026, seed = "nowhere-008-seed-0", history = [], frozen = null, played = [], today = null, includeHeld = false, only = null } = input;
