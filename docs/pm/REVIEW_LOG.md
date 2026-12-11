@@ -80,3 +80,8 @@ SHA 16f290c5e0f8a6960451614b7af712b49aaf03c2. 대본/선택 경로/스크린샷/
 
 ## 2026-12-11 — 013-B-M 모바일 플레이테스트 지시
 main 87bc8d54b1bcce281a2129b406dbf3878e85575e 기준 확인. 사용자 제공 모바일 개발용 작품 목록에 사진의 반대편 없음, PC 원격 접속만 가능. 기존 013-B 독립 시안과 두 Vercel 설정 확인. 사용자 요청으로 Grok Agent에게 개발용 신규 시안 메뉴/A·B 직접 접속 및 기존 프로젝트 수동 Preview 테스트 배포 지시. 운영 도메인/자동 배포/보호 설정 유지, 권한 문제 시 보고. 기존 시안 내용/일반 게임/데이터 유지, 모바일 음향 검증 및 실제 HTTPS 주소/배포 ID/SHA 보고 요구. 이번 PM 작업은 문서 지시만, 앱 구현 및 배포 미실행. 013-C 및 모델 탐색 보류. [지시](NEXT_TASK.md).
+
+
+## 2026-12-12 — 013-B-M 구현 승인, 사용자 평가 대기
+2026-12-12 KST. 013-B-M 구현 SHA 8e5f871e30ce6df9e6aa01eff678e0e7592d43a3 승인(원격 정적 검토). 6de8031 이후 14개 변경 파일, 기존 slice 재사용 Vite 플러그인, 개발 목록 A/B 링크, version query, 메뉴 복귀, 사용자 제스처 AudioContext prime/재시도 확인. 두 vercel.json dev/main false 유지, web redirect만 추가. 기존 대본/이미지/음악 자산 미변경. 개발자 보고 루트110/110, tsc/build/기존 013-B 재생 및 390×844 Edge 에뮬레이션 검증, audio start/stop 계측, 외부 요청 없음, HTTPS 인증된 필수 자산 200. 실제 Android/iOS 및 청취 미검증. Vercel connector 배포 조회 404로 독립 배포/운영 불변 확인 못함; 개발자 보고 기준 Preview dpl_BSPCniSEfgahZFaeNmZ6RxeS1PiF, 기존 Production dpl_44DkbyeM15XzUSvdiUeUXSrTAmGV 유지, 보호 설정 유지. 임시 빈 프로젝트 생성 후 삭제 보고, 독립 미확인. 로컬 서버 종료는 검증 완료 후 보고. 빌드 플러그인이 일반 빌드에도 slice 복사하므로 향후 Production 배포 전 시안 제외/접근 정책 검토 필요; ?dev는 인증 아님. 현재 보호 Preview 평가를 막는 재작업은 요구하지 않음. PM 직접 브라우저/오디오/실기기 재실행 없음. 다음은 사용자 A/B 평가이며 013-C/모델 탐색/정본 통합/운영 배포 금지 유지.
+[현재 평가 지시](NEXT_TASK.md).
