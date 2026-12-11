@@ -1,0 +1,26 @@
+{
+  "duration": 134616.19999998808,
+  "display": {
+    "aspectRatio": 0.46208530805687204,
+    "cursor": "motion",
+    "deviceId": "web-contents-media-stream://5:8",
+    "displaySurface": "browser",
+    "frameRate": 25,
+    "height": 844,
+    "logicalSurface": true,
+    "resizeMode": "crop-and-scale",
+    "width": 390
+  },
+  "mimeType": "video/webm;codecs=vp9,opus",
+  "audioTracks": 1,
+  "rmsMax": 0.4652876945888565,
+  "nonSilent": 1084,
+  "silent": 480,
+  "decode": {
+    "width": 390,
+    "height": 844,
+    "audioTracks": 1
+  },
+  "bytes": 3883480,
+  "sha256": "2008abc76724b4867c1e2dff4a613cef41d5937c1dfb2b4aa6f0b5f72cca628f"
+}

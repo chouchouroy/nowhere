@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131b1c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/iris.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="screen.css">
+  <title>사진의 반대편 · NOWHERE</title>
+</head>
+<body>
+  <main id="player" aria-label="사진의 반대편">
+    <div id="world" class="world"></div>
+    <div id="effects" aria-hidden="true"></div>
+    <header class="rail">
+      <div class="slate">
+        <img src="assets/iris.svg" width="27" height="27" alt="">
+        <div><p>NOWHERE <span> /  013</span></p><span id="slate-label">단편 시안</span></div>
+      </div>
+      <div class="transport">
+        <button id="sound" class="utility" type="button" aria-pressed="false">소리 끔</button>
+        <button id="pause" class="utility" type="button" aria-haspopup="dialog" hidden>일시정지</button>
+      </div>
+    </header>
+    <div id="content" class="content"></div>
+    <p id="announce" class="sr" aria-live="polite"></p>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <p class="eyebrow">인터미션</p>
+      <h2 id="settings-title">잠시 멈춤</h2>
+      <p id="audio-status" role="status"></p>
+      <label class="setting">음량 <input id="volume" type="range" min="0" max="100" value="72"></label>
+      <label class="setting">동작 줄이기 <input id="motion" type="checkbox"></label>
+      <div class="actions">
+        <button id="resume" class="primary" type="button">계속 재생</button>
+        <button id="restart" class="secondary" type="button">타이틀로</button>
+      </div>
+    </dialog>
+  </main>
+  <noscript>이 시안을 재생하려면 자바스크립트가 필요합니다.</noscript>
+  <script type="module" src="player.mjs"></script>
+</body>
+</html>
