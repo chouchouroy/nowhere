@@ -1,3 +1,13 @@
+# NOWHERE-013-B — 모바일 A/B 사용자 평가 (현재 작업)
+
+2026-12-12 KST. 013-B-M 구현 SHA 8e5f871e30ce6df9e6aa01eff678e0e7592d43a3 승인(원격 정적 검토). 6de8031 이후 14개 변경 파일, 기존 slice 재사용 Vite 플러그인, 개발 목록 A/B 링크, version query, 메뉴 복귀, 사용자 제스처 AudioContext prime/재시도 확인. 두 vercel.json dev/main false 유지, web redirect만 추가. 기존 대본/이미지/음악 자산 미변경. 개발자 보고 루트110/110, tsc/build/기존 013-B 재생 및 390×844 Edge 에뮬레이션 검증, audio start/stop 계측, 외부 요청 없음, HTTPS 인증된 필수 자산 200. 실제 Android/iOS 및 청취 미검증. Vercel connector 배포 조회 404로 독립 배포/운영 불변 확인 못함; 개발자 보고 기준 Preview dpl_BSPCniSEfgahZFaeNmZ6RxeS1PiF, 기존 Production dpl_44DkbyeM15XzUSvdiUeUXSrTAmGV 유지, 보호 설정 유지. 임시 빈 프로젝트 생성 후 삭제 보고, 독립 미확인. 로컬 서버 종료는 검증 완료 후 보고. 빌드 플러그인이 일반 빌드에도 slice 복사하므로 향후 Production 배포 전 시안 제외/접근 정책 검토 필요; ?dev는 인증 아님. 현재 보호 Preview 평가를 막는 재작업은 요구하지 않음. PM 직접 브라우저/오디오/실기기 재실행 없음. 다음은 사용자 A/B 평가이며 013-C/모델 탐색/정본 통합/운영 배포 금지 유지.
+
+개발자 제공 보호 Preview (Vercel 팀 계정 로그인 필요): [작품 선택](https://web-64a30foi1-sangbeom-nams-projects.vercel.app/?dev#library) · [A](https://web-64a30foi1-sangbeom-nams-projects.vercel.app/playtest/013b/?version=A) · [B](https://web-64a30foi1-sangbeom-nams-projects.vercel.app/playtest/013b/?version=B). 모바일에서 같은 조건/같은 부름으로 각각 소리와 함께 시작. 실제 음향, 회화 배경과 원본 연결, 스토리 이해, 감정 전달과 더 하고 싶은지 소감 우선. 실제 사용자 사진 자동 변환/전체 작품 감동/냉독은 이 시안으로 입증되지 않는다. 사용자 판단 전 새 구현 착수 금지.
+
+---
+
+## 이전 013-B-M 지시 (구현 승인 완료, 재실행 금지)
+
 # NOWHERE-013-B-M — 모바일 플레이테스트 환경 구축 및 수동 테스트 배포 (현재 작업)
 
 2026-12-11 KST. 담당 Cursor Grok / Agent. 사용자 모바일에서 기존 개발용 작품 선택 화면을 열었으나 《사진의 반대편》이 목록에 없고, PC는 원격 접속만 가능하다고 보고. 기존 013-B는 독립 로컬 시안이므로 정상적인 격리 결과이며 모바일 평가 접근성이 문제다. 사용자 요청으로 개발용 메뉴 연결 및 이번 수동 테스트 배포 지시. 기존 013-B 구현 기준 3204f5302136df983c2cef643477c8ab8f6319e9, 최신 main 동기화. 013-C 착수 금지.
