@@ -5,5 +5,8 @@
       "dev": false,
       "main": false
     }
-  }
+  },
+  "redirects": [
+    { "source": "/playtest/013b", "destination": "/playtest/013b/", "permanent": false }
+  ]
 }

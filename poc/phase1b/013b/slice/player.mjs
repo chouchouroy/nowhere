@@ -7,6 +7,7 @@ const sound = $("#sound"), pause = $("#pause"), settings = $("#settings");
 const volume = $("#volume"), motion = $("#motion"), announce = $("#announce");
 const mediaMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const score = new Score();
+const embedded = location.pathname.includes("/playtest/013b");
 const button = (text, action, kind = "primary") => `<button type="button" class="${kind}" data-action="${action}">${text}</button>`;
 const icon = `<span class="reel-icon" aria-hidden="true">✦</span>`;
 const img = (src, cls = "", alt = "") => `<img class="${cls}" src="${src}" alt="${alt}">`;
@@ -14,7 +15,7 @@ const loopGain = { home: .38, studio: .37, hall: .42, park: .59 };
 const caption = { bell: "〔문에 달린 종소리〕", paper: "〔종이가 스치는 소리〕", shutter: "〔휴대전화 셔터〕",
   "studio-shutter": "〔카메라 셔터〕" };
 
-let stage = "title", mode = "A", branch = "", elapsed = 0, bedTime = 0, bedId = 0, serial = 0;
+let stage = "title", mode = new URLSearchParams(location.search).get("version") === "B" ? "B" : "A", branch = "", elapsed = 0, bedTime = 0, bedId = 0, serial = 0;
 let paused = false, focusTime = 0, pointer = null, reverseReady = false, endingStep = "";
 let soundPref = false, reduced = mediaMotion.matches, motionEdited = false, worldKey = "";
 let focusRelease = 0, lastPointerDown = 0;
@@ -28,12 +29,14 @@ function syncMotion() {
 }
 
 function syncAudioUI() {
-  sound.textContent = soundPref ? "소리 켬" : "소리 끔";
+  const failed = soundPref && (score.status === "blocked" || score.status === "partial");
+  sound.textContent = !soundPref ? "소리 끔" : failed ? "소리 다시 켜기" : "소리 켬";
   sound.setAttribute("aria-pressed", String(soundPref));
   $("#audio-status").textContent = !soundPref ? "현재 음소거" :
-    ({ blocked: "브라우저가 소리를 막았습니다. 소리를 껐다 다시 켜 보세요.",
-      partial: "일부 음원을 읽지 못했습니다. 자막은 계속 표시됩니다.",
+    ({ blocked: "소리를 켜지 못했습니다. 소리 다시 켜기를 눌러 주세요.",
+      partial: "일부 음원을 받지 못했습니다. 소리 다시 켜기를 눌러 주세요. 자막은 계속 나옵니다.",
       loading: "음원 준비 중…", ready: "소리 재생 가능" }[score.status] ?? "");
+  $("#audio-retry").hidden = !failed;
 }
 
 function setSound(on) {
@@ -41,6 +44,7 @@ function setSound(on) {
   if (on) {
     void score.enable().then(() => {
       syncAudioUI();
+      syncScore();
       if (soundPref && ["blocked", "partial"].includes(score.status)) announce.textContent = $("#audio-status").textContent;
     });
   } else score.disable();
@@ -119,6 +123,7 @@ function title() {
     <div class="actions title-actions">
       ${button("소리와 함께 시작", "start-sound")}
       ${button("소리 없이 시작", "start-silent", "secondary")}
+      ${embedded ? button("작품 선택으로", "library", "text-button") : ""}
     </div>
     <label class="inline-setting"><input data-motion-toggle type="checkbox"${reduced ? " checked" : ""}> 동작 줄이기</label>
     <p class="edition">공개 사진 한 장을 썼습니다. 사진 밖의 인물과 사건은 허구입니다.<br>배경은 사전 제작 시안이며 개인 사진 자동 변환이 아닙니다.</p>
@@ -181,7 +186,7 @@ function finish() {
     <h1 id="heading" tabindex="-1">사진의 반대편</h1>
     <p>NOW <span>HERE</span></p>
     <div class="actions">${button("같은 사진 다시 보기", "replay")}${button("타이틀로", "title", "secondary")}
-      ${button("비교 보기", "compare", "text-button")}</div>
+      ${button("비교 보기", "compare", "text-button")}${embedded ? button("작품 선택으로", "library", "text-button") : ""}</div>
   </section>`;
 }
 
@@ -332,7 +337,14 @@ content.addEventListener("click", event => {
     root.dataset.version = mode;
     for (const item of content.querySelectorAll('[data-action^="mode-"]'))
       item.setAttribute("aria-pressed", String(item.dataset.action === a));
-  } else if (a.startsWith("start-") && stage === "title") {
+    if (embedded) {
+      const url = new URL(location.href);
+      url.searchParams.set("version", mode);
+      history.replaceState(null, "", url);
+    }
+    syncScore();
+  } else if (a === "library") leaveToLibrary();
+  else if (a.startsWith("start-") && stage === "title") {
     setSound(a === "start-sound");
     go("notice");
   } else if (stage === "focus" && (a === "tap-focus" || (a === "hold" && event.detail === 0))) {
@@ -353,11 +365,28 @@ content.addEventListener("change", event => {
 });
 mediaMotion.addEventListener("change", () => { if (!motionEdited) { reduced = mediaMotion.matches; syncMotion(); } });
 motion.addEventListener("change", () => { motionEdited = true; reduced = motion.checked; syncMotion(); });
-sound.addEventListener("click", () => setSound(!soundPref));
+function leaveToLibrary() {
+  score.disable();
+  soundPref = false;
+  syncAudioUI();
+  location.assign("/?dev#library");
+}
+sound.addEventListener("click", () => {
+  if (soundPref && (score.status === "blocked" || score.status === "partial")) setSound(true);
+  else setSound(!soundPref);
+});
 volume.addEventListener("input", () => score.setVolume(Number(volume.value) / 100));
 pause.addEventListener("click", () => setPaused(true));
-$("#resume").addEventListener("click", () => setPaused(false));
+$("#resume").addEventListener("click", () => {
+  if (soundPref) {
+    try { score.prime(); } catch { score.status = "blocked"; syncAudioUI(); }
+  }
+  setPaused(false);
+});
 $("#restart").addEventListener("click", () => { go("title"); setPaused(false); $("#heading").focus(); });
+$("#audio-retry").addEventListener("click", () => setSound(true));
+$("#library").addEventListener("click", () => leaveToLibrary());
+$("#library").hidden = !embedded;
 settings.addEventListener("cancel", event => { event.preventDefault(); setPaused(false); });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !paused && !pause.hidden && !event.repeat) { event.preventDefault(); setPaused(true); }

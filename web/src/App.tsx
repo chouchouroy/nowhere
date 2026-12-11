@@ -6,6 +6,7 @@ import { Projection } from "./projection";
 import { createAudio } from "./audio";
 import { Onboarding } from "./onboarding";
 import { packageGate, samePrivacyTab } from "./privacy";
+import { PLAYTESTS } from "./playtests";
 import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
 import { photoUrlsFor, releasePhotoUrls, vaultGate } from "./vault";
 
@@ -21,6 +22,9 @@ type Beat = {
 };
 
 const audio = createAudio();
+function devLibraryRequested() {
+  return new URLSearchParams(window.location.search).has("dev") && window.location.hash === "#library";
+}
 const readMessages = {
   empty: "이어할 기록이 없습니다.",
   mismatch: "이 기기에서 실행할 수 없는 작품 규격입니다. 기존 기록은 보존되어 있습니다.",
@@ -66,7 +70,7 @@ function Modal({ title, onClose, children, log = false }: { title: string; onClo
 }
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>("title");
+  const [screen, setScreen] = useState<Screen>(() => devLibraryRequested() ? "library" : "title");
   const [settingsBack, setSettingsBack] = useState<Screen>("title");
   const [settings, setSettings] = useState(loadSettings);
   const [entry, setEntry] = useState<Entry | null>(null);
@@ -414,10 +418,21 @@ export function App() {
       {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")}
         onErase={eraseLocal} onWithdraw={withdrawSaves} onPlay={item => openOnce(() => playPrepared(item))} />}
       {screen === "library" && (
-        <section className="foyer">
+        <section className="foyer library-foyer">
           <FoyerHeader onBack={() => navigate("title")} />
           <div className="foyer-inner">
             <h1>작품 선택</h1>
+            <section className="playtest-shelf" aria-label="신규 시안">
+              <h2>신규 시안</h2>
+              <p className="section-note">개발 단계 플레이테스트. 프로필, 사진, 저장 기록에는 연결되지 않습니다.</p>
+              <div className="playtest-list">
+                {PLAYTESTS.map(item => <a key={item.id} href={item.href} data-playtest={item.id}>
+                  <span className="playtest-mark">시안</span>
+                  <span><b>{item.title}</b><small>{item.note}</small></span>
+                  <span aria-hidden="true">↗</span>
+                </a>)}
+              </div>
+            </section>
             <p className="section-note">개발용 합성 기록</p>
             <div className="library-list">
               {(samples ?? []).map(item => <button key={item.id} type="button" data-entry={item.id} onClick={() => startNew(item)}>

@@ -1,5 +1,6 @@
 const FILES = ["home", "studio", "hall", "park", "memory", "imagined", "ending",
   "shutter", "studio-shutter", "paper", "bell"];
+const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
 
 export class Score {
   enabled = false;
@@ -8,30 +9,66 @@ export class Score {
   voices = new Map();
   status = "off";
 
+  // Must run synchronously inside the user gesture, before any await.
+  prime() {
+    if (!AudioContextClass) throw new Error("AudioContext unavailable");
+    if (!this.context || this.context.state === "closed") {
+      this.context = new AudioContextClass();
+      this.master = this.context.createGain();
+      this.master.connect(this.context.destination);
+      this.unlocked = false;
+      this.setVolume(this.volume);
+    }
+    const pending = this.context.resume();
+    if (!this.unlocked) {
+      try {
+        const silent = this.context.createBuffer(1, 1, this.context.sampleRate);
+        const node = this.context.createBufferSource();
+        node.buffer = silent;
+        node.connect(this.master);
+        node.start(0);
+        this.unlocked = true;
+      } catch {
+        // The next tap retries. A thrown start must not skip resume().
+      }
+    }
+    return pending;
+  }
+
   async enable() {
     this.enabled = true;
     try {
-      if (!this.context) {
-        this.context = new AudioContext();
-        this.master = this.context.createGain();
-        this.master.connect(this.context.destination);
-        this.setVolume(this.volume);
+      const pending = this.prime();
+      if (this.buffers.size !== FILES.length) this.status = "loading";
+      await pending;
+      if (this.context.state !== "running") {
+        this.status = "blocked";
+        return;
       }
-      // Called synchronously on the actual Start/Enable user gesture.
-      await this.context.resume();
-      this.loading ??= Promise.allSettled(FILES.map(async name => {
-        const response = await fetch(`assets/audio/${name}.wav`);
-        if (!response.ok) throw new Error(`Missing audio: ${name}`);
-        const buffer = await this.context.decodeAudioData(await response.arrayBuffer());
-        this.buffers.set(name, buffer);
-      })).then(results => {
-        this.status = results.some(x => x.status === "rejected") ? "partial" : "ready";
-      });
-      this.status = this.buffers.size === FILES.length ? "ready" : "loading";
+      const missing = FILES.filter(name => !this.buffers.has(name));
+      if (missing.length === 0) {
+        this.status = "ready";
+        return;
+      }
+      this.status = "loading";
+      this.loading ??= this.fetch(missing);
       await this.loading;
-      if (this.buffers.size !== FILES.length) this.status = "partial";
+      this.status = this.buffers.size === FILES.length ? "ready" : "partial";
     } catch {
       this.status = "blocked";
+    }
+  }
+
+  async fetch(names) {
+    try {
+      await Promise.allSettled(names.map(async name => {
+        const response = await fetch(`assets/audio/${name}.wav`);
+        if (!response.ok) throw new Error(`Missing audio: ${name}`);
+        const copy = (await response.arrayBuffer()).slice(0);
+        this.buffers.set(name, await this.context.decodeAudioData(copy));
+      }));
+    } finally {
+      this.loading = null;
     }
   }
 
@@ -42,7 +79,8 @@ export class Score {
 
   setVolume(value) {
     this.volume = value;
-    this.master?.gain.setTargetAtTime(value, this.context.currentTime, .02);
+    if (!this.context || !this.master) return;
+    this.master.gain.setTargetAtTime(value, this.context.currentTime, .02);
   }
 
   sync(wanted) {
