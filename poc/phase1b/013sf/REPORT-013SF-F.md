@@ -28,4 +28,9 @@
 
 iOS·Android 실기기, HEIC의 플랫폼별 성공, 실제 사람의 독후 평가, 이어폰 청감, 모든 조합의 전체 실행은 미검증이다. 연령 및 표현별 가상 캐스팅은 준비했으며 일부 시점 컷은 중립 실루엣 또는 공용 가상 컷을 쓴다. 원고의 일부 선택 조사와 직접 구도 연출은 [비트 대조](COVERAGE-013SF-F.md)에 표시했다.
 
-보호 Preview의 URL·배포 ID와 인증 확인 결과는 배포 검증 기록에 추가한다.
+## 보호 Preview
+
+- [모바일 보호 Preview](https://web-5tcq984yh-sangbeom-nams-projects.vercel.app/playtest/013sf/)가 기존 `sangbeom-nams-projects/web`에서 **Ready**다. 배포 ID는 `dpl_3c5LWAmbGgzuretEEHGJPxQgzw7y`, 이 배포가 사용한 구현 커밋은 `5a7b38e4c1701cad145c9e0bd03caf40f400d6f7`다.
+- 인증 전의 본편 경로와 정확한 HTML 경로가 모두 HTTP 302로 Vercel 인증에 연결됐다. 이미 인증된 Edge에서는 타이틀에서 합성 프로필로 입장하고, 가방·통신문·그림을 거쳐 시스템 사진 선택기를 열었다. 합성 PNG가 휴대전화 화면에 표시되고 확인 질문이 열렸다. 가방 효과음 자막과 재생 중인 브라우저 탭을 확인했으며, 환경음 WAV는 인증 세션에서 응답했다.
+- 인증된 HTTPS에서도 원고 보고서와 개발용 캡처 주소는 각각 HTTP 404였다. 빌드 로그에서 본편 코드와 시대별 WebP, WAV 산출물을 확인했다. 기존 Production 배포 기록은 이 Preview 이후 갱신되지 않았다. 엔드투엔드 완결, 다중 사진 재사용과 타 탭 철회는 [합성 로컬 증거](../../../web/evidence/013sf-f/README.md)에 있다.
+- HTTPS 점검에 사용한 Edge 프로필의 이 Preview 주소에는 합성 프로필과 숙제 사진 선택 전 저장이 남아 있다. 실제 사진을 저장하지 않았다. 이 저장은 다른 브라우저와 모바일 기기에 이어지지 않는다.
