@@ -27,11 +27,16 @@
 | 013-B-R | Opus | 완결편 제작용 원고 승인 (b32f96e8), 실제 작품성 미검증 |
 | 013-B-F | Codex Sol | 부분 구현/보호 Preview 배포 보고 (0f79bd3), 최종 구현 승인 보류 |
 | 013-B-F-QA | Codex Sol | 개선판 부분 기술 승인 (d494694), 작품성·전체 원고·실기기 미검증 |
-| **013-ONBOARDING / Story-first (가칭)** | Grok Plan 후보 | **다음 설계: 필수 프로필·가족·관계·스토리 중 실제 사진 슬롯, [게이트](NEXT_TASK.md)** |
+| **013-SF-P** | **Grok Plan** | **현재: Story-first·온보딩·가족 개인화·장면 중심 UX·서사 후반 개고 통합 설계, [지시](NEXT_TASK.md)** |
 | 013 확장 | Opus | 보류: 대표작 실제 평가 통과 후 결정 |
 | 014 | Grok/Sol | 모바일/출시 준비 |
 
 후속 단계 자동 착수 금지. 출시 및 비용/외부 개인정보 전송은 별도 승인. 013 수량 미확정.
+
+## 013-SF-P 통합 설계 지시 (2026-12-12)
+2026-12-12 KST. 사용자 개선판 실제 평가: 많이 개선되었으나 여전히 장면/대사 개연성 부족, 카메라 반대편 나의 웃음과 보이지 않는 사랑 발견 이후 더 깊은 감정 회수 필요. 핵심 감정: 너는 나의 세상, 나도 너의 세상, 나 역시 누군가의 세상. 카메라 안의 아이와 눈앞의 아이, 자신의 부모의 사진첩/어린 시절로 자연스럽게 연결. 후반 개고 후보: 사장 딸의 앨범 부탁→촬영자 미소 발견→가상 아이가 나를 촬영하며 사장 딸의 부탁 회수→확인된 유년 사진과 부모 시선(동의/사진 조건)→현재의 아이를 직접 바라보기 또는 사진 남기기→선택 사진 크레딧과 W 이동. 감동 목표이며 강제 대사/실제 가족 감정 단정 금지. 실제 사용자 사진이 필요한 장면에 직접 선택 방식 우선.
+사용자 UX 추가: 봉투 너무 작고 하단, 인터랙션 배치 어색, 은은하게 반짝이는 작은 손/드래그 시범 애니메이션 등 고급 힌트, 사진관 배경과 인물 지속 노출 어색, 배경 자체 조작, 대사창 내부 스크롤 대신 한 화면. 코드 정적 확인: 013bf/screen.css .envelope 142×86, .panel overflow:auto, 인터랙션 포함 max-height:83%, .world center/cover, interactions.mjs stage/props와 player.mjs basePanel 하단 삽입 구조, wall timer-strip 재사용. 실제 픽셀/실기기 독립 미확인.
+[현재 실행 지시](NEXT_TASK.md). 설계만, 이후 Opus/Grok/Sol 구현은 별도 승인.
 
 ## QA 개선판 검토 및 Story-first 방향 (2026-12-12)
 2026-12-12 KST. 개발자 보고 013-B-F-QA 완료: 구현 aa7d744, 보고 d49469405e424a9e4e9dde62e7c3741880c0840a. 현재 main f05b1f6 이후 PM 기록 보존. REPORT/COVERAGE/SCRIPT-PATCH/INTERACTION/CHARACTER 및 dialogue.mjs/interactions.mjs/player.mjs/screen.css/web/playtest-slice.mjs 정적 확인. 화자별 frames/1인칭, 사장 농담 회수, 두 합성 사진 선택·전시, 직접 조작과 swipe 취소/복귀, 8종 가상 아바타, 음향 큐/엔딩 pause, Preview 조건+runtime allowlist 개선 확인. 개발자 보고 Chrome 4경로 158~170 표시 단계, node 110/110, Vercel Vite 성공 및 보호 Preview dpl_4MxND5Hv1VFamaiLcqgHGEoUA9WJ https://web-mfi2t9mu6-sangbeom-nams-projects.vercel.app/playtest/013bf/. PM 독립 실행/실기기/청감/배포 검증 없음. 전체 동일 조건 원고 대조, 로컬 tsc/일반 게임 전량 회귀/두 빌드 비교 미완료. 유년 장 비활성, 반대편/가족사진 합성 컷 경계, 기존 world cover/타이머 strip 및 일부 가로 구도 잔존, 기존 엔딩 NOWHERE/NOW HERE 텍스트. 기술 개선 범위 부분 승인, 작품성·원고 전체 충실도·실제 개인화·출시 승인 보류. COVERAGE의 옛 O1 및 수치는 역사 기록이지 현재 검증으로 간주 금지. 합성 시안 추가 반복보다 실제 사진 경험 검증 우선 제안.
