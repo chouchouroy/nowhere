@@ -29,11 +29,16 @@
 | 013-B-F-QA | Codex Sol | 개선판 부분 기술 승인 (d494694), 작품성·전체 원고·실기기 미검증 |
 | 013-SF-P | Grok Plan | 승인·저장 완료 ([계획](plans/PLAN-013-SF-P.md), 0b58323) |
 | 013-SF-R | Claude Opus | 대표 부모/세대 교차 저작 기반 승인 (b33c63b), 조건부 대사 보완·작품성 미검증 |
-| **013-SF-I** | **Grok Agent** | **현재: 필수 온보딩·Story-first·실제 사진 슬롯·저장/철회 기반 구현, [지시](NEXT_TASK.md)** |
+| 013-SF-I | Grok Agent | 기반 부분 승인 c6c1118, 저장·철회·슬롯 게이트 보완 필요 |
+| **013-SF-I-FIX** | **Grok Agent** | **현재: 기반 안정성 보완 및 실제 경합/복구 QA, [지시](NEXT_TASK.md)** |
 | 013 확장 | Opus | 보류: 대표작 실제 평가 통과 후 결정 |
 | 014 | Grok/Sol | 모바일/출시 준비 |
 
 후속 단계 자동 착수 금지. 출시 및 비용/외부 개인정보 전송은 별도 승인. 013 수량 미확정.
+
+## 013-SF-I 부분 승인 및 보완 지시 (2026-12-12)
+2026-12-12. 013-SF-I c6c1118c098c13d328f4ae76178bef06947f5dee. 17e9029 대비 engine life/story-first/photo-slots/import-policy, web onboarding-flow/photo-pick/photo-derive/scene contracts/harness/save/vault/privacy/App, tests/evidence/report/handover 변경 확인. 013sf 동결 원고와 기존 013br/bf 변경 없음. REPORT, HANDOVER, results.json 및 핵심 코드/테스트 정적 검토. 개발 보고 node124/124, tsc/Vite 성공, Chrome24/24 및 external=[]; PM 재실행/픽셀/실기기 미검증. 사진 없는 시작/개별 입력/재사용/로컬 표시/IDB 트랜잭션 기반 부분 승인. 최종 기반 승인 보류, 아래 P1 재현/수정 검증 후 Sol 착수.
+[현재 실행 지시](NEXT_TASK.md). 필수 슬롯 대기 복구, 저장 revision/epoch, 철회/삭제, 기존 사진 재사용·orphan, 슬롯 확인/완결, 온보딩 정합성. Sol 착수 보류.
 
 ## 013-SF-R 저작 검토 및 013-SF-I 구현 지시 (2026-12-12)
 2026-12-12. 013-SF-R Opus 저작 b33c63b2aa4faa0c19aae2669299c86a130bc616. 1d7be02 대비 신규 013sf 문서 7개만 추가. SCRIPT S1/S3/S4/S7/S8/S8-C/E 등 주요 구간, VARIANTS, PHOTO-SLOTS, HANDOVER, REVIEW, STORYBOARD 및 COLD-READ의 관련 구간 정적 대조. 사진사 동기/딸의 부탁/본편 액자 회수, 아이 시선 촬영과 유년 사진 기회, 반복 허구 표지/사실 크레딧/폐업 포스트 크레딧 제거, W 이동 및 두 문구 확인. 부모 대표 경로 및 조건부 세대 교차의 저작 방향/구현 기반 승인. 실제 작품성, 사람 냉독·감동, 전체 92 변형의 실행, 실기기, 음향 미검증. 9722자/25선택/44조작/26–46분은 작가 보고·추정. 초등 저학년 바꿈 표 및 C 자녀 관점은 후속 별도 정합성 검토, 초기 제품 매칭 활성화 보류. 연령 미지원 사용자는 억지 매칭 금지. 추가 전면 Opus 개고는 요구하지 않음.
