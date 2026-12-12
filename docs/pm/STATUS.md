@@ -36,6 +36,9 @@
 
 후속 단계 자동 착수 금지. 출시 및 비용/외부 개인정보 전송은 별도 승인. 013 수량 미확정.
 
+## 장편 연결형 전체 여정 (2026-12-12, 후속 예약)
+사용자 제품 방향 확정: 충분한 에피소드와 장편소설 같은 전체 흐름, 입력에 맞는 사전 저작 경로, 작품 간 복선 및 감정 회수. 중간 NO WHERE, 최종작만 NOW HERE 및 '지금 여기, 당신의 이야기'. 013sf는 중간 작품 후보, 동결 원고 보존, 후속 Sol에서 중간 엔딩 적용. 구체 편수/순서/최종 소재는 미확정. [결정](../DECISIONS.md)·[서사](../NARRATIVE_DESIGN.md)·[후속 후보](STORY_CONCEPTS.md). I-FIX 현재 범위 유지, 대표작 구현 및 평가 후 장편 마스터 플랜 별도 승인.
+
 ## 013-SF-I 부분 승인 및 보완 지시 (2026-12-12)
 2026-12-12. 013-SF-I c6c1118c098c13d328f4ae76178bef06947f5dee. 17e9029 대비 engine life/story-first/photo-slots/import-policy, web onboarding-flow/photo-pick/photo-derive/scene contracts/harness/save/vault/privacy/App, tests/evidence/report/handover 변경 확인. 013sf 동결 원고와 기존 013br/bf 변경 없음. REPORT, HANDOVER, results.json 및 핵심 코드/테스트 정적 검토. 개발 보고 node124/124, tsc/Vite 성공, Chrome24/24 및 external=[]; PM 재실행/픽셀/실기기 미검증. 사진 없는 시작/개별 입력/재사용/로컬 표시/IDB 트랜잭션 기반 부분 승인. 최종 기반 승인 보류, 아래 P1 재현/수정 검증 후 Sol 착수.
 [현재 실행 지시](NEXT_TASK.md). 필수 슬롯 대기 복구, 저장 revision/epoch, 철회/삭제, 기존 사진 재사용·orphan, 슬롯 확인/완결, 온보딩 정합성. Sol 착수 보류.
