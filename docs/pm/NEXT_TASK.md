@@ -1,3 +1,15 @@
+# NOWHERE-013-B-F — 구현 QA 보류 및 보완 방향 (현재 게이트)
+
+2026-12-12 KST. 013-B-F 보고 main 0f79bd3c672eaf7ea783b2ba1148161bbe32abe2 (구현 1bb0a3f), b6b6570 대비 2커밋, 신규 013bf 및 web 연결/검증 파일 확인. 기존 013a/b/br 및 일반 엔진·라이브러리 변경 없음. REPORT/COVERAGE/SCRIPT-PATCH/evidence README/story.mjs/player.mjs/verify-013bf.mjs/audio.mjs/ASSETS/AUDIO/screen.css/web 빌드 연결 정적 검토. 개발자 보고 보호 Preview READY dpl_BzRkiLb6a5SYcjwTpLEhNwBbXrq3, https://web-qy4lm151p-sangbeom-nams-projects.vercel.app/playtest/013bf/ ; 운영/인증 불변 및 390×844 헤드리스 14장/두 경로/외부 요청·콘솔 오류 0/이어하기·오디오 활성화 보고. PM 독립 브라우저/배포/이미지 픽셀/청감 검증 없음. Vite build/tsc/전체 루트 테스트·일반 게임 회귀 미완료. 두 vercel.json dev/main false 유지 보고. **부분 구현 확인, 최종 구현 승인 보류.**
+P1 원고 보존 실패: 원고 대표 경로 약 9100자 vs 구현 보고 전체 표시 텍스트 5274자(집계 범위 차이 가능, 실측 비교 아님). 실제 코드에서 ch2_chat/ch2_book/ch5a_camera/ch6_school/ch5b_shop 등 원문 대화·행동을 요약, 특히 다음날 trick 직접 대사와 반응 대신 '어제 당신이 쓴 방법을 그대로 돌려준다', 사장의 부인/젊은 사진 회상 등 누락. 28/28 검증은 beat 문자열 존재 확인이며 실제 장면 의미/순서/대사/분기 증거 아님. 냉독 원고 대비 표시 대본 차이 검증 누락. SCRIPT-PATCH의 허용 변경만 적용했다는 주장과 불일치.
+P1 사진/분기/연출: ch1_key 단일 고정 playground, 앨범 4칸 비상호작용, face 자동 고정, trace 선택이 사진 증거와 불일치 가능, keyPhoto가 렌더링을 바꾸지 않음. ch5_reply 고정 메시지, ch5a_camera trick 회수 없음, 실제 hang 이미지/뒷면 내용/선택별 결과·유년 크레딧/포스트 크레딧 이미지 불충분. ch4_pose 개발자 지문 노출, '플레이어가' 등 요약투 및 beat 코드 UI 노출. M7 단일 timer strip 배경, M19 초점 뷰파인더 CSS가 studio.webp 고정, camera-front도 studio.webp 재사용, 반대편 전후 무음/실제 플래시/동작 및 색종이 변화 부족. 합성 원본·회화/캐릭터 시트 신규 자산 존재 확인, 실제 픽셀 품질 미확인. 조건부 유년 장/실제 유년 사진 불충분. 5-B 시각 정합 수정은 확인.
+P1 오디오/제어: Score가 enable에서 전 음원 동시 로드, syncMusic은 루프만 요청하여 셔터·종소리 등 효과음 실제 큐 없음. blocked 반환인데 UI 소리 켬 가능. 엔딩 timer가 pause/menu/history 동안 계속 진행, skip/replay 음향 동기 불충분, 저장 검증 일부 필드만. 일반 빌드 closeBundle이 013bf 전체 디렉터리(증거/문서 포함)를 무조건 복사, Preview 전용 격리 미해결. 일반 앱 Production 배포 금지 유지.
+다음 후보: 기존 구현·자산을 살려 원고/분기/사진/핵심 연출 및 실제 검증 차이를 수정(013-B-F-QA). 현재 배포는 참고 플레이 가능하나 사용자 작품성 평가 전 수정 권고. 신규 원고/제품 엔진/이미지 모델 탐색/운영 배포/013-C 금지. 추가 구현·배포 실행 지시는 별도.
+
+---
+
+## 이전 완결편 구현 지시 (보존)
+
 # NOWHERE-013-B-F — 《사진의 반대편》 독립 완결편 제작 및 모바일 플레이테스트 배포 (현재 실행 지시)
 
 2026-12-12 KST. 담당 Codex Sol / Agent 모드. 사용자 지시서 요청에 따라 구현 실행 지시. 승인 원고 b32f96e808d9de23f4c08e4c0d3d71cbe5f88df8, PM 검토 8e0274b. 최신 main 동기화. AGENTS.md, PM README/STATUS/NEXT_TASK/PLAYTEST-012/STORY_CONCEPTS, STORY_PHILOSOPHY/STORY_AUTHORING, 013br 5문서(SCRIPT/STORYBOARD/COLD-READ/REVIEW/IMPLEMENTATION-HANDOVER), 013b REPORT/ASSETS/AUDIO/slice, web/playtest-slice.mjs/src/playtests.ts/scripts/verify-013bm.mjs 필독. 별도 계획 라운드 없이 실행. 이번 지시/최신 PM 결정이 기존 인수인계 미결정 사항에 우선.
