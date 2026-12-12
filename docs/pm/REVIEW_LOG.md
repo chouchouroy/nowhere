@@ -138,3 +138,9 @@ NEXT_TASK 후속 예약, STATUS, STORY_CONCEPTS, NARRATIVE_DESIGN 반영. 클라
 
 ## 2026-12-12 — 부재와 상실의 감정선 신규 저작 후보
 사용자 그림책 《엄마가 유령이 되었어!》 참고 제안. STORY_CONCEPTS와 NEXT_TASK 후속 저작 후보에 기록. 독립 창작, 가상 인물·명시 동의·사실 보호 및 기존 held 유지. 현 QA 변경/신규 저작·구현·배포 없음.
+
+
+## 2026-12-12 — QA 개선판 부분 기술 승인 및 Story-first 우선 설계
+2026-12-12 KST. 개발자 보고 013-B-F-QA 완료: 구현 aa7d744, 보고 d49469405e424a9e4e9dde62e7c3741880c0840a. 현재 main f05b1f6 이후 PM 기록 보존. REPORT/COVERAGE/SCRIPT-PATCH/INTERACTION/CHARACTER 및 dialogue.mjs/interactions.mjs/player.mjs/screen.css/web/playtest-slice.mjs 정적 확인. 화자별 frames/1인칭, 사장 농담 회수, 두 합성 사진 선택·전시, 직접 조작과 swipe 취소/복귀, 8종 가상 아바타, 음향 큐/엔딩 pause, Preview 조건+runtime allowlist 개선 확인. 개발자 보고 Chrome 4경로 158~170 표시 단계, node 110/110, Vercel Vite 성공 및 보호 Preview dpl_4MxND5Hv1VFamaiLcqgHGEoUA9WJ https://web-mfi2t9mu6-sangbeom-nams-projects.vercel.app/playtest/013bf/. PM 독립 실행/실기기/청감/배포 검증 없음. 전체 동일 조건 원고 대조, 로컬 tsc/일반 게임 전량 회귀/두 빌드 비교 미완료. 유년 장 비활성, 반대편/가족사진 합성 컷 경계, 기존 world cover/타이머 strip 및 일부 가로 구도 잔존, 기존 엔딩 NOWHERE/NOW HERE 텍스트. 기술 개선 범위 부분 승인, 작품성·원고 전체 충실도·실제 개인화·출시 승인 보류. COVERAGE의 옛 O1 및 수치는 역사 기록이지 현재 검증으로 간주 금지. 합성 시안 추가 반복보다 실제 사진 경험 검증 우선 제안.
+사용자 재평가: 게임 전 사진첩 사진 미리 고르기/폴더 전체 선택보다 스토리에 필요한 사진을 게임 중 직접 고르는 것이 자동 선택·인식 정확도 문제를 피하는 좋은 설계. PM 권고: Story-first(스토리 주도 사진 선택)를 기본 개인화 경로의 우선 설계 방향으로 채택 제안. 기존 사전 사진 필수 게이트 변경은 차기 설계·실행 지시에서 확정. 자동 분류/클라우드 장기 후보는 보류, 제품 출시 전제 아님.
+기존 시작 전 사진 필수 정책과 충돌은 다음 설계에서 해소. PM 기록만 갱신, 앱/배포 변경 없음.
