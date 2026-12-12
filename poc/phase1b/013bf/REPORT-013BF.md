@@ -1,6 +1,6 @@
 # NOWHERE-013-B-F — 구현 및 검증 보고
 
-상태: **독립 완결편 로컬 구현 완료, REVIEW REQUIRED. Preview 배포·실기기·작품성은 미완료.**
+상태: **독립 완결편 구현 및 보호 Preview 배포 완료, REVIEW REQUIRED. 실기기·작품성은 미완료.**
 
 ## 결과
 
@@ -39,7 +39,16 @@
 
 ## 배포
 
-수동 보호 Preview 배포는 아직 수행하지 않았다. 기존 Vercel 프로젝트 접근과 수동 배포에는 연결 권한이 필요하다. Production 배포, GitHub Actions, 신규 프로젝트, 인증 정책 변경은 하지 않았다.
+기존 Vercel `web` 프로젝트에 수동 Preview를 배포했다.
+
+- Preview: <https://web-qy4lm151p-sangbeom-nams-projects.vercel.app/playtest/013bf/>
+- Deployment ID: `dpl_BzRkiLb6a5SYcjwTpLEhNwBbXrq3`
+- 상태: `READY`
+- 환경: `preview`; `productionUrl: null`
+- 보호: `vercel_authentication`
+- 인증 우회가 가능한 Vercel CLI 요청으로 `/playtest/013bf/`의 완결편 HTML 응답을 확인했다.
+
+Production 배포, GitHub Actions, 신규 프로젝트, 인증 정책 변경은 하지 않았다. dev/main 자동 배포 차단도 유지했다.
 
 ## 미검증과 한계
 
@@ -52,4 +61,4 @@
 
 ## Git
 
-아직 커밋·푸시하지 않았다. 사용자 지시의 최종 main 커밋/푸시와 Vercel Preview는 로컬 검증·문서 검토 뒤 수행 대상이다.
+구현 커밋 `1bb0a3f30de3df412549ea6c86832cc9d3947a6a`를 `origin/main`에 푸시했다. 이 보고서의 배포 기록은 후속 문서 커밋으로 남긴다. main 푸시는 자동 배포를 일으키지 않도록 기존 차단 설정을 유지했다.
