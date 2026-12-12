@@ -93,6 +93,48 @@ try {
   await send("Page.navigate", { url });
   await delay(900);
   assert.equal([...requests].filter(item => item.endsWith(".wav")).length, 0, "initial audio must stay unloaded");
+  if (process.argv[2] === "smoke") {
+    const root = new URL("../", url);
+    const result = {};
+    for (const [version, label] of [["A", "a"], ["B", "b"]]) {
+      const ab = new URL(`013b/slice/?version=${version}`, root).href;
+      await send("Page.navigate", { url: ab });
+      await delay(450);
+      assert.match(await dom("h1"), /사진의\s*반대편/);
+      result[label] = await dom("title");
+    }
+    await send("Page.navigate", { url });
+    await delay(450);
+    await evaluate(`localStorage.setItem("${saveName}", "{broken"); location.reload(); true`);
+    await delay(450);
+    assert.equal(await dom('[data-title="resume"]'), null);
+    await evaluate(`localStorage.setItem("${saveName}", JSON.stringify({version:99})); location.reload(); true`);
+    await delay(450);
+    assert.equal(await dom('[data-title="resume"]'), null);
+    assert.match(await dom(".synthetic"), /이전 기록을 읽을 수 없습니다/);
+    for (const [width, height, label] of [[360, 780, "small"], [844, 390, "landscape"], [1280, 800, "desktop"]]) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 1000, screenWidth: width, screenHeight: height });
+      await delay(220);
+      const playable = await dom('[data-title="new"]', "e.getBoundingClientRect().bottom <= window.innerHeight");
+      assert.equal(playable, true, `start button fits ${label}`);
+      await shot(`viewport-${label}`);
+      result[label] = [width, height];
+    }
+    for (const [trick, line] of [["kimchi", "김치."], ["sound", "뽀오옹."]]) {
+      const st = { version: 2, node: "ch5a_camera", frame: 0, flags: { book: "go", trick, look: "f", age: 20 }, visited: [], history: [] };
+      await evaluate(`localStorage.setItem("${saveName}", ${JSON.stringify(JSON.stringify(st))}); location.reload(); true`);
+      await delay(420);
+      await click('[data-title="resume"]');
+      for (let i = 0; i < 14 && (await dom(".lines p")) !== line; i += 1) await click("[data-line]");
+      assert.equal(await dom(".lines p"), line);
+      assert.equal(await dom(".speaker"), "문 사장");
+      result[`return-${trick}`] = line;
+    }
+    assert.deepEqual(errors, []);
+    assert.deepEqual([...external], []);
+    writeFileSync(join(out, "browser-smoke.json"), JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(result));
+  }
   for (const config of paths) {
     if (process.argv[2] && config.id !== process.argv[2]) continue;
     await evaluate(`localStorage.removeItem("${saveName}"); localStorage.setItem("nowhere.013bf.settings.v1", JSON.stringify({ reduced: false })); location.reload(); true`);
@@ -246,7 +288,7 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual([...external], []);
   console.log(JSON.stringify(results.map(({ id, elapsedWithAutomationMs, shown }) => ({ id, elapsedWithAutomationMs, displayedSteps: shown.length })), null, 2));
-  writeFileSync(join(out, process.argv[2] ? `browser-${process.argv[2]}.json` : "browser-results.json"), JSON.stringify({ viewport: [390, 844], errors, external: [...external], results }, null, 2));
+  if (process.argv[2] !== "smoke") writeFileSync(join(out, process.argv[2] ? `browser-${process.argv[2]}.json` : "browser-results.json"), JSON.stringify({ viewport: [390, 844], errors, external: [...external], results }, null, 2));
 } finally {
   ws.close();
 }
