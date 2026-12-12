@@ -1,0 +1,1051 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "errors": [],
+  "external": [],
+  "result": {
+    "id": "late",
+    "flags": {
+      "look": "m",
+      "age": 50,
+      "sound": false,
+      "bagFirst": "notice",
+      "react": "laugh",
+      "album": "few",
+      "keyPhoto": "playground",
+      "face": "camera-laugh",
+      "selfie": "tried",
+      "wall": "wedding",
+      "trace": "shadow",
+      "trick": "kimchi",
+      "firstExposure": true,
+      "book": "unsure",
+      "callSource": "imagined",
+      "call": "name",
+      "sawReverse": true,
+      "flap": "leave",
+      "end": "selfie",
+      "credit": "guest",
+      "hang": "selfie",
+      "neighbor": "see",
+      "neighborReply": "album",
+      "exhibitSeen": true,
+      "final": "hug"
+    },
+    "elapsedWithAutomationMs": 49300,
+    "shown": [
+      {
+        "node": "start",
+        "frame": 0,
+        "speaker": null,
+        "text": "화면에 등장하는 사람과 사진은 모두 테스트용 허구·합성 자료입니다.선택한 가상 인물과 진행은 이 브라우저에 저장됩니다."
+      },
+      {
+        "node": "ch1_home",
+        "frame": 0,
+        "speaker": null,
+        "text": "서우는 방에서 자고 있었다. 오늘은 책 두 권 만에 잠들었다."
+      },
+      {
+        "node": "ch1_home",
+        "frame": 1,
+        "speaker": "속마음",
+        "text": "속마음빨래는 내일 개자. 유치원 가방만 확인하면 된다."
+      },
+      {
+        "node": "ch1_notice",
+        "frame": 0,
+        "speaker": null,
+        "text": null
+      },
+      {
+        "node": "ch1_drawing",
+        "frame": 0,
+        "speaker": null,
+        "text": "초록색 바닥에 사람들이 나란히 서 있었다. 웃는 얼굴들 사이로, 손이 아니라 얼굴에 물건을 붙인 사람이 하나 있었다. 발밑의 글씨는 ‘아빠’.내 얼굴은 카메라였다. 까만 색종이 아래 끝이 조금 들떠 있었다."
+      },
+      {
+        "node": "ch1_album",
+        "frame": 0,
+        "speaker": null,
+        "text": "소리 내 웃다가 얼른 입을 막았다. 아이 방 문이 반쯤 열려 있었다."
+      },
+      {
+        "node": "ch1_key",
+        "frame": 0,
+        "speaker": null,
+        "text": "그림을 보고 떠오른 날의 사진을 골랐다."
+      },
+      {
+        "node": "ch1_selfie",
+        "frame": 0,
+        "speaker": null,
+        "text": "렌즈를 똑바로 보며 웃는 서우. 그 너머엔 내가 있었다. 내가 찍은 사진이니까."
+      },
+      {
+        "node": "ch1_selfie",
+        "frame": 1,
+        "speaker": "속마음",
+        "text": "속마음그림이랑 똑같다. 웃는 서우, 그리고 카메라. 이 사진이면 딱 맞는데, 가족이 함께 나오진 않았다."
+      },
+      {
+        "node": "ch1_decision",
+        "frame": 0,
+        "speaker": null,
+        "text": "발끝으로 방에 들어가 휴대전화를 높이 들었다. 화면에 턱이 세 겹으로 나왔다."
+      },
+      {
+        "node": "ch1_decision",
+        "frame": 1,
+        "speaker": null,
+        "text": "플래시가 터졌다. 이불이 뒤척였다. 숨을 멈췄다."
+      },
+      {
+        "node": "ch1_decision",
+        "frame": 2,
+        "speaker": null,
+        "text": "거실에서 확인한 사진에는 발 하나와 턱 세 겹이 나왔다."
+      },
+      {
+        "node": "ch1_decision",
+        "frame": 3,
+        "speaker": "속마음",
+        "text": "속마음가족이 함께 나오긴 했다."
+      },
+      {
+        "node": "ch1_decision",
+        "frame": 4,
+        "speaker": null,
+        "text": "집에 프린터가 없다. 내일 하원 전에 상가 1층 봄날사진관에 들르기로 했다. 매일 지나다니면서 한번도 들어가 보지 않은 곳이다."
+      },
+      {
+        "node": "ch1_decision",
+        "frame": 5,
+        "speaker": null,
+        "text": "그림은 접지 않고 식탁 위에 펴 뒀다. 까만 색종이 아래 끝이 스탠드 불빛에 살짝 들려 있었다."
+      },
+      {
+        "node": "ch2_exterior",
+        "frame": 0,
+        "speaker": null,
+        "text": null
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 0,
+        "speaker": "속마음",
+        "text": "속마음문을 닫는 줄은 몰랐다. 하긴, 들어와 본 적이 없으니까."
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 1,
+        "speaker": null,
+        "text": "문을 밀었다. 카운터에는 아무도 없었다."
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 2,
+        "speaker": null,
+        "text": "삑. 삑. 삑삑삑. 낚시 조끼를 입은 남자가 카메라에서 의자 쪽으로 뛰었다."
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 3,
+        "speaker": null,
+        "text": "발이 상자에 걸렸다. 철컥."
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 4,
+        "speaker": null,
+        "text": "카메라 화면에는 텅 빈 나무 의자와 오른쪽 끝에 흐릿한 팔 하나만 찍혔다."
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 5,
+        "speaker": "나",
+        "text": "나…괜찮으세요?"
+      },
+      {
+        "node": "ch2_timer",
+        "frame": 6,
+        "speaker": "문 사장",
+        "text": "문 사장괜찮아요. 오늘만 열세 번째라 익숙해."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 0,
+        "speaker": null,
+        "text": "남자가 일어나 조끼를 털었다. 이마에 올려 둔 안경이 코로 떨어졌다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장어서 와요. 인화? 증명사진? 증명은 오늘 안 돼요. 짐 싸느라 정신이 없어서."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 2,
+        "speaker": "나",
+        "text": "나인화요. 한 장이요. 유치원에 내야 해서요."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 3,
+        "speaker": "문 사장",
+        "text": "문 사장한 장 뽑으러 사진관까지 왔어요? 요즘 사람 같지 않네."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 4,
+        "speaker": null,
+        "text": "휴대전화를 내밀자 손을 저었다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 5,
+        "speaker": "문 사장",
+        "text": "문 사장폰을 주면 어떡해요. 보내야지. 저기 번호로."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 6,
+        "speaker": null,
+        "text": "카운터의 ‘사진 보내실 곳’ 안내를 보고 그 번호로 사진을 보냈다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 7,
+        "speaker": null,
+        "text": "손가락이 미끄러졌다. 한 장이 더 갔다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 8,
+        "speaker": "문 사장",
+        "text": "문 사장…이건 뭐예요. 발이랑 턱? 이것도 뽑아 줘요?"
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 9,
+        "speaker": "나",
+        "text": "나아니요. 그건 지워 주세요."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 10,
+        "speaker": "문 사장",
+        "text": "문 사장아깝네. 가족이 다 나왔는데."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 11,
+        "speaker": null,
+        "text": "사장님은 안경을 올려 쓰고 모니터를 한참 들여다봤다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 12,
+        "speaker": "문 사장",
+        "text": "문 사장애가 렌즈를 딱 보네. 이거 찍을 때 뭐라고 했어요?"
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 13,
+        "speaker": "나",
+        "text": "나네?"
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 14,
+        "speaker": "문 사장",
+        "text": "문 사장애들은 그냥은 렌즈 안 봐요. 이름을 부르든, 이상한 소리를 내든, 뭘 해야 보지. 뭐라고 했어요?"
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 15,
+        "speaker": "속마음",
+        "text": "속마음입을 열었다가 멈췄다. 바로 떠오르지 않았다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 16,
+        "speaker": "나",
+        "text": "나…글쎄요. 기억이 안 나네요."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 17,
+        "speaker": "문 사장",
+        "text": "문 사장다들 그래요. 찍은 사람은 그걸 기억 못 해."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 18,
+        "speaker": null,
+        "text": "사장님이 버튼을 누르자 인화기가 웅 하고 돌았다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 19,
+        "speaker": "문 사장",
+        "text": "문 사장예열이 오래 걸려요. 이십 분. 기다릴래요, 이따 올래요?"
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 20,
+        "speaker": "속마음",
+        "text": "속마음다섯 시에 서우를 데리러 가야 한다. 이십 분이면 괜찮다."
+      },
+      {
+        "node": "ch2_counter",
+        "frame": 21,
+        "speaker": "나",
+        "text": "나기다릴게요."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 0,
+        "speaker": null,
+        "text": "사장님이 카운터 옆에서 테이프를 꺼내 상자를 접었다. 찍찍 소리가 가게를 채웠다."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 1,
+        "speaker": "나",
+        "text": "나정말 문 닫으시네요."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 2,
+        "speaker": "문 사장",
+        "text": "문 사장상가를 새로 짓는대요. 나가래서 나가는 거지."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 3,
+        "speaker": "나",
+        "text": "나닫으시면 뭐 하세요?"
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 4,
+        "speaker": "문 사장",
+        "text": "문 사장다들 그거 물어봐. 낚시 다닌다니까 다들 좋겠대. 근데 낚시는 가게 쉬는 월요일에 가니까 재밌었던 거거든. 매일 가면 그게 출근이지."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 5,
+        "speaker": "속마음",
+        "text": "속마음웃지 않고 말했다. 농담인지 아닌지 모르겠다."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 6,
+        "speaker": "나",
+        "text": "나아까 그거, 사장님 사진 찍으시던 거예요?"
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 7,
+        "speaker": null,
+        "text": "테이프 소리가 멈췄다."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 8,
+        "speaker": "문 사장",
+        "text": "문 사장…봤어요?"
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 9,
+        "speaker": "나",
+        "text": "나다 봤어요."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 10,
+        "speaker": "문 사장",
+        "text": "문 사장다 봤구나."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 11,
+        "speaker": null,
+        "text": "사장님이 상자를 내려놓았다."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 12,
+        "speaker": "문 사장",
+        "text": "문 사장딸이 앨범을 만든대요. 가게 문 닫는다니까. 가게 사진이랑, 내가 찍은 우리 집 사진들 모아서."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 13,
+        "speaker": "문 사장",
+        "text": "문 사장근데 마지막 장에는 찍은 사람 사진이 있어야 된대. 아빠 사진. 내일 아침까지 보내래요. 그래서 어제부터 저러고 있어요."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 14,
+        "speaker": "나",
+        "text": "나여기서 찍으시면 되잖아요. 사진관인데."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 15,
+        "speaker": "문 사장",
+        "text": "문 사장그러니까. 남은 다 찍어 주는데, 나를 찍어 줄 사람이 없어. 삼십팔 년을 했는데 내 사진이 없어요. 저 벽에 딱 한 장 있나."
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 16,
+        "speaker": "나",
+        "text": "나저기요? 어디요?"
+      },
+      {
+        "node": "ch2_chat",
+        "frame": 17,
+        "speaker": "문 사장",
+        "text": "문 사장찾아 봐요. 찾으면 인화비 안 받을게."
+      },
+      {
+        "node": "ch2_wall",
+        "frame": 0,
+        "speaker": null,
+        "text": "돌잔치, 졸업, 결혼, 증명사진이 벽을 덮고 있다. 하나만 골라도 진행할 수 있다."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 0,
+        "speaker": "나",
+        "text": "나이거죠? 유리창에."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장아이고. 찾았네."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 2,
+        "speaker": "문 사장",
+        "text": "문 사장서른네 해 전이에요. 나 스물아홉. 저 신랑보다 어렸어."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 3,
+        "speaker": null,
+        "text": "유리창 속 젊은 남자는 카메라를 들고 신랑 신부 쪽을 보고 있었다. 입가에 웃음기가 남아 있었다."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 4,
+        "speaker": "나",
+        "text": "나뭐라고 하신 거예요?"
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 5,
+        "speaker": "문 사장",
+        "text": "문 사장기억나겠어요? 신부님 턱 좀 당기라고 했겠지."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 6,
+        "speaker": "문 사장",
+        "text": "문 사장약속은 약속이니까. 인화비 공짜."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 7,
+        "speaker": "문 사장",
+        "text": "문 사장찍는 사람도 사진 어디엔가 조금씩 묻어요. 유리에 비치든, 그림자가 지든. 아까 그 사진도 한번 봐요."
+      },
+      {
+        "node": "ch2_trace",
+        "frame": 8,
+        "speaker": null,
+        "text": "서우 말고 바닥과 프레임 가장자리를 들여다봤다."
+      },
+      {
+        "node": "ch2_message",
+        "frame": 0,
+        "speaker": "문 사장",
+        "text": "문 사장거 봐. 다들 어디엔가 있어."
+      },
+      {
+        "node": "ch2_message",
+        "frame": 1,
+        "speaker": null,
+        "text": "카운터 위 금 간 휴대전화가 울렸다."
+      },
+      {
+        "node": "ch2_message",
+        "frame": 2,
+        "speaker": "문 사장",
+        "text": "문 사장딸이에요. 사진 언제 오냐고."
+      },
+      {
+        "node": "ch2_message",
+        "frame": 3,
+        "speaker": null,
+        "text": null
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 0,
+        "speaker": "문 사장",
+        "text": "문 사장보지도 않고 어떻게 알아."
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 1,
+        "speaker": null,
+        "text": "사장님이 휴대전화를 엎어 놓고 나를 한참 봤다."
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 2,
+        "speaker": "문 사장",
+        "text": "문 사장저기, 미안한데. 한 장만 찍어 줄래요? 저 카메라로."
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 3,
+        "speaker": "나",
+        "text": "나제가요? 저런 카메라는 써 본 적도 없는데요."
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 4,
+        "speaker": "문 사장",
+        "text": "문 사장애 찍은 거 보니까 됐어요. 내가 다 맞춰 놓을게. 누르기만 해요."
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 5,
+        "speaker": null,
+        "text": "청회색 배경천 앞에 앉은 사장님의 어깨가 귀까지 올라갔다."
+      },
+      {
+        "node": "ch2_focus",
+        "frame": 6,
+        "speaker": "문 사장",
+        "text": "문 사장됐어요. 찍어요. 빨리."
+      },
+      {
+        "node": "ch2_trick",
+        "frame": 0,
+        "speaker": null,
+        "text": "초점이 맞는다. 굳은 얼굴이 아주 선명하다. 이대로 누르면 ‘차렷 금지’ 소리를 또 듣겠다."
+      },
+      {
+        "node": "ch2_shutter",
+        "frame": 0,
+        "speaker": "나",
+        "text": "나김치 하세요."
+      },
+      {
+        "node": "ch2_shutter",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장김치."
+      },
+      {
+        "node": "ch2_shutter",
+        "frame": 2,
+        "speaker": null,
+        "text": "입꼬리가 꿈쩍도 안 했다. 화면을 보다가 피식 웃음이 났다."
+      },
+      {
+        "node": "ch2_shutter",
+        "frame": 3,
+        "speaker": "문 사장",
+        "text": "문 사장뭘 웃어요. 아니, 왜 웃냐니까…"
+      },
+      {
+        "node": "ch2_shutter",
+        "frame": 4,
+        "speaker": null,
+        "text": "대답 대신 또 웃음이 났다. 사장님도 따라 웃었다."
+      },
+      {
+        "node": "ch2_result",
+        "frame": 0,
+        "speaker": null,
+        "text": "사장님이 카메라 뒤로 와서 화면을 한참 들여다봤다."
+      },
+      {
+        "node": "ch2_result",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장…내가 이렇게 웃네."
+      },
+      {
+        "node": "ch2_result",
+        "frame": 2,
+        "speaker": "문 사장",
+        "text": "문 사장근데 아까부터 왜 웃어요? 나 찍기 전부터 웃던데."
+      },
+      {
+        "node": "ch2_result",
+        "frame": 3,
+        "speaker": null,
+        "text": "그제야 입꼬리가 아직 올라가 있다는 걸 알아챘다."
+      },
+      {
+        "node": "ch2_result",
+        "frame": 4,
+        "speaker": "나",
+        "text": "나…제가요?"
+      },
+      {
+        "node": "ch2_result",
+        "frame": 5,
+        "speaker": "문 사장",
+        "text": "문 사장몰랐어요? 아주 활짝 웃던데."
+      },
+      {
+        "node": "ch2_book",
+        "frame": 0,
+        "speaker": null,
+        "text": "인화기가 멈췄다. 사장님이 사진을 봉투에 넣다가 멈칫했다."
+      },
+      {
+        "node": "ch2_book",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장근데 이거 그냥 내면 숙제 반만 한 거네. 가족사진이라며."
+      },
+      {
+        "node": "ch2_book",
+        "frame": 2,
+        "speaker": "나",
+        "text": "나그러니까요."
+      },
+      {
+        "node": "ch2_book",
+        "frame": 3,
+        "speaker": "문 사장",
+        "text": "문 사장내일 아침에 애 데리고 와요. 일곱 시 반. 한 장 찍어 줄게."
+      },
+      {
+        "node": "ch2_book",
+        "frame": 4,
+        "speaker": "나",
+        "text": "나그렇게 일찍 여세요?"
+      },
+      {
+        "node": "ch2_book",
+        "frame": 5,
+        "speaker": "문 사장",
+        "text": "문 사장아홉 시에 짐 빼는 사람들 와요. 그 전에 해야지."
+      },
+      {
+        "node": "ch2_book",
+        "frame": 6,
+        "speaker": "문 사장",
+        "text": "문 사장오늘 인화비는 내기에 졌으니까 공짜고. 내일 거는 오늘 찍어 준 값이에요."
+      },
+      {
+        "node": "ch2_depart",
+        "frame": 0,
+        "speaker": "나",
+        "text": "나애가 그 시간에 일어날지 모르겠어요."
+      },
+      {
+        "node": "ch2_depart",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장안 일어나면 자는 채로 업고 와요. 그것도 잘 나와."
+      },
+      {
+        "node": "ch2_depart",
+        "frame": 2,
+        "speaker": null,
+        "text": "사장님이 ‘7:30’이라고 쓴 메모를 봉투에 붙였다. 가게 시계는 4시 52분이었다."
+      },
+      {
+        "node": "ch2_depart",
+        "frame": 3,
+        "speaker": "문 사장",
+        "text": "문 사장가요. 애 기다리겠다."
+      },
+      {
+        "node": "ch2_depart",
+        "frame": 4,
+        "speaker": null,
+        "text": "봉투를 받아 들고 서우를 데리러 갔다."
+      },
+      {
+        "node": "ch3_table",
+        "frame": 0,
+        "speaker": null,
+        "text": "서우를 데려와 저녁을 먹이고 씻겼다. 책은 세 권. 세 권째 중간에 잠들었다."
+      },
+      {
+        "node": "ch3_table",
+        "frame": 1,
+        "speaker": null,
+        "text": "식탁에 앉았다. 스탠드 밑에 그림과 사진관 봉투를 나란히 놓았다."
+      },
+      {
+        "node": "ch3_focus",
+        "frame": 0,
+        "speaker": null,
+        "text": "손바닥만 한 종이에 그날이 들어 있었다. 휴대전화로 볼 때랑 느낌이 달랐다."
+      },
+      {
+        "node": "ch3_focus",
+        "frame": 1,
+        "speaker": "속마음",
+        "text": "속마음이거 찍을 때 뭐라고 했냐고, 사장님이 물었지."
+      },
+      {
+        "node": "ch3_focus",
+        "frame": 2,
+        "speaker": null,
+        "text": "2024년 4월 6일, 아파트 놀이터. 그날 나는 이 앞에서 휴대전화를 들고 있었다."
+      },
+      {
+        "node": "ch3_source",
+        "frame": 0,
+        "speaker": null,
+        "text": ""
+      },
+      {
+        "node": "ch3_imagine",
+        "frame": 0,
+        "speaker": null,
+        "text": "정말 그랬는지는 모른다. 이 선택은 기억이 아니라 이야기 속 상상으로만 남는다."
+      },
+      {
+        "node": "ch3_reverse",
+        "frame": 0,
+        "speaker": null,
+        "text": null
+      },
+      {
+        "node": "ch3_phone",
+        "frame": 0,
+        "speaker": null,
+        "text": "인화 사진을 내려놓고 식탁 위 휴대전화를 뒤집었다. 꺼진 화면에 비친 건 평소 얼굴이었다."
+      },
+      {
+        "node": "ch3_phone",
+        "frame": 1,
+        "speaker": "속마음",
+        "text": "속마음통신문에 그렇게 적혀 있었다. 얼굴을 그리고 나서 물건을 붙였다고. 저 밑에도 얼굴이 있다."
+      },
+      {
+        "node": "ch3_alarm",
+        "frame": 0,
+        "speaker": null,
+        "text": "손톱이 색종이 끝에서 멈췄다. 내일 보낼 그림이니 이대로 두기로 했다."
+      },
+      {
+        "node": "ch3_alarm",
+        "frame": 1,
+        "speaker": null,
+        "text": "그림을 둘둘 말아 고무줄을 끼웠다."
+      },
+      {
+        "node": "ch3_alarm",
+        "frame": 2,
+        "speaker": null,
+        "text": "일곱 시 반이라니. 알람은 일단 맞춰 두었다."
+      },
+      {
+        "node": "ch5b_late",
+        "frame": 0,
+        "speaker": null,
+        "text": "알람은 울렸다. 서우를 겨우 깨우고 보니 일곱 시 반은 이미 지났다."
+      },
+      {
+        "node": "ch5b_late",
+        "frame": 1,
+        "speaker": "속마음",
+        "text": "속마음지금 8시 20분. 9시 반까지 한 시간 십 분."
+      },
+      {
+        "node": "ch5b_late",
+        "frame": 2,
+        "speaker": null,
+        "text": "그림을 가방에, 어제 인화한 사진을 주머니에 넣었다."
+      },
+      {
+        "node": "ch5b_prepare",
+        "frame": 0,
+        "speaker": null,
+        "text": "신발을 신다 말고 서우 옆에서 팔을 뻗었다. 화면에 신발 한 짝이 걸렸다."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 0,
+        "speaker": null,
+        "text": "등원길 상가 앞에서 사장님이 상자에 테이프를 붙이고 있었다."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장어, 아침에 안 왔네."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 2,
+        "speaker": "나",
+        "text": "나애가 안 일어나서요."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 3,
+        "speaker": "문 사장",
+        "text": "문 사장그럴 줄 알았어."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 4,
+        "speaker": "문 사장",
+        "text": "문 사장그거 뭐예요. 찍었어? 줘 봐요. 오 분이면 돼."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 5,
+        "speaker": null,
+        "text": "사장님이 미리 켜 둔 인화기가 돌기 시작했다."
+      },
+      {
+        "node": "ch5b_shop",
+        "frame": 6,
+        "speaker": "문 사장",
+        "text": "문 사장아, 그리고 이거 봐요. 딸이 답장했어."
+      },
+      {
+        "node": "ch5_reply",
+        "frame": 0,
+        "speaker": null,
+        "text": null
+      },
+      {
+        "node": "ch5_credit",
+        "frame": 0,
+        "speaker": null,
+        "text": "사장님이 휴대전화를 조끼 주머니에 넣고 어느 주머니인지 다시 더듬었다."
+      },
+      {
+        "node": "ch5_credit",
+        "frame": 1,
+        "speaker": "문 사장",
+        "text": "문 사장내가 언제 그랬다고. 나 찍을 때 인상 쓰는 걸로 유명했어요."
+      },
+      {
+        "node": "ch5_credit",
+        "frame": 2,
+        "speaker": "속마음",
+        "text": "속마음어제 결혼사진 유리창에 비친 남자가 떠올랐다. 카메라를 든 채 웃고 있던."
+      },
+      {
+        "node": "ch5_credit",
+        "frame": 3,
+        "speaker": "문 사장",
+        "text": "문 사장그래서, 뭐라고 적어요? 이름."
+      },
+      {
+        "node": "ch5b_finish",
+        "frame": 0,
+        "speaker": "문 사장",
+        "text": "문 사장손님. 하긴, 삼십팔 년 동안 다 손님이었지."
+      },
+      {
+        "node": "ch5b_finish",
+        "frame": 1,
+        "speaker": null,
+        "text": "반쯤 잘린 두 얼굴과 신발 한 짝. 봉투 안의 사진은 아직 따뜻했다."
+      },
+      {
+        "node": "ch5b_finish",
+        "frame": 2,
+        "speaker": "문 사장",
+        "text": "문 사장가요. 9시 반까지라며. 아직 안 늦었어."
+      },
+      {
+        "node": "ch6_school",
+        "frame": 0,
+        "speaker": "윤 선생님",
+        "text": "윤 선생님서우 왔어? 안녕! 보호자님, 안녕하세요."
+      },
+      {
+        "node": "ch6_school",
+        "frame": 1,
+        "speaker": null,
+        "text": "통신문 맨 밑에 이름이 있던 햇살반 담임 윤 선생님이었다."
+      },
+      {
+        "node": "ch6_school",
+        "frame": 2,
+        "speaker": "윤 선생님",
+        "text": "윤 선생님사진 가져오셨어요? 그림도요. 감사합니다."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 0,
+        "speaker": "나",
+        "text": "나이것도 가족사진이긴 한데요."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 1,
+        "speaker": "윤 선생님",
+        "text": "윤 선생님그럼요. 신발까지 나왔네."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 2,
+        "speaker": null,
+        "text": "선생님이 고무줄을 빼고 그림을 펼쳤다."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 3,
+        "speaker": "윤 선생님",
+        "text": "윤 선생님아, 서우 그림. 이거 만들 때 제가 옆에 있었는데요. 다른 친구들은 다 손에 붙였거든요. 그런데 서우는 손에 붙이자고 해도 계속 얼굴에 붙이더라고요."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 4,
+        "speaker": "윤 선생님",
+        "text": "윤 선생님풀이 모자라 위에만 붙었어요. 오후 전시 전에 테이프로 붙여 놓을게요."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 5,
+        "speaker": "나",
+        "text": "나네, 감사합니다."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 6,
+        "speaker": null,
+        "text": "서우가 교실로 들어가며 문 앞에서 한 번 손을 흔들었다."
+      },
+      {
+        "node": "ch6_handover",
+        "frame": 7,
+        "speaker": "윤 선생님",
+        "text": "윤 선생님이따 세 시 사십 분이에요. 꼭 보러 오세요."
+      },
+      {
+        "node": "ch7_hall",
+        "frame": 0,
+        "speaker": null,
+        "text": "하원 시간보다 조금 일찍 왔다. 복도 벽이 그림과 사진 스무 쌍으로 꽉 찼다.그림마다 숟가락, 우산, 운전대, 휴대전화가 들려 있다. 휴대전화가 유난히 많다.사진은 대부분 아이 혼자고, 몇 장에는 찍은 사람의 팔이나 어깨가 반쯤 걸려 있다. 팔을 쭉 뻗고 찍은 사람들이다."
+      },
+      {
+        "node": "ch7_neighbor",
+        "frame": 0,
+        "speaker": null,
+        "text": "소파에 누운 사람. 휴대전화가 머리보다 크다. 그림 밑에는 ‘지호’라고 적혀 있었다."
+      },
+      {
+        "node": "ch7_neighbor",
+        "frame": 1,
+        "speaker": "지호 아빠",
+        "text": "지호 아빠저게 저예요."
+      },
+      {
+        "node": "ch7_neighbor",
+        "frame": 2,
+        "speaker": null,
+        "text": "옆에 서 있던 남자가 멋쩍게 웃었다."
+      },
+      {
+        "node": "ch7_neighbor",
+        "frame": 3,
+        "speaker": "지호 아빠",
+        "text": "지호 아빠소파랑 휴대폰. 억울한데 반박을 못 하겠네요. 그 집은 카메라네요. 그래도 그쪽은 뭘 찍기라도 하잖아요. 저는 그냥 누워 있잖아요."
+      },
+      {
+        "node": "ch7_neighbor_reply",
+        "frame": 0,
+        "speaker": "지호 아빠",
+        "text": "지호 아빠우리 집도요. 제 폰엔 제가 한 장도 없어요. 애가 찍어 준 천장 사진은 많은데."
+      },
+      {
+        "node": "ch7_flap",
+        "frame": 0,
+        "speaker": null,
+        "text": "벽에 걸어 놓고 봐도 웃겼다. 카메라가 머리보다 컸다.그림 바로 옆에 내가 아침에 건넨 사진이 걸려 있었다. 선생님이 위쪽만 테이프로 붙여 주셨다.교실 문이 열리자 아이들이 쏟아져 나왔다. 문바람에 까만 색종이 아래 끝이 들렸다."
+      },
+      {
+        "node": "ch7_final",
+        "frame": 0,
+        "speaker": null,
+        "text": "손이 저절로 휴대전화로 간다."
+      },
+      {
+        "node": "ch7_final_action",
+        "frame": 0,
+        "speaker": null,
+        "text": "휴대전화가 주머니로 들어갔다. 배에 쿵 하고 부딪혔다. 꽤 아팠다."
+      },
+      {
+        "node": "ch7_final_action",
+        "frame": 1,
+        "speaker": null,
+        "text": "나는 두 팔을 벌렸다."
+      },
+      {
+        "node": "ending",
+        "frame": 0,
+        "speaker": null,
+        "text": null
+      }
+    ],
+    "tray": [
+      "http://127.0.0.1:4174/poc/phase1b/013bf/",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/screen.css",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/iris.svg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/player.mjs",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/audio.mjs",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/story.mjs",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/dialogue.mjs",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/interactions.mjs",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/core-painting.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/table.webp",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/home.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/paper.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/drawing.svg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/album-sheet.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/core-photo.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/photo-slide.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/shutter.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/studio.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/studio.webp",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/timer-strip.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/bell.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/studio-shutter.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/moon-sheet.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/wall-frame.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/park.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/painting-slide.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/memory.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/park-pan.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/family-panels.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/camera-front.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/family-portraits.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/child-poses.jpg",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/hall.webp",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/cast-sheet.png",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/hall.wav",
+      "http://127.0.0.1:4174/poc/phase1b/013bf/assets/audio/ending.wav"
+    ]
+  }
+}

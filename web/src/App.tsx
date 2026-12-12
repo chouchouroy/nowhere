@@ -422,7 +422,7 @@ export function App() {
           <FoyerHeader onBack={() => navigate("title")} />
           <div className="foyer-inner">
             <h1>작품 선택</h1>
-            <section className="playtest-shelf" aria-label="신규 시안">
+            {import.meta.env.NOWHERE_PLAYTEST && <section className="playtest-shelf" aria-label="신규 시안">
               <h2>신규 시안</h2>
               <p className="section-note">개발 단계 플레이테스트. 프로필, 사진, 저장 기록에는 연결되지 않습니다.</p>
               <div className="playtest-list">
@@ -432,7 +432,7 @@ export function App() {
                   <span aria-hidden="true">↗</span>
                 </a>)}
               </div>
-            </section>
+            </section>}
             <p className="section-note">개발용 합성 기록</p>
             <div className="library-list">
               {(samples ?? []).map(item => <button key={item.id} type="button" data-entry={item.id} onClick={() => startNew(item)}>

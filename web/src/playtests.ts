@@ -10,7 +10,7 @@ export const PLAYTESTS: PlaytestLink[] = [
   {
     id: "013bf",
     title: "사진의 반대편 — 완결편",
-    note: "승인 개정 대본 · 전체 8장 · 전용 이어하기",
+    note: "완결편 · 사진과 그림을 직접 살펴보기",
     href: "/playtest/013bf/",
   },
   {

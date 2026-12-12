@@ -1,5 +1,3 @@
-const FILES = ["home", "studio", "hall", "park", "memory", "imagined", "ending",
-  "shutter", "studio-shutter", "paper", "bell"];
 const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
 
 export class Score {
@@ -7,6 +5,8 @@ export class Score {
   volume = .72;
   buffers = new Map();
   voices = new Map();
+  pending = new Map();
+  wanted = [];
   status = "off";
 
   // Must run synchronously inside the user gesture, before any await.
@@ -36,45 +36,43 @@ export class Score {
   }
 
   async enable() {
-    this.enabled = true;
     try {
-      const pending = this.prime();
-      if (this.buffers.size !== FILES.length) this.status = "loading";
-      await pending;
-      if (this.context.state !== "running") {
-        this.status = "blocked";
-        return;
-      }
-      const missing = FILES.filter(name => !this.buffers.has(name));
-      if (missing.length === 0) {
-        this.status = "ready";
-        return;
-      }
-      this.status = "loading";
-      this.loading ??= this.fetch(missing);
-      await this.loading;
-      this.status = this.buffers.size === FILES.length ? "ready" : "partial";
+      await this.prime();
+      this.enabled = this.context.state === "running";
+      this.status = this.enabled ? "ready" : "blocked";
     } catch {
+      this.enabled = false;
       this.status = "blocked";
     }
+    return this.enabled;
   }
 
-  async fetch(names) {
-    try {
-      await Promise.allSettled(names.map(async name => {
+  load(name) {
+    if (!this.pending.has(name)) {
+      this.pending.set(name, (async () => {
         const response = await fetch(`assets/audio/${name}.wav`);
         if (!response.ok) throw new Error(`Missing audio: ${name}`);
-        const copy = (await response.arrayBuffer()).slice(0);
-        this.buffers.set(name, await this.context.decodeAudioData(copy));
-      }));
-    } finally {
-      this.loading = null;
+        const buffer = await this.context.decodeAudioData(await response.arrayBuffer());
+        this.buffers.set(name, buffer);
+        return buffer;
+      })().finally(() => this.pending.delete(name)));
     }
+    return this.pending.get(name);
   }
 
   disable() {
     this.enabled = false;
     this.sync([]);
+  }
+
+  pause() {
+    if (this.context?.state === "running") this.context.suspend().catch(() => {});
+  }
+
+  async resume() {
+    if (!this.enabled || !this.context || this.context.state === "running") return;
+    try { await this.context.resume(); }
+    catch { this.onError?.(); }
   }
 
   setVolume(value) {
@@ -85,12 +83,19 @@ export class Score {
 
   sync(wanted) {
     if (!this.enabled || this.context?.state !== "running") wanted = [];
+    this.wanted = wanted;
     for (const [id, voice] of this.voices) {
       if (wanted.some(cue => cue.id === id)) continue;
       voice.stop();
       this.voices.delete(id);
     }
     for (const { id, name, at, loop = false, gain = 1 } of wanted) {
+      if (!this.buffers.has(name)) {
+        this.load(name).then(() => {
+          if (this.wanted === wanted) this.sync(wanted);
+        }).catch(() => this.onError?.());
+        continue;
+      }
       const buffer = this.buffers.get(name);
       if (!buffer || this.voices.has(id) || at < 0 || (!loop && at >= buffer.duration)) continue;
       const source = this.context.createBufferSource();
@@ -107,7 +112,49 @@ export class Score {
         source.disconnect();
         level.disconnect();
       };
-      this.voices.set(id, { stop: () => { if (!ended) source.stop(); } });
+      this.voices.set(id, { stop: () => {
+        if (ended) return;
+        level.gain.setTargetAtTime(0, this.context.currentTime, .037);
+        source.stop(this.context.currentTime + .17);
+      } });
     }
+  }
+
+  async effect(name) {
+    if (!this.enabled || this.context.state !== "running") return;
+    const context = this.context;
+    const wanted = this.wanted;
+    const tones = {
+      timer: [[0, 880], [.25, 880], [.5, 880], [.62, 880], [.74, 880]],
+      printer: [[0, 85, .62], [.08, 127, .54]],
+      message: [[0, 164, .1], [.16, 164, .1]],
+      honk: [[0, 170, .22], [.06, 128, .15]],
+    }[name];
+    if (tones) {
+      for (const [offset, pitch, length = .075] of tones) {
+        const start = context.currentTime + offset;
+        const voice = context.createOscillator();
+        const gain = context.createGain();
+        voice.type = name === "printer" || name === "honk" ? "triangle" : "sine";
+        voice.frequency.value = pitch;
+        gain.gain.setValueAtTime(.001, start);
+        gain.gain.linearRampToValueAtTime(.1, start + .02);
+        gain.gain.exponentialRampToValueAtTime(.001, start + length);
+        voice.connect(gain).connect(this.master);
+        voice.onended = () => { voice.disconnect(); gain.disconnect(); };
+        voice.start(start);
+        voice.stop(start + length);
+      }
+      return;
+    }
+    try {
+      const buffer = this.buffers.get(name) ?? await this.load(name);
+      if (!this.enabled || this.wanted !== wanted || context.state !== "running") return;
+      const voice = context.createBufferSource();
+      voice.buffer = buffer;
+      voice.connect(this.master);
+      voice.onended = () => voice.disconnect();
+      voice.start();
+    } catch { this.onError?.(); }
   }
 }

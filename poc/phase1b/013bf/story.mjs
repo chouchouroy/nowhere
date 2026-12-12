@@ -1,3 +1,5 @@
+import { dialogue } from "./dialogue.mjs";
+
 export const META = {
   title: "사진의 반대편 — 완결편",
   child: "서우",
@@ -377,6 +379,75 @@ export const NODES = [
   n("ending", 8, "엔딩 및 크레딧", "ending", { art: "core-painting", music: "ending", beat: "M28" }),
 ];
 
+export const PHOTOS = [
+  { id: "playground", original: "assets/core-photo.png", painting: "assets/core-painting.png", title: "놀이터 한가운데", date: META.date, memo: META.memo, shadow: true, yearsAgo: 2 },
+  { id: "slide", original: "assets/photo-slide.jpg", painting: "assets/painting-slide.jpg", title: "미끄럼틀 끝", date: META.date, memo: "미끄럼틀 끝에 앉아 한참 웃었다.", shadow: false, yearsAgo: 2 },
+];
+export const photoFor = flags => PHOTOS.find(photo => photo.id === flags.keyPhoto) ?? PHOTOS[0];
+export const roleFor = flags => flags.look === "f" ? "엄마" : "아빠";
+export function characterFor(flags, past = false, photo = photoFor(flags)) {
+  const band = [20, 30, 40, 50].includes(flags.age) ? flags.age : 30;
+  const gap = past && Number.isFinite(photo?.yearsAgo) ? photo.yearsAgo : 0;
+  const age = Math.max(20, Math.min(50, Math.floor((band + 1 - gap) / 10) * 10));
+  return { row: flags.look === "f" ? 1 : 0, col: (age - 20) / 10, age };
+}
+
+const original = Object.fromEntries(NODES.map(node => [node.id, node]));
+function revise(id, update) { Object.assign(original[id], update); }
+function insert(id, after, type, data) {
+  const parent = original[after];
+  NODES.splice(NODES.indexOf(parent) + 1, 0, n(id, parent.chapter, parent.scene, type, { art: parent.art, music: parent.music, ...data }));
+}
+revise("start", { beat: "", lines: ["화면에 등장하는 사람과 사진은 모두 테스트용 허구·합성 자료입니다.", "선택한 가상 인물과 진행은 이 브라우저에 저장됩니다."] });
+revise("ch1_home", { interaction: "bag" });
+revise("ch1_drawing", { interaction: "drawing", art: "table", intro: ["초록색 바닥에 사람들이 나란히 서 있었다. 웃는 얼굴들 사이로, 손이 아니라 얼굴에 물건을 붙인 사람이 하나 있었다. 발밑의 글씨는 ‘{{호칭}}’.", "내 얼굴은 카메라였다. 까만 색종이 아래 끝이 조금 들떠 있었다."] });
+revise("ch1_album", { interaction: "album" });
+revise("ch1_key", { lines: [f => ({ few: "같이 나온 사진은 이마나 팔 한쪽이 걸린 것뿐이었다.", many: "같이 나온 사진도 있었지만, 그림을 보자 내가 찍은 쪽이 떠올랐다.", unknown: "오늘 밤에 사진을 다 셀 수는 없었다." })[f.album], "그림을 보니 떠오르는 날이 있었다."], choices: [], next: "ch1_selfie" });
+revise("ch2_timer", { title: "", interaction: "timer" });
+revise("ch2_wall", { interaction: "wall" });
+revise("ch2_trace", { interaction: "trace", choices: [
+  { label: "바닥에 내 그림자가 있다", when: f => photoFor(f).shadow, set: { trace: "shadow" }, next: "ch2_message" },
+  { label: "뚜렷한 흔적은 없다", set: { trace: "none" }, next: "ch2_message" },
+] });
+revise("ch2_message", { interaction: "phone" });
+for (const choice of original.ch2_trick.choices) choice.next = "ch2_shutter";
+insert("ch2_shutter", "ch2_trick", "shutter", { next: "ch2_result", interaction: "shutter" });
+revise("ch2_result", { interaction: "result" });
+for (const choice of original.ch2_book.choices) choice.next = "ch2_depart";
+insert("ch2_depart", "ch2_book", "dialogue", { next: "ch3_table" });
+revise("ch3_table", { interaction: "envelope" });
+revise("ch3_reverse", { type: "reverse", lines: [], title: "렌즈 너머", art: "core-painting" });
+revise("ch3_phone", { interaction: "flap", art: "table", next: "ch3_alarm", choices: [] });
+insert("ch3_alarm", "ch3_phone", "dialogue", { next: "ch5_route", art: "table" });
+for (const choice of original.ch5_reply.choices) choice.next = "ch5_after_credit";
+const creditChoices = original.ch5_reply.choices;
+revise("ch5_reply", { choices: [], next: "ch5_credit", interaction: "phone" });
+insert("ch5_credit", "ch5_reply", "choice", { choices: creditChoices, art: "studio" });
+revise("ch5a_camera", { interaction: "morning" });
+for (const choice of original.ch5b_late.choices) choice.next = "ch5b_prepare";
+insert("ch5b_prepare", "ch5b_late", "dialogue", { next: "ch5b_shop", interaction: "late", lines: [f => f.end === "back" ? "신발장 위에서 사진을 뒤집고 펜을 들었다." : "신발을 신다 말고 서우 옆에서 팔을 뻗었다. 화면에 신발 한 짝이 걸렸다."] });
+revise("ch6_school", { interaction: "submit" });
+for (const choice of original.ch6_school.choices) choice.next = "ch6_handover";
+insert("ch6_handover", "ch6_school", "dialogue", { next: "ch7_hall", interaction: "handed" });
+for (const choice of original.ch7_neighbor.choices) choice.next = "ch7_neighbor_reply";
+original.ch7_neighbor.choices[0].when = f => f.hang === "morning";
+original.ch7_neighbor.choices[1].label = f => f.album === "many" ? "저희 집은 같이 나온 게 몇 장 있어요" : "저희 집도 사진엔 애밖에 없어요";
+insert("ch7_neighbor_reply", "ch7_neighbor", "dialogue", { next: "ch7_flap" });
+revise("ch7_flap", { interaction: "exhibit", art: "hall", lines: [
+  f => ({ laugh: "벽에 걸어 놓고 봐도 웃겼다. 카메라가 머리보다 컸다.", sting: "수요일 밤엔 이 카메라가 조금 찔렸다. 복도에 걸린 휴대전화들을 보고 나니 조금 덜했다.", photo: "수요일 밤에 찍어 둔 그림 사진이 아직 휴대전화에 있었다." })[f.react] ?? "",
+  "그림 바로 옆에 내가 아침에 건넨 사진이 걸려 있었다. 선생님이 위쪽만 테이프로 붙여 주셨다.", "교실 문이 열리자 아이들이 쏟아져 나왔다. 문바람에 까만 색종이 아래 끝이 들렸다.",
+] });
+revise("ch7_final", { interaction: "final" });
+for (const choice of original.ch7_final.choices) choice.next = "ch7_final_action";
+insert("ch7_final_action", "ch7_final", "dialogue", { next: "ending", interaction: "last" });
+// The approved childhood branch requires separately sourced childhood material.
+for (const id of ["ch4_childhood", "ch4_pose"]) NODES.splice(NODES.indexOf(original[id]), 1);
+for (const node of NODES) if (dialogue[node.id]) {
+  node.frames = dialogue[node.id];
+  delete node.lines;
+  delete node.speaker;
+}
+
 export const STORY = Object.fromEntries(NODES.map(node => [node.id, node]));
 export const CHAPTERS = ["시작", "가방 속의 숙제", "봄날사진관", "렌즈 뒤에서", "어릴 적 사진", "금요일 아침", "햇살반", "복도 전시", "엔딩"];
 
@@ -384,10 +455,10 @@ export function interpolate(value, state) {
   if (typeof value === "function") return value(state);
   return String(value ?? "")
     .replaceAll("{{아이}}", META.child)
-    .replaceAll("{{호칭}}", META.role)
+    .replaceAll("{{호칭}}", roleFor(state))
     .replaceAll("{{보호자}}", META.guardian)
-    .replaceAll("{{key.date}}", META.date)
+    .replaceAll("{{key.date}}", photoFor(state).date)
     .replaceAll("{{key.kidAge}}", META.age)
     .replaceAll("{{key.placeLabel}}", META.place)
-    .replaceAll("{{key.memo}}", META.memo);
+    .replaceAll("{{key.memo}}", photoFor(state).memo);
 }
