@@ -177,3 +177,7 @@ DECISIONS 신규 경로 사진 게이트·반복 출처 표지 제거 정책 확
 ## 2026-12-12 — 013-SF-I 기반 부분 승인 및 I-FIX
 2026-12-12. 013-SF-I c6c1118c098c13d328f4ae76178bef06947f5dee. 17e9029 대비 engine life/story-first/photo-slots/import-policy, web onboarding-flow/photo-pick/photo-derive/scene contracts/harness/save/vault/privacy/App, tests/evidence/report/handover 변경 확인. 013sf 동결 원고와 기존 013br/bf 변경 없음. REPORT, HANDOVER, results.json 및 핵심 코드/테스트 정적 검토. 개발 보고 node124/124, tsc/Vite 성공, Chrome24/24 및 external=[]; PM 재실행/픽셀/실기기 미검증. 사진 없는 시작/개별 입력/재사용/로컬 표시/IDB 트랜잭션 기반 부분 승인. 최종 기반 승인 보류, 아래 P1 재현/수정 검증 후 Sol 착수.
 P1: reached unbound 대기 resume 불가, revision CAS 없음/현재 epoch 재취득, 실제 요청 상태/타 탭 철회와 blob URL, 재사용 meta 덮어쓰기/orphan 삭제 가능성, confirmation/complete 계약. P2: legacy 혼인 추정/twins unknown false/프로필 정합. 코드 근거 및 검증 요구 NEXT_TASK. PM 문서만 갱신. 본편 착수 및 배포 보류.
+
+
+## 2026-12-12 — 장편 연결형 여정 및 최종 엔딩 방향 확정
+사용자 요청: 입력 정보에 따른 사전 저작 스토리라인, 앞 에피소드의 복선/감동 회수, 장편소설 한 권 같은 풍부한 에피소드, 개별 NO WHERE 엔딩과 최종작만 W 이동 NOW HERE / 지금 여기, 당신의 이야기. 유령/꿈/미래의 나 후보. DECISIONS/NARRATIVE_DESIGN/STORY_PHILOSOPHY와 PM 후보/예약 갱신. 6부 및 20~30편 이상은 PM 기획 예시(수량/순서 미확정), 10~15시간은 편당 30분 가정. I-FIX 범위 변경 없음, 013sf 동결 원고 유지 및 후속 중간 엔딩 변경표, 신규 장편 설계/저작/구현 별도 승인. 문서만 변경.
