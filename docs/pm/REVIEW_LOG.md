@@ -172,3 +172,8 @@ Opus Agent에 신규 013sf 저작 7문서만 허용. 기존 원고/앱/정책/�
 - S7 아이가 찍은 사진은 이야기 속 가상 컷, S8은 실제 과거 사진을 찾는 별도 선택. E2에서 실제 사진이 웃는 얼굴인지/누가 찍었는지 확인 없이 S7의 아이 발화를 실제 사진에 붙이지 않음(가상 S7 음성의 회수 또는 음성 생략). 다른 자녀가 찍은 사진도 실제 목소리 모사 금지. E3 생략/자녀 관점 필수 slot.seen을 혼동하지 않음. C는 지금의 자기 사진만으로 부모 사랑을 증명하지 않음, 부모 동의 거부에서 부모 장면 진입 금지. 초기에는 P/GEN의 저작된 유치원 판만 대상으로, 실제 나이와 가상 역할·호칭·양육관계 일치 확인. 초등/자녀 C/조부모 등 미검증 변형은 별도 냉독 및 PM 확인 전 일반 추천 금지.
 - '전부, 여기 있다.' 채택하여 구현 후 사용자 평가. 제목 뒤 후일담 없음. 필수/선택 사진·대사 의미를 단순히 축약하거나 텍스트로 대체하지 않음. 실제 사진의 현재 표시본은 필터 없는 1600px JPEG, 카메라 원본 파일 아님. 고품질 애니메이션화 목표 유지, 미채택 모델 호출 금지.
 DECISIONS 신규 경로 사진 게이트·반복 출처 표지 제거 정책 확정, 기존 경로 유지. Grok Agent 기반 구현 지시, 원고 변경/앱 구현/배포 PM 직접 수행 없음.
+
+
+## 2026-12-12 — 013-SF-I 기반 부분 승인 및 I-FIX
+2026-12-12. 013-SF-I c6c1118c098c13d328f4ae76178bef06947f5dee. 17e9029 대비 engine life/story-first/photo-slots/import-policy, web onboarding-flow/photo-pick/photo-derive/scene contracts/harness/save/vault/privacy/App, tests/evidence/report/handover 변경 확인. 013sf 동결 원고와 기존 013br/bf 변경 없음. REPORT, HANDOVER, results.json 및 핵심 코드/테스트 정적 검토. 개발 보고 node124/124, tsc/Vite 성공, Chrome24/24 및 external=[]; PM 재실행/픽셀/실기기 미검증. 사진 없는 시작/개별 입력/재사용/로컬 표시/IDB 트랜잭션 기반 부분 승인. 최종 기반 승인 보류, 아래 P1 재현/수정 검증 후 Sol 착수.
+P1: reached unbound 대기 resume 불가, revision CAS 없음/현재 epoch 재취득, 실제 요청 상태/타 탭 철회와 blob URL, 재사용 meta 덮어쓰기/orphan 삭제 가능성, confirmation/complete 계약. P2: legacy 혼인 추정/twins unknown false/프로필 정합. 코드 근거 및 검증 요구 NEXT_TASK. PM 문서만 갱신. 본편 착수 및 배포 보류.
