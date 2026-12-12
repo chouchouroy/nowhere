@@ -464,9 +464,11 @@ export function commitStoryFirst(epoch: number, payload: {
   hash: string;
   row: unknown;
   photo?: PhotoRow;
+  photoWrite?: "create" | "none";
   progress?: unknown;
+  expectedRevision?: number;
 }) {
-  return gated("commitStoryFirst", () => run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<{ hash: string }>((resolve, reject) => {
+  return gated("commitStoryFirst", () => run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<{ hash: string; revision: number }>((resolve, reject) => {
     const profile = transaction.objectStore("profile");
     const epochRequest = profile.get(EPOCH_KEY);
     epochRequest.onerror = () => reject(epochRequest.error);
@@ -491,14 +493,72 @@ export function commitStoryFirst(epoch: number, payload: {
             reject(new DOMException("retired", "InvalidStateError"));
             return;
           }
-          if (payload.photo) transaction.objectStore("photos").put(payload.photo, payload.photo.id);
-          transaction.objectStore("packages").put(payload.row, payload.hash);
-          if (payload.progress !== undefined) transaction.objectStore("cache").put(payload.progress, "sf.progress." + payload.hash);
-          resolve({ hash: payload.hash });
+          const packages = transaction.objectStore("packages");
+          const existingRequest = packages.get(payload.hash);
+          existingRequest.onerror = () => reject(existingRequest.error);
+          existingRequest.onsuccess = () => {
+            const existing = existingRequest.result as { revision?: number; pkg?: { revision?: number } } | undefined;
+            const currentRevision = Number(existing?.revision ?? existing?.pkg?.revision ?? 0);
+            if (existing && payload.expectedRevision != null && currentRevision !== payload.expectedRevision) {
+              reject(new DOMException("stale revision", "InvalidStateError"));
+              return;
+            }
+            if (!existing && payload.expectedRevision != null && payload.expectedRevision !== 0) {
+              reject(new DOMException("stale revision", "InvalidStateError"));
+              return;
+            }
+            const nextRevision = currentRevision + 1;
+            const incoming = payload.row as { pkg?: Record<string, unknown> };
+            const row = { ...(payload.row as object), revision: nextRevision, pkg: { ...(incoming.pkg ?? {}), revision: nextRevision } };
+            const finish = () => {
+              packages.put(row, payload.hash);
+              if (payload.progress !== undefined) transaction.objectStore("cache").put(payload.progress, "sf.progress." + payload.hash);
+              resolve({ hash: payload.hash, revision: nextRevision });
+            };
+            if (!payload.photo || payload.photoWrite === "none") {
+              finish();
+              return;
+            }
+            const photos = transaction.objectStore("photos");
+            const photoRequest = photos.get(payload.photo.id);
+            photoRequest.onerror = () => reject(photoRequest.error);
+            photoRequest.onsuccess = () => {
+              const current = photoRequest.result as PhotoRow | undefined;
+              const origin = current?.meta?.origin;
+              const ownedByVault = Boolean(current) && origin !== "story-first";
+              if (ownedByVault) {
+                finish();
+                return;
+              }
+              if (current?.meta?.edit && typeof current.meta.edit === "object" && (current.meta.edit as { excluded?: boolean }).excluded === true) {
+                finish();
+                return;
+              }
+              photos.put(payload.photo as PhotoRow, payload.photo!.id);
+              finish();
+            };
+          };
         };
       };
     };
   })));
+}
+
+export function deleteStoryFirstPackage(hash: string) {
+  return run(["packages", "cache"], "readwrite", (_primary, transaction) => new Promise<void>((resolve, reject) => {
+    const request = transaction.objectStore("packages").get(hash);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const row = request.result as PackageRow | undefined;
+      if (row && row.schemaKind !== "story-first" && row.pkg?.schemaKind !== "story-first") {
+        resolve();
+        return;
+      }
+      transaction.objectStore("packages").delete(hash);
+      transaction.objectStore("cache").delete("sf.progress." + hash);
+      resolve();
+    };
+  }));
 }
 
 export async function readStoryFirstProgress(hash: string) {
@@ -520,7 +580,7 @@ export async function cleanupOrphanStoryFirstPhotos() {
         const removed: string[] = [];
         for (const row of photosRequest.result as PhotoRow[]) {
           if (!row?.id || used.has(row.id)) continue;
-          if (row.meta?.storyFirst !== true) continue;
+          if (row.meta?.origin !== "story-first") continue;
           transaction.objectStore("photos").delete(row.id);
           const keys = transaction.objectStore("cache").getAllKeys();
           keys.onsuccess = () => {

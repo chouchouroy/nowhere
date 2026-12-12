@@ -6,7 +6,7 @@ import { Projection } from "./projection";
 import { createAudio } from "./audio";
 import { Onboarding } from "./onboarding";
 import { StoryFirstPath } from "./story-first-harness";
-import { packageGate, samePrivacyTab } from "./privacy";
+import { legacyPackageGate as packageGate, samePrivacyTab } from "./privacy";
 import { PLAYTESTS } from "./playtests";
 import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
 import { photoUrlsFor, releasePhotoUrls, vaultGate } from "./vault";

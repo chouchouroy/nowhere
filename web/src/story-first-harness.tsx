@@ -6,6 +6,7 @@ import {
   assembleDevFixture,
   assemblePartial,
   bindSlot,
+  canAdvanceFrom,
   checkComplete,
   childhoodOfferAllowed,
   evaluateStoryFirst,
@@ -22,8 +23,8 @@ import { OnboardingFlow } from "./onboarding-flow";
 import { inspectPickedFile, pickFailureMessage, pickPhotoFromSystem } from "./photo-pick";
 import { PhotoSlotView } from "./scene/PhotoSlotView";
 import { saveLifeAndRetire, forgetPhoto, packageGate } from "./privacy";
-import { resumeStoryFirst, saveStoryFirstAtomic, sweepOrphanDisplays } from "./story-first-save";
-import { listPhotoRows, photoUrlsFor, readEpoch, readPhoto, readProfile } from "./vault";
+import { loadStoryFirstPackage, resumeStoryFirst, saveStoryFirstAtomic, sweepOrphanDisplays } from "./story-first-save";
+import { deleteStoryFirstPackage, listPhotoRows, photoUrlsFor, readEpoch, readPhoto, readProfile, releasePhotoUrls } from "./vault";
 import "./story-first.css";
 
 type Life = ReturnType<typeof blankLife>;
@@ -35,8 +36,10 @@ type StoryPkg = {
   boundPhotos?: string[];
   progress?: { sceneId?: string; paused?: boolean; completed?: boolean };
   focusChildId?: string | null;
+  childCount?: number;
+  revision?: number;
 };
-type Row = { hash: string; schemaKind?: string; boundPhotos?: string[]; pkg: StoryPkg; slotBindings?: SlotBinding[] };
+type Row = { hash: string; schemaKind?: string; boundPhotos?: string[]; pkg: StoryPkg; slotBindings?: SlotBinding[]; revision?: number };
 type Phase = "load" | "onboard" | "match" | "play" | "paused" | "done";
 
 function today() {
@@ -48,6 +51,7 @@ const MATCH_REASON: Record<string, string> = {
   children_consent: "자녀 주제 동의가 없어 이 작품을 고르지 않습니다.",
   child_view_held: "자녀 관점은 아직 일반 추천에 열지 않습니다.",
   twins_unsupported: "쌍둥이나 같은 반은 이 작품에서 고르지 않습니다.",
+  twins_unconfirmed: "자녀 관계가 확인되지 않아 이 작품을 고르지 않습니다.",
   unsupported_age: "이 연령대에 맞는 저작 작품이 없습니다.",
   elementary_held: "초등 저학년 판은 별도 확인 전까지 고르지 않습니다.",
   age_unknown: "나이를 추정하지 않아 이 작품을 고르지 않습니다.",
@@ -75,17 +79,27 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
   const [childIds, setChildIds] = useState<string[]>([]);
   const [reuseList, setReuseList] = useState<{ id: string; name: string }[]>([]);
   const [derivative, setDerivative] = useState("none");
-  const pending = useRef<{ requestId: string; epoch: number; slotId: string; sceneId: string; leftScene?: boolean; frozen?: boolean; withdrawn?: boolean; applied?: boolean } | null>(null);
+  const pending = useRef<{ requestId: string; epoch: number; revision: number; requestSeq: number; slotId: string; sceneId: string; leftScene?: boolean; frozen?: boolean; withdrawn?: boolean; applied?: boolean } | null>(null);
   const epochRef = useRef(0);
+  const revisionRef = useRef(0);
+  const requestSeq = useRef(0);
+  const reuseRef = useRef(false);
+  const rowRef = useRef<Row | null>(null);
+  const sceneRef = useRef(scene);
+  rowRef.current = row;
+  sceneRef.current = scene;
   const match = useMemo(() => evaluateStoryFirst(life, { today: today() }), [life]);
 
   useEffect(() => {
     void (async () => {
       const profile = await readProfile();
       if (profile.ok && profile.value) setLife(normalizeLife(profile.value) as Life);
+      const clock = await readEpoch();
+      if (clock.ok) epochRef.current = clock.value;
       const resumed = await resumeStoryFirst();
       if (resumed.ok && resumed.row) {
         const stored = resumed.row as unknown as Row;
+        revisionRef.current = stored.revision ?? stored.pkg?.revision ?? 0;
         setRow(stored);
         setScene(stored.pkg?.progress?.sceneId ?? "start");
         setPhase(stored.pkg?.progress?.paused ? "paused" : stored.pkg?.progress?.completed ? "done" : "play");
@@ -97,30 +111,88 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     })();
   }, []);
 
-  async function persist(next: Row, photo?: { id: string; blob: Blob; meta: Record<string, unknown> } | null, sceneId = scene) {
-    const clock = await readEpoch();
-    if (!clock.ok) { setNotice("저장소에 접근할 수 없습니다."); return false; }
-    epochRef.current = clock.value;
+  useEffect(() => {
+    async function recheck() {
+      const current = rowRef.current;
+      if (!current) return;
+      const gate = await packageGate(current.hash);
+      if (gate === "ok" || gate === "waiting") return;
+      if (pending.current) pending.current.withdrawn = true;
+      releasePhotoUrls();
+      setUrls({});
+      setPendingPhoto(null);
+      setRow(null);
+      setPhase("match");
+      setNotice(gate === "absent" ? "사진이 삭제되어 이 작품 표시를 멈췄습니다." : "사진이나 동의가 바뀌어 이 작품 표시를 멈췄습니다.");
+    }
+    const channel = new BroadcastChannel("nowhere.privacy");
+    channel.onmessage = () => { void recheck(); };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === "nowhere.retired.v1" || event.key === "nowhere.sf.play.v1") void recheck();
+    };
+    const onVisible = () => { if (document.visibilityState === "visible") void recheck(); };
+    window.addEventListener("storage", onStorage);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
+    return () => {
+      channel.close();
+      window.removeEventListener("storage", onStorage);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
+    };
+  }, []);
+
+  async function persist(
+    next: Row,
+    photo?: { id: string; blob: Blob; meta: Record<string, unknown> } | null,
+    sceneId = scene,
+    token?: { epoch: number; revision: number; photoWrite?: "create" | "none" },
+  ) {
+    const epoch = token?.epoch ?? epochRef.current;
+    const expectedRevision = token?.revision ?? revisionRef.current;
     const saved = await saveStoryFirstAtomic({
-      epoch: clock.value,
+      epoch,
+      expectedRevision,
       hash: next.hash,
       row: syncRow(next, next.pkg),
       photo: photo ?? undefined,
+      photoWrite: token?.photoWrite ?? (photo ? "create" : "none"),
       progress: next.pkg.progress,
       sceneId,
     });
     if (!saved.ok) {
+      if (saved.reason === "stale") {
+        const latest = await loadStoryFirstPackage(next.hash);
+        if (latest.ok && latest.row) {
+          const stored = latest.row as unknown as Row;
+          revisionRef.current = stored.revision ?? stored.pkg?.revision ?? revisionRef.current;
+          setRow(stored);
+          setScene(stored.pkg?.progress?.sceneId ?? sceneId);
+        }
+        setNotice("다른 저장이 더 최근이라 이 진행은 덮어쓰지 않았습니다.");
+        return false;
+      }
       setNotice(saved.reason === "quota" ? "저장 공간이 부족합니다. 마지막 저장 기록은 보존되어 있습니다." : "저장하지 못했습니다. 진행을 확정하지 않습니다.");
       return false;
     }
-    setRow(next);
+    revisionRef.current = saved.revision ?? expectedRevision + 1;
+    const storedRow = { ...next, revision: revisionRef.current, pkg: { ...next.pkg, revision: revisionRef.current } };
+    setRow(storedRow);
     setScene(sceneId);
-    if (photo) setUrls(current => ({ ...current, [photo.id]: URL.createObjectURL(photo.blob) }));
+    if (saved.mirrorFailed) setNotice("진행은 저장되었습니다. 이어하기 표시는 다음에 다시 기록합니다.");
+    if (photo && token?.photoWrite !== "none") setUrls(current => ({ ...current, [photo.id]: URL.createObjectURL(photo.blob) }));
     else {
       const ids = next.pkg.slotBindings?.filter(item => item.photoId).map(item => item.photoId as string) ?? [];
       if (ids.length) setUrls(await photoUrlsFor(ids));
     }
     return true;
+  }
+
+  async function actionToken() {
+    const clock = await readEpoch();
+    if (!clock.ok) return null;
+    epochRef.current = clock.value;
+    return { epoch: clock.value, revision: revisionRef.current };
   }
 
   async function finishOnboarding(nextLife: Life) {
@@ -142,23 +214,27 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
       ? assembleDevFixture({ life, today: today(), packageId: "dev-" + crypto.randomUUID() } as { today?: string; packageId?: string })
       : assemblePartial({ life, match: ranked[0], today: today(), packageId: crypto.randomUUID() } as { today?: string; packageId?: string })) as unknown as Row;
     const started = setProgress(reachSlot(next.pkg, "slot.homework"), { sceneId: "S1", paused: false }) as StoryPkg;
-    const packed = syncRow({ ...next, pkg: started }, started) as unknown as Row;
-    const ok = await persist(packed, null, "S1");
+    const packed = syncRow({ ...next, pkg: started, revision: 0 }, started) as unknown as Row;
+    const token = await actionToken();
+    if (!token) { setNotice("저장소에 접근할 수 없습니다."); return; }
+    const ok = await persist(packed, null, "S1", { ...token, revision: 0, photoWrite: "none" });
     if (ok) { setPhase("play"); setNotice(""); }
   }
 
   async function openPicker(slotId: string) {
-    const clock = await readEpoch();
-    if (!clock.ok || !row) return;
+    const token = await actionToken();
+    if (!token || !row) return;
     const requestId = crypto.randomUUID();
-    pending.current = { requestId, epoch: clock.value, slotId, sceneId: scene };
+    requestSeq.current += 1;
+    const startedScene = scene;
+    pending.current = { requestId, epoch: token.epoch, revision: token.revision, requestSeq: requestSeq.current, slotId, sceneId: startedScene };
+    reuseRef.current = false;
     const picked = await pickPhotoFromSystem();
-    const currentEpoch = await readEpoch();
-    const incoming = { requestId, epoch: clock.value, slotId, sceneId: scene };
+    const incoming = { requestId, epoch: token.epoch, revision: token.revision, slotId, sceneId: startedScene };
+    if (pending.current && sceneRef.current !== startedScene) pending.current.leftScene = true;
     const gate = acceptPickResult(pending.current, incoming);
-    if (!gate.ok || !currentEpoch.ok || currentEpoch.value !== clock.value) {
+    if (!gate.ok) {
       setNotice("사진을 다시 골라 주세요.");
-      if (pendingPhoto) await sweepOrphanDisplays();
       return;
     }
     if (picked.kind !== "selected" || !picked.file) {
@@ -166,16 +242,23 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
       return;
     }
     const inspected = await inspectPickedFile(picked.file, life.birthDate ?? "", today());
+    if (pending.current && sceneRef.current !== startedScene) pending.current.leftScene = true;
+    const later = acceptPickResult(pending.current, incoming);
+    if (!later.ok) { setNotice("사진을 다시 골라 주세요."); return; }
+    const currentEpoch = await readEpoch();
+    if (!currentEpoch.ok || currentEpoch.value !== token.epoch) {
+      if (pending.current) pending.current.withdrawn = true;
+      setNotice("사진이나 동의가 바뀌어 이 선택을 저장하지 않았습니다.");
+      return;
+    }
     if (inspected.kind !== "ready" || !inspected.draft?.blob) {
       setNotice(inspected.reason ?? pickFailureMessage(inspected.kind, inspected.distinguishable));
       return;
     }
-    const later = acceptPickResult(pending.current, incoming);
-    if (!later.ok) { setNotice("사진을 다시 골라 주세요."); return; }
     setPendingPhoto({
       id: inspected.draft.id,
       blob: inspected.draft.blob,
-      meta: { ...inspected.draft, blob: undefined, storyFirst: true, displayCopy: "jpeg-1600" },
+      meta: { ...inspected.draft, blob: undefined, origin: "story-first", provisional: true, displayCopy: "jpeg-1600" },
     });
     setAnswers({});
     setChildIds(life.children.people.length === 1 && life.children.people[0]?.id ? [life.children.people[0].id] : []);
@@ -185,8 +268,14 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
 
   async function reuseStored(slotId: string, photoId: string) {
     const photo = await readPhoto(photoId);
-    if (!photo?.blob || !row) { setNotice("이전에 둔 사진을 열 수 없습니다."); return; }
-    setPendingPhoto({ id: photo.id, blob: photo.blob, meta: { ...photo.meta, storyFirst: true } });
+    const excluded = photo?.meta?.edit && typeof photo.meta.edit === "object" && (photo.meta.edit as { excluded?: boolean }).excluded === true;
+    if (!photo?.blob || !row || excluded) { setNotice(excluded ? "활용에서 제외한 사진은 고를 수 없습니다." : "이전에 둔 사진을 열 수 없습니다."); return; }
+    const token = await actionToken();
+    if (!token) return;
+    requestSeq.current += 1;
+    pending.current = { requestId: crypto.randomUUID(), epoch: token.epoch, revision: token.revision, requestSeq: requestSeq.current, slotId, sceneId: scene };
+    reuseRef.current = true;
+    setPendingPhoto({ id: photo.id, blob: photo.blob, meta: { ...photo.meta } });
     setConfirmStep(slotId === "slot.homework" ? "q.hw" : slotId === "slot.childTook" ? "q.ct" : "q.shooter2");
     setUrls(current => ({ ...current, [photo.id]: URL.createObjectURL(photo.blob) }));
   }
@@ -194,7 +283,10 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
   async function showReuseChoices() {
     const listed = await listPhotoRows();
     if (!listed.ok) { setReuseList([]); return; }
-    setReuseList(listed.value.filter(item => item.blob).map(item => ({ id: item.id, name: String(item.meta?.name ?? item.id) })));
+    setReuseList(listed.value.filter(item => {
+      const excluded = item.meta?.edit && typeof item.meta.edit === "object" && (item.meta.edit as { excluded?: boolean }).excluded === true;
+      return Boolean(item.blob) && !excluded;
+    }).map(item => ({ id: item.id, name: String(item.meta?.name ?? item.id) })));
   }
 
   async function commitBind(slotId: string, extra: Record<string, string> = {}) {
@@ -206,23 +298,31 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
       setNotice("다른 사진을 골라 주세요.");
       return;
     }
+    if (pending.current?.withdrawn || pending.current?.leftScene) {
+      setNotice("사진을 다시 골라 주세요.");
+      return;
+    }
     const bound = bindSlot(row.pkg, {
       slotId,
       photoId: pendingPhoto.id,
       childIds,
       confirmation,
-      source: "picker",
+      source: reuseRef.current ? "vault-reuse" : "picker",
       sceneId: scene,
       requestId: pending.current?.requestId,
+      requestSeq: pending.current?.requestSeq,
       childCount: life.children.people.length,
     });
     if (!bound.ok) {
-      setNotice(bound.reason === "focus_missing" ? "숙제에는 중심 아이가 나온 사진이 필요합니다." : "사진을 연결하지 못했습니다.");
+      setNotice(bound.reason === "focus_missing" ? "숙제에는 중심 아이가 나온 사진이 필요합니다." : bound.reason === "confirmation" ? "필수 확인을 마친 뒤에 사진을 연결합니다." : "사진을 연결하지 못했습니다.");
       return;
     }
     if (pending.current) pending.current.applied = true;
     const packed = syncRow({ ...row, pkg: bound.pkg }, bound.pkg) as unknown as Row;
-    const ok = await persist(packed, pendingPhoto, scene);
+    const token = pending.current
+      ? { epoch: pending.current.epoch, revision: pending.current.revision, photoWrite: reuseRef.current ? "none" as const : "create" as const }
+      : undefined;
+    const ok = await persist(packed, reuseRef.current ? null : { ...pendingPhoto, meta: { ...pendingPhoto.meta, origin: "story-first", provisional: false } }, scene, token);
     if (!ok) return;
     setPendingPhoto(null);
     setConfirmStep(null);
@@ -233,7 +333,9 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     if (!row) return;
     const paused = pauseRequired(row.pkg, slotId);
     const packed = syncRow({ ...row, pkg: setProgress(paused, { sceneId: scene, paused: true }) }, paused) as unknown as Row;
-    const ok = await persist(packed, null, scene);
+    const token = await actionToken();
+    if (!token) return;
+    const ok = await persist(packed, null, scene, { ...token, photoWrite: "none" });
     if (ok) setPhase("paused");
   }
 
@@ -242,11 +344,18 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     const skipped = skipOptional(row.pkg, slotId);
     if (!skipped.ok) { setNotice("이 사진은 건너뛸 수 없습니다."); return; }
     const packed = syncRow({ ...row, pkg: skipped.pkg }, skipped.pkg) as unknown as Row;
-    await persist(packed, null, scene);
+    const token = await actionToken();
+    if (!token) return;
+    await persist(packed, null, scene, { ...token, photoWrite: "none" });
   }
 
   async function goScene(nextScene: string, derivativeName = "none") {
     if (!row) return;
+    if (pending.current) pending.current.leftScene = true;
+    if (scene === "S1" && !canAdvanceFrom(row.pkg, "slot.homework")) {
+      setNotice("필수 사진을 고르기 전에는 다음 장면으로 갈 수 없습니다.");
+      return;
+    }
     let pkg = row.pkg;
     if (scene === "S1") pkg = freezePlayed(pkg, "S1");
     if (nextScene === "S2" || nextScene === "S3") {
@@ -268,7 +377,9 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     if (nextScene === "S8") pkg = reachSlot(pkg, "slot.childTook");
     pkg = setProgress(pkg, { sceneId: nextScene, paused: false });
     const packed = syncRow({ ...row, pkg }, pkg) as unknown as Row;
-    const ok = await persist(packed, null, nextScene);
+    const token = await actionToken();
+    if (!token) return;
+    const ok = await persist(packed, null, nextScene, { ...token, photoWrite: "none" });
     if (ok) setDerivative(derivativeName);
   }
 
@@ -279,7 +390,9 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     if (!gate.ok) { setNotice(gate.reason === "photo_required" ? "완결하려면 실제 사진이 한 장 이상 연결되어 있어야 합니다." : "도달한 필수 사진이 아직 연결되지 않았습니다."); return; }
     const pkg = setProgress(freezePlayed(row.pkg, scene), { sceneId: "done", completed: true });
     const packed = syncRow({ ...row, pkg }, pkg) as unknown as Row;
-    const ok = await persist(packed, null, "done");
+    const token = await actionToken();
+    if (!token) return;
+    const ok = await persist(packed, null, "done", { ...token, photoWrite: "none" });
     if (ok) setPhase("done");
   }
 
@@ -290,7 +403,11 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     if (!clock.ok) return;
     const saved = await saveLifeAndRetire(clock.value, nextLife, today());
     setLife(nextLife);
+    if (pending.current) pending.current.withdrawn = true;
     if (saved.ok && saved.retired.includes(row.hash)) {
+      releasePhotoUrls();
+      setUrls({});
+      setPendingPhoto(null);
       setNotice("동의를 철회해 이 작품은 이어지지 않습니다.");
       setRow(null);
       setPhase("match");
@@ -305,6 +422,9 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
     if (!homework?.photoId) return;
     const removed = await forgetPhoto(homework.photoId);
     if (removed.ok) {
+      releasePhotoUrls();
+      setUrls({});
+      setPendingPhoto(null);
       setNotice("사진을 지웠습니다. 연결된 작품은 이어지지 않습니다.");
       setRow(null);
       setPhase("match");
@@ -420,7 +540,7 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
                       <button key={id} type="button" data-answer={"trace-" + id} onClick={() => {
                         if (!row) return;
                         const next = addConfirmation(row.pkg, "slot.homework", { "q.trace": id }, { source: "S4", sceneId: "S4" });
-                        if (next.ok) void persist(syncRow({ ...row, pkg: next.pkg }, next.pkg) as unknown as Row, null, "S4");
+                        if (next.ok) void actionToken().then(token => token && persist(syncRow({ ...row, pkg: next.pkg }, next.pkg) as unknown as Row, null, "S4", { ...token, photoWrite: "none" }));
                       }}>{id === "shadow" ? "그림자가 있다" : id === "reflection" ? "어딘가에 비쳐 있다" : id === "edge" ? "손끝이나 발끝이 걸려 있다" : "찾지 못했다"}</button>
                     ))}
                   </div>
@@ -448,10 +568,25 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
                   )}
                 </div>
                 {pendingPhoto && confirmStep === "q.ct" && ["me", "notMe", "repick"].map(id => (
-                  <button key={id} type="button" className="sf-choice" onClick={() => void commitBind("slot.childTook", { "q.ct": id })}>
+                  <button key={id} type="button" className="sf-choice" data-answer={"ct-" + id} onClick={() => {
+                    if (id === "repick") { setPendingPhoto(null); setConfirmStep(null); return; }
+                    if (people.length > 1) { setAnswers(current => ({ ...current, "q.ct": id })); setConfirmStep("q.tookBy"); return; }
+                    void commitBind("slot.childTook", { "q.ct": id });
+                  }}>
                     {id === "me" ? "아이가 찍었다. 내가 나온다" : id === "notMe" ? "아이가 찍었다. 내가 안 나온다" : "다른 사진이다. 다시 고를래"}
                   </button>
                 ))}
+                {pendingPhoto && confirmStep === "q.tookBy" && people.map((child, index) => (
+                  <button key={child.id ?? index} type="button" className="sf-choice" data-answer={"took-" + (child.id ?? index)} onClick={() => void commitBind("slot.childTook", { "q.tookBy": child.id ?? String(index) })}>
+                    {child.name || `${index + 1}번째 아이`}
+                  </button>
+                ))}
+                {bindingOf(row.pkg, "slot.childTook")?.photoId && urls[bindingOf(row.pkg, "slot.childTook")!.photoId!] && (
+                  <PhotoSlotView photoUrl={urls[bindingOf(row.pkg, "slot.childTook")!.photoId!]} derivative="none" unfiltered />
+                )}
+                {bindingOf(row.pkg, "slot.childhood")?.photoId && urls[bindingOf(row.pkg, "slot.childhood")!.photoId!] && (
+                  <PhotoSlotView photoUrl={urls[bindingOf(row.pkg, "slot.childhood")!.photoId!]} derivative="none" unfiltered />
+                )}
                 {pendingPhoto && confirmStep === "q.shooter2" && ["father", "mother", "family", "studio", "unknown", "undisclosed"].map(id => (
                   <button key={id} type="button" className="sf-choice" onClick={() => void commitBind("slot.childhood", { "q.shooter2": id })}>
                     {id === "father" ? "아빠 — 확실하다" : id === "mother" ? "엄마 — 확실하다" : id === "family" ? "다른 가족 — 확실하다" : id === "studio" ? "사진관이나 학교" : id === "unknown" ? "모르겠다" : "말하지 않을래요"}
@@ -463,13 +598,20 @@ export function StoryFirstPath({ onBack }: { onBack: () => void }) {
             {scene === "E1" && (
               <>
                 <PhotoSlotView photoUrl={homework?.photoId ? urls[homework.photoId] : null} derivative="none" unfiltered />
+                {bindingOf(row.pkg, "slot.childTook")?.photoId && urls[bindingOf(row.pkg, "slot.childTook")!.photoId!] && (
+                  <PhotoSlotView photoUrl={urls[bindingOf(row.pkg, "slot.childTook")!.photoId!]} derivative="none" unfiltered />
+                )}
+                {bindingOf(row.pkg, "slot.childhood")?.photoId && urls[bindingOf(row.pkg, "slot.childhood")!.photoId!] && (
+                  <PhotoSlotView photoUrl={urls[bindingOf(row.pkg, "slot.childhood")!.photoId!]} derivative="none" unfiltered />
+                )}
                 <p className="sf-status">필터 없는 1600px JPEG 표시본입니다.</p>
                 <button className="sf-primary" type="button" data-action="complete" onClick={() => void finish()}>완결 조건 확인</button>
               </>
             )}
             {phase === "paused" && <button className="sf-primary" type="button" data-action="continue" onClick={() => setPhase("play")}>이어서 고르기</button>}
             <div className="sf-dev-tools">
-              <button type="button" data-action="save" onClick={() => row && void persist(row, null, scene)}>지금 저장</button>
+              <button type="button" data-action="save" onClick={() => row && void actionToken().then(token => token && persist(row, null, scene, { ...token, photoWrite: "none" }))}>지금 저장</button>
+              <button type="button" data-action="delete-package" onClick={() => row && void deleteStoryFirstPackage(row.hash).then(async () => { await sweepOrphanDisplays(); setRow(null); setPhase("match"); setNotice("작품 기록을 지웠습니다."); })}>작품 기록 삭제</button>
               <button type="button" data-action="withdraw" onClick={() => void withdrawParents()}>부모 주제 동의 철회</button>
               <button type="button" data-action="delete-photo" onClick={() => void deleteBound()}>연결 사진 삭제</button>
               <button type="button" onClick={() => { setDerivative("mono"); }}>흑백 표시</button>

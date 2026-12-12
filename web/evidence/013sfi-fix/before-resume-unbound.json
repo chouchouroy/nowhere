@@ -1,0 +1,21 @@
+{
+  "before": {
+    "scene": "S1",
+    "save": "{\"packageHash\":\"601806c49f67b963738cb8c9f17d48e8a4b6abc9422f2b8d0869f63f0c296b2a\",\"sceneId\":\"S1\",\"savedAt\":\"2026-12-12T06:49:38.256Z\",\"tabId\":\"adde5099-c560-4d51-9543-35286fca8c8d\"}",
+    "packages": [
+      {
+        "hash": "601806c49f67b963738cb8c9f17d48e8a4b6abc9422f2b8d0869f63f0c296b2a",
+        "reached": [
+          "slot.homework"
+        ],
+        "status": "unbound",
+        "scene": "S1"
+      }
+    ]
+  },
+  "afterReload": {
+    "onboard": true,
+    "openPhone": false,
+    "text": "돌아가기\n\n1 / 17\n\n필수 정보\n\n시작하기 전에\n\n이야기는 당신이 알려 준 생애와 관계에서 시작합니다. 사진은 이야기가 필요로 할 때 직접 고릅니다.\n\nNOWHERE의 이야기는 당신이 고른 사진과, 지어낸 하루들로 만들어집니다. 사진은 이 기기 안에만 두고, 당신이 알려 준 것만 사실로 씁니다.\n\n계속"
+  }
+}

@@ -2,7 +2,7 @@ import { present, restore, serialize } from "../../poc/phase1b/005/engine/play.m
 import { hashOf } from "../../poc/phase1b/005/engine/content.mjs";
 import { resumeDecision } from "../../poc/phase1b/005/engine/resume.mjs";
 import { localEntry, type Entry } from "./catalog";
-import { packageGate } from "./privacy";
+import { legacyPackageGate as packageGate } from "./privacy";
 import { readEpoch, vaultGate } from "./vault";
 
 const SAVE_KEY = "nowhere.play.v1";

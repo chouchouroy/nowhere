@@ -1,0 +1,141 @@
+{
+  "results": [
+    {
+      "name": "start saves reached unbound homework",
+      "ok": true,
+      "detail": "{\"hash\":\"eb3a854de90725bb08d1b51972aa8f20e6ef809153eeff70b8001c334ef74a9d\",\"revision\":1,\"scene\":\"S1\",\"reached\":[\"slot.homework\"],\"bindings\":[{\"slotId\":\"slot.homework\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childTook\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childhood\",\"photoId\":null,\"status\":\"unbound\",\"source\":null}]}"
+    },
+    {
+      "name": "reload before photo returns to the same pick scene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unbound required photo cannot advance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cancel then save resumes the same pick point",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paused unbound slot resumes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "older tab save does not overwrite newer scene",
+      "ok": true,
+      "detail": "{\"before\":\"S2\",\"after\":{\"hash\":\"eb3a854de90725bb08d1b51972aa8f20e6ef809153eeff70b8001c334ef74a9d\",\"revision\":6,\"scene\":\"S3\",\"reached\":[\"slot.homework\",\"slot.print\"],\"bindings\":[{\"slotId\":\"slot.childTook\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childhood\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.homework\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"picker\"},{\"slotId\":\"slot.print\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"reuse\"}]},\"notice\":\"다른 저장이 더 최근이라 이 진행은 덮어쓰지 않았습니다.\"}"
+    },
+    {
+      "name": "withdrawal during pick does not bind the late photo",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "playing tab hides the work after other-tab withdrawal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deleted photo stays gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deleted photo does not resume as a waiting pick",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deleted photo does not reappear at ending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reuse does not stamp story-first ownership onto vault photo",
+      "ok": true,
+      "detail": "{\"name\":\"vault-keep.jpg\",\"placeType\":\"street\",\"edit\":{\"excluded\":false},\"kept\":\"yes\"}"
+    },
+    {
+      "name": "reuse records vault-reuse source",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deleting the story-first package keeps the vault photo",
+      "ok": true,
+      "detail": "[{\"id\":\"vault-keep\",\"meta\":{\"name\":\"vault-keep.jpg\",\"placeType\":\"street\",\"edit\":{\"excluded\":false},\"kept\":\"yes\"},\"size\":290}]"
+    },
+    {
+      "name": "missing confirmation and bad slot cannot complete",
+      "ok": true,
+      "detail": "돌아가기\n\n17 / 17\n\n필수 정보\n\n입력한 내용\n\n없음, 모름, 말하고 싶지 않음도 답입니다.\n\n생년월일\n1988-04-12\n표현\n여성적 표현\n결혼\n결혼한 적 없음\n자녀\n있음 · 1명\n동의\n부모에 관한 이야기: 허용 · 배우자에 관한 이야기: 원하지 않음 · 자녀에 관한 이야기: 허용 · 이별에 관한 이야기: 원하지 "
+    },
+    {
+      "name": "optional childTook and childhood bind real photos",
+      "ok": true,
+      "detail": "[{\"slotId\":\"slot.homework\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"picker\"},{\"slotId\":\"slot.print\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"reuse\"},{\"slotId\":\"slot.memory\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"reuse\"},{\"slotId\":\"slot.exhibit\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"reuse\"},{\"slotId\":\"slot.childTook\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"picker\"},{\"slotId\":\"slot.childhood\",\"photoId\":\"sha256:f6b2c9c86d1766ab30f735fe5a8de4e82a56be8d6849bb0fad467ea11fdd9df5\",\"status\":\"bound\",\"source\":\"picker\"}]"
+    },
+    {
+      "name": "optional photos survive reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "optional photos show unfiltered at ending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "completion still passes with confirmed required photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quota failure keeps previous progress",
+      "ok": true,
+      "detail": "{\"before\":{\"hash\":\"05f76a196e29a1223f6018852df32e416d891c4eb91dec17c3e050fe0c63fff6\",\"revision\":1,\"scene\":\"S1\",\"reached\":[\"slot.homework\"],\"bindings\":[{\"slotId\":\"slot.homework\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childTook\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childhood\",\"photoId\":null,\"status\":\"unbound\",\"source\":null}]},\"after\":{\"hash\":\"05f76a196e29a1223f6018852df32e416d891c4eb91dec17c3e050fe0c63fff6\",\"revision\":1,\"scene\":\"S1\",\"reached\":[\"slot.homework\"],\"bindings\":[{\"slotId\":\"slot.homework\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childTook\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childhood\",\"photoId\":null,\"status\":\"unbound\",\"source\":null}]},\"notice\":\"\"}"
+    },
+    {
+      "name": "indexeddb save survives mirror failure",
+      "ok": true,
+      "detail": "{\"hash\":\"e4bed7e0cbf54bfe67d54088e869c5368bf1ea39fa79809afbda23c818b748f4\",\"revision\":2,\"scene\":\"S1\",\"reached\":[\"slot.homework\"],\"bindings\":[{\"slotId\":\"slot.childTook\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.childhood\",\"photoId\":null,\"status\":\"unbound\",\"source\":null},{\"slotId\":\"slot.homework\",\"photoId\":null,\"status\":\"paused\",\"source\":null}]}"
+    },
+    {
+      "name": "missing mirror recovers the waiting package",
+      "ok": true,
+      "detail": "타이틀로\n\n개발용 검증\n\n개발용 검증 화면입니다. 장면과 연출은 임시이며, 실제 작품 화면이 아닙니다.\n\nS1\n\n부분 패키지 · GEN · 도달 슬롯 slot.homework\n\n휴대전화\n\n사진첩 열기\n이전에 둔 사진에서 고르기\n오늘은 그만 두고 저장\n이어서 고르기\n지금 저장\n작품 기록 "
+    },
+    {
+      "name": "general sample path reaches an ending",
+      "ok": true,
+      "detail": "ended"
+    },
+    {
+      "name": "general sample resumes after ending path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "013bf playtest keeps its own save across reload",
+      "ok": true,
+      "detail": "{\"before\":true,\"after\":true}"
+    },
+    {
+      "name": "no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no outbound personal-data posts",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "external": [],
+  "posts": []
+}

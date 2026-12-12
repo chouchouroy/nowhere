@@ -24,12 +24,12 @@ export const CHILD_STATES = Object.freeze(["not_provided", "not_applicable", "de
 export const AGE_BANDS = Object.freeze(["infant", "preschool", "elementary", "teen", "adult", "unknown", "undisclosed"]);
 export const ANSWERED = value => value != null && value !== "" && value !== "unanswered" && value !== "not_provided";
 
-/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null, status?: string }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null, ageBand?: string | null, presentation?: string | null, focus?: boolean, grade?: number | null, twinOrSameClass?: boolean }[], count?: number | null }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean }, consent: Record<string, string>, relationships: { id: string, name: string | null, kind: string, status: string, startedYear: number | null, marriedYear: number | null, endedYear: number | null, use: string }[], profileSchema?: number, presentation?: string, romance?: { current: string, past: string }, parents?: string, siblings?: string }} */
+/** @returns {{ id: string, birthDate: string | null, name: string | null, honorific: string | null, address: string | null, marriage: { state: string, year: number | null, name: string | null, status?: string }, children: { state: string, people: { id?: string, name: string | null, birthYear: number | null, ageBand?: string | null, presentation?: string | null, focus?: boolean, grade?: number | null, twinOrSameClass?: boolean }[], count?: number | null, twinRelation?: string }, places: { id?: string, label: string }[], jobs: { id?: string, label: string, year: number | null }[], interests: { id?: string, label: string }[], declined: { honorific: boolean, marriage: boolean, children: boolean, places: boolean, jobs: boolean, interests: boolean }, consent: Record<string, string>, relationships: { id: string, name: string | null, kind: string, status: string, startedYear: number | null, marriedYear: number | null, endedYear: number | null, use: string }[], profileSchema?: number, presentation?: string, romance?: { current: string, past: string }, parents?: string, siblings?: string }} */
 export function blankLife(id = "local-user") {
   return {
     id, birthDate: null, name: null, honorific: null, address: null,
     marriage: { state: "not_provided", year: null, name: null, status: "unanswered" },
-    children: { state: "not_provided", people: [], count: null },
+    children: { state: "not_provided", people: [], count: null, twinRelation: "unanswered" },
     places: [], jobs: [], interests: [],
     declined: { honorific: false, marriage: false, children: false, places: false, jobs: false, interests: false },
     consent: blankConsent(),
@@ -44,7 +44,8 @@ export function blankLife(id = "local-user") {
 
 function marriageStatusFromLegacy(marriage) {
   if (marriage?.status && marriage.status !== "unanswered") return marriage.status;
-  if (marriage?.state === "provided") return "married";
+  // A recorded marriage year or name is past experience, not the current marital status.
+  // declined and not_applicable are answers already given, not a current-status guess.
   if (marriage?.state === "declined") return "undisclosed";
   if (marriage?.state === "not_applicable") return "not_applicable";
   return "unanswered";
@@ -87,6 +88,8 @@ export function normalizeLife(raw) {
       state: childrenStateFromLegacy(raw.children),
       people,
       count: raw.children?.count ?? (people.length ? people.length : null),
+      twinRelation: raw.children?.twinRelation
+        ?? (people.some(child => child.twinOrSameClass) ? "yes" : "unanswered"),
     },
     profileSchema: raw.profileSchema ?? 1,
     presentation: raw.presentation ?? "unanswered",
@@ -123,8 +126,9 @@ export function missingRequiredFields(life) {
   const missing = [];
   if (!profile.birthDate) missing.push("birthDate");
   if (!ANSWERED(profile.presentation)) missing.push("presentation");
-  if (!ANSWERED(profile.marriage?.status) && profile.marriage?.state === "not_provided") missing.push("marriage");
-  else if (!ANSWERED(profile.marriage?.status) && !["provided", "declined", "not_applicable"].includes(profile.marriage?.state)) missing.push("marriage");
+  if (!ANSWERED(profile.marriage?.status)) missing.push("marriage");
+  else if (!MARRIAGE_STATUSES.includes(profile.marriage.status)) missing.push("marriage");
+  if (ANSWERED(profile.presentation) && !PRESENTATIONS.includes(profile.presentation)) missing.push("presentation");
   if (!ANSWERED(profile.romance?.current)) missing.push("romance.current");
   if (!ANSWERED(profile.romance?.past)) missing.push("romance.past");
   if (!ANSWERED(profile.parents)) missing.push("parents");
@@ -134,11 +138,27 @@ export function missingRequiredFields(life) {
   if (state === "provided") {
     const people = profile.children.people ?? [];
     if (!people.length) missing.push("children.count");
+    if (profile.children.count != null && people.length && profile.children.count !== people.length) missing.push("children.count");
+    const ids = people.map(child => child.id).filter(Boolean);
+    if (ids.length !== people.length || new Set(ids).size !== ids.length) missing.push("children.ids");
+    const yearNow = new Date().getFullYear();
     people.forEach((child, index) => {
       if (!child.ageBand && child.birthYear == null) missing.push("child[" + (child.id ?? index) + "].age");
+      if (child.ageBand && !AGE_BANDS.includes(child.ageBand)) missing.push("child[" + (child.id ?? index) + "].age");
+      if (child.presentation && !PRESENTATIONS.includes(child.presentation)) missing.push("child[" + (child.id ?? index) + "].presentation");
       if (!child.presentation) missing.push("child[" + (child.id ?? index) + "].presentation");
+      if (child.birthYear != null) {
+        const year = Number(child.birthYear);
+        if (!Number.isInteger(year) || year < 1900 || year > yearNow) missing.push("child[" + (child.id ?? index) + "].age");
+        else if (child.ageBand && child.ageBand !== "unknown" && child.ageBand !== "undisclosed") {
+          const derived = ageBandFromBirthYear(year, String(yearNow) + "-12-31");
+          if (derived && derived !== child.ageBand) missing.push("child[" + (child.id ?? index) + "].age");
+        }
+      }
+      if (child.ageBand === "elementary" && child.grade == null) missing.push("child[" + (child.id ?? index) + "].grade");
     });
-    if (people.length > 1 && !people.some(child => child.focus)) missing.push("children.focus");
+    if (people.length > 1 && people.filter(child => child.focus).length !== 1) missing.push("children.focus");
+    if (people.length > 1 && (!profile.children.twinRelation || profile.children.twinRelation === "unanswered")) missing.push("children.twins");
   }
   for (const theme of CONSENT_THEMES) {
     const value = profile.consent?.[theme];

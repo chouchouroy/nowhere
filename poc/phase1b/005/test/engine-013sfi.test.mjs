@@ -7,6 +7,7 @@ import {
   addConfirmation,
   assemblePartial,
   bindSlot,
+  reachSlot,
   canReselect,
   checkComplete,
   childhoodOfferAllowed,
@@ -56,7 +57,9 @@ test("legacy profiles keep optional fields and unanswered v2 values", () => {
   assert.equal(next.name, "민수");
   assert.equal(next.jobs[0].label, "교사");
   assert.equal(next.marriage.name, "가을");
-  assert.equal(next.marriage.status, "married");
+  assert.equal(next.marriage.status, "unanswered");
+  assert.equal(next.marriage.state, "provided");
+  assert.equal(next.marriage.year, 2015);
   assert.equal(next.presentation, "unanswered");
   assert.equal(next.profileSchema, 1);
   assert.ok(missingRequiredFields(next).includes("presentation"));
@@ -125,6 +128,7 @@ test("partial packages start with unbound required slots and a stable hash", () 
   const again = assemblePartial({ life: completeLife(), today, packageId: "pkg-1" });
   assert.equal(again.hash, row.hash);
   const bound = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", confirmation: { "q.hw": "byMe", "q.album": "many", "q.face": "lensSmile" }, childIds: ["child-a"] });
+  assert.equal(storyFirstGateDecision({ ...row, pkg: reachSlot(row.pkg, "slot.homework") }, new Set()), "waiting");
   assert.equal(bound.ok, true);
   assert.equal(bound.pkg.hash, row.pkg.hash);
   assert.equal(storyFirstGateDecision({ ...row, pkg: bound.pkg, slotBindings: bound.pkg.slotBindings }, new Set(["photo-1"])), "ok");
@@ -144,7 +148,7 @@ test("required cancel stays unbound and optional skip is explicit", () => {
 
 test("reuse keeps the same photo and freeze blocks reselection", () => {
   const row = assemblePartial({ life: completeLife(), today, packageId: "pkg-3" });
-  const bound = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", confirmation: { "q.hw": "byMe" }, childIds: ["child-a"] });
+  const bound = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", confirmation: { "q.hw": "byMe", "q.album": "many", "q.face": "lensSmile" }, childIds: ["child-a"] });
   const reused = reuseSlot(bound.pkg, "slot.print", "printFrame");
   assert.equal(reused.ok, true);
   assert.equal(reused.photoId, "photo-1");
@@ -163,10 +167,16 @@ test("reuse keeps the same photo and freeze blocks reselection", () => {
 test("completion needs a real bound photo and reached required binds", () => {
   const row = assemblePartial({ life: completeLife(), today, packageId: "pkg-4" });
   assert.equal(checkComplete(row.pkg, []).ok, false);
-  const bound = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", confirmation: { "q.hw": "byMe" } });
-  assert.equal(checkComplete(bound.pkg, ["photo-1"]).ok, true);
-  assert.equal(completeGate({ ...bound.pkg, synthetic: true }, ["photo-1"]).reason, "synthetic_forbidden");
-  assert.equal(checkComplete(bound.pkg, []).reason, "photo_missing");
+  const incomplete = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", confirmation: { "q.hw": "byMe" } });
+  assert.equal(incomplete.ok, false);
+  assert.equal(incomplete.reason, "confirmation");
+  const bound = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", confirmation: { "q.hw": "byMe", "q.album": "many", "q.face": "lensSmile" } });
+  assert.equal(bound.ok, true);
+  assert.equal(checkComplete(bound.pkg, ["photo-1"]).reason, "not_ended");
+  const ended = { ...bound.pkg, progress: { ...bound.pkg.progress, sceneId: "E1" } };
+  assert.equal(checkComplete(ended, ["photo-1"]).ok, true);
+  assert.equal(completeGate({ ...ended, synthetic: true }, ["photo-1"]).reason, "synthetic_forbidden");
+  assert.equal(checkComplete(ended, []).reason, "photo_missing");
 });
 
 test("late pick results and duplicates are rejected", () => {
@@ -191,10 +201,10 @@ test("focus child must appear in a multi-child homework photo", () => {
     },
   });
   const row = assemblePartial({ life, today, packageId: "pkg-5" });
-  const missing = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", childIds: ["child-b"], childCount: 2, confirmation: { "q.childrenInPhoto": "child-b" } });
+  const missing = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", childIds: ["child-b"], childCount: 2, confirmation: { "q.hw": "byMe", "q.album": "many", "q.face": "lensSmile", "q.childrenInPhoto": "child-b" } });
   assert.equal(missing.ok, false);
   assert.equal(missing.reason, "focus_missing");
-  const ok = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", childIds: ["child-a", "child-b"], childCount: 2, confirmation: { "q.childrenInPhoto": "child-a,child-b" } });
+  const ok = bindSlot(row.pkg, { slotId: "slot.homework", photoId: "photo-1", childIds: ["child-a", "child-b"], childCount: 2, confirmation: { "q.hw": "byMe", "q.album": "many", "q.face": "lensSmile", "q.childrenInPhoto": "child-a,child-b" } });
   assert.equal(ok.ok, true);
 });
 

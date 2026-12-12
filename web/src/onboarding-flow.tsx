@@ -115,6 +115,48 @@ function childLabel(life: Life, index: number) {
   return name ? name : `${index + 1}번째 아이`;
 }
 
+function childIndexOf(steps: StepId[], cursor: number) {
+  let seen = -1;
+  for (let index = 0; index <= cursor; index++) {
+    if (steps[index] === "childAge") seen += 1;
+  }
+  return Math.max(0, seen);
+}
+
+function answeredStep(life: Life, steps: StepId[], cursor: number) {
+  const step = steps[cursor];
+  const child = life.children.people[childIndexOf(steps, cursor)];
+  if (step === "notice") return Boolean(life.birthDate);
+  if (step === "birthDate") return Boolean(life.birthDate);
+  if (step === "presentation") return Boolean(life.presentation && life.presentation !== "unanswered");
+  if (step === "marriage") return Boolean(life.marriage.status && life.marriage.status !== "unanswered");
+  if (step === "romanceCurrent") return Boolean(life.romance?.current && life.romance.current !== "unanswered");
+  if (step === "romancePast") return Boolean(life.romance?.past && life.romance.past !== "unanswered");
+  if (step === "parents") return Boolean(life.parents && life.parents !== "unanswered");
+  if (step === "siblings") return Boolean(life.siblings && life.siblings !== "unanswered");
+  if (step === "childrenState") return Boolean(life.children.state && life.children.state !== "not_provided");
+  if (step === "childrenCount") return life.children.people.length > 0;
+  if (step === "childAge") return Boolean(child?.ageBand);
+  if (step === "childPresentation") return Boolean(child?.presentation);
+  if (step === "childGrade") return child?.grade != null;
+  if (step === "focusChild") return life.children.people.filter(item => item.focus).length === 1;
+  if (step === "twins") return Boolean(life.children.twinRelation && life.children.twinRelation !== "unanswered");
+  if (step?.startsWith("consent")) {
+    const theme = step === "consentParents" ? "parents" : step === "consentPartner" ? "partner" : step === "consentChildren" ? "children" : "separation";
+    const value = life.consent?.[theme];
+    return Boolean(value && value !== "not_asked");
+  }
+  return false;
+}
+
+function firstOpenStep(life: Life) {
+  const steps = stepsFor(life);
+  for (let index = 0; index < steps.length; index++) {
+    if (!answeredStep(life, steps, index)) return index;
+  }
+  return Math.max(0, steps.length - 1);
+}
+
 function stepsFor(life: Life): StepId[] {
   const steps: StepId[] = ["notice", "birthDate", "presentation", "marriage", "romanceCurrent", "romancePast", "parents", "siblings", "childrenState"];
   if (life.children.state === "provided") {
@@ -144,7 +186,7 @@ export function OnboardingFlow({ initial, onComplete, onBack }: {
   onBack: () => void;
 }) {
   const [life, setLife] = useState<Life>(() => normalizeLife(initial ?? blankLife("local-" + crypto.randomUUID())) as Life);
-  const [cursor, setCursor] = useState(0);
+  const [cursor, setCursor] = useState(() => firstOpenStep(normalizeLife(initial ?? blankLife()) as Life));
   const [error, setError] = useState("");
   const [birth, setBirth] = useState(life.birthDate ?? "");
   const steps = useMemo(() => stepsFor(life), [life]);
@@ -180,7 +222,8 @@ export function OnboardingFlow({ initial, onComplete, onBack }: {
     if (step === "siblings" && (!life.siblings || life.siblings === "unanswered")) { setError("하나를 골라 주세요."); return; }
     if (step === "childrenState" && (!life.children.state || life.children.state === "not_provided")) { setError("하나를 골라 주세요."); return; }
     if (step === "childrenCount" && life.children.people.length < 1) { setError("자녀 수를 골라 주세요."); return; }
-    if (step === "childAge" && !life.children.people[childIndex]?.ageBand && life.children.people[childIndex]?.birthYear == null) { setError("연령을 골라 주세요."); return; }
+    if (step === "childAge" && !life.children.people[childIndex]?.ageBand) { setError("연령을 골라 주세요."); return; }
+    if (step === "twins" && (!life.children.twinRelation || life.children.twinRelation === "unanswered")) { setError("하나를 골라 주세요."); return; }
     if (step === "childPresentation" && !life.children.people[childIndex]?.presentation) { setError("표현을 골라 주세요."); return; }
     if (step === "childGrade" && life.children.people[childIndex]?.grade == null) { setError("학년을 골라 주세요."); return; }
     if (step === "focusChild" && !life.children.people.some(child => child.focus)) { setError("이야기의 중심이 될 아이를 골라 주세요."); return; }
@@ -321,14 +364,7 @@ export function OnboardingFlow({ initial, onComplete, onBack }: {
           </div>
         )}
         {step === "childAge" && (
-          <>
-            <Choices name="연령" value={life.children.people[childIndex]?.ageBand} options={AGE_BANDS} onPick={id => setChild(childIndex, { ageBand: id, grade: id === "elementary" ? life.children.people[childIndex]?.grade ?? null : null })} />
-            <label className="sf-date">
-              <span>태어난 해, 알고 있다면</span>
-              <input type="number" inputMode="numeric" min={1900} max={new Date().getFullYear()} value={life.children.people[childIndex]?.birthYear ?? ""}
-                onChange={event => setChild(childIndex, { birthYear: event.target.value === "" ? null : Number(event.target.value) })} />
-            </label>
-          </>
+          <Choices name="연령" value={life.children.people[childIndex]?.ageBand} options={AGE_BANDS} onPick={id => setChild(childIndex, { ageBand: id, grade: id === "elementary" ? life.children.people[childIndex]?.grade ?? null : null })} />
         )}
         {step === "childPresentation" && <Choices name="아이 표현" value={life.children.people[childIndex]?.presentation} options={PRESENTATION} onPick={id => setChild(childIndex, { presentation: id })} />}
         {step === "childGrade" && (
@@ -353,9 +389,9 @@ export function OnboardingFlow({ initial, onComplete, onBack }: {
           </div>
         )}
         {step === "twins" && (
-          <Choices name="쌍둥이 또는 같은 반" value={life.children.people.some(child => child.twinOrSameClass) ? "yes" : life.children.people.length ? "no" : ""}
+          <Choices name="쌍둥이 또는 같은 반" value={life.children.twinRelation === "unanswered" ? "" : life.children.twinRelation}
             options={[{ id: "yes", label: "쌍둥이이거나 같은 반입니다" }, { id: "no", label: "그렇지 않습니다" }, { id: "unknown", label: "모름" }]}
-            onPick={id => choose(current => ({ ...current, children: { ...current.children, people: current.children.people.map(child => ({ ...child, twinOrSameClass: id === "yes" })) } }))} />
+            onPick={id => choose(current => ({ ...current, children: { ...current.children, twinRelation: id, people: current.children.people.map(child => ({ ...child, twinOrSameClass: id === "yes" })) } }))} />
         )}
         {step.startsWith("consent") && (() => {
           const theme = step === "consentParents" ? "parents" : step === "consentPartner" ? "partner" : step === "consentChildren" ? "children" : "separation";

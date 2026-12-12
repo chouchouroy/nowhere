@@ -12,13 +12,50 @@
 | 슬롯 | `poc/phase1b/005/engine/photo-slots.mjs`. 저작 슬롯은 `PHOTO_SLOTS_013SF` |
 | 연결·재사용·확정 | `bindSlot`, `reuseSlot`, `skipOptional`, `pauseRequired`, `addConfirmation`, `freezeSlot`, `freezePlayed` |
 | 늦은 결과 | `acceptPickResult`. 요청 id, 세대, 슬롯, 장면 이탈, 확정, 철회, 중복 |
-| 게이트 | `storyFirstGateDecision`, `checkComplete`. 웹 `packageGate`는 `schemaKind === "story-first"`만 이 규칙을 쓴다 |
+| 게이트 | `storyFirstGateDecision`는 `waiting` / `ok` / `absent` / `corrupt`를 구분한다. `checkComplete`는 종착 장면, 필수 확인, 실제 사진, 슬롯 id를 본다. 웹 `packageGate`는 `schemaKind === "story-first"`만 이 규칙을 쓴다. 일반 작품은 `legacyPackageGate`가 `waiting`과 `corrupt`를 `absent`로 닫는다 |
 | 사진 선택 | `web/src/photo-pick.ts`의 `pickPhotoFromSystem`, `inspectPickedFile` |
 | 표시 연출 | `web/src/photo-derive.ts`의 `derivativeStyle`, `renderDerivative`, `recoverUnfilteredDisplay` |
-| 원자 저장 | `web/src/vault.ts`의 `commitStoryFirst`. 웹에서는 `web/src/story-first-save.ts`의 `saveStoryFirstAtomic` |
+| 원자 저장 | `web/src/vault.ts`의 `commitStoryFirst`. 웹에서는 `web/src/story-first-save.ts`의 `saveStoryFirstAtomic`. 호출은 작업 시작 때의 `epoch`와 `expectedRevision`을 넘긴다 |
 | 온보딩 | `web/src/onboarding-flow.tsx`. 기존 `web/src/onboarding.tsx`는 일반 경로 |
 | 장면 계약 | `web/src/scene/contracts.ts`. 표시 컴포넌트는 `web/src/scene/PhotoSlotView.tsx` |
 | 검증 화면 | `web/src/story-first-harness.tsx`. `?dev#story-first`. 개발 도구라고 화면에 적혀 있다 |
+
+## 013-SF-I-FIX 이후 저장·슬롯 계약
+
+PM 검토 전 본편 구현은 시작하지 않는다. 아래는 기반 안정성 보완 뒤의 호출 계약이다.
+
+### 호출
+
+- 사진 없는 시작은 `reachSlot(pkg, "slot.homework")` 뒤 `saveStoryFirstAtomic`으로 저장한다. 도달했지만 아직 고르지 않은 필수 슬롯의 게이트는 `waiting`이다. `loadStoryFirstPackage`와 `resumeStoryFirst`는 `ok`와 `waiting`을 연다. 삭제·철회·없는 사진은 `absent` 또는 `retired`라 같은 선택 지점으로 열리지 않는다.
+- 저장은 비동기 작업이 시작될 때 읽은 `epoch`와 그 시점의 `expectedRevision`을 그대로 넘긴다. 저장 직전에 세대 번호를 다시 읽어 오래된 행에 붙이지 않는다. `commitStoryFirst`는 트랜잭션 안의 현재 revision이 기대값과 같아야 쓰고, 성공하면 revision을 1 올린다. 오래된 탭의 쓰기는 `stale`이다. 호출자는 최신 패키지를 다시 읽고 화면을 그 상태로 되돌린다.
+- 새 표시본만 `photoWrite: "create"`와 `meta.origin: "story-first"`로 넣는다. 기존 보관함 사진은 `source: "vault-reuse"`, `photoWrite: "none"`이다. 기존 행의 메타와 제외 상태는 덮어쓰지 않는다.
+- 사진 선택 중 장면을 떠나거나 동의를 철회하면 `acceptPickResult`가 늦은 결과를 거절한다. 이미 확정한 사진보다 이른 `requestSeq`는 `bindSlot`이 `stale_request`로 거절한다.
+- IndexedDB 저장이 성공하고 `nowhere.sf.play.v1` 미러만 실패하면 `{ ok: true, mirrorFailed: true }`다. 진행은 IndexedDB가 권위다. 미러가 없으면 `resumeStoryFirst`가 Story-first 패키지를 찾아 미러를 다시 쓴다. IndexedDB 저장 자체가 실패하면 이전 패키지와 revision을 그대로 둔다.
+- 다른 탭의 삭제·철회는 `BroadcastChannel("nowhere.privacy")`와 `storage`로 현재 플레이 화면이 받는다. 표시를 멈추고 `releasePhotoUrls`로 blob URL을 해제한다. 엔딩도 같은 게이트를 다시 본다.
+- 작품 기록만 지울 때는 `deleteStoryFirstPackage`다. 사진은 지우지 않는다. `cleanupOrphanStoryFirstPhotos`는 `meta.origin === "story-first"`이고 어떤 패키지도 참조하지 않는 표시본만 지운다.
+
+### 슬롯과 완결
+
+- `bindSlot`은 사진을 연결할 때 `confirmationComplete`를 통과해야 `bound`가 된다. 필수 질문의 값이 허용 목록 안에 있어야 한다. `together`는 `q.shooter`와 `togetherBoth`가 필요하다. `unknown`은 답으로 남고, 확인된 사실로 바꾸지 않는다. 여러 자녀의 숙제는 중심 아이 id가 `childIds`에 있어야 한다.
+- `canAdvanceFrom(pkg, "slot.homework")`가 참일 때만 S1을 떠난다. 사진이 없는 필수 장면에서 이후 장면이나 완결로 가지 않는다.
+- `checkComplete` / `completeGate`는 `progress.sceneId`가 `E1` 또는 `done`이고, 관점의 필수 슬롯이 실제 저장 사진과 유효한 확인을 가져야 한다. 없는 슬롯 id, 다른 실행기 버전, 깨진 스키마는 실패한다. 선택 슬롯 `slot.childTook`와 `slot.childhood`는 연결되면 같은 사진 id로 저장되고, 재접속 뒤 필터 없는 표시본으로 보여 준다. `freezeAt`이 `S1-end`가 아닌 선택 슬롯은 연결 또는 건너뛰기 때 잠근다.
+- 온보딩은 저장된 결혼 이력을 현재 혼인으로 바꾸지 않는다. `status`가 없으면 `unanswered`다. `declined`만 `undisclosed`, `not_applicable`은 그대로다. 쌍둥이 `unknown`은 `children.twinRelation: "unknown"`이고 일반 추천에서 `twins_unconfirmed`다. 이미 답한 항목은 다시 묻지 않고, 출생 연도 입력란은 필수 화면에 두지 않는다. 저장된 출생 연도와 연령대가 충돌하면 그 항목은 미완료다.
+
+### 오류
+
+| 결과 | 의미 | 화면 |
+|---|---|---|
+| `stale` | epoch 또는 revision이 작업 시작 값과 다름 | 최신 저장을 다시 읽고, 이번 쓰기는 버린다 |
+| `quota` | IndexedDB 용량 부족 | 이전 진행을 유지하고 알린다 |
+| `mirrorFailed` | IndexedDB는 성공, localStorage 미러 실패 | 진행은 확정한다. 다음 이어하기가 미러를 복구한다 |
+| `waiting` | 필수 사진 선택 전 | 같은 슬롯만 연다 |
+| `absent` | 연결했던 사진이 없음 | 작품을 열지 않는다 |
+| `retired` | 철회·삭제 저널 | 작품과 사진 표시를 멈춘다 |
+| `confirmation` / `focus_missing` / `bad_slot` / `not_ended` | 확인·슬롯·종착 조건 실패 | 완결로 넘기지 않는다 |
+
+### 검증과 한계
+
+수정 전 Chrome에서 사진 없는 S1 저장 뒤 새로고침은 온보딩으로 돌아갔다. 수정 뒤 같은 경로는 S1 사진 선택으로 이어진다. 자세한 결과는 `REPORT-013SF-I-FIX.md`다. 단위 테스트는 `engine-013sfi.test.mjs`와 `engine-013sfi-fix.test.mjs`다. 브라우저 검증은 `web/scripts/verify-013sfi.mjs`, `web/scripts/verify-013sfi-fix.mjs`와 `web/evidence/013sfi-fix/`다. iOS, Android, HEIC, 실기기, 본편 냉독은 하지 않았다.
 
 ## Sol이 붙일 자리
 
@@ -59,4 +96,4 @@ b33c63b 원고는 동결이다. 기반 코드가 대사를 고치지 않았다. 
 
 ## 테스트
 
-단위 테스트는 `poc/phase1b/005/test/engine-013sfi.test.mjs`다. 브라우저 검증은 `web/scripts/verify-013sfi.mjs`와 `web/evidence/013sfi/`다. 실기기와 본편 냉독은 하지 않았다.
+013-SF-I 단위 테스트는 `poc/phase1b/005/test/engine-013sfi.test.mjs`이고 브라우저 검증은 `web/scripts/verify-013sfi.mjs`와 `web/evidence/013sfi/`다. 안정성 보완은 위 「013-SF-I-FIX 이후 저장·슬롯 계약」과 `REPORT-013SF-I-FIX.md`를 본다. 실기기와 본편 냉독은 하지 않았다.

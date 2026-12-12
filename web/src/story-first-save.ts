@@ -58,14 +58,16 @@ export function clearStoryFirstSave() {
 
 export async function saveStoryFirstAtomic(input: {
   epoch: number;
+  expectedRevision?: number;
   hash: string;
   row: unknown;
   photo?: { id: string; blob: Blob; meta: Record<string, unknown> };
+  photoWrite?: "create" | "none";
   progress?: unknown;
   sceneId?: string;
 }) {
   const gateBefore = await packageGate(input.hash);
-  if (gateBefore === "retired" || gateBefore === "uncertain") return { ok: false as const, reason: gateBefore };
+  if (gateBefore === "retired" || gateBefore === "uncertain" || gateBefore === "corrupt") return { ok: false as const, reason: gateBefore };
   const clock = await readEpoch();
   if (!clock.ok) return { ok: false as const, reason: "uncertain" as const };
   if (clock.value !== input.epoch) return { ok: false as const, reason: "stale" as const };
@@ -73,7 +75,9 @@ export async function saveStoryFirstAtomic(input: {
     hash: input.hash,
     row: input.row,
     photo: input.photo,
+    photoWrite: input.photo ? (input.photoWrite ?? "create") : "none",
     progress: input.progress ?? (input.row as { pkg?: { progress?: unknown } })?.pkg?.progress,
+    expectedRevision: input.expectedRevision,
   });
   if (!written.ok) return { ok: false as const, reason: written.reason };
   const stored = writeStoryFirstSave({
@@ -82,27 +86,48 @@ export async function saveStoryFirstAtomic(input: {
     savedAt: new Date().toISOString(),
     tabId: tabId(),
   });
-  if (!stored) return { ok: false as const, reason: "access" as const };
   const gateAfter = await packageGate(input.hash);
-  if (gateAfter !== "ok" && gateAfter !== "absent") return { ok: false as const, reason: gateAfter };
-  return { ok: true as const, hash: input.hash };
+  if (gateAfter !== "ok" && gateAfter !== "waiting") return { ok: false as const, reason: gateAfter };
+  const revision = "value" in written ? written.value.revision : undefined;
+  if (!stored) {
+    const repaired = writeStoryFirstSave({
+      packageHash: input.hash,
+      sceneId: input.sceneId ?? "start",
+      savedAt: new Date().toISOString(),
+      tabId: tabId(),
+    });
+    return { ok: true as const, hash: input.hash, revision, mirrorFailed: !repaired, gate: gateAfter };
+  }
+  return { ok: true as const, hash: input.hash, revision, mirrorFailed: false, gate: gateAfter };
 }
 
 export async function loadStoryFirstPackage(hash: string) {
   const gate = await packageGate(hash);
-  if (gate !== "ok") return { ok: false as const, reason: gate };
+  if (gate !== "ok" && gate !== "waiting") return { ok: false as const, reason: gate };
   const row = await readPackage(hash);
   if (!row.ok) return { ok: false as const, reason: "uncertain" as const };
   if (!row.value) return { ok: false as const, reason: "absent" as const };
   const progress = await readStoryFirstProgress(hash);
-  return { ok: true as const, row: row.value, progress };
+  return { ok: true as const, row: row.value, progress, gate };
 }
 
 export async function resumeStoryFirst() {
   const saved = readStoryFirstSave();
-  if (!saved.ok) return { ok: false as const, reason: saved.reason };
-  if (!saved.value) return { ok: false as const, reason: "empty" as const };
-  return loadStoryFirstPackage(saved.value.packageHash);
+  if (saved.ok && saved.value) return loadStoryFirstPackage(saved.value.packageHash);
+  if (!saved.ok && saved.reason === "access") return { ok: false as const, reason: "access" as const };
+  const listed = await listStoryFirstPackages();
+  const latest = [...listed].sort((left, right) => Number((right as { revision?: number }).revision ?? 0) - Number((left as { revision?: number }).revision ?? 0))[0] as { hash?: string; pkg?: { progress?: { sceneId?: string } } } | undefined;
+  if (!latest?.hash) return { ok: false as const, reason: saved.ok ? "empty" as const : saved.reason };
+  const recovered = await loadStoryFirstPackage(latest.hash);
+  if (recovered.ok) {
+    writeStoryFirstSave({
+      packageHash: latest.hash,
+      sceneId: latest.pkg?.progress?.sceneId ?? "start",
+      savedAt: new Date().toISOString(),
+      tabId: tabId(),
+    });
+  }
+  return recovered;
 }
 
 export async function sweepOrphanDisplays() {

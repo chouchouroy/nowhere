@@ -80,7 +80,13 @@ export async function saveLifeAndRetire(epoch: number, next: unknown, today: str
   return { ok: true as const, epoch: result.value.epoch, retired: result.value.retired };
 }
 
-export async function packageGate(hash: string): Promise<"ok" | "retired" | "uncertain" | "absent"> {
+export async function legacyPackageGate(hash: string): Promise<"ok" | "retired" | "uncertain" | "absent"> {
+  const gate = await packageGate(hash);
+  if (gate === "waiting" || gate === "corrupt") return "absent";
+  return gate;
+}
+
+export async function packageGate(hash: string): Promise<"ok" | "retired" | "uncertain" | "absent" | "waiting" | "corrupt"> {
   const journal = await readWithdrawal();
   if (!journal.ok) return "uncertain";
   if (journal.value.hold || journal.value.hashes.includes(hash)) return "retired";
@@ -103,7 +109,9 @@ export async function packageGate(hash: string): Promise<"ok" | "retired" | "unc
       const playable = await boundPhotosPlayable(ids);
       if (!playable.ok) return "uncertain";
     }
-    return storyFirstGateDecision(row.value, presentIds) as "ok" | "absent";
+    const decision = storyFirstGateDecision(row.value, presentIds);
+    if (decision === "waiting" || decision === "ok" || decision === "corrupt") return decision;
+    return "absent";
   }
   const ids = packagePhotoIds(row.value);
   if (!ids.length) return "absent";

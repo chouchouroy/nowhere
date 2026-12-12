@@ -1,7 +1,7 @@
 // Story-first selection and partial packages. Does not rewrite match, personalize, or assemble.
 import { hashOf } from "./content.mjs";
 import { childAgeBand, childrenAreSiblings, focusChild, lifeFactMap, normalizeLife } from "./life.mjs";
-import { PHOTO_SLOTS_013SF, bindingOf, completeGate, focusChildInPhoto, slotsForPerspective } from "./photo-slots.mjs";
+import { PHOTO_SLOTS_013SF, bindingOf, completeGate, confirmationComplete, focusChildInPhoto, slotsForPerspective } from "./photo-slots.mjs";
 
 export const STORY_FIRST_ENGINE = "sf-0.1.0";
 export const STORY_FIRST_SCHEMA = "story-first";
@@ -33,8 +33,11 @@ export function evaluateStoryFirst(life, { today = "2026-12-12" } = {}) {
   if (state !== "provided" || !people.length) {
     return { ...base, supported: false, held: true, perspective: "C", reason: "child_view_held" };
   }
-  if (people.some(child => child.twinOrSameClass)) {
+  if (people.some(child => child.twinOrSameClass) || profile.children?.twinRelation === "yes") {
     return { ...base, supported: false, held: false, perspective: null, reason: "twins_unsupported" };
+  }
+  if (people.length > 1 && profile.children?.twinRelation === "unknown") {
+    return { ...base, supported: false, held: false, perspective: null, reason: "twins_unconfirmed" };
   }
   const focus = focusChild(profile);
   if (people.length > 1 && !focus) {
@@ -104,6 +107,8 @@ export function assemblePartial({ life, match, today = "2026-12-12", packageId, 
     flags: {},
     storyInputs: {},
     appliedRequestIds: [],
+    childCount: (profile.children?.people ?? []).length,
+    revision: 0,
     progress: { sceneId: "start", page: 0, paused: false, completed: false, mode: "dialogue" },
     lifeRefs: lifeRefsFor(profile, today),
     records: [],
@@ -128,6 +133,7 @@ export function assemblePartial({ life, match, today = "2026-12-12", packageId, 
     slotBindings,
     createdAt,
     packageId: id,
+    revision: 0,
   };
 }
 
@@ -175,6 +181,13 @@ export function bindSlot(pkg, input) {
     return { ok: false, reason: "focus_missing", pkg };
   }
 
+  if (current?.status === "bound" && input.requestSeq != null && current.requestSeq != null && input.requestSeq < current.requestSeq) {
+    return { ok: false, reason: "stale_request", pkg };
+  }
+  if (current?.status === "bound" && current.photoId && input.photoId && input.requestId && current.requestId && input.requestId !== current.requestId && input.replace !== true && (pkg.frozenSlots ?? []).includes(slot.id)) {
+    return { ok: false, reason: "frozen", pkg };
+  }
+
   const binding = {
     slotId: slot.id,
     photoId: input.skip ? null : input.photoId ?? null,
@@ -186,13 +199,20 @@ export function bindSlot(pkg, input) {
     frozen: false,
     status: input.skip ? "skipped" : input.pause ? "paused" : input.photoId ? "bound" : "unbound",
     derivativeShown: input.derivativeShown ?? "none",
+    requestId: input.requestId ?? null,
+    requestSeq: input.requestSeq ?? null,
   };
   if (slot.required && binding.status === "skipped") return { ok: false, reason: "required_skip", pkg };
   if (binding.confirmation?.["q.album"] === "few" && input.autoAlbum) {
     return { ok: false, reason: "album_unconfirmed", pkg };
   }
+  if (binding.status === "bound" && !confirmationComplete(slot, binding, { childCount, focusChildId: pkg.focusChildId })) {
+    return { ok: false, reason: "confirmation", pkg };
+  }
+  if (input.source === "vault-reuse" && input.excluded) return { ok: false, reason: "excluded", pkg };
 
   let next = replaceBinding(pkg, binding);
+  if (slot.freezeAt && slot.freezeAt !== "S1-end" && (binding.status === "bound" || binding.status === "skipped")) next = freezeSlot(next, slot.id);
   next.reachedSlots = [...new Set([...(next.reachedSlots ?? []), slot.id])];
   if (input.requestId) next.appliedRequestIds = [...new Set([...(next.appliedRequestIds ?? []), input.requestId])];
   if (input.flags) next.flags = { ...(next.flags ?? {}), ...input.flags };
@@ -281,6 +301,13 @@ export function skipOptional(pkg, slotId) {
   return bindSlot(pkg, { slotId, skip: true, sceneId: slot.sceneId });
 }
 
+export function canAdvanceFrom(pkg, slotId) {
+  const slot = (pkg.slots ?? []).find(item => item.id === slotId);
+  if (!slot?.required) return true;
+  const binding = bindingOf(pkg, slotId);
+  return binding?.status === "bound" && Boolean(binding.photoId) && confirmationComplete(slot, binding, { childCount: pkg.childCount ?? 1, focusChildId: pkg.focusChildId });
+}
+
 export function canReselect(pkg, slotId) {
   const slot = (pkg.slots ?? []).find(item => item.id === slotId);
   const binding = bindingOf(pkg, slotId);
@@ -314,5 +341,6 @@ export function syncRow(row, pkg) {
     pkg,
     boundPhotos: pkg.boundPhotos ?? [...new Set((pkg.slotBindings ?? []).filter(item => item.photoId && item.status === "bound").map(item => item.photoId))],
     slotBindings: pkg.slotBindings,
+    revision: row.revision ?? pkg.revision ?? 0,
   };
 }
