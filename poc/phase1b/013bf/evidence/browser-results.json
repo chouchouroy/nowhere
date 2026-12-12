@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshots": 14,
+  "saveNode": "ending",
+  "flags": {
+    "sound": false,
+    "bagFirst": "notice",
+    "react": "laugh",
+    "album": "few",
+    "keyPhoto": "playground",
+    "face": "camera-laugh",
+    "selfie": "skip",
+    "wall": "wedding",
+    "trace": "shadow",
+    "trick": "mackerel",
+    "book": "go",
+    "callSource": "memory",
+    "call": "name",
+    "flap": "leave",
+    "shooter": "아빠",
+    "shooterCertainty": "certain",
+    "childPose": "lens",
+    "credit": "role",
+    "hang": "morning",
+    "neighbor": "see",
+    "neighborReply": "morning",
+    "final": "hand"
+  },
+  "consoleErrors": [],
+  "externalRequests": [],
+  "capturedAt": "2026-12-12T03:53:50.412Z"
+}

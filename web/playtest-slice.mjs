@@ -2,8 +2,10 @@ import { cpSync, createReadStream, existsSync, statSync } from "node:fs";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const sliceRoot = fileURLToPath(new URL("../poc/phase1b/013b/slice/", import.meta.url));
-const mount = "/playtest/013b";
+const slices = [
+  { root: fileURLToPath(new URL("../poc/phase1b/013b/slice/", import.meta.url)), mount: "/playtest/013b" },
+  { root: fileURLToPath(new URL("../poc/phase1b/013bf/", import.meta.url)), mount: "/playtest/013bf" },
+];
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -24,13 +26,15 @@ function inside(root, file) {
 
 function sliceMiddleware(req, res, next) {
   const url = new URL(req.url ?? "/", "http://127.0.0.1");
+  const slice = slices.find(item => url.pathname === item.mount || url.pathname.startsWith(`${item.mount}/`));
+  if (!slice) return next();
+  const { root: sliceRoot, mount } = slice;
   if (url.pathname === mount) {
     res.statusCode = 302;
     res.setHeader("Location", `${mount}/${url.search}`);
     res.end();
     return;
   }
-  if (url.pathname !== mount && !url.pathname.startsWith(`${mount}/`)) return next();
   let rel = decodeURIComponent(url.pathname.slice(mount.length + 1));
   if (!rel || rel.endsWith("/")) rel += "index.html";
   if (rel.includes("\0")) {
@@ -51,7 +55,6 @@ function sliceMiddleware(req, res, next) {
 }
 
 export function playtestSlice() {
-  const outDir = fileURLToPath(new URL("./dist/playtest/013b", import.meta.url));
   return {
     name: "nowhere-playtest-slice",
     configureServer(server) {
@@ -61,7 +64,10 @@ export function playtestSlice() {
       server.middlewares.use(sliceMiddleware);
     },
     closeBundle() {
-      cpSync(sliceRoot, outDir, { recursive: true });
+      for (const slice of slices) {
+        const outDir = fileURLToPath(new URL(`./dist${slice.mount}`, import.meta.url));
+        cpSync(slice.root, outDir, { recursive: true });
+      }
     },
   };
 }
