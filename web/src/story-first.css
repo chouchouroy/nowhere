@@ -1,0 +1,109 @@
+.sf-onboard, .sf-harness {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 80% 0%, #e7b98418, transparent 42%),
+    linear-gradient(180deg, #142026, #10191e 48%, #0d1519);
+  color: var(--paper);
+}
+.sf-onboard-head, .sf-harness-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sf-progress-label { color: var(--muted); font-size: 12px; letter-spacing: .12em; }
+.sf-progress { height: 1px; background: #e7e1d72a; margin: 14px 0 8px; }
+.sf-progress i { display: block; height: 100%; background: var(--amber); }
+.sf-onboard-body { width: min(560px, 100%); margin: 0 auto; padding: clamp(18px, 5vh, 48px) 0 24px; }
+.sf-kicker { color: var(--amber); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.sf-onboard h1, .sf-harness h1 { font: 400 clamp(30px, 6vw, 48px)/1.18 var(--serif); letter-spacing: -.05em; margin-top: 10px; }
+.sf-note, .sf-lead { color: var(--muted); font-size: calc(15px * var(--text-scale)); line-height: 1.75; margin-top: 14px; max-width: 38ch; }
+.sf-lead { color: var(--paper); }
+.sf-choices { display: grid; gap: 10px; margin-top: 28px; }
+.sf-choice {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  border: 1px solid #e7e1d733;
+  background: #18262dcc;
+  text-align: left;
+  color: var(--paper);
+}
+.sf-choice small { color: var(--muted); font-size: 12px; }
+.sf-choice.is-selected, .sf-choice[aria-checked="true"] { border-color: var(--amber); background: #24343c; box-shadow: inset 3px 0 0 var(--amber); }
+.sf-choice:hover { border-color: #e7b98488; }
+.sf-date { display: grid; gap: 8px; margin-top: 28px; color: var(--muted); }
+.sf-date input {
+  min-height: 52px;
+  border: 1px solid #e7e1d733;
+  background: #18262d;
+  color: var(--paper);
+  padding: 10px 12px;
+  color-scheme: dark;
+}
+.sf-error { margin-top: 16px; color: #f0c2a0; }
+.sf-onboard-foot { width: min(560px, 100%); margin: 0 auto; }
+.sf-primary {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  background: var(--amber);
+  color: #1a140c;
+  font-weight: 600;
+}
+.sf-review { display: grid; gap: 14px; margin-top: 28px; }
+.sf-review div { border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.sf-review dt { color: var(--muted); font-size: 12px; }
+.sf-review dd { margin: 4px 0 0; }
+.sf-harness { grid-template-rows: auto 1fr; }
+.sf-harness-banner {
+  margin: 12px 0 18px;
+  padding: 10px 12px;
+  border: 1px dashed #e7b98488;
+  color: var(--amber);
+  font-size: 13px;
+}
+.sf-harness-body { width: min(720px, 100%); margin: 0 auto; }
+.sf-phone {
+  width: min(280px, 100%);
+  margin: 24px auto;
+  padding: 18px 14px 22px;
+  border: 1px solid #e7e1d744;
+  border-radius: 28px;
+  background: #0c1418;
+  display: grid;
+  gap: 12px;
+}
+.sf-phone button, .sf-actions button, .sf-reuse button {
+  min-height: 44px;
+  border: 1px solid #e7e1d744;
+  background: #18262d;
+  color: var(--paper);
+  padding: 10px 12px;
+}
+.sf-actions, .sf-reuse { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.sf-photo-slot { margin: 18px 0; display: grid; place-items: center; background: #0b1216; padding: 12px; }
+.sf-photo-slot img { max-width: 100%; max-height: min(52svh, 520px); width: auto; height: auto; object-fit: contain; }
+.sf-frame-printFrame { background: #f7f1e4; padding: 14px; }
+.sf-frame-printFrame img { box-shadow: 0 0 0 1px #d8cbb3; }
+.sf-frame-phoneScreen { padding: 18px 12px; border-radius: 18px; background: #111; }
+.sf-frame-monitor { background: #1b2420; padding: 16px; }
+.sf-frame-viewfinder { outline: 1px solid #e7b98466; padding: 16px; }
+.sf-photo-empty { min-height: 120px; border: 1px dashed #e7e1d744; }
+.sf-status { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 10px; }
+.sf-dev-tools { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-progress i, .sf-choice { transition: none; }
+}
+@media (min-width: 900px) {
+  .sf-onboard-body, .sf-onboard-foot { width: min(520px, 100%); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sf-onboard-body { padding-top: 12px; }
+  .sf-onboard h1 { font-size: 28px; }
+}

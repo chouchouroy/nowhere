@@ -1,7 +1,8 @@
 import { localResume, readRetired } from "../../poc/phase1b/005/engine/guard.mjs";
 import { changedLifeRefs } from "../../poc/phase1b/005/engine/life.mjs";
 import { packagePhotoIds } from "../../poc/phase1b/005/engine/import-policy.mjs";
-import { boundPhotosPlayable, commitProfile, deleteMatchingPackages, forgetStoredPhoto, raiseHold, readPackage, readWithdrawal, retireBoundPhoto, vaultGate, type PackageRow } from "./vault";
+import { storyFirstGateDecision } from "../../poc/phase1b/005/engine/photo-slots.mjs";
+import { boundPhotosPlayable, commitProfile, deleteMatchingPackages, forgetStoredPhoto, raiseHold, readPackage, readPhoto, readWithdrawal, retireBoundPhoto, vaultGate, type PackageRow } from "./vault";
 
 type BoundLife = {
   name?: string | null;
@@ -88,6 +89,22 @@ export async function packageGate(hash: string): Promise<"ok" | "retired" | "unc
   const row = await readPackage(hash);
   if (!row.ok) return "uncertain";
   if (!row.value) return "absent";
+  const storyFirst = (row.value as { schemaKind?: string; pkg?: { schemaKind?: string } }).schemaKind === "story-first"
+    || (row.value as { pkg?: { schemaKind?: string } }).pkg?.schemaKind === "story-first";
+  if (storyFirst) {
+    const ids = packagePhotoIds(row.value);
+    const presentIds = new Set<string>();
+    for (const id of ids) {
+      const photo = await readPhoto(id);
+      const edit = photo?.meta && typeof photo.meta.edit === "object" && photo.meta.edit ? photo.meta.edit as { excluded?: boolean } : undefined;
+      if (photo?.blob && edit?.excluded !== true) presentIds.add(id);
+    }
+    if (ids.length) {
+      const playable = await boundPhotosPlayable(ids);
+      if (!playable.ok) return "uncertain";
+    }
+    return storyFirstGateDecision(row.value, presentIds) as "ok" | "absent";
+  }
   const ids = packagePhotoIds(row.value);
   if (!ids.length) return "absent";
   const present = await boundPhotosPlayable(ids);
@@ -106,7 +123,7 @@ export async function beginErase() {
 export async function retireWhere(match: (bound: BoundLife, photos: string[], row: Row) => boolean) {
   const removed = await deleteMatchingPackages(item => {
     const row = item as Row;
-    const photos = row.boundPhotos ?? row.pkg?.records ?? [];
+    const photos = packagePhotoIds(row);
     return match((row.boundLife ?? {}) as BoundLife, photos, row);
   });
   if (!removed.ok) return { ok: false as const, retired: [] as string[], reason: removed.reason, partial: false as const };

@@ -207,7 +207,7 @@ export async function retireBoundPhoto(id: string, expectedEpoch?: number) {
         }
         const retired: string[] = [];
         for (const item of request.result as PackageRow[]) {
-          const photos = item?.boundPhotos ?? item?.pkg?.records ?? [];
+          const photos = photosOf(item);
           if (!photos.includes(id)) continue;
           const hash = item.hash ?? item.pkg?.hash;
           if (!hash) continue;
@@ -314,10 +314,20 @@ export async function photoUrlsFor(ids: string[]) {
 
 export type PackageRow = {
   hash?: string;
+  schemaKind?: string;
   boundPhotos?: string[];
   boundLife?: Record<string, string | string[] | null | undefined>;
-  pkg?: { hash?: string; records?: string[]; lifeRefs?: string[] };
+  slotBindings?: { slotId?: string; photoId?: string | null; status?: string }[];
+  pkg?: { hash?: string; records?: string[]; lifeRefs?: string[]; slotBindings?: { slotId?: string; photoId?: string | null; status?: string }[]; schemaKind?: string; reachedSlots?: string[]; slots?: { id: string; required?: boolean; reuseOf?: string | null }[] };
 };
+
+function photosOf(item: PackageRow) {
+  const bound = item?.boundPhotos ?? [];
+  const records = item?.pkg?.records ?? [];
+  const slots = item?.slotBindings ?? item?.pkg?.slotBindings ?? [];
+  const slotIds = slots.map(row => row?.photoId).filter((id): id is string => typeof id === "string" && id.length > 0);
+  return [...new Set([...bound, ...records, ...slotIds].filter(id => typeof id === "string" && id.length > 0))];
+}
 
 export function releasePhotoUrls() {
   photoUrlGeneration++;
@@ -432,7 +442,7 @@ export async function forgetStoredPhoto(id: string) {
     request.onsuccess = () => {
       const retired: string[] = [];
       for (const item of request.result as PackageRow[]) {
-        const photos = item?.boundPhotos ?? item?.pkg?.records ?? [];
+        const photos = photosOf(item);
         if (!photos.includes(id)) continue;
         const hash = item.hash ?? item.pkg?.hash;
         if (!hash) continue;
@@ -445,6 +455,80 @@ export async function forgetStoredPhoto(id: string) {
         for (const key of keys.result) if (String(key).startsWith(id + ":")) transaction.objectStore("cache").delete(key);
         transaction.objectStore("photos").delete(id);
         appendJournal(transaction, retired).then(() => resolve(retired), reject);
+      };
+    };
+  }));
+}
+
+export function commitStoryFirst(epoch: number, payload: {
+  hash: string;
+  row: unknown;
+  photo?: PhotoRow;
+  progress?: unknown;
+}) {
+  return gated("commitStoryFirst", () => run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<{ hash: string }>((resolve, reject) => {
+    const profile = transaction.objectStore("profile");
+    const epochRequest = profile.get(EPOCH_KEY);
+    epochRequest.onerror = () => reject(epochRequest.error);
+    epochRequest.onsuccess = () => {
+      if (epochOf(epochRequest.result) !== epoch) {
+        reject(new DOMException("stale epoch", "InvalidStateError"));
+        return;
+      }
+      const journalRequest = profile.get(JOURNAL_KEY);
+      journalRequest.onerror = () => reject(journalRequest.error);
+      journalRequest.onsuccess = () => {
+        const hashes = journalList(journalRequest.result);
+        if (!hashes) {
+          try { transaction.abort(); } catch { /* abort rejects the transaction */ }
+          reject(new DOMException("corrupt journal", "DataError"));
+          return;
+        }
+        const holdRequest = profile.get(HOLD_KEY);
+        holdRequest.onerror = () => reject(holdRequest.error);
+        holdRequest.onsuccess = () => {
+          if (holdRequest.result === true || hashes.includes(payload.hash)) {
+            reject(new DOMException("retired", "InvalidStateError"));
+            return;
+          }
+          if (payload.photo) transaction.objectStore("photos").put(payload.photo, payload.photo.id);
+          transaction.objectStore("packages").put(payload.row, payload.hash);
+          if (payload.progress !== undefined) transaction.objectStore("cache").put(payload.progress, "sf.progress." + payload.hash);
+          resolve({ hash: payload.hash });
+        };
+      };
+    };
+  })));
+}
+
+export async function readStoryFirstProgress(hash: string) {
+  return readCache("sf.progress." + hash);
+}
+
+export async function cleanupOrphanStoryFirstPhotos() {
+  return run(["photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<string[]>((resolve, reject) => {
+    const photosRequest = transaction.objectStore("photos").getAll();
+    photosRequest.onerror = () => reject(photosRequest.error);
+    photosRequest.onsuccess = () => {
+      const packagesRequest = transaction.objectStore("packages").getAll();
+      packagesRequest.onerror = () => reject(packagesRequest.error);
+      packagesRequest.onsuccess = () => {
+        const used = new Set<string>();
+        for (const item of packagesRequest.result as PackageRow[]) {
+          for (const id of photosOf(item)) used.add(id);
+        }
+        const removed: string[] = [];
+        for (const row of photosRequest.result as PhotoRow[]) {
+          if (!row?.id || used.has(row.id)) continue;
+          if (row.meta?.storyFirst !== true) continue;
+          transaction.objectStore("photos").delete(row.id);
+          const keys = transaction.objectStore("cache").getAllKeys();
+          keys.onsuccess = () => {
+            for (const key of keys.result) if (String(key).startsWith(row.id + ":")) transaction.objectStore("cache").delete(key);
+          };
+          removed.push(row.id);
+        }
+        resolve(removed);
       };
     };
   }));

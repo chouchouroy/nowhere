@@ -74,7 +74,9 @@ export function boundPhotoGap(recordIds, availableIds) {
 export function packagePhotoIds(row) {
   const bound = Array.isArray(row?.boundPhotos) ? row.boundPhotos : [];
   const records = Array.isArray(row?.pkg?.records) ? row.pkg.records : [];
-  return [...new Set([...bound, ...records].filter(id => typeof id === "string" && id.length > 0))];
+  const slots = Array.isArray(row?.slotBindings) ? row.slotBindings : Array.isArray(row?.pkg?.slotBindings) ? row.pkg.slotBindings : [];
+  const slotIds = slots.map(item => item?.photoId).filter(id => typeof id === "string" && id.length > 0);
+  return [...new Set([...bound, ...records, ...slotIds].filter(id => typeof id === "string" && id.length > 0))];
 }
 
 // directoryPicker walks nested folders in this app. webkitdirectory uses the files the browser supplies.

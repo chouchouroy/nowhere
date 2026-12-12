@@ -5,12 +5,13 @@ import { assetUrl, chapterDirection, directionFor, roleFor, titleDirection } fro
 import { Projection } from "./projection";
 import { createAudio } from "./audio";
 import { Onboarding } from "./onboarding";
+import { StoryFirstPath } from "./story-first-harness";
 import { packageGate, samePrivacyTab } from "./privacy";
 import { PLAYTESTS } from "./playtests";
 import { deleteSave, loadSettings, readSave, resumeSave, saveProgress, storeSettings, type Settings } from "./save";
 import { photoUrlsFor, releasePhotoUrls, vaultGate } from "./vault";
 
-type Screen = "title" | "library" | "settings" | "play" | "profile";
+type Screen = "title" | "library" | "settings" | "play" | "profile" | "storyfirst";
 type Session = ReturnType<typeof createSession>;
 type View = ReturnType<typeof present>;
 type Overlay = "log" | "pause" | null;
@@ -24,6 +25,9 @@ type Beat = {
 const audio = createAudio();
 function devLibraryRequested() {
   return new URLSearchParams(window.location.search).has("dev") && window.location.hash === "#library";
+}
+function devStoryFirstRequested() {
+  return new URLSearchParams(window.location.search).has("dev") && window.location.hash === "#story-first";
 }
 const readMessages = {
   empty: "이어할 기록이 없습니다.",
@@ -70,7 +74,7 @@ function Modal({ title, onClose, children, log = false }: { title: string; onClo
 }
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>(() => devLibraryRequested() ? "library" : "title");
+  const [screen, setScreen] = useState<Screen>(() => devStoryFirstRequested() ? "storyfirst" : devLibraryRequested() ? "library" : "title");
   const [settingsBack, setSettingsBack] = useState<Screen>("title");
   const [settings, setSettings] = useState(loadSettings);
   const [entry, setEntry] = useState<Entry | null>(null);
@@ -409,6 +413,7 @@ export function App() {
               <MenuButton onClick={() => void openOnce(resumeGame)}>이어하기{hasSave && <i className="saved-dot" aria-hidden="true" />}</MenuButton>
               <MenuButton onClick={() => openSettings("title")}>설정</MenuButton>
               {new URLSearchParams(window.location.search).has("dev") && <MenuButton onClick={() => navigate("library")}>개발용 샘플</MenuButton>}
+              {new URLSearchParams(window.location.search).has("dev") && <MenuButton onClick={() => navigate("storyfirst")}>Story-first 검증</MenuButton>}
             </nav>
             {notice && <p role="status" className="notice">{notice}</p>}
           </div>
@@ -417,6 +422,7 @@ export function App() {
       )}
       {screen === "profile" && <Onboarding onBack={() => navigate("title")} onSamples={() => navigate("library")}
         onErase={eraseLocal} onWithdraw={withdrawSaves} onPlay={item => openOnce(() => playPrepared(item))} />}
+      {screen === "storyfirst" && new URLSearchParams(window.location.search).has("dev") && <StoryFirstPath onBack={() => navigate("title")} />}
       {screen === "library" && (
         <section className="foyer library-foyer">
           <FoyerHeader onBack={() => navigate("title")} />

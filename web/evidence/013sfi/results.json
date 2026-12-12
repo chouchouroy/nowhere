@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "name": "legacy title has new game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy title hides story-first without dev",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy onboarding still asks birth first",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preschool parent path matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "start does not ask for photos first",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cancel keeps required slot unbound",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "homework photo bound",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "later scene reuses bound photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "childhood offered when parents granted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ending shows unfiltered display copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "completion gate passes with a real bound photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reload resumes story-first progress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "second tab can open story-first save",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dev title shows story-first entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport 360 onboarding renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport 430 onboarding renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport landscape onboarding renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport desktop onboarding renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no children stays unmatched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no children reason is user language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "children consent refusal stays unmatched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two children with explicit focus can match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parent consent withdrawal closes the package",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external photo or model requests",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "external": []
+}
