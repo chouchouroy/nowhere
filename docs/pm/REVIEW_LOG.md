@@ -186,3 +186,7 @@ P1: reached unbound 대기 resume 불가, revision CAS 없음/현재 epoch 재�
 ## 2026-12-12 — 013-SF-I-FIX 검토 및 013-SF-F 착수 승인
 2026-12-12 KST. 개발 013-SF-I-FIX SHA 21b7446f55d03de95eb4e978c05189150ce21ac3, 현재 main 4ae5466bf91967d139284a644a9480a2c901984c(이후 PM 3파일). REPORT-013SF-I-FIX, HANDOVER-SOL, results.json 및 photo-slots/story-first/life, vault/story-first-save/harness/privacy/App, scene/contracts의 관련 코드 정적 대조. waiting 복구, revision CAS, epoch/저널 검사, 사진 재사용 소유 분리, 확인 및 종착 조건, unknown 분리 개선 확인. 보고된 node130/130, tsc/Vite, Chrome24/24+27/27, 외부 요청/POST 0, 일반 개발 샘플 완결/재접속, 013bf 단위 및 로컬 재접속. PM 독립 실행/화면 픽셀/실기기/HEIC/음향/일반 전체 회귀 미검증. quota 주입, 선택 사진 검증은 동일 JPEG 해시 반복, 실제 사진 다중 ID 구분 검증 아님. 기반 기능 별도 수정 라운드 종료, 보호된 본편 개발 경로 착수 조건부 승인. 제품 출시·개인정보 보호 전체 인증 아님.
 잔여: stale 프로필/동의로 새 작품 시작 가능성, 선택적 CAS 및 사후 gate/사진 참조 쓰기, 저장 슬롯/scene 정합, 직접 생성 blob URL과 비동기 lifecycle. 본편 통합 전 최소 보완 및 실제 재현 검증, 안전 실패 시 Preview 금지. N1–39 P/GEN 적용(N33 held, N39 최신 NO WHERE), 원고 동결·변경표, 장편 전체 구현 보류. PM 문서만 갱신.
+
+
+## 2026-12-12 — 한국 시대 배경 개인화 방향
+사용자 요청으로 출생 연도·장면 시점에 맞는 일반 한국 생활 배경 및 시대별 소품/복식/통신/사진기/음향/저작 변형을 신규 제품 방향에 추가. 실제 가족의 삶을 추정하지 않음. 부모 연도 정보는 현재 미수집이므로 필요 시 동의와 함께 확인하는 후속 후보. 이번 013-SF-F는 기존 확인값 기반 대표작 시대 정합성 및 자산 계약 인수인계, 전체 라이브러리/신규 필수 입력은 별도 설계. PM 및 정본만 갱신, 앱/자산/배포 변경 없음.
