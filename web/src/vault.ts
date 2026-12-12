@@ -1,6 +1,6 @@
 const DB_NAME = "nowhere.vault.v1";
 
-type PhotoRow = { id: string; blob: Blob; meta: Record<string, unknown> };
+export type PhotoRow = { id: string; blob: Blob; meta: Record<string, unknown> };
 export type VaultFailure = "access" | "quota" | "stale";
 
 function openDb() {
@@ -78,11 +78,17 @@ async function run<T>(store: string | string[], mode: IDBTransactionMode, action
       transaction.onabort = () => reject(transaction.error ?? new DOMException("aborted", "AbortError"));
       transaction.onerror = () => reject(transaction.error);
     });
+    // A request can reject before the transaction reports its final state.
+    void finished.catch(() => {});
     const primary = transaction.objectStore(Array.isArray(store) ? store[0] : store);
     const result = action(primary, transaction);
-    const value = result instanceof IDBRequest ? await wrap(result) : await result;
-    await finished;
-    return { ok: true, value };
+    try {
+      const value = result instanceof IDBRequest ? await wrap(result) : await result;
+      await finished;
+      return { ok: true, value };
+    } finally {
+      db.close();
+    }
   } catch (error) {
     return { ok: false, reason: reason(error) };
   }
@@ -134,6 +140,14 @@ export async function readEpoch() {
   const result = await run("profile", "readonly", store => store.get(EPOCH_KEY));
   if (!result.ok) return result;
   return { ok: true as const, value: epochOf(result.value) };
+}
+export function readProfileSnapshot() {
+  return run("profile", "readonly", async store => {
+    const [life, epoch, hold] = await Promise.all([
+      wrap(store.get("life")), wrap(store.get(EPOCH_KEY)), wrap(store.get(HOLD_KEY)),
+    ]);
+    return { life: life ?? null, epoch: epochOf(epoch), hold: hold === true };
+  });
 }
 export function savePhoto(row: PhotoRow, epoch: number) {
   return gated("savePhoto", () => writeIfEpoch("photos", epoch, store => store.put(row, row.id)));
@@ -467,9 +481,17 @@ export function commitStoryFirst(epoch: number, payload: {
   photoWrite?: "create" | "none";
   progress?: unknown;
   expectedRevision?: number;
+  signal?: AbortSignal;
+  validate?: (state: { life: unknown; previous: unknown; row: unknown; photos: Set<string> }) => boolean;
 }) {
   return gated("commitStoryFirst", () => run(["profile", "photos", "packages", "cache"], "readwrite", (_primary, transaction) => new Promise<{ hash: string; revision: number }>((resolve, reject) => {
     const profile = transaction.objectStore("profile");
+    const abort = () => { try { transaction.abort(); } catch { /* Transaction already ended. */ } };
+    if (payload.signal?.aborted) { abort(); reject(new DOMException("cancelled", "InvalidStateError")); return; }
+    payload.signal?.addEventListener("abort", abort, { once: true });
+    for (const event of ["complete", "abort"]) {
+      transaction.addEventListener(event, () => payload.signal?.removeEventListener("abort", abort), { once: true });
+    }
     const epochRequest = profile.get(EPOCH_KEY);
     epochRequest.onerror = () => reject(epochRequest.error);
     epochRequest.onsuccess = () => {
@@ -515,6 +537,34 @@ export function commitStoryFirst(epoch: number, payload: {
               if (payload.progress !== undefined) transaction.objectStore("cache").put(payload.progress, "sf.progress." + payload.hash);
               resolve({ hash: payload.hash, revision: nextRevision });
             };
+            if (payload.validate) {
+              if (!Number.isSafeInteger(payload.expectedRevision)) {
+                reject(new DOMException("revision required", "InvalidStateError"));
+                return;
+              }
+              const store = transaction.objectStore("photos");
+              const ids = photosOf(row as PackageRow);
+              Promise.all([wrap(profile.get("life")), Promise.all(ids.map(id => wrap<PhotoRow | undefined>(store.get(id))))]).then(([life, found]) => {
+                const present = new Set<string>();
+                for (const [index, id] of ids.entries()) {
+                  const stored = found[index];
+                  const supplied = payload.photo?.id === id && payload.photoWrite !== "none" ? payload.photo : undefined;
+                  const photo = stored ?? supplied;
+                  if (photo?.blob instanceof Blob && photo.blob.size > 0 && !photoExcluded(photo)) present.add(id);
+                }
+                if (payload.signal?.aborted || present.size !== ids.length || !payload.validate?.({ life, previous: existing, row, photos: present })) {
+                  reject(new DOMException("invalid story state", "InvalidStateError"));
+                  return;
+                }
+                if (payload.photo && payload.photoWrite !== "none") {
+                  const index = ids.indexOf(payload.photo.id);
+                  if (index < 0) { reject(new DOMException("unbound display", "DataError")); return; }
+                  if (!found[index]) store.add(payload.photo, payload.photo.id);
+                }
+                finish();
+              }).catch(error => { abort(); reject(error); });
+              return;
+            }
             if (!payload.photo || payload.photoWrite === "none") {
               finish();
               return;

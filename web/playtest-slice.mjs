@@ -38,6 +38,10 @@ export function previewIncludesPlaytests(env = process.env) {
   return env.VERCEL_ENV === "preview" && env.NOWHERE_013BF_PREVIEW === "1";
 }
 
+export function previewIncludesEpisode(env = process.env) {
+  return env.VERCEL_ENV === "preview" && env.NOWHERE_013SF_PREVIEW === "1";
+}
+
 export function copyPlaytestRuntime(destination, enabled) {
   if (!enabled) return;
   for (const slice of slices) {
@@ -107,6 +111,11 @@ export function playtestSlice() {
     },
     closeBundle() {
       copyPlaytestRuntime(outDir, enabled);
+      if (previewIncludesEpisode() && existsSync(join(outDir, "index.html"))) {
+        const entry = join(outDir, "playtest/013sf/index.html");
+        mkdirSync(dirname(entry), { recursive: true });
+        copyFileSync(join(outDir, "index.html"), entry);
+      }
     },
   };
 }

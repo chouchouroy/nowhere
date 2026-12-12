@@ -1,0 +1,6192 @@
+[
+  {
+    "id": "script-116",
+    "line": 116,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "아이는 방에서 자고 있었다. 오늘은 책 두 권 만에 잠들었다.",
+    "when": []
+  },
+  {
+    "id": "script-117",
+    "line": 117,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "빨래는 내일 개자. 가방만 보고 자면 된다.",
+    "when": []
+  },
+  {
+    "id": "zip",
+    "line": 119,
+    "scene": "S1",
+    "kind": "action",
+    "text": "식탁 의자에 걸린 유치원 가방의 지퍼를 연다",
+    "when": []
+  },
+  {
+    "id": "script-122",
+    "line": 122,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "지퍼를 열자 접힌 종이 한 장과 둘둘 만 도화지가 나왔다.",
+    "when": []
+  },
+  {
+    "id": "notice",
+    "line": 128,
+    "scene": "S1",
+    "kind": "document",
+    "text": "햇살반 가정통신문\n「우리 가족을 소개합니다」 복도 전시\n\n이번 주에 아이들이 '우리 가족' 그림을 그렸어요.\n가족 얼굴을 먼저 그리고, 가족이 늘 들고 있는 물건을 색종이로 오려 붙였답니다.\n\n그림 옆에 나란히 걸 가족사진을 한 장 보내 주세요.\n· 인화한 사진(4×6) 한 장, 뒷면에 아이 이름\n· 금요일 아침 등원할 때 그림과 함께\n· 가족이 함께 나온 사진이면 더 좋아요 ♡\n\n금요일 오후 3시 40분, 하원하실 때 복도에서 함께 봐요.\n햇살반 담임 윤소정",
+    "when": []
+  },
+  {
+    "id": "script-142",
+    "line": 142,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "금요일까지. 오늘은 수요일이다. 정확히는, 수요일이 18분 남았다.",
+    "when": []
+  },
+  {
+    "id": "unfold",
+    "line": 144,
+    "scene": "S1",
+    "kind": "action",
+    "text": "도화지를 편다",
+    "when": []
+  },
+  {
+    "id": "script-147",
+    "line": 147,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "왼쪽 위 귀퉁이에 큼직한 글씨로 이름이 적혀 있었다.",
+    "when": []
+  },
+  {
+    "id": "child-name",
+    "line": 150,
+    "scene": "S1",
+    "kind": "input",
+    "text": "그림에 적힌 이름",
+    "when": []
+  },
+  {
+    "id": "script-153",
+    "line": 153,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "초록색 바닥에 사람들이 나란히 서 있었다. 다들 크레파스로 그린 웃는 얼굴이었다.",
+    "when": []
+  },
+  {
+    "id": "script-154",
+    "line": 154,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "사람들 손에는 색종이로 오린 물건이 하나씩 붙어 있었다. 누구는 숟가락, 누구는 우산.",
+    "when": []
+  },
+  {
+    "id": "script-155",
+    "line": 155,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "딱 한 사람만 달랐다. 색종이가 손이 아니라 얼굴에 붙어 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-156",
+    "line": 156,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "까만 색종이를 네모나게 오리고, 가운데에 흰 크레파스로 동그라미를 그렸다. 동그라미에서 노란 선이 여러 줄 뻗어 나와, 가운데 입이 제일 큰 사람 쪽으로 향해 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-157",
+    "line": 157,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "카메라 얼굴 발밑에 삐뚤빼뚤한 글씨가 있었다.",
+    "when": []
+  },
+  {
+    "id": "role",
+    "line": 160,
+    "scene": "S1",
+    "kind": "input",
+    "text": "그림 속 글씨",
+    "when": []
+  },
+  {
+    "id": "script-163",
+    "line": 163,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "나다.",
+    "when": []
+  },
+  {
+    "id": "script-164",
+    "line": 164,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "내 얼굴이 카메라다.",
+    "when": []
+  },
+  {
+    "id": "drawing",
+    "line": 166,
+    "scene": "S1",
+    "kind": "explore",
+    "text": "그림 살펴보기",
+    "when": []
+  },
+  {
+    "id": "script-179",
+    "line": 179,
+    "scene": "S1",
+    "kind": "choice",
+    "text": "이 그림을 보고",
+    "when": [],
+    "options": [
+      {
+        "line": 180,
+        "text": "웃음이 터진다",
+        "flags": {
+          "react": "laugh"
+        }
+      },
+      {
+        "line": 183,
+        "text": "조금 찔린다",
+        "flags": {
+          "react": "sting"
+        }
+      },
+      {
+        "line": 185,
+        "text": "휴대전화로 그림을 찍는다",
+        "flags": {
+          "react": "photo"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-181",
+    "line": 181,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "소리 내 웃다가 얼른 입을 막았다. 아이 방 문이 반쯤 열려 있었다.",
+    "when": [
+      "react=laugh"
+    ]
+  },
+  {
+    "id": "script-182",
+    "line": 182,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "다시 봐도 웃겼다. 카메라가 머리보다 컸다.",
+    "when": [
+      "react=laugh"
+    ]
+  },
+  {
+    "id": "script-184",
+    "line": 184,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "바로 웃음이 나오지는 않았다. 다른 사람들은 물건을 손에 들고 있는데, 나만 얼굴에 붙어 있었다.",
+    "when": [
+      "react=sting"
+    ]
+  },
+  {
+    "id": "script-187",
+    "line": 187,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "휴대전화를 들어 그림을 찍었다. 찍고 나서야 알았다. 지금 내 자세가 그림이랑 똑같았다.",
+    "when": [
+      "react=photo"
+    ]
+  },
+  {
+    "id": "script-189",
+    "line": 189,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "가족이 함께 나온 사진. 4×6 인화. 금요일까지.",
+    "when": []
+  },
+  {
+    "id": "script-190",
+    "line": 190,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "휴대전화를 들었다.",
+    "when": []
+  },
+  {
+    "id": "homework",
+    "line": 194,
+    "scene": "S1",
+    "kind": "picker",
+    "text": "숙제에 낼 사진을 고릅니다.",
+    "when": []
+  },
+  {
+    "id": "script-229",
+    "line": 229,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "손가락이 한참 내려가도 나는 나오지 않았다. 가끔 나오는 건 이마, 아니면 팔 한쪽이었다.",
+    "when": [
+      "album=few"
+    ]
+  },
+  {
+    "id": "script-231",
+    "line": 231,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "있긴 했다. 그런데 이 그림이랑 닮은 사진은, 내가 찍은 쪽에 있었다.",
+    "when": [
+      "album=many"
+    ]
+  },
+  {
+    "id": "script-233",
+    "line": 233,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "세어 본 적이 없었다. 오늘 밤에 다 셀 수도 없었다.",
+    "when": [
+      "album=uncounted"
+    ]
+  },
+  {
+    "id": "script-242",
+    "line": 242,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "렌즈를 똑바로 보며 웃고 있었다.",
+    "when": [
+      "hw=byMe&face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-243",
+    "line": 243,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "렌즈 뒤에는 내가 있었다. 내가 찍은 사진이니까.",
+    "when": [
+      "hw=byMe&face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-244",
+    "line": 244,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "그림이랑 똑같다. 웃는 {{아이}}, 그리고 카메라.",
+    "when": [
+      "hw=byMe&face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-245",
+    "line": 245,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "그림하고는 딱 맞는데, '가족이 함께'는 아니다.",
+    "when": [
+      "hw=byMe&face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-249",
+    "line": 249,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "렌즈 말고 다른 데를 보며 웃고 있었다. 그 웃음을 놓치지 않으려고 내가 휴대전화를 들었을 것이다.",
+    "when": [
+      "hw=byMe&face!=lensSmile",
+      "face=smileAway"
+    ]
+  },
+  {
+    "id": "script-250",
+    "line": 250,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "웃지 않고, 아주 진지하게 렌즈를 보고 있었다. 그 얼굴도 내가 찍어 두었다.",
+    "when": [
+      "hw=byMe&face!=lensSmile",
+      "face=lensSerious"
+    ]
+  },
+  {
+    "id": "script-251",
+    "line": 251,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "사진 속에 {{아이}}가 있었다. 이걸 찍은 건 나였다.",
+    "when": [
+      "hw=byMe&face!=lensSmile",
+      "face=other"
+    ]
+  },
+  {
+    "id": "script-252",
+    "line": 252,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "그림하고는 맞는데, '가족이 함께'는 아니다.",
+    "when": [
+      "hw=byMe&face!=lensSmile"
+    ]
+  },
+  {
+    "id": "script-256",
+    "line": 256,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "한참 만에 찾았다. {{아이}}와 내가 같이 나온 사진.",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "script-257",
+    "line": 257,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "이건 누가 찍어 줬더라. 사진 밖에 누가 서 있었던 건 분명한데.",
+    "when": [
+      "hw=together",
+      "shooter=other"
+    ]
+  },
+  {
+    "id": "script-258",
+    "line": 258,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "팔을 쭉 뻗어서 찍은 사진이다. 화면 끝에 내 팔이 걸려 있다.",
+    "when": [
+      "hw=together",
+      "shooter=self"
+    ]
+  },
+  {
+    "id": "script-259",
+    "line": 259,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "누가 찍었는지는 기억나지 않는다.",
+    "when": [
+      "hw=together",
+      "shooter=unknown"
+    ]
+  },
+  {
+    "id": "script-260",
+    "line": 260,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "숙제는 이걸로 되겠다. 그런데 그림 속 나는, 여전히 카메라다.",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "script-264",
+    "line": 264,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "{{아이}} 사진이었다. 찍은 건 내가 아니었다.",
+    "when": [
+      "hw=byOther"
+    ]
+  },
+  {
+    "id": "script-265",
+    "line": 265,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "이 사진의 렌즈 뒤에는 다른 사람이 있었다. 그런데도 그림 속 카메라는 내 얼굴에 붙어 있다.",
+    "when": [
+      "hw=byOther"
+    ]
+  },
+  {
+    "id": "script-269",
+    "line": 269,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "같이 나온 사진을 지금이라도 찍을 수 있을까.",
+    "when": [
+      "hw=byMe|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-270",
+    "line": 270,
+    "scene": "S1",
+    "kind": "choice",
+    "text": "자정의 셀카",
+    "when": [
+      "hw=byMe|hw=byOther"
+    ],
+    "options": [
+      {
+        "line": 271,
+        "text": "찍어 본다",
+        "flags": {
+          "selfie": "tried"
+        }
+      },
+      {
+        "line": 278,
+        "text": "그만둔다",
+        "flags": {
+          "selfie": "skipped"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-272",
+    "line": 272,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "발끝으로 아이 방에 들어가 휴대전화를 높이 들었다. 화면에 내 턱이 세 겹으로 나왔다.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-274",
+    "line": 274,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "플래시가 터졌다. 언제 켜 놓은 걸까.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-275",
+    "line": 275,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "이불이 뒤척였다. 숨을 멈췄다. 다행히 다시 조용해졌다.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-276",
+    "line": 276,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "거실로 나와 사진을 확인했다. 이불 밖으로 나온 발 하나와 턱 세 겹.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-277",
+    "line": 277,
+    "scene": "S1",
+    "kind": "inner",
+    "text": "가족이 함께 나오긴 했다.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-279",
+    "line": 279,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "자는 애 옆에서 플래시를 터뜨릴 수는 없었다.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=skipped"
+    ]
+  },
+  {
+    "id": "script-280",
+    "line": 280,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "대신 문틈으로 들여다봤다. 이불 밖으로 발이 하나 나와 있었다. 이불을 덮어 주고 나왔다.",
+    "when": [
+      "hw=byMe|hw=byOther",
+      "selfie=skipped"
+    ]
+  },
+  {
+    "id": "script-283",
+    "line": 283,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "일단 이 사진은 인화해야 했다. 집에는 프린터가 없다. 앱으로 주문하면 다음 주에나 온다.",
+    "when": []
+  },
+  {
+    "id": "script-284",
+    "line": 284,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "아파트 상가 1층에 사진관이 하나 있다. 매일 지나다니면서 한 번도 들어가 본 적은 없었다.",
+    "when": []
+  },
+  {
+    "id": "script-285",
+    "line": 285,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "내일 오후, {{아이}}를 데리러 가기 전에 들르기로 했다. 휴대전화에 알림을 맞췄다. 「사진관 들르기 · 4:10」.",
+    "when": []
+  },
+  {
+    "id": "script-286",
+    "line": 286,
+    "scene": "S1",
+    "kind": "narration",
+    "text": "그림은 접지 않고 식탁 위에 펴 두었다. 까만 색종이 아래 끝이 스탠드 불빛에 살짝 들려 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-298",
+    "line": 298,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "하원까지 오십 분이었다. 엘리베이터에서 내려 상가 쪽으로 걸었다.",
+    "when": []
+  },
+  {
+    "id": "door-notices",
+    "line": 303,
+    "scene": "S2",
+    "kind": "document",
+    "text": "38년 동안 감사했습니다.\n상가 재건축으로 이달 말일까지만 영업합니다.\n— 봄날사진관\n셀프 인화기 고장. 사장님께 말씀하세요.",
+    "when": []
+  },
+  {
+    "id": "script-309",
+    "line": 309,
+    "scene": "S2",
+    "kind": "inner",
+    "text": "문을 닫는 줄은 몰랐다. 하긴, 들어와 본 적이 없으니까.",
+    "when": []
+  },
+  {
+    "id": "door",
+    "line": 311,
+    "scene": "S2",
+    "kind": "action",
+    "text": "유리문을 민다",
+    "when": []
+  },
+  {
+    "id": "script-314",
+    "line": 314,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "카운터에는 아무도 없었다.",
+    "when": []
+  },
+  {
+    "id": "timer-1",
+    "line": 318,
+    "scene": "S2",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "timer-2",
+    "line": 319,
+    "scene": "S2",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "timer-3",
+    "line": 321,
+    "scene": "S2",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "timer-4",
+    "line": 322,
+    "scene": "S2",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-324",
+    "line": 324,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…괜찮으세요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-325",
+    "line": 325,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "괜찮아요. 오늘만 열세 번째라.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-328",
+    "line": 328,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "남자가 일어나 조끼를 털었다. 이마에 올려 둔 안경이 코로 떨어졌다. 조끼에 주머니가 열 개는 넘어 보였다.",
+    "when": []
+  },
+  {
+    "id": "script-329",
+    "line": 329,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "어서 와요. 인화? 증명사진? 증명은 오늘 안 돼요. 짐 싸느라.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-330",
+    "line": 330,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "인화요. 한 장이요. 유치원에 내야 해서요.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-331",
+    "line": 331,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "한 장 뽑으러 사진관까지 왔어요? 요즘 사람 같지 않네.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-332",
+    "line": 332,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "휴대전화를 내밀자 사장님이 손을 저었다.",
+    "when": []
+  },
+  {
+    "id": "script-333",
+    "line": 333,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "폰을 주면 어떡해요. 보내야지. 저기 번호로.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-334",
+    "line": 334,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "카운터에 「사진 보내실 곳」이라고 적힌 코팅 종이가 붙어 있었다.",
+    "when": []
+  },
+  {
+    "id": "send",
+    "line": 336,
+    "scene": "S2",
+    "kind": "action",
+    "text": "게임 속 휴대전화로 숙제 사진을 보낸다",
+    "when": []
+  },
+  {
+    "id": "script-340",
+    "line": 340,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "손가락이 미끄러졌다. 한 장이 더 갔다.",
+    "when": [
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-341",
+    "line": 341,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…이건 뭐예요. 발이랑 턱?",
+    "speaker": "문 사장",
+    "when": [
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-342",
+    "line": 342,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이것도 뽑아 줘요?",
+    "speaker": "문 사장",
+    "when": [
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-343",
+    "line": 343,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아니요. 그건 지워 주세요.",
+    "speaker": "나",
+    "when": [
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-344",
+    "line": 344,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아깝네. 가족이 다 나왔는데.",
+    "speaker": "문 사장",
+    "when": [
+      "selfie=tried"
+    ]
+  },
+  {
+    "id": "script-348",
+    "line": 348,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 안경을 올려 쓰고 모니터에 얼굴을 바짝 댔다. 한참 봤다.",
+    "when": []
+  },
+  {
+    "id": "script-351",
+    "line": 351,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "애가 렌즈를 딱 보네. 웃으면서.",
+    "speaker": "문 사장",
+    "when": [
+      "face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-352",
+    "line": 352,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이거 어떻게 했어요? 애들은 그냥은 렌즈 안 봐요. 이름을 부르든, 이상한 소리를 내든, 뭘 해야 보지.",
+    "speaker": "문 사장",
+    "when": [
+      "face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-356",
+    "line": 356,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "딴 데 보고 웃네. 이럴 땐 불렀어요, 기다렸어요?",
+    "speaker": "문 사장",
+    "when": [
+      "face=smileAway"
+    ]
+  },
+  {
+    "id": "script-360",
+    "line": 360,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "애가 렌즈를 딱 보네. 아주 진지하게.",
+    "speaker": "문 사장",
+    "when": [
+      "face=lensSerious"
+    ]
+  },
+  {
+    "id": "script-361",
+    "line": 361,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이거 어떻게 했어요? 애들은 그냥은 렌즈 안 봐요.",
+    "speaker": "문 사장",
+    "when": [
+      "face=lensSerious"
+    ]
+  },
+  {
+    "id": "script-365",
+    "line": 365,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "뭐에 푹 빠졌네. 이럴 땐 어떻게 찍었어요?",
+    "speaker": "문 사장",
+    "when": [
+      "face=other"
+    ]
+  },
+  {
+    "id": "script-369",
+    "line": 369,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이건 누가 찍었어요?",
+    "speaker": "문 사장",
+    "when": [
+      "hw=together|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-370",
+    "line": 370,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "다른 사람이 찍어 줬어요.",
+    "speaker": "나",
+    "when": [
+      "hw=together|hw=byOther",
+      "shooter=other|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-371",
+    "line": 371,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "제가요. 팔을 뻗어서.",
+    "speaker": "나",
+    "when": [
+      "hw=together|hw=byOther",
+      "shooter=self"
+    ]
+  },
+  {
+    "id": "script-372",
+    "line": 372,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그게… 기억이 안 나네요.",
+    "speaker": "나",
+    "when": [
+      "hw=together|hw=byOther",
+      "shooter=unknown"
+    ]
+  },
+  {
+    "id": "script-373",
+    "line": 373,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "찍어 준 사람은 또 없네.",
+    "speaker": "문 사장",
+    "when": [
+      "hw=together|hw=byOther",
+      "shooter=other|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-374",
+    "line": 374,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "팔 길이만큼 찍혔네. 그래도 다 웃겼어. 어떻게 했대.",
+    "speaker": "문 사장",
+    "when": [
+      "hw=together|hw=byOther",
+      "shooter=self"
+    ]
+  },
+  {
+    "id": "script-375",
+    "line": 375,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그럼 그 사람은 영영 모르겠네.",
+    "speaker": "문 사장",
+    "when": [
+      "hw=together|hw=byOther",
+      "shooter=unknown"
+    ]
+  },
+  {
+    "id": "script-376",
+    "line": 376,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "근데 애가 이렇게 나오려면 뭘 해야 돼요. 어떻게 했대요?",
+    "speaker": "문 사장",
+    "when": [
+      "hw=together|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-379",
+    "line": 379,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "네? 글쎄요….",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-380",
+    "line": 380,
+    "scene": "S2",
+    "kind": "inner",
+    "text": "입을 열었다가 닫았다. 바로 떠오르지 않았다.",
+    "when": []
+  },
+  {
+    "id": "script-381",
+    "line": 381,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "기억이 안 나네요.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-382",
+    "line": 382,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그렇지. 찍은 사람은 그걸 기억 못 해요.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-383",
+    "line": 383,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님은 그 말을 하면서 촬영 공간 쪽 카메라를 한 번 봤다. 나한테 하는 말 같지가 않았다.",
+    "when": []
+  },
+  {
+    "id": "script-386",
+    "line": 386,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 인화기 버튼을 눌렀다.",
+    "when": []
+  },
+  {
+    "id": "script-387",
+    "line": 387,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "예열이 이십 분 걸려요. 기다릴래요, 이따 올래요?",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-388",
+    "line": 388,
+    "scene": "S2",
+    "kind": "inner",
+    "text": "다섯 시에 {{아이}}를 데리러 가야 한다. 이십 분이면 된다.",
+    "when": []
+  },
+  {
+    "id": "script-389",
+    "line": 389,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "기다릴게요.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-392",
+    "line": 392,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 카운터 옆에서 테이프를 꺼내 상자를 접었다. 찍찍 소리가 가게를 채웠다.",
+    "when": []
+  },
+  {
+    "id": "script-393",
+    "line": 393,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "정말 문 닫으시네요.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-394",
+    "line": 394,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "상가를 새로 짓는대요. 나가래서 나가는 거지.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-395",
+    "line": 395,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "닫으시면 뭐 하세요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-396",
+    "line": 396,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "다들 그거 물어. 낚시 다닌다니까 다들 좋겠대.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-397",
+    "line": 397,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "근데 낚시는 가게 쉬는 월요일에 가니까 재밌었던 거거든. 매일 가면 그게 출근이지.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-398",
+    "line": 398,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "웃지도 않고 하는 말이라 농담인지 아닌지 알 수 없었다.",
+    "when": []
+  },
+  {
+    "id": "script-399",
+    "line": 399,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "스물다섯에 열었어요. 그땐 이 상가가 새 건물이었는데.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-400",
+    "line": 400,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 테이프를 끊었다. 상자가 하나 더 닫혔다.",
+    "when": []
+  },
+  {
+    "id": "script-402",
+    "line": 402,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아까 그거, 사장님 사진 찍으시던 거예요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-403",
+    "line": 403,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "테이프 소리가 멈췄다.",
+    "when": []
+  },
+  {
+    "id": "script-404",
+    "line": 404,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…봤어요?",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-405",
+    "line": 405,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "다 봤어요.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-406",
+    "line": 406,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "다 봤구나.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-407",
+    "line": 407,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님은 대답 대신 카운터 위 휴대전화를 집어 내 쪽으로 밀었다. 화면에 금이 가 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-408",
+    "line": 408,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이거 봐요. 말로 하면 길어.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "messages",
+    "line": 410,
+    "scene": "S2",
+    "kind": "action",
+    "text": "사장님의 휴대전화를 받아 메시지를 넘겨 본다",
+    "when": []
+  },
+  {
+    "id": "shop-pictures",
+    "line": 413,
+    "scene": "S2",
+    "kind": "document",
+    "text": "(사장이 보낸 가게 사진 여러 장)",
+    "when": []
+  },
+  {
+    "id": "script-414",
+    "line": 414,
+    "scene": "S2",
+    "kind": "message",
+    "text": "아빠 가게 사진 또 왔네ㅋㅋ",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-415",
+    "line": 415,
+    "scene": "S2",
+    "kind": "message",
+    "text": "아빠, 사진관 사진은 이제 충분해",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "album-middle",
+    "line": 416,
+    "scene": "S2",
+    "kind": "document",
+    "text": "(앨범 시안 한 쪽: 어린 여자아이 사진 여러 장. 돌사진, 바닷가, 운동회)",
+    "when": []
+  },
+  {
+    "id": "script-417",
+    "line": 417,
+    "scene": "S2",
+    "kind": "message",
+    "text": "중간은 다 채웠어. 아빠가 찍어 준 나",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "album-last",
+    "line": 418,
+    "scene": "S2",
+    "kind": "document",
+    "text": "(앨범 시안 마지막 쪽: 빈 사진 칸 하나. 칸 아래 작은 글씨 「찍은 사람」)",
+    "when": []
+  },
+  {
+    "id": "script-419",
+    "line": 419,
+    "scene": "S2",
+    "kind": "message",
+    "text": "마지막 장만 비었어",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-420",
+    "line": 420,
+    "scene": "S2",
+    "kind": "message",
+    "text": "내가 앨범에 넣고 싶은 건 사진관이 아니라 아빠야",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-421",
+    "line": 421,
+    "scene": "S2",
+    "kind": "message",
+    "text": "금요일 오전에 인쇄소 넘겨야 돼. 내일 아침까지 한 장!",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-422",
+    "line": 422,
+    "scene": "S2",
+    "kind": "message",
+    "text": "셀카 말고. 증명사진 말고",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-423",
+    "line": 423,
+    "scene": "S2",
+    "kind": "message",
+    "text": "차렷 금지",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-425",
+    "line": 425,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "딸이에요. 제주 살아요. 가게 닫는다니까 앨범을 만든대. 삼십팔 년 치를.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-426",
+    "line": 426,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "처음엔 가게 사진을 보내래서 보냈지. 이백 장쯤.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-427",
+    "line": 427,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이백 장이요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-428",
+    "line": 428,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "찍는 게 일인데 뭐.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-429",
+    "line": 429,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "근데 그건 이제 됐대요. 나를 보내래.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-430",
+    "line": 430,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 휴대전화를 도로 가져갔다.",
+    "when": []
+  },
+  {
+    "id": "script-431",
+    "line": 431,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "남들은 삼십팔 년 동안 찍어 줬는데, 정작 내 사진은 없어요. 저 벽에 딱 한 장 있나.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-432",
+    "line": 432,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "저기요? 어디요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-433",
+    "line": 433,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "찾아 봐요. 찾으면 인화비 안 받을게.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "wall",
+    "line": 435,
+    "scene": "S2",
+    "kind": "action",
+    "text": "사진 벽을 살핀다",
+    "when": []
+  },
+  {
+    "id": "script-447",
+    "line": 447,
+    "scene": "S2",
+    "kind": "choice",
+    "text": "사장님 사진은",
+    "when": [],
+    "options": [
+      {
+        "line": 448,
+        "text": "결혼사진",
+        "flags": {
+          "wall": "found"
+        }
+      },
+      {
+        "line": 458,
+        "text": "다른 액자",
+        "flags": {
+          "wall": "missed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "glass-found",
+    "line": 450,
+    "scene": "S2",
+    "kind": "action",
+    "text": "유리창 확대",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-451",
+    "line": 451,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이거죠? 유리창에.",
+    "speaker": "나",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-452",
+    "line": 452,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아이고. 들켰네.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-453",
+    "line": 453,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "서른네 해 전이에요. 나 스물아홉. 저 신랑보다 어렸어.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-454",
+    "line": 454,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "유리창 속 젊은 남자는 카메라를 든 채 신랑 신부를 보고 있었다. 입꼬리가 올라가 있었다.",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-455",
+    "line": 455,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "웃고 계시네요.",
+    "speaker": "나",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-456",
+    "line": 456,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그럴 리가. 신부님 턱 당기라고 소리 지르던 중이었겠지.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-457",
+    "line": 457,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "약속은 약속이니까. 인화비 공짜.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-460",
+    "line": 460,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아니지. 거기엔 내가 있을 수가 없지. 내가 찍었는데.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=missed"
+    ]
+  },
+  {
+    "id": "glass-missed",
+    "line": 461,
+    "scene": "S2",
+    "kind": "action",
+    "text": "유리창 확대",
+    "when": [
+      "wall=missed"
+    ]
+  },
+  {
+    "id": "script-462",
+    "line": 462,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "서른네 해 전이에요. 나 스물아홉. 저 신랑보다 어렸어.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=missed"
+    ]
+  },
+  {
+    "id": "script-463",
+    "line": 463,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "유리창 속 젊은 남자는 입꼬리가 올라가 있었다.",
+    "when": [
+      "wall=missed"
+    ]
+  },
+  {
+    "id": "script-464",
+    "line": 464,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "못 찾았으니까 반값.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=missed"
+    ]
+  },
+  {
+    "id": "script-467",
+    "line": 467,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "카운터 위 휴대전화가 다시 울렸다. 사장님이 화면을 보더니 한숨을 쉬었다.",
+    "when": []
+  },
+  {
+    "id": "script-468",
+    "line": 468,
+    "scene": "S2",
+    "kind": "message",
+    "text": "아빠 지금 몇 번째야",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-469",
+    "line": 469,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…열세 번째라고 하면 놀리겠지.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-470",
+    "line": 470,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 촬영 공간으로 걸어갔다. 타이머를 맞추려고 카메라 앞에 허리를 숙였다.",
+    "when": []
+  },
+  {
+    "id": "script-472",
+    "line": 472,
+    "scene": "S2",
+    "kind": "choice",
+    "text": "사장님이 열네 번째 타이머를 맞춘다",
+    "when": [],
+    "options": [
+      {
+        "line": 473,
+        "text": "\"제가 눌러 드릴까요?\"",
+        "flags": {
+          "offer": "me"
+        }
+      },
+      {
+        "line": 481,
+        "text": "지켜본다",
+        "flags": {
+          "offer": "watch"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-474",
+    "line": 474,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "제가 눌러 드릴까요?",
+    "speaker": "나",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-475",
+    "line": 475,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 허리를 숙인 채로 나를 봤다.",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-476",
+    "line": 476,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "손님한테 무슨.",
+    "speaker": "문 사장",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-477",
+    "line": 477,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "어차피 기다리는 동안이잖아요. 이십 분.",
+    "speaker": "나",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-478",
+    "line": 478,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님은 인화기를 한 번 보고, 휴대전화를 한 번 보고, 다시 나를 봤다.",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-479",
+    "line": 479,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…저런 카메라 써 봤어요?",
+    "speaker": "문 사장",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-480",
+    "line": 480,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아니요.",
+    "speaker": "나",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "timer-again",
+    "line": 482,
+    "scene": "S2",
+    "kind": "cut",
+    "text": "",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-483",
+    "line": 483,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 뛰었다. 이번에는 상자를 피했다. 의자에 엉덩이가 닿는 순간—",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-485",
+    "line": 485,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 화면을 확인하고 이마를 짚었다. 의자 위에 사람이 있긴 했다. 눈을 감고, 입을 일자로 다문 사람.",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-486",
+    "line": 486,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…이건 증명사진이네.",
+    "speaker": "문 사장",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-487",
+    "line": 487,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "그러다 나를 봤다. 아까 모니터 속 사진을 볼 때처럼, 오래.",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-488",
+    "line": 488,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "저기, 미안한데. 누르기만 좀 해 줄래요?",
+    "speaker": "문 사장",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-489",
+    "line": 489,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "제가요? 저런 카메라는 써 본 적도 없는데요.",
+    "speaker": "나",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-491",
+    "line": 491,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "애 찍은 거 보니까 됐어요. 내가 다 맞춰 놓을게. 누르기만 해요.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-494",
+    "line": 494,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 의자에 앉았다. 그리고 굳었다.",
+    "when": []
+  },
+  {
+    "id": "script-495",
+    "line": 495,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "어깨가 귀까지 올라가 있었다. 손은 무릎 위에서 주먹을 쥐었다. 입은 일자였다.",
+    "when": []
+  },
+  {
+    "id": "script-496",
+    "line": 496,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "됐어요. 찍어요. 빨리.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "focus-studio",
+    "line": 498,
+    "scene": "S2",
+    "kind": "action",
+    "text": "길게 눌러 초점을 맞춘다",
+    "when": []
+  },
+  {
+    "id": "script-500",
+    "line": 500,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "초점이 맞았다. 굳은 얼굴이 아주 선명했다.",
+    "when": []
+  },
+  {
+    "id": "script-501",
+    "line": 501,
+    "scene": "S2",
+    "kind": "inner",
+    "text": "이대로 누르면 \"차렷 금지\" 소리를 또 듣겠다.",
+    "when": []
+  },
+  {
+    "id": "script-503",
+    "line": 503,
+    "scene": "S2",
+    "kind": "choice",
+    "text": "렌즈 옆에서 나는",
+    "when": [],
+    "options": [
+      {
+        "line": 504,
+        "text": "\"사장님, 하나 둘 셋 하면 '고등어' 하세요.\"",
+        "flags": {
+          "trick": "mackerel"
+        }
+      },
+      {
+        "line": 511,
+        "text": "\"김치 하세요.\"",
+        "flags": {
+          "trick": "kimchi"
+        }
+      },
+      {
+        "line": 524,
+        "text": "렌즈 옆에서 이상한 소리를 낸다",
+        "flags": {
+          "trick": "sound"
+        }
+      },
+      {
+        "line": 532,
+        "text": "\"따님 이름을 한번 불러 보세요.\"",
+        "flags": {
+          "trick": "name"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-505",
+    "line": 505,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "사장님, 하나 둘 셋 하면 '고등어' 하세요. 하나, 둘, 셋—",
+    "speaker": "나",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "script-506",
+    "line": 506,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…고등…",
+    "speaker": "문 사장",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "script-507",
+    "line": 507,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님 입이 '고'에서 멈췄다. 그리고 터졌다.",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "script-508",
+    "line": 508,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "고등어가 뭐야, 고등어가!",
+    "speaker": "문 사장",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "shutter-maker",
+    "line": 509,
+    "scene": "S2",
+    "kind": "action",
+    "text": "셔터를 누른다",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "script-512",
+    "line": 512,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "김치 하세요.",
+    "speaker": "나",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-513",
+    "line": 513,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "김치.",
+    "speaker": "문 사장",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-514",
+    "line": 514,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "입꼬리가 꿈쩍도 안 했다. 세상에서 제일 맛없는 김치였다.",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "shutter-still",
+    "line": 515,
+    "scene": "S2",
+    "kind": "action",
+    "text": "셔터를 누른다",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-517",
+    "line": 517,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "찍혔다. 완벽한 차렷이었다. 화면을 보다가 그만 웃음이 나왔다.",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-518",
+    "line": 518,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "뭘 웃어요.",
+    "speaker": "문 사장",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-519",
+    "line": 519,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "대답 대신 또 웃음이 나왔다.",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-520",
+    "line": 520,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아니, 왜 웃냐니까….",
+    "speaker": "문 사장",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-521",
+    "line": 521,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "따라 웃는 사장님 얼굴이 뷰파인더에 들어왔다. 손가락이 먼저 움직였다.",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "shutter-second",
+    "line": 522,
+    "scene": "S2",
+    "kind": "action",
+    "text": "셔터 누르기",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-523",
+    "line": 523,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "두 번째 사진. 조금 흔들렸다.",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-525",
+    "line": 525,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "입술을 오므렸다. 뽀옹.",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "script-526",
+    "line": 526,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "정적.",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "script-527",
+    "line": 527,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…지금 그거 나한테 한 거예요?",
+    "speaker": "문 사장",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "script-528",
+    "line": 528,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "한 번 더. 뽀오옹.",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "script-529",
+    "line": 529,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 참다가 코로 웃음이 터졌다.",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "shutter-sound",
+    "line": 530,
+    "scene": "S2",
+    "kind": "action",
+    "text": "셔터를 누른다",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "script-533",
+    "line": 533,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "따님 이름을 한번 불러 보세요.",
+    "speaker": "나",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "script-534",
+    "line": 534,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그걸 왜….",
+    "speaker": "문 사장",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "script-535",
+    "line": 535,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 잠깐 망설이다가 작게 말했다.",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "script-536",
+    "line": 536,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…지은아.",
+    "speaker": "문 사장",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "script-537",
+    "line": 537,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "이름을 부르는 사이에 얼굴이 풀렸다. 많이는 아니고, 조금.",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "shutter-name",
+    "line": 538,
+    "scene": "S2",
+    "kind": "action",
+    "text": "셔터를 누른다",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "portrait",
+    "line": 542,
+    "scene": "S2",
+    "kind": "action",
+    "text": "찍힌 사진 보기",
+    "when": []
+  },
+  {
+    "id": "script-543",
+    "line": 543,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 카메라 뒤로 와서 화면을 들여다봤다. 한참 봤다.",
+    "when": []
+  },
+  {
+    "id": "script-544",
+    "line": 544,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…내가 이렇게 웃네.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-545",
+    "line": 545,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 고개를 들어 나를 봤다.",
+    "when": []
+  },
+  {
+    "id": "script-547",
+    "line": 547,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "근데 아까부터 왜 웃어요? 나 찍기 전부터 웃던데.",
+    "speaker": "문 사장",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-550",
+    "line": 550,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "근데 그쪽은 찍으면서 왜 웃어요?",
+    "speaker": "문 사장",
+    "when": [
+      "trick=mackerel·sound·name"
+    ]
+  },
+  {
+    "id": "script-552",
+    "line": 552,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "그제야 알았다. 입꼬리가 아직 올라가 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-553",
+    "line": 553,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "…제가요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-554",
+    "line": 554,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "몰랐어요? 아주 활짝 웃던데.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-555",
+    "line": 555,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "이건 오늘 밤에 보내야지. 자기 전에 보면 또 뭐라고 하겠지.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-558",
+    "line": 558,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "인화된 사진이 나왔다. 사장님이 봉투에 넣다가 멈칫했다.",
+    "when": []
+  },
+  {
+    "id": "script-559",
+    "line": 559,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "근데 이거 그냥 내면 숙제 반만 한 거네. 가족사진이라며.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-560",
+    "line": 560,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그러니까요.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-561",
+    "line": 561,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "내일 아침에 애 데리고 와요. 일곱 시 반. 한 장 찍어 줄게.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-562",
+    "line": 562,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "그렇게 일찍 여세요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-563",
+    "line": 563,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "아홉 시에 짐 빼는 사람들 와요. 그 전에 해야지.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-565",
+    "line": 565,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "오늘 인화비는 내기에 졌으니까 공짜고. 내일 거는 오늘 찍어 준 값이에요.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=found"
+    ]
+  },
+  {
+    "id": "script-568",
+    "line": 568,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "오늘 인화비는 반값이고. 내일 거는 오늘 찍어 준 값이에요.",
+    "speaker": "문 사장",
+    "when": [
+      "wall=missed"
+    ]
+  },
+  {
+    "id": "script-571",
+    "line": 571,
+    "scene": "S2",
+    "kind": "choice",
+    "text": "내일 아침 일곱 시 반",
+    "when": [],
+    "options": [
+      {
+        "line": 572,
+        "text": "\"갈게요.\"",
+        "flags": {
+          "book": "go"
+        }
+      },
+      {
+        "line": 575,
+        "text": "\"애가 그 시간에 일어날지 모르겠어요.\"",
+        "flags": {
+          "book": "unsure"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-573",
+    "line": 573,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "갈게요.",
+    "speaker": "나",
+    "when": [
+      "book=go"
+    ]
+  },
+  {
+    "id": "script-574",
+    "line": 574,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "애 옷 예쁘게 입히지 마요. 평소처럼. 평소가 제일 잘 나와.",
+    "speaker": "문 사장",
+    "when": [
+      "book=go"
+    ]
+  },
+  {
+    "id": "script-576",
+    "line": 576,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "애가 그 시간에 일어날지 모르겠어요.",
+    "speaker": "나",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-577",
+    "line": 577,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "안 일어나면 자는 채로 업고 와요. 그것도 잘 나와.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-579",
+    "line": 579,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "사장님이 메모지에 「7:30」이라고 써서 봉투에 붙였다.",
+    "when": []
+  },
+  {
+    "id": "script-580",
+    "line": 580,
+    "scene": "S2",
+    "kind": "narration",
+    "text": "봉투를 받아 들었다. 가게 시계가 4시 52분을 가리키고 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-581",
+    "line": 581,
+    "scene": "S2",
+    "kind": "dialogue",
+    "text": "가요. 애 기다리겠다.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "pickup",
+    "line": 590,
+    "scene": "S3",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-594",
+    "line": 594,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "저녁을 먹이고 그릇을 밀어 두었다. 씻기기 전에 십 분쯤 남았다.",
+    "when": []
+  },
+  {
+    "id": "script-596",
+    "line": 596,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "{{아이}}가 의자 위로 기어 올라와 봉투를 손가락으로 찔렀다.",
+    "when": []
+  },
+  {
+    "id": "script-597",
+    "line": 597,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "이거 뭐야?",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-598",
+    "line": 598,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "숙제.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-599",
+    "line": 599,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "내 숙제?",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-600",
+    "line": 600,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "응. 네 숙제.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-601",
+    "line": 601,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "열어 봐.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "envelope",
+    "line": 603,
+    "scene": "S3",
+    "kind": "action",
+    "text": "봉투 덮개를 들어 올린다",
+    "when": []
+  },
+  {
+    "id": "print",
+    "line": 604,
+    "scene": "S3",
+    "kind": "action",
+    "text": "사진을 꺼낸다",
+    "when": []
+  },
+  {
+    "id": "script-608",
+    "line": 608,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "손바닥만 한 종이에 그날이 들어 있었다. 휴대전화로 볼 때랑 느낌이 달랐다.",
+    "when": []
+  },
+  {
+    "id": "script-609",
+    "line": 609,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "나다!",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-610",
+    "line": 610,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "{{아이}}가 사진을 두 손으로 받아 코앞까지 가져갔다.",
+    "when": []
+  },
+  {
+    "id": "script-612",
+    "line": 612,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "한참 보더니 고개를 들었다.",
+    "when": [
+      "hw=byMe|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-613",
+    "line": 613,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "{{호칭}}는?",
+    "speaker": "아이",
+    "when": [
+      "hw=byMe|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-614",
+    "line": 614,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "사진 속에는 {{아이}}뿐이었다.",
+    "when": [
+      "hw=byMe|hw=byOther"
+    ]
+  },
+  {
+    "id": "script-617",
+    "line": 617,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "한참 보더니 사진 속 나를 손가락으로 짚었다.",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "script-618",
+    "line": 618,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "{{호칭}}다. 이거 누가 찍었어?",
+    "speaker": "아이",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "script-619",
+    "line": 619,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "대답하기 전에 {{아이}}가 먼저 사진 밖, 식탁 끝을 가리켰다.",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "script-620",
+    "line": 620,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "여기 있는 사람이 찍었어?",
+    "speaker": "아이",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "script-621",
+    "line": 621,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "사진 밖 어딘가에 누가 서 있었던 건 맞다.",
+    "when": [
+      "hw=together"
+    ]
+  },
+  {
+    "id": "answer",
+    "line": 624,
+    "scene": "S3",
+    "kind": "choice",
+    "text": "{{호칭}}는?",
+    "when": [],
+    "options": []
+  },
+  {
+    "id": "script-640",
+    "line": 640,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "이거 내가 가질래.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-641",
+    "line": 641,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "안 돼. 내일 내야 돼.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-643",
+    "line": 643,
+    "scene": "S3",
+    "kind": "dialogue",
+    "text": "씻자.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-644",
+    "line": 644,
+    "scene": "S3",
+    "kind": "narration",
+    "text": "\"씻자\" 소리에 {{아이}}가 의자에서 미끄러져 내려갔다. 사진은 식탁 위에 엎어져 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-655",
+    "line": 655,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "{{아이}}는 책 세 권째 중간에 잠들었다.",
+    "when": []
+  },
+  {
+    "id": "script-656",
+    "line": 656,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "식탁에 다시 앉았다. 엎어 둔 사진을 뒤집었다.",
+    "when": []
+  },
+  {
+    "id": "script-659",
+    "line": 659,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "사진관 벽의 유리창이 생각났다. 거기 비쳐 있던 젊은 사장님.",
+    "when": []
+  },
+  {
+    "id": "script-660",
+    "line": 660,
+    "scene": "S4",
+    "kind": "inner",
+    "text": "이 사진 어딘가에도 내가 조금 묻어 있을까.",
+    "when": []
+  },
+  {
+    "id": "zoom",
+    "line": 661,
+    "scene": "S4",
+    "kind": "action",
+    "text": "사진을 확대해 바닥과 구석, 유리, 가장자리를 살핀다",
+    "when": []
+  },
+  {
+    "id": "script-664",
+    "line": 664,
+    "scene": "S4",
+    "kind": "choice",
+    "text": "사진 속 나의 흔적은",
+    "when": [],
+    "options": [
+      {
+        "line": 665,
+        "text": "그림자가 있다",
+        "flags": {
+          "trace": "shadow"
+        }
+      },
+      {
+        "line": 667,
+        "text": "어딘가에 비쳐 있다",
+        "flags": {
+          "trace": "reflection"
+        }
+      },
+      {
+        "line": 669,
+        "text": "손끝이나 발끝이 걸려 있다",
+        "flags": {
+          "trace": "edge"
+        }
+      },
+      {
+        "line": 671,
+        "text": "찾지 못했다",
+        "flags": {
+          "trace": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-666",
+    "line": 666,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "있었다. 바닥에 길게 누운 그림자 하나. 팔을 들고 있는 모양이었다.",
+    "when": [
+      "trace=shadow"
+    ]
+  },
+  {
+    "id": "script-668",
+    "line": 668,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "있었다. 아주 작게. 사장님 유리창처럼.",
+    "when": [
+      "trace=reflection"
+    ]
+  },
+  {
+    "id": "script-670",
+    "line": 670,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "있었다. 프레임 가장자리에. 잘라 낼 생각은 들지 않았다.",
+    "when": [
+      "trace=edge"
+    ]
+  },
+  {
+    "id": "script-672",
+    "line": 672,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "찾지 못했다. 깔끔하게도 찍었다.",
+    "when": [
+      "trace=none"
+    ]
+  },
+  {
+    "id": "script-675",
+    "line": 675,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "사장님이 물었다. 이거 어떻게 했냐고.",
+    "when": []
+  },
+  {
+    "id": "script-676",
+    "line": 676,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "사진을 오래 들여다봤다.",
+    "when": []
+  },
+  {
+    "id": "script-681",
+    "line": 681,
+    "scene": "S4",
+    "kind": "choice",
+    "text": "그날은",
+    "when": [],
+    "options": [
+      {
+        "line": 682,
+        "text": "밖이었다",
+        "flags": {
+          "place": "out"
+        }
+      },
+      {
+        "line": 684,
+        "text": "안이었다",
+        "flags": {
+          "place": "in"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-688",
+    "line": 688,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "{{photo.date}}. 사진에 남은 날짜다.",
+    "when": [
+      "photo.date"
+    ]
+  },
+  {
+    "id": "script-690",
+    "line": 690,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "그날 나는 이 앞에서 휴대전화를 들고 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-691",
+    "line": 691,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "흐려서 잘 보이지 않았다.",
+    "when": []
+  },
+  {
+    "id": "focus-memory",
+    "line": 693,
+    "scene": "S4",
+    "kind": "action",
+    "text": "길게 눌러 초점을 맞춘다",
+    "when": []
+  },
+  {
+    "id": "script-696",
+    "line": 696,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "셔터를 누르기 직전, 렌즈 뒤에서 나는 뭘 했을까.",
+    "when": []
+  },
+  {
+    "id": "script-698",
+    "line": 698,
+    "scene": "S4",
+    "kind": "choice",
+    "text": "그날 렌즈 뒤에서 한 일",
+    "when": [],
+    "options": [
+      {
+        "line": 699,
+        "text": "기억난다 — 이름을 불렀다",
+        "flags": {
+          "call": "name",
+          "callSource": "memory"
+        }
+      },
+      {
+        "line": 703,
+        "text": "기억난다 — 이상한 소리를 냈다",
+        "flags": {
+          "call": "sound",
+          "callSource": "memory"
+        }
+      },
+      {
+        "line": 706,
+        "text": "기억난다 — 휴대전화 위에 장난감을 올렸다",
+        "flags": {
+          "call": "toy",
+          "callSource": "memory"
+        }
+      },
+      {
+        "line": 709,
+        "text": "기억난다 — 아무 말 없이 기다렸다",
+        "flags": {
+          "call": "wait",
+          "callSource": "memory"
+        }
+      },
+      {
+        "line": 712,
+        "text": "기억나지 않는다",
+        "flags": {
+          "callSource": "imagined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-700",
+    "line": 700,
+    "scene": "S4",
+    "kind": "dialogue",
+    "text": "{{아이}}야. 여기. 여기 봐.",
+    "speaker": "나",
+    "when": [
+      "call=name",
+      "callSource=memory"
+    ]
+  },
+  {
+    "id": "script-701",
+    "line": 701,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "한 음 올라갔다가 한 음 내려오는 소리. 여–기.",
+    "when": [
+      "call=name",
+      "callSource=memory"
+    ]
+  },
+  {
+    "id": "script-704",
+    "line": 704,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "뽀옹. 입이 먼저 기억하고 있었다.",
+    "when": [
+      "call=sound",
+      "callSource=memory"
+    ]
+  },
+  {
+    "id": "script-707",
+    "line": 707,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "딸랑. 장난감이 휴대전화 위에서 고개를 까딱였다.",
+    "when": [
+      "call=toy",
+      "callSource=memory"
+    ]
+  },
+  {
+    "id": "script-710",
+    "line": 710,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "아무 말도 하지 않았다. 숨을 고르고 기다렸다.",
+    "when": [
+      "call=wait",
+      "callSource=memory"
+    ]
+  },
+  {
+    "id": "script-713",
+    "line": 713,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "기억나지 않았다. 그럼 그랬을 법한 걸 하나 골라 다시 그려 본다.",
+    "when": [
+      "callSource=imagined"
+    ]
+  },
+  {
+    "id": "imagine-call",
+    "line": 714,
+    "scene": "S4",
+    "kind": "choice",
+    "text": "다시 그려 본다면",
+    "when": [
+      "callSource=imagined"
+    ],
+    "options": []
+  },
+  {
+    "id": "script-715",
+    "line": 715,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "정말 그랬는지는 모른다. 그래도 그랬을 것 같았다.",
+    "when": [
+      "callSource=imagined"
+    ]
+  },
+  {
+    "id": "script-719",
+    "line": 719,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "흐림이 걷혔다. 렌즈를 보며 웃는 {{아이}}. 이 사진에 남은 건 이 장면이다.",
+    "when": [
+      "face=lensSmile"
+    ]
+  },
+  {
+    "id": "script-722",
+    "line": 722,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "흐림이 걷혔다. 다른 데를 보며 웃는 {{아이}}. 이 사진에 남은 건 이 장면이다.",
+    "when": [
+      "face!=lensSmile",
+      "face=smileAway"
+    ]
+  },
+  {
+    "id": "script-723",
+    "line": 723,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "흐림이 걷혔다. 렌즈를 보는 {{아이}}. 이 사진에 남은 건 이 장면이다.",
+    "when": [
+      "face!=lensSmile",
+      "face=lensSerious"
+    ]
+  },
+  {
+    "id": "script-724",
+    "line": 724,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "흐림이 걷혔다. 이 사진에 남은 건 이 장면이다.",
+    "when": [
+      "face!=lensSmile",
+      "face=other"
+    ]
+  },
+  {
+    "id": "memory-shutter",
+    "line": 726,
+    "scene": "S4",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-729",
+    "line": 729,
+    "scene": "S4",
+    "kind": "inner",
+    "text": "그날, 나는 어떤 표정을 짓고 있었을까.",
+    "when": []
+  },
+  {
+    "id": "reverse",
+    "line": 730,
+    "scene": "S4",
+    "kind": "action",
+    "text": "화면을 옆으로 밀어 카메라 반대편으로 돈다",
+    "when": []
+  },
+  {
+    "id": "script-736",
+    "line": 736,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "이번엔 렌즈 앞, {{아이}}가 서 있던 자리였다.",
+    "when": [
+      "hw=byMe"
+    ]
+  },
+  {
+    "id": "script-737",
+    "line": 737,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "휴대전화 뒤에 사람이 있었다.",
+    "when": [
+      "hw=byMe"
+    ]
+  },
+  {
+    "id": "script-738",
+    "line": 738,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "휴대전화가 얼굴을 반쯤 가렸는데도, 웃는 게 다 보였다.",
+    "when": [
+      "hw=byMe"
+    ]
+  },
+  {
+    "id": "script-739",
+    "line": 739,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "입이 귀에 걸려 있었다. 꽤 바보 같은 얼굴이었다.",
+    "when": [
+      "hw=byMe"
+    ]
+  },
+  {
+    "id": "script-747",
+    "line": 747,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "이번엔 렌즈 앞, {{아이}}가 서 있던 자리였다.",
+    "when": [
+      "hw=byOther"
+    ]
+  },
+  {
+    "id": "script-748",
+    "line": 748,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "사진 밖에 누가 서 있었다. 얼굴은 카메라에 가려 보이지 않았다.",
+    "when": [
+      "hw=byOther"
+    ]
+  },
+  {
+    "id": "script-749",
+    "line": 749,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "그 사람 쪽에서 보면, {{아이}}가 이렇게 보였을 것이다.",
+    "when": [
+      "hw=byOther"
+    ]
+  },
+  {
+    "id": "script-750",
+    "line": 750,
+    "scene": "S4",
+    "kind": "inner",
+    "text": "그날 나는 어디 있었더라. 아마 그 옆이었을 것이다.",
+    "when": [
+      "hw=byOther"
+    ]
+  },
+  {
+    "id": "script-757",
+    "line": 757,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "이번엔 렌즈 앞, 사진 속 우리가 서 있던 자리였다.",
+    "when": [
+      "hw=together&shooter!=self"
+    ]
+  },
+  {
+    "id": "script-758",
+    "line": 758,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "사진 밖에 누가 서 있었다. 얼굴은 카메라에 가려 보이지 않았다.",
+    "when": [
+      "hw=together&shooter!=self"
+    ]
+  },
+  {
+    "id": "script-759",
+    "line": 759,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "그 사람 쪽에서 보면, 우리가 이렇게 보였을 것이다.",
+    "when": [
+      "hw=together&shooter!=self"
+    ]
+  },
+  {
+    "id": "script-766",
+    "line": 766,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "이번엔 {{아이}}의 눈높이였다.",
+    "when": [
+      "shooter=self"
+    ]
+  },
+  {
+    "id": "script-767",
+    "line": 767,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "팔을 쭉 뻗은 사람이 화면을 보며 웃고 있었다. 사진에도 나온 얼굴인데, 여기서 보니 달라 보였다.",
+    "when": [
+      "shooter=self"
+    ]
+  },
+  {
+    "id": "return",
+    "line": 771,
+    "scene": "S4",
+    "kind": "action",
+    "text": "반대로 밀어 돌아온다",
+    "when": []
+  },
+  {
+    "id": "script-774",
+    "line": 774,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "사진을 내려놓았다.",
+    "when": []
+  },
+  {
+    "id": "reflection",
+    "line": 775,
+    "scene": "S4",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-776",
+    "line": 776,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "평소 얼굴이었다.",
+    "when": []
+  },
+  {
+    "id": "script-778",
+    "line": 778,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "통신문에 뒷면에 이름을 적으라고 했었다.",
+    "when": []
+  },
+  {
+    "id": "flip-print",
+    "line": 779,
+    "scene": "S4",
+    "kind": "action",
+    "text": "사진을 뒤집어 펜을 든다",
+    "when": []
+  },
+  {
+    "id": "script-781",
+    "line": 781,
+    "scene": "S4",
+    "kind": "document",
+    "text": "{{아이}}",
+    "when": []
+  },
+  {
+    "id": "script-783",
+    "line": 783,
+    "scene": "S4",
+    "kind": "choice",
+    "text": "이름 아래 한 줄을 더 적을까",
+    "when": [],
+    "options": [
+      {
+        "line": 784,
+        "text": "그날 일을 적는다",
+        "flags": {
+          "back": "memory"
+        }
+      },
+      {
+        "line": 789,
+        "text": "직접 적는다",
+        "flags": {
+          "back": "custom"
+        }
+      },
+      {
+        "line": 791,
+        "text": "이름만 둔다",
+        "flags": {
+          "back": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-786",
+    "line": 786,
+    "scene": "S4",
+    "kind": "document",
+    "text": "찍은 사람: {{호칭}}",
+    "when": [
+      "back=memory"
+    ]
+  },
+  {
+    "id": "script-787",
+    "line": 787,
+    "scene": "S4",
+    "kind": "document",
+    "text": "이날 \"{{아이}}야, 여기 봐\" 하고 불렀어요.",
+    "when": [
+      "back=memory"
+    ]
+  },
+  {
+    "id": "back-line",
+    "line": 790,
+    "scene": "S4",
+    "kind": "input",
+    "text": "이름 아래 한 줄",
+    "when": [
+      "back=custom"
+    ]
+  },
+  {
+    "id": "script-793",
+    "line": 793,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "식탁 위의 그림이 눈에 들어왔다. 까만 색종이 카메라. 들떠 있는 아래 끝.",
+    "when": []
+  },
+  {
+    "id": "script-794",
+    "line": 794,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "통신문에 그렇게 적혀 있었다. 얼굴을 먼저 그리고, 물건을 붙였다고.",
+    "when": []
+  },
+  {
+    "id": "script-795",
+    "line": 795,
+    "scene": "S4",
+    "kind": "inner",
+    "text": "저 밑에도 얼굴이 있다는 얘기다.",
+    "when": []
+  },
+  {
+    "id": "script-797",
+    "line": 797,
+    "scene": "S4",
+    "kind": "choice",
+    "text": "색종이를",
+    "when": [],
+    "options": [
+      {
+        "line": 798,
+        "text": "그대로 둔다",
+        "flags": {
+          "flap": "keep"
+        }
+      },
+      {
+        "line": 800,
+        "text": "살짝 들춰 본다",
+        "flags": {
+          "flap": "peek"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-799",
+    "line": 799,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "손톱이 색종이 끝까지 갔다가 멈췄다. 내일 유치원에 다시 보내야 하는 그림이다. 찢어지면 설명할 방법이 없다.",
+    "when": [
+      "flap=keep"
+    ]
+  },
+  {
+    "id": "peek",
+    "line": 801,
+    "scene": "S4",
+    "kind": "action",
+    "text": "색종이 아래 끝을 아주 조금 든다",
+    "when": [
+      "flap=peek"
+    ]
+  },
+  {
+    "id": "script-803",
+    "line": 803,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "손톱으로 아래 끝을 아주 조금 들었다. 크레파스 선이 보였다. 동그란 선 하나, 위로 휜 선 하나.",
+    "when": [
+      "flap=peek"
+    ]
+  },
+  {
+    "id": "script-804",
+    "line": 804,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "더 들면 찢어질 것 같았다. 색종이를 내려놓았다.",
+    "when": [
+      "flap=peek"
+    ]
+  },
+  {
+    "id": "script-806",
+    "line": 806,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "그림을 둘둘 말아 고무줄을 끼웠다.",
+    "when": []
+  },
+  {
+    "id": "script-808",
+    "line": 808,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "알람을 여섯 시 사십 분에 맞췄다.",
+    "when": [
+      "book=go"
+    ]
+  },
+  {
+    "id": "script-811",
+    "line": 811,
+    "scene": "S4",
+    "kind": "narration",
+    "text": "알람을 맞추려다 손이 멈췄다. 일곱 시 반이라니. 일단 맞춰 두기만 했다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "morning",
+    "line": 819,
+    "scene": "S5A",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-823",
+    "line": 823,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "{{아이}}는 반쯤 자면서 신발을 신었다. 양말이 짝짝이었다. 사장님 말대로, 평소처럼이었다.",
+    "when": []
+  },
+  {
+    "id": "script-824",
+    "line": 824,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "그림은 고무줄을 끼운 채 가방에, 어제 뽑은 사진은 봉투째 주머니에 넣었다.",
+    "when": []
+  },
+  {
+    "id": "script-828",
+    "line": 828,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "왔네.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-829",
+    "line": 829,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "면도는 어제보다 깔끔했다. 조끼는 어제 그 조끼였다.",
+    "when": []
+  },
+  {
+    "id": "script-830",
+    "line": 830,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "들어와요. 인화기는 어제 켜 놓고 갔어. 오늘은 안 기다려도 돼.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-833",
+    "line": 833,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "어제 액자가 빽빽하던 벽이 거의 비어 있었다. 떼어 낸 자리마다 벽지가 네모나게 밝았다.",
+    "when": []
+  },
+  {
+    "id": "script-834",
+    "line": 834,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "가운데 하나만 걸려 있었다.",
+    "when": []
+  },
+  {
+    "id": "frame",
+    "line": 835,
+    "scene": "S5A",
+    "kind": "action",
+    "text": "벽에 하나 남은 액자를 본다",
+    "when": []
+  },
+  {
+    "id": "script-838",
+    "line": 838,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "이거 걸어 두셨네요?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-839",
+    "line": 839,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "다 떼고 나니까 벽이 허전해서.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-840",
+    "line": 840,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님은 액자 쪽은 보지 않고 카운터를 닦았다.",
+    "when": []
+  },
+  {
+    "id": "script-841",
+    "line": 841,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 카운터에서 금 간 휴대전화를 집었다가, 내려놓았다가, 다시 집었다.",
+    "when": []
+  },
+  {
+    "id": "script-842",
+    "line": 842,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "…이거 봐요. 딸이 답장했어.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "reply",
+    "line": 844,
+    "scene": "S5A",
+    "kind": "action",
+    "text": "사장님의 휴대전화를 받아 답장을 읽는다",
+    "when": []
+  },
+  {
+    "id": "script-847",
+    "line": 847,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "아빠 이거 누가 찍었어?? 표정 뭐야ㅋㅋㅋ",
+    "speaker": "지은(메시지)",
+    "when": [
+      "trick=mackerel|trick=sound"
+    ]
+  },
+  {
+    "id": "script-850",
+    "line": 850,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "첫 장은 또 차렷이네ㅋㅋ 두 번째 거 쓸게",
+    "speaker": "지은(메시지)",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-853",
+    "line": 853,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "아빠 내 이름 불렀지. 얼굴 보면 알아",
+    "speaker": "지은(메시지)",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "script-855",
+    "line": 855,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "이 얼굴 진짜 오랜만이다",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-856",
+    "line": 856,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "나 어릴 때 아빠가 나 찍을 때 맨날 이 얼굴이었잖아",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-857",
+    "line": 857,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "근데 사진엔 하나도 없어서 나만 아는 얼굴인 줄 알았네",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-858",
+    "line": 858,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "마지막 장에 이거 넣을게. 찍어 준 분 성함 알려줘. 밑에 적게",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-859",
+    "line": 859,
+    "scene": "S5A",
+    "kind": "message",
+    "text": "그리고 마지막 날엔 내려갈게. 셔터 내리는 거 같이 하자",
+    "speaker": "지은(메시지)",
+    "when": []
+  },
+  {
+    "id": "script-861",
+    "line": 861,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 휴대전화를 조끼 주머니에 넣었다. 어느 주머니에 넣었는지 한 번 더 더듬어 확인했다.",
+    "when": []
+  },
+  {
+    "id": "script-862",
+    "line": 862,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "내가 언제 그랬다고. 나 찍을 때 인상 쓰는 걸로 유명했어요.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-863",
+    "line": 863,
+    "scene": "S5A",
+    "kind": "inner",
+    "text": "결혼사진 유리창 속 젊은 남자가 떠올랐다. 카메라를 든 채, 입꼬리가 올라가 있던.",
+    "when": []
+  },
+  {
+    "id": "script-864",
+    "line": 864,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "그래서, 뭐라고 적어요? 이름.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-866",
+    "line": 866,
+    "scene": "S5A",
+    "kind": "choice",
+    "text": "사진 밑에 들어갈 이름",
+    "when": [],
+    "options": [
+      {
+        "line": 867,
+        "text": "\"{{아이}} {{호칭}}라고 적어 주세요.\"",
+        "flags": {
+          "credit": "role"
+        }
+      },
+      {
+        "line": 869,
+        "text": "\"그냥 '손님'이라고 해 주세요.\"",
+        "flags": {
+          "credit": "guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-868",
+    "line": 868,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "{{아이}} {{호칭}}. 좋네. 그게 제일 정확하네.",
+    "speaker": "문 사장",
+    "when": [
+      "credit=role"
+    ]
+  },
+  {
+    "id": "script-870",
+    "line": 870,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "손님. 하긴, 삼십팔 년 동안 다 손님이었지.",
+    "speaker": "문 사장",
+    "when": [
+      "credit=guest"
+    ]
+  },
+  {
+    "id": "script-872",
+    "line": 872,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 메모지에 몇 자 적어 액자 아래 모서리에 붙였다.",
+    "when": []
+  },
+  {
+    "id": "script-874",
+    "line": 874,
+    "scene": "S5A",
+    "kind": "document",
+    "text": "사진 {{아이}} {{호칭}}",
+    "when": [
+      "credit=role"
+    ]
+  },
+  {
+    "id": "script-877",
+    "line": 877,
+    "scene": "S5A",
+    "kind": "document",
+    "text": "사진 어느 손님",
+    "when": [
+      "credit=guest"
+    ]
+  },
+  {
+    "id": "script-879",
+    "line": 879,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "아, 그리고. 이백 장 보낸 건 다 빼도 된대.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-880",
+    "line": 880,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "이거 한 장이면 된대요.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-881",
+    "line": 881,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 웃었다. 이번엔 카메라가 없어도 보였다.",
+    "when": []
+  },
+  {
+    "id": "script-883",
+    "line": 883,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "자, 이제 그쪽 차례. 거기 서요. 둘이.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-884",
+    "line": 884,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 하늘색 배경지를 내렸다.",
+    "when": []
+  },
+  {
+    "id": "script-888",
+    "line": 888,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "렌즈가 나를 봤다.",
+    "when": []
+  },
+  {
+    "id": "script-889",
+    "line": 889,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "어제는 저 뒤에 있었다. 앞에서 보니 생각보다 크고, 생각보다 까맸다.",
+    "when": []
+  },
+  {
+    "id": "camera-front",
+    "line": 890,
+    "scene": "S5A",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-891",
+    "line": 891,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "손을 어디에 둬야 할지 몰랐다. 어제 사장님이 왜 그렇게 앉아 있었는지 알 것 같았다.",
+    "when": []
+  },
+  {
+    "id": "script-892",
+    "line": 892,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "굳었네. 다들 굳어요.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-893",
+    "line": 893,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 카메라 뒤로 몸을 숨겼다. 그리고—",
+    "when": []
+  },
+  {
+    "id": "script-896",
+    "line": 896,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "하나, 둘, 셋— 고등어!",
+    "speaker": "문 사장",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "script-897",
+    "line": 897,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "어제 내가 한 말이었다. 그걸 예순 넘은 사람이 아주 진지하게 외쳤다.",
+    "when": [
+      "trick=mackerel"
+    ]
+  },
+  {
+    "id": "script-900",
+    "line": 900,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "김치.",
+    "speaker": "문 사장",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-901",
+    "line": 901,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "어제랑 똑같은 목소리였다. 세상에서 제일 맛없는 김치. 너무 진지해서 오히려 웃음이 났다.",
+    "when": [
+      "trick=kimchi"
+    ]
+  },
+  {
+    "id": "script-904",
+    "line": 904,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "카메라 뒤에서 소리가 났다. 뽀오옹. 어제 내가 낸 소리였다. 밤새 연습했는지 나보다 잘했다.",
+    "when": [
+      "trick=sound"
+    ]
+  },
+  {
+    "id": "script-907",
+    "line": 907,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "{{아이}}야, 여기 봐. …아니, 너 말고. {{호칭}}, 여기 봐요.",
+    "speaker": "문 사장",
+    "when": [
+      "trick=name"
+    ]
+  },
+  {
+    "id": "script-911",
+    "line": 911,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "카메라 옆으로 사장님 얼굴이 반쯤 보였다. 입꼬리가 올라가 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-912",
+    "line": 912,
+    "scene": "S5A",
+    "kind": "inner",
+    "text": "렌즈 앞에서는 이게 보이는구나.",
+    "when": []
+  },
+  {
+    "id": "family-shutter",
+    "line": 913,
+    "scene": "S5A",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-914",
+    "line": 914,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "아래에서 정수리가 들썩였다. 웃음소리가 하나 더 났다.",
+    "when": []
+  },
+  {
+    "id": "script-918",
+    "line": 918,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "아이고, 흔들렸네.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-919",
+    "line": 919,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님은 화면을 들여다보다가, 다시 찍자는 말 없이 고개를 들었다.",
+    "when": []
+  },
+  {
+    "id": "script-920",
+    "line": 920,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "됐어. 이게 제일 잘 나왔어.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-922",
+    "line": 922,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "그리고 어제. …먼저 눌러 준다고 해 줘서.",
+    "speaker": "문 사장",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-923",
+    "line": 923,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "사장님이 말끝을 흐리고 상자 쪽을 봤다.",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-924",
+    "line": 924,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "그건 고마웠어요.",
+    "speaker": "문 사장",
+    "when": [
+      "offer=me"
+    ]
+  },
+  {
+    "id": "script-927",
+    "line": 927,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "열네 번째 건 안 보냈어요. 증명사진 같아서.",
+    "speaker": "문 사장",
+    "when": [
+      "offer=watch"
+    ]
+  },
+  {
+    "id": "script-931",
+    "line": 931,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "인화된 사진이 봉투에 담겨 나왔다. 아직 따뜻했다.",
+    "when": []
+  },
+  {
+    "id": "script-932",
+    "line": 932,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "봉투에 사진이 두 장이 됐다. 어제 뽑은 그날 사진, 그리고 방금 찍은 흔들린 사진.",
+    "when": []
+  },
+  {
+    "id": "script-933",
+    "line": 933,
+    "scene": "S5A",
+    "kind": "dialogue",
+    "text": "가요. 늦겠다. 아홉 시에 짐 차 와.",
+    "speaker": "문 사장",
+    "when": []
+  },
+  {
+    "id": "script-934",
+    "line": 934,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "문을 나서다 돌아봤다. 사장님은 벌써 상자 앞에 쪼그려 앉아 테이프를 뜯고 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-935",
+    "line": 935,
+    "scene": "S5A",
+    "kind": "narration",
+    "text": "그 위, 빈 벽에 액자가 하나 걸려 있었다.",
+    "when": []
+  },
+  {
+    "id": "late",
+    "line": 943,
+    "scene": "S5B",
+    "kind": "cut",
+    "text": "",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-947",
+    "line": 947,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "알람은 울렸다. {{아이}}는 안 일어났다. 겨우 깨우고 보니 일곱 시 반은 이미 지나 있었다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-948",
+    "line": 948,
+    "scene": "S5B",
+    "kind": "inner",
+    "text": "지금 8시 20분. 9시 반까지 한 시간 십 분.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-949",
+    "line": 949,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "그림은 가방에, 어제 뽑은 사진은 주머니에 넣었다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-952",
+    "line": 952,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "유리문 너머 빈 벽에 액자가 하나 걸려 있었다. 어제 내가 찍은 사장님 사진이었다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-954",
+    "line": 954,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "어, 아침에 안 왔네.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-955",
+    "line": 955,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "애가 안 일어나서요.",
+    "speaker": "나",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-956",
+    "line": 956,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "그럴 줄 알았어.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-957",
+    "line": 957,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "아, 그리고 이거 봐요. 딸이 답장했어.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-frame",
+    "line": 959,
+    "scene": "S5B",
+    "kind": "action",
+    "text": "유리문 너머 액자 보기",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-reply",
+    "line": 844,
+    "scene": "S5B",
+    "kind": "action",
+    "text": "사장님의 휴대전화를 받아 답장을 읽는다",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-847",
+    "line": 847,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "아빠 이거 누가 찍었어?? 표정 뭐야ㅋㅋㅋ",
+    "speaker": "지은(메시지)",
+    "when": [
+      "trick=mackerel|trick=sound",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-850",
+    "line": 850,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "첫 장은 또 차렷이네ㅋㅋ 두 번째 거 쓸게",
+    "speaker": "지은(메시지)",
+    "when": [
+      "trick=kimchi",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-853",
+    "line": 853,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "아빠 내 이름 불렀지. 얼굴 보면 알아",
+    "speaker": "지은(메시지)",
+    "when": [
+      "trick=name",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-855",
+    "line": 855,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "이 얼굴 진짜 오랜만이다",
+    "speaker": "지은(메시지)",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-856",
+    "line": 856,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "나 어릴 때 아빠가 나 찍을 때 맨날 이 얼굴이었잖아",
+    "speaker": "지은(메시지)",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-857",
+    "line": 857,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "근데 사진엔 하나도 없어서 나만 아는 얼굴인 줄 알았네",
+    "speaker": "지은(메시지)",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-858",
+    "line": 858,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "마지막 장에 이거 넣을게. 찍어 준 분 성함 알려줘. 밑에 적게",
+    "speaker": "지은(메시지)",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-859",
+    "line": 859,
+    "scene": "S5B",
+    "kind": "message",
+    "text": "그리고 마지막 날엔 내려갈게. 셔터 내리는 거 같이 하자",
+    "speaker": "지은(메시지)",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-861",
+    "line": 861,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "사장님이 휴대전화를 조끼 주머니에 넣었다. 어느 주머니에 넣었는지 한 번 더 더듬어 확인했다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-862",
+    "line": 862,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "내가 언제 그랬다고. 나 찍을 때 인상 쓰는 걸로 유명했어요.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-863",
+    "line": 863,
+    "scene": "S5B",
+    "kind": "inner",
+    "text": "결혼사진 유리창 속 젊은 남자가 떠올랐다. 카메라를 든 채, 입꼬리가 올라가 있던.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-864",
+    "line": 864,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "그래서, 뭐라고 적어요? 이름.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-866",
+    "line": 866,
+    "scene": "S5B",
+    "kind": "choice",
+    "text": "사진 밑에 들어갈 이름",
+    "when": [
+      "book=unsure"
+    ],
+    "options": [
+      {
+        "line": 867,
+        "text": "\"{{아이}} {{호칭}}라고 적어 주세요.\"",
+        "flags": {
+          "credit": "role"
+        }
+      },
+      {
+        "line": 869,
+        "text": "\"그냥 '손님'이라고 해 주세요.\"",
+        "flags": {
+          "credit": "guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "late-script-868",
+    "line": 868,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "{{아이}} {{호칭}}. 좋네. 그게 제일 정확하네.",
+    "speaker": "문 사장",
+    "when": [
+      "credit=role",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-870",
+    "line": 870,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "손님. 하긴, 삼십팔 년 동안 다 손님이었지.",
+    "speaker": "문 사장",
+    "when": [
+      "credit=guest",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-872",
+    "line": 872,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "사장님이 메모지에 몇 자 적어 액자 아래 모서리에 붙였다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-874",
+    "line": 874,
+    "scene": "S5B",
+    "kind": "document",
+    "text": "사진 {{아이}} {{호칭}}",
+    "when": [
+      "credit=role",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "late-script-877",
+    "line": 877,
+    "scene": "S5B",
+    "kind": "document",
+    "text": "사진 어느 손님",
+    "when": [
+      "credit=guest",
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-961",
+    "line": 961,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "이백 장 보낸 건 다 빼도 된대. 이거 한 장이면 된대요.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-962",
+    "line": 962,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "사장님이 유리문 안쪽 액자를 턱으로 가리켰다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-964",
+    "line": 964,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "사진은 그거 그냥 내요?",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-965",
+    "line": 965,
+    "scene": "S5B",
+    "kind": "narration",
+    "text": "고개를 끄덕였다. 뒷면에 적은 건 말하지 않았다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-966",
+    "line": 966,
+    "scene": "S5B",
+    "kind": "dialogue",
+    "text": "가요. 아홉 시 반까지라며. 아직 안 늦었어.",
+    "speaker": "문 사장",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-979",
+    "line": 979,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "{{아이}} 왔어? 안녕! {{아이}} {{보호자}}, 안녕하세요.",
+    "speaker": "선생님",
+    "when": []
+  },
+  {
+    "id": "script-980",
+    "line": 980,
+    "scene": "S6",
+    "kind": "narration",
+    "text": "햇살반 담임 윤 선생님이었다. 통신문 맨 밑에 이름이 있던.",
+    "when": []
+  },
+  {
+    "id": "script-981",
+    "line": 981,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "사진 가져오셨어요? 그림도요. 감사합니다.",
+    "speaker": "선생님",
+    "when": []
+  },
+  {
+    "id": "script-984",
+    "line": 984,
+    "scene": "S6",
+    "kind": "narration",
+    "text": "봉투에서 사진 두 장을 꺼냈다.",
+    "when": [
+      "book=go"
+    ]
+  },
+  {
+    "id": "script-985",
+    "line": 985,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "어, 두 장이네요? 그림 옆에는 한 장만 걸 수 있어서요. 어떤 걸로 할까요?",
+    "speaker": "선생님",
+    "when": [
+      "book=go"
+    ]
+  },
+  {
+    "id": "submit",
+    "line": 986,
+    "scene": "S6",
+    "kind": "action",
+    "text": "봉투에서 사진 꺼내기",
+    "when": [
+      "book=go"
+    ]
+  },
+  {
+    "id": "script-988",
+    "line": 988,
+    "scene": "S6",
+    "kind": "choice",
+    "text": "그림 옆에 걸 사진",
+    "when": [
+      "book=go"
+    ],
+    "options": [
+      {
+        "line": 989,
+        "text": "오늘 아침 흔들린 사진",
+        "flags": {
+          "hang": "shaky"
+        }
+      },
+      {
+        "line": 992,
+        "text": "그날 사진",
+        "flags": {
+          "hang": "real"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-990",
+    "line": 990,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "이걸로 할게요.",
+    "speaker": "나",
+    "when": [
+      "book=go",
+      "hang=shaky"
+    ]
+  },
+  {
+    "id": "script-991",
+    "line": 991,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "어머, 둘 다 웃고 있네요. 흔들려서 더 좋다.",
+    "speaker": "선생님",
+    "when": [
+      "book=go",
+      "hang=shaky"
+    ]
+  },
+  {
+    "id": "script-993",
+    "line": 993,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "이걸로 할게요.",
+    "speaker": "나",
+    "when": [
+      "book=go",
+      "hang=real"
+    ]
+  },
+  {
+    "id": "script-994",
+    "line": 994,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "뒷면에 한 줄 더 쓰셨네요. 안 보이게 걸어 드릴게요.",
+    "speaker": "선생님",
+    "when": [
+      "book=go",
+      "hang=real",
+      "back=memory|back=custom"
+    ]
+  },
+  {
+    "id": "script-995",
+    "line": 995,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "이름 적어 주셨네요. 감사합니다.",
+    "speaker": "선생님",
+    "when": [
+      "book=go",
+      "hang=real",
+      "back=none"
+    ]
+  },
+  {
+    "id": "script-999",
+    "line": 999,
+    "scene": "S6",
+    "kind": "narration",
+    "text": "사진 한 장을 건넸다.",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-1000",
+    "line": 1000,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "네, 이걸로 걸게요.",
+    "speaker": "선생님",
+    "when": [
+      "book=unsure"
+    ]
+  },
+  {
+    "id": "script-1001",
+    "line": 1001,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "뒷면에 한 줄 더 쓰셨네요. 안 보이게 걸어 드릴게요.",
+    "speaker": "선생님",
+    "when": [
+      "book=unsure",
+      "back=memory|back=custom"
+    ]
+  },
+  {
+    "id": "script-1005",
+    "line": 1005,
+    "scene": "S6",
+    "kind": "narration",
+    "text": "선생님이 고무줄을 빼고 그림을 펼쳤다.",
+    "when": []
+  },
+  {
+    "id": "script-1006",
+    "line": 1006,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "아, {{아이}} 그림. 이거 만들 때 제가 옆에 있었는데요.",
+    "speaker": "선생님",
+    "when": []
+  },
+  {
+    "id": "script-1007",
+    "line": 1007,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "다른 친구들은 다 손에 붙였거든요. 근데 {{아이}}는 손에 붙이자고 해도 자꾸 얼굴에 붙이더라고요.",
+    "speaker": "선생님",
+    "when": []
+  },
+  {
+    "id": "script-1008",
+    "line": 1008,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "풀이 모자라서 위에만 붙었어요. 오후 전시 전에 위쪽만 테이프로 붙여 놓을게요.",
+    "speaker": "선생님",
+    "when": []
+  },
+  {
+    "id": "script-1009",
+    "line": 1009,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "네, 감사합니다.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-1011",
+    "line": 1011,
+    "scene": "S6",
+    "kind": "inner",
+    "text": "어젯밤 손톱 끝에 보였던 선이 떠올랐다.",
+    "when": [
+      "flap=peek"
+    ]
+  },
+  {
+    "id": "script-1015",
+    "line": 1015,
+    "scene": "S6",
+    "kind": "narration",
+    "text": "{{아이}}가 교실로 들어갔다. 문 앞에서 한 번 손을 흔들고.",
+    "when": []
+  },
+  {
+    "id": "script-1016",
+    "line": 1016,
+    "scene": "S6",
+    "kind": "dialogue",
+    "text": "이따 세 시 사십 분이에요. 꼭 보러 오세요.",
+    "speaker": "선생님",
+    "when": []
+  },
+  {
+    "id": "script-1028",
+    "line": 1028,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "하원 시간보다 조금 일찍 왔다. 복도 벽이 꽉 차 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-1029",
+    "line": 1029,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "그림 스무 장. 다들 손에 뭔가 들고 있었다. 숟가락, 우산, 운전대, 휴대전화. 휴대전화가 유난히 많았다.",
+    "when": []
+  },
+  {
+    "id": "script-1030",
+    "line": 1030,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "사진은 대부분 아이 혼자 나온 것이었다. 몇 장은 화면 끝에 어른의 팔이나 어깨가 반쯤 걸려 있었다.",
+    "when": []
+  },
+  {
+    "id": "hall-explore",
+    "line": 1032,
+    "scene": "S7",
+    "kind": "explore",
+    "text": "복도 둘러보기",
+    "when": []
+  },
+  {
+    "id": "script-1038",
+    "line": 1038,
+    "scene": "S7",
+    "kind": "action",
+    "text": "(선택) 「지호」 그림을 누른다",
+    "when": []
+  },
+  {
+    "id": "script-1040",
+    "line": 1040,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "소파에 누운 사람 그림. 손에 든 휴대전화가 머리보다 컸다. 그림 밑에 「지호」라고 적혀 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-1041",
+    "line": 1041,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "저게 저예요.",
+    "speaker": "지호 아빠",
+    "when": []
+  },
+  {
+    "id": "script-1042",
+    "line": 1042,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "옆에 서 있던 남자가 멋쩍게 웃었다.",
+    "when": []
+  },
+  {
+    "id": "script-1043",
+    "line": 1043,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "소파랑 휴대폰. 억울한데 반박을 못 하겠네요.",
+    "speaker": "지호 아빠",
+    "when": []
+  },
+  {
+    "id": "script-1044",
+    "line": 1044,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "남자가 우리 그림 쪽을 봤다.",
+    "when": []
+  },
+  {
+    "id": "script-1045",
+    "line": 1045,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "그 집은 카메라네요. 그래도 그쪽은 뭘 찍기라도 하잖아요. 저는 그냥 누워 있잖아요.",
+    "speaker": "지호 아빠",
+    "when": []
+  },
+  {
+    "id": "script-1046",
+    "line": 1046,
+    "scene": "S7",
+    "kind": "choice",
+    "text": "대답",
+    "when": [],
+    "options": [
+      {
+        "line": 1047,
+        "text": "\"저는 오늘 아침에 찍혔어요.\"",
+        "flags": {
+          "neighborReply": "morning"
+        }
+      },
+      {
+        "line": 1055,
+        "text": "\"저희 집도 사진엔 애밖에 없어요.\"",
+        "flags": {
+          "neighborReply": "same"
+        }
+      },
+      {
+        "line": 1059,
+        "text": "\"저희는 그래도 같이 나온 게 몇 장 있어요.\"",
+        "flags": {
+          "neighborReply": "some"
+        }
+      },
+      {
+        "line": 1063,
+        "text": "웃고 만다",
+        "flags": {
+          "neighborReply": "laugh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-1049",
+    "line": 1049,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "저는 오늘 아침에 찍혔어요.",
+    "speaker": "나",
+    "when": [
+      "neighborReply=morning"
+    ]
+  },
+  {
+    "id": "script-1050",
+    "line": 1050,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "오, 어디서요?",
+    "speaker": "지호 아빠",
+    "when": [
+      "neighborReply=morning"
+    ]
+  },
+  {
+    "id": "script-1051",
+    "line": 1051,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "상가 사진관이요. 이번 달까지만 한대요.",
+    "speaker": "나",
+    "when": [
+      "neighborReply=morning"
+    ]
+  },
+  {
+    "id": "script-1052",
+    "line": 1052,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "아, 거기요? 저 거기서 여권 사진 찍었는데. 사장님 좀 무섭던데.",
+    "speaker": "지호 아빠",
+    "when": [
+      "neighborReply=morning"
+    ]
+  },
+  {
+    "id": "script-1053",
+    "line": 1053,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "웃으면 안 무서워요.",
+    "speaker": "나",
+    "when": [
+      "neighborReply=morning"
+    ]
+  },
+  {
+    "id": "script-1054",
+    "line": 1054,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "하긴, 제 폰엔 제 사진이 한 장도 없어요. 애가 찍은 천장 사진은 많은데.",
+    "speaker": "지호 아빠",
+    "when": [
+      "neighborReply=morning"
+    ]
+  },
+  {
+    "id": "script-1057",
+    "line": 1057,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "저희 집도 사진엔 애밖에 없어요.",
+    "speaker": "나",
+    "when": [
+      "neighborReply=same"
+    ]
+  },
+  {
+    "id": "script-1058",
+    "line": 1058,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "우리 집도요. 제 폰엔 제가 한 장도 없어요. 애가 찍은 천장 사진은 많은데.",
+    "speaker": "지호 아빠",
+    "when": [
+      "neighborReply=same"
+    ]
+  },
+  {
+    "id": "script-1061",
+    "line": 1061,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "저희는 그래도 같이 나온 게 몇 장 있어요.",
+    "speaker": "나",
+    "when": [
+      "neighborReply=some"
+    ]
+  },
+  {
+    "id": "script-1062",
+    "line": 1062,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "부럽네요. 우리 집은 애가 찍은 천장 사진만 많은데.",
+    "speaker": "지호 아빠",
+    "when": [
+      "neighborReply=some"
+    ]
+  },
+  {
+    "id": "script-1064",
+    "line": 1064,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "웃으시는 거 보니까 그 집도 비슷하구나. 우리 집은 애가 찍은 천장 사진만 많아요.",
+    "speaker": "지호 아빠",
+    "when": [
+      "neighborReply=laugh"
+    ]
+  },
+  {
+    "id": "exhibition",
+    "line": 1067,
+    "scene": "S7",
+    "kind": "action",
+    "text": "우리 그림 앞에 선다",
+    "when": []
+  },
+  {
+    "id": "script-1068",
+    "line": 1068,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "{{아이}}의 그림. 까만 색종이 카메라. 노란 선.",
+    "when": []
+  },
+  {
+    "id": "script-1070",
+    "line": 1070,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "벽에 걸어 놓고 봐도 웃겼다. 카메라가 머리보다 컸다.",
+    "when": [
+      "react=laugh"
+    ]
+  },
+  {
+    "id": "script-1073",
+    "line": 1073,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "수요일 밤에는 이 카메라가 조금 찔렸다. 복도에 걸린 휴대전화들을 보고 나니 조금 덜했다.",
+    "when": [
+      "react=sting"
+    ]
+  },
+  {
+    "id": "script-1076",
+    "line": 1076,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "수요일 밤에 찍어 둔 이 그림 사진이 아직 휴대전화에 있었다.",
+    "when": [
+      "react=photo"
+    ]
+  },
+  {
+    "id": "script-1078",
+    "line": 1078,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "색종이 위쪽에 투명 테이프가 한 줄 붙어 있었다. 아래 끝은 그대로였다.",
+    "when": []
+  },
+  {
+    "id": "script-1079",
+    "line": 1079,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "그 옆에,",
+    "when": []
+  },
+  {
+    "id": "script-1081",
+    "line": 1081,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "오늘 아침 사진이 걸려 있었다. 흔들린 두 사람. 둘 다 입을 크게 벌리고 있었다.",
+    "when": [
+      "hang=shaky"
+    ]
+  },
+  {
+    "id": "script-1082",
+    "line": 1082,
+    "scene": "S7",
+    "kind": "inner",
+    "text": "이 복도에서 어른 얼굴이 제대로 나온 사진은 이거 하나다.",
+    "when": [
+      "hang=shaky"
+    ]
+  },
+  {
+    "id": "script-1085",
+    "line": 1085,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "그날 사진이 걸려 있었다. 뒷면에 적은 글은 보이지 않았다. 나만 알았다.",
+    "when": [
+      "hang=real"
+    ]
+  },
+  {
+    "id": "script-1091",
+    "line": 1091,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "{{아이}}가 이쪽으로 달려왔다. 그리고 내 손을 잡아 그림 앞으로 끌었다.",
+    "when": []
+  },
+  {
+    "id": "script-1092",
+    "line": 1092,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "{{호칭}}! 이거 봤어?",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1093",
+    "line": 1093,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "봤지. {{호칭}} 얼굴이 카메라더라.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-1094",
+    "line": 1094,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "아니야.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1095",
+    "line": 1095,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "{{아이}}가 고개를 세차게 저었다. 그리고 까만 색종이 아래 끝을 손가락으로 가리켰다.",
+    "when": []
+  },
+  {
+    "id": "script-1096",
+    "line": 1096,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "들어 봐.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "lift",
+    "line": 1098,
+    "scene": "S7",
+    "kind": "action",
+    "text": "색종이 아래 끝을 들어 올린다",
+    "when": []
+  },
+  {
+    "id": "script-1102",
+    "line": 1102,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "그 밑에 크레파스로 그린 얼굴이 있었다. 동그란 얼굴. 위로 크게 휜 입. 접힌 눈.",
+    "when": []
+  },
+  {
+    "id": "script-1103",
+    "line": 1103,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "웃는 얼굴이었다. 그림 속 다른 사람들처럼.",
+    "when": []
+  },
+  {
+    "id": "script-1105",
+    "line": 1105,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "어젯밤 손톱 끝으로 봤던 그 선이었다. 이번엔 끝까지 봤다.",
+    "when": [
+      "flap=peek"
+    ]
+  },
+  {
+    "id": "script-1107",
+    "line": 1107,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "이게 {{호칭}}.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1108",
+    "line": 1108,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "그럼 카메라는 왜 붙였어?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-1110",
+    "line": 1110,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "{{호칭}}는 카메라 뒤에 있잖아.",
+    "speaker": "아이",
+    "when": [
+      "answer=shot"
+    ]
+  },
+  {
+    "id": "script-1113",
+    "line": 1113,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "여기 있잖아. 카메라 뒤에.",
+    "speaker": "아이",
+    "when": [
+      "answer=here"
+    ]
+  },
+  {
+    "id": "script-1114",
+    "line": 1114,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "어젯밤 내가 한 말이었다.",
+    "when": [
+      "answer=here"
+    ]
+  },
+  {
+    "id": "script-1117",
+    "line": 1117,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "카메라 뒤에서 맨날 웃잖아.",
+    "speaker": "아이",
+    "when": [
+      "answer=laugh"
+    ]
+  },
+  {
+    "id": "quiet-paper",
+    "line": 1120,
+    "scene": "S7",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "drop-paper",
+    "line": 1121,
+    "scene": "S7",
+    "kind": "action",
+    "text": "색종이를 놓는다",
+    "when": []
+  },
+  {
+    "id": "script-1122",
+    "line": 1122,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "종이가 다시 얼굴 위로 내려앉았다.",
+    "when": []
+  },
+  {
+    "id": "script-1124",
+    "line": 1124,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "손이 저절로 주머니로 갔다. 그림 옆에 선 {{아이}}를 찍으려고, 늘 하던 대로 휴대전화를 들었다.",
+    "when": []
+  },
+  {
+    "id": "script-1126",
+    "line": 1126,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "아니. 이번엔 내가.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1127",
+    "line": 1127,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "작은 두 손이 휴대전화 쪽으로 뻗어 왔다.",
+    "when": []
+  },
+  {
+    "id": "hand-phone",
+    "line": 1129,
+    "scene": "S7",
+    "kind": "action",
+    "text": "휴대전화를 {{아이}}에게 건넨다",
+    "when": []
+  },
+  {
+    "id": "script-1135",
+    "line": 1135,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "(한 음 올라갔다가 한 음 내려오는) 여–기.",
+    "speaker": "아이",
+    "when": [
+      "call=name"
+    ]
+  },
+  {
+    "id": "script-1139",
+    "line": 1139,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "뽀옹.",
+    "speaker": "아이",
+    "when": [
+      "call=sound"
+    ]
+  },
+  {
+    "id": "script-1143",
+    "line": 1143,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "딸랑딸랑.",
+    "speaker": "아이",
+    "when": [
+      "call=toy"
+    ]
+  },
+  {
+    "id": "quiet-call",
+    "line": 1146,
+    "scene": "S7",
+    "kind": "cut",
+    "text": "",
+    "when": [
+      "call=wait"
+    ]
+  },
+  {
+    "id": "child-shutter",
+    "line": 1150,
+    "scene": "S7",
+    "kind": "action",
+    "text": "셔터를 누른다",
+    "when": []
+  },
+  {
+    "id": "back-to-adult",
+    "line": 1154,
+    "scene": "S7",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-1157",
+    "line": 1157,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "어디서 들은 소리인지, 나는 알았다.",
+    "when": [
+      "callSource=memory&call!=wait"
+    ]
+  },
+  {
+    "id": "script-1160",
+    "line": 1160,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "휴대전화를 든 작은 손이 내가 웃을 때까지 기다렸다. 오래 기다릴 필요는 없었다.",
+    "when": [
+      "call=wait|callSource=imagined"
+    ]
+  },
+  {
+    "id": "script-1164",
+    "line": 1164,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "이 사진 좋다.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1165",
+    "line": 1165,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "흔들렸는데?",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-1166",
+    "line": 1166,
+    "scene": "S7",
+    "kind": "dialogue",
+    "text": "웃고 있잖아.",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1168",
+    "line": 1168,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "화면 속 내가 웃고 있었다. 반쯤 잘리고, 흔들리고, 손가락 그림자까지 걸린 채로.",
+    "when": []
+  },
+  {
+    "id": "script-1171",
+    "line": 1171,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "집에 가는 내내 {{아이}}는 휴대전화를 돌려주지 않았다.",
+    "when": []
+  },
+  {
+    "id": "script-1172",
+    "line": 1172,
+    "scene": "S7",
+    "kind": "narration",
+    "text": "한 손으로는 내 손을, 한 손으로는 휴대전화를 꼭 쥐고 걸었다.",
+    "when": []
+  },
+  {
+    "id": "script-1183",
+    "line": 1183,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "{{아이}}는 휴대전화를 쥔 채 소파에서 잠들었다. 손가락을 하나씩 펴서 휴대전화를 빼냈다.",
+    "when": []
+  },
+  {
+    "id": "script-1184",
+    "line": 1184,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "화면에 아까 그 사진이 그대로 떠 있었다.",
+    "when": []
+  },
+  {
+    "id": "script-1186",
+    "line": 1186,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "흔들리고, 기울고, 반쯤 잘린 얼굴.",
+    "when": []
+  },
+  {
+    "id": "script-1187",
+    "line": 1187,
+    "scene": "S8",
+    "kind": "inner",
+    "text": "나만 아는 얼굴인 줄 알았네.",
+    "when": []
+  },
+  {
+    "id": "script-1188",
+    "line": 1188,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "아침에 사장님 휴대전화로 본 메시지였다.",
+    "when": []
+  },
+  {
+    "id": "script-1192",
+    "line": 1192,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "복도에서 지호 아빠가 한 말도 떠올랐다. 애가 찍은 천장 사진은 많다던.",
+    "when": [
+      "neighbor=seen"
+    ]
+  },
+  {
+    "id": "script-1194",
+    "line": 1194,
+    "scene": "S8",
+    "kind": "inner",
+    "text": "우리 집에도 있을까. {{아이}}가 찍은 사진.",
+    "when": []
+  },
+  {
+    "id": "script-1196",
+    "line": 1196,
+    "scene": "S8",
+    "kind": "choice",
+    "text": "사진첩을 거슬러 올라가 본다",
+    "when": [],
+    "options": [
+      {
+        "line": 1197,
+        "text": "찾아본다",
+        "flags": {
+          "childTook": "search"
+        }
+      },
+      {
+        "line": 1201,
+        "text": "지금은 그만둔다",
+        "flags": {
+          "childTook": "skip"
+        }
+      }
+    ]
+  },
+  {
+    "id": "child-took",
+    "line": 1199,
+    "scene": "S8",
+    "kind": "picker",
+    "text": "{{아이}}가 찍은 사진을 찾아봅니다. 없거나 못 찾아도 괜찮아요.",
+    "when": [
+      "childTook=search"
+    ]
+  },
+  {
+    "id": "script-1202",
+    "line": 1202,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "휴대전화를 내려놓았다.",
+    "when": [
+      "childTook=skip"
+    ]
+  },
+  {
+    "id": "skip-child-took",
+    "line": 1208,
+    "scene": "S8",
+    "kind": "slot-skip",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-1217",
+    "line": 1217,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "있었다. 내가 찍지 않은 사진 속의 나.",
+    "when": [
+      "ct=me"
+    ]
+  },
+  {
+    "id": "script-1219",
+    "line": 1219,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "{{childTook.date}}. 사진에 남은 날짜다.",
+    "when": [
+      "ct=me",
+      "hasChildDate=yes"
+    ]
+  },
+  {
+    "id": "script-1221",
+    "line": 1221,
+    "scene": "S8",
+    "kind": "inner",
+    "text": "이걸 찍을 때 {{아이}}는 나를 보고 있었다.",
+    "when": [
+      "ct=me"
+    ]
+  },
+  {
+    "id": "script-1224",
+    "line": 1224,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "내가 안 나온 사진이었다. 그래도 그날 이 휴대전화는 {{아이}} 손에 있었다.",
+    "when": [
+      "ct=notMe"
+    ]
+  },
+  {
+    "id": "script-1225",
+    "line": 1225,
+    "scene": "S8",
+    "kind": "inner",
+    "text": "이건 {{아이}} 눈높이에서 본 세상이다.",
+    "when": [
+      "ct=notMe"
+    ]
+  },
+  {
+    "id": "script-1229",
+    "line": 1229,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "휴대전화를 내려놓으려다 멈췄다.",
+    "when": []
+  },
+  {
+    "id": "script-1230",
+    "line": 1230,
+    "scene": "S8",
+    "kind": "narration",
+    "text": "렌즈 앞에 서 있던 건, 오늘은 나였다. 그 전에는 언제였더라.",
+    "when": []
+  },
+  {
+    "id": "script-1233",
+    "line": 1233,
+    "scene": "S8",
+    "kind": "inner",
+    "text": "나 어릴 때는.",
+    "when": [
+      "perspective=GEN"
+    ]
+  },
+  {
+    "id": "script-1235",
+    "line": 1235,
+    "scene": "S8",
+    "kind": "choice",
+    "text": "어릴 적 내 사진을 찾아본다",
+    "when": [
+      "perspective=GEN"
+    ],
+    "options": [
+      {
+        "line": 1236,
+        "text": "휴대전화에 있다. 찾아본다",
+        "flags": {
+          "childhood": "search"
+        }
+      },
+      {
+        "line": 1240,
+        "text": "휴대전화엔 없다",
+        "flags": {
+          "childhood": "elsewhere"
+        }
+      },
+      {
+        "line": 1241,
+        "text": "지금은 찾지 않는다",
+        "flags": {
+          "childhood": "skip"
+        }
+      }
+    ]
+  },
+  {
+    "id": "childhood",
+    "line": 1238,
+    "scene": "S8",
+    "kind": "picker",
+    "text": "어릴 적 사진을 한 장 골라 주세요.",
+    "when": [
+      "perspective=GEN",
+      "childhood=search"
+    ]
+  },
+  {
+    "id": "skip-childhood",
+    "line": 1247,
+    "scene": "S8",
+    "kind": "slot-skip",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-1277",
+    "line": 1277,
+    "scene": "S8-G",
+    "kind": "inner",
+    "text": "그날 카메라 뒤에서는, 어떤 얼굴이었을까.",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "childhood-reverse",
+    "line": 1278,
+    "scene": "S8-G",
+    "kind": "action",
+    "text": "화면을 옆으로 밀어 카메라 반대편으로 돈다",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "script-1282",
+    "line": 1282,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "이번엔 내가 렌즈 앞에 있었다.",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "script-1284",
+    "line": 1284,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "카메라 뒤에 {{shooter2}}가 있었다. 얼굴은 카메라에 가려서 보이지 않았다.",
+    "when": [
+      "childhood=bound",
+      "certainty=sure&shooter2=father·mother·family"
+    ]
+  },
+  {
+    "id": "script-1287",
+    "line": 1287,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "카메라 뒤에 누가 있었다. 아마 {{shooter2}}였을 것이다. 얼굴은 카메라에 가려서 보이지 않았다.",
+    "when": [
+      "childhood=bound",
+      "certainty=guess"
+    ]
+  },
+  {
+    "id": "script-1290",
+    "line": 1290,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "카메라 뒤에 사진사가 있었다. 문 사장님 같은 사람이었을 것이다. 얼굴은 카메라에 가려서 보이지 않았다.",
+    "when": [
+      "childhood=bound",
+      "shooter2=studio"
+    ]
+  },
+  {
+    "id": "script-1293",
+    "line": 1293,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "카메라 뒤에 누가 있었다. 얼굴은 카메라에 가려서 보이지 않았다.",
+    "when": [
+      "childhood=bound",
+      "shooter2=unknown·undisclosed"
+    ]
+  },
+  {
+    "id": "script-1296",
+    "line": 1296,
+    "scene": "S8-G",
+    "kind": "choice",
+    "text": "카메라 뒤의 얼굴을",
+    "when": [
+      "childhood=bound"
+    ],
+    "options": [
+      {
+        "line": 1297,
+        "text": "그려 본다",
+        "flags": {
+          "face2": "imagine"
+        }
+      },
+      {
+        "line": 1303,
+        "text": "그대로 둔다",
+        "flags": {
+          "face2": "leave"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lower-camera",
+    "line": 1298,
+    "scene": "S8-G",
+    "kind": "action",
+    "text": "카메라를 조금 내린다",
+    "when": [
+      "childhood=bound",
+      "face2=imagine"
+    ]
+  },
+  {
+    "id": "script-1301",
+    "line": 1301,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "정말 그랬는지는 모른다.",
+    "when": [
+      "childhood=bound",
+      "face2=imagine"
+    ]
+  },
+  {
+    "id": "script-1302",
+    "line": 1302,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "그래도 그 얼굴은, 목요일 밤 휴대전화 뒤에서 본 얼굴과 닮아 있었다.",
+    "when": [
+      "childhood=bound",
+      "face2=imagine"
+    ]
+  },
+  {
+    "id": "script-1304",
+    "line": 1304,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "카메라는 내려가지 않았다. 카메라 뒤의 얼굴은 끝까지 보이지 않았다.",
+    "when": [
+      "childhood=bound",
+      "face2=leave"
+    ]
+  },
+  {
+    "id": "script-1305",
+    "line": 1305,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "보이지 않아도, 거기 누가 있었다는 건 알 수 있었다. 렌즈 앞에 내가 있었으니까.",
+    "when": [
+      "childhood=bound",
+      "face2=leave"
+    ]
+  },
+  {
+    "id": "quiet-childhood",
+    "line": 1307,
+    "scene": "S8-G",
+    "kind": "cut",
+    "text": "",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "childhood-return",
+    "line": 1308,
+    "scene": "S8-G",
+    "kind": "action",
+    "text": "반대로 밀어 돌아온다",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "script-1311",
+    "line": 1311,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "오늘 뽑은 사진 옆에, 어릴 적 사진이 뜬 휴대전화를 나란히 놓았다.",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "script-1312",
+    "line": 1312,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "렌즈 앞의 아이 둘.",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "script-1314",
+    "line": 1314,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "하나는 내가 찍었고, 하나는 {{shooter2}}가 찍었다.",
+    "when": [
+      "childhood=bound",
+      "hw=byMe&certainty=sure&shooter2!=studio"
+    ]
+  },
+  {
+    "id": "script-1317",
+    "line": 1317,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "하나는 내가 찍었고, 하나는 아마 {{shooter2}}가 찍었다.",
+    "when": [
+      "childhood=bound",
+      "hw=byMe&certainty=guess"
+    ]
+  },
+  {
+    "id": "script-1320",
+    "line": 1320,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "하나는 내가 찍었고, 하나는 누군가 찍었다.",
+    "when": [
+      "childhood=bound",
+      "hw=byMe&shooter2=studio·unknown·undisclosed"
+    ]
+  },
+  {
+    "id": "script-1323",
+    "line": 1323,
+    "scene": "S8-G",
+    "kind": "narration",
+    "text": "둘 다, 사진 밖에 누가 서 있었다.",
+    "when": [
+      "childhood=bound",
+      "hw=together·byOther"
+    ]
+  },
+  {
+    "id": "pair",
+    "line": 1326,
+    "scene": "S8-G",
+    "kind": "cut",
+    "text": "",
+    "when": [
+      "childhood=bound"
+    ]
+  },
+  {
+    "id": "script-1332",
+    "line": 1332,
+    "scene": "S8-E",
+    "kind": "narration",
+    "text": "어릴 적 사진은 휴대전화에 없었다. 있다면 어딘가의 두꺼운 앨범 속일 것이다.",
+    "when": [
+      "childhood=elsewhere"
+    ]
+  },
+  {
+    "id": "script-1333",
+    "line": 1333,
+    "scene": "S8-E",
+    "kind": "inner",
+    "text": "그 사진들은 다 누가 찍었더라.",
+    "when": [
+      "childhood=elsewhere"
+    ]
+  },
+  {
+    "id": "script-1334",
+    "line": 1334,
+    "scene": "S8-E",
+    "kind": "narration",
+    "text": "대답보다, 그 앨범이 어디 꽂혀 있었는지가 먼저 떠올랐다.",
+    "when": [
+      "childhood=elsewhere"
+    ]
+  },
+  {
+    "id": "script-1337",
+    "line": 1337,
+    "scene": "S8-E",
+    "kind": "narration",
+    "text": "스탠드를 끄고, 잠든 {{아이}}를 안아 방으로 옮겼다.",
+    "when": [
+      "childhood=elsewhere"
+    ]
+  },
+  {
+    "id": "script-1344",
+    "line": 1344,
+    "scene": "S8-N",
+    "kind": "narration",
+    "text": "휴대전화 속 사진을 한 번 더 봤다. {{아이}}가 찍은 사진.",
+    "when": [
+      "childhood=skip·",
+      "ct=me|ct=notMe"
+    ]
+  },
+  {
+    "id": "script-1346",
+    "line": 1346,
+    "scene": "S8-N",
+    "kind": "narration",
+    "text": "휴대전화를 엎어 두었다.",
+    "when": [
+      "childhood=skip·"
+    ]
+  },
+  {
+    "id": "script-1347",
+    "line": 1347,
+    "scene": "S8-N",
+    "kind": "narration",
+    "text": "잠든 {{아이}}를 안아 방으로 옮겼다. 생각보다 무거웠다. 지난달보다도.",
+    "when": [
+      "childhood=skip·"
+    ]
+  },
+  {
+    "id": "script-1400",
+    "line": 1400,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "토요일이었다. 알람이 없는 아침.",
+    "when": []
+  },
+  {
+    "id": "kitchen",
+    "line": 1401,
+    "scene": "S9",
+    "kind": "cut",
+    "text": "",
+    "when": []
+  },
+  {
+    "id": "script-1402",
+    "line": 1402,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "{{아이}}는 잠옷 바람으로 식탁에 앉아 숟가락으로 달걀노른자를 터뜨리고 있었다. 노른자가 접시를 건너 식탁까지 흘렀다.",
+    "when": []
+  },
+  {
+    "id": "script-1403",
+    "line": 1403,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "{{아이}}가 그걸 손가락으로 찍어 먹었다. 그리고 웃었다.",
+    "when": []
+  },
+  {
+    "id": "script-1404",
+    "line": 1404,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "손이 먼저 움직였다.",
+    "when": []
+  },
+  {
+    "id": "last-phone",
+    "line": 1410,
+    "scene": "S9",
+    "kind": "choice",
+    "text": "",
+    "when": [],
+    "options": [
+      {
+        "line": 1411,
+        "text": "셔터를 누른다",
+        "flags": {
+          "final": "shot"
+        }
+      },
+      {
+        "line": 1420,
+        "text": "휴대전화를 내린다",
+        "flags": {
+          "final": "lowered"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-1413",
+    "line": 1413,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "한 장 남았다.",
+    "when": [
+      "final=shot"
+    ]
+  },
+  {
+    "id": "script-1414",
+    "line": 1414,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "보여 줘!",
+    "speaker": "아이",
+    "when": [
+      "final=shot"
+    ]
+  },
+  {
+    "id": "script-1415",
+    "line": 1415,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "{{아이}}가 의자에서 몸을 쭉 뻗었다.",
+    "when": [
+      "final=shot"
+    ]
+  },
+  {
+    "id": "lower-after-shot",
+    "line": 1416,
+    "scene": "S9",
+    "kind": "action",
+    "text": "휴대전화를 내려 화면을 보여 준다",
+    "when": [
+      "final=shot"
+    ]
+  },
+  {
+    "id": "script-1418",
+    "line": 1418,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "둘이서 작은 화면을 들여다봤다. 노른자 묻은 손가락이 화면에 지문을 남겼다.",
+    "when": [
+      "final=shot"
+    ]
+  },
+  {
+    "id": "script-1419",
+    "line": 1419,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "화면에서 눈을 들었더니, 바로 앞에 {{아이}}가 있었다.",
+    "when": [
+      "final=shot"
+    ]
+  },
+  {
+    "id": "lower-phone",
+    "line": 1421,
+    "scene": "S9",
+    "kind": "action",
+    "text": "휴대전화를 내린다",
+    "when": [
+      "final=lowered"
+    ]
+  },
+  {
+    "id": "quiet-kitchen",
+    "line": 1423,
+    "scene": "S9",
+    "kind": "cut",
+    "text": "",
+    "when": [
+      "final=lowered"
+    ]
+  },
+  {
+    "id": "script-1424",
+    "line": 1424,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "노른자, 엎어진 컵, 냉장고에 붙은 사진, 창으로 들어온 빛. 식탁 끝에 내 손.",
+    "when": [
+      "final=lowered"
+    ]
+  },
+  {
+    "id": "script-1425",
+    "line": 1425,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "그 한가운데 {{아이}}가 있었다.",
+    "when": [
+      "final=lowered"
+    ]
+  },
+  {
+    "id": "script-1427",
+    "line": 1427,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "{{호칭}}, 오늘 토요일이야?",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1428",
+    "line": 1428,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "응.",
+    "speaker": "나",
+    "when": []
+  },
+  {
+    "id": "script-1429",
+    "line": 1429,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "그럼 오늘 뭐 해?",
+    "speaker": "아이",
+    "when": []
+  },
+  {
+    "id": "script-1431",
+    "line": 1431,
+    "scene": "S9",
+    "kind": "choice",
+    "text": "오늘은",
+    "when": [],
+    "options": [
+      {
+        "line": 1432,
+        "text": "\"놀이터 가자.\"",
+        "flags": {
+          "today": "playground"
+        }
+      },
+      {
+        "line": 1436,
+        "text": "\"같이 사진 볼까.\"",
+        "flags": {
+          "today": "photos"
+        }
+      },
+      {
+        "line": 1441,
+        "text": "\"아무것도 안 해도 돼.\"",
+        "flags": {
+          "today": "nothing"
+        }
+      }
+    ]
+  },
+  {
+    "id": "script-1433",
+    "line": 1433,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "놀이터 가자.",
+    "speaker": "나",
+    "when": [
+      "today=playground"
+    ]
+  },
+  {
+    "id": "script-1434",
+    "line": 1434,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "미끄럼틀!",
+    "speaker": "아이",
+    "when": [
+      "today=playground"
+    ]
+  },
+  {
+    "id": "script-1435",
+    "line": 1435,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "{{아이}}가 의자에서 뛰어내렸다. 아직 잠옷이었다.",
+    "when": [
+      "today=playground"
+    ]
+  },
+  {
+    "id": "script-1437",
+    "line": 1437,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "같이 사진 볼까.",
+    "speaker": "나",
+    "when": [
+      "today=photos"
+    ]
+  },
+  {
+    "id": "script-1438",
+    "line": 1438,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "내가 찍은 것도?",
+    "speaker": "아이",
+    "when": [
+      "today=photos"
+    ]
+  },
+  {
+    "id": "script-1439",
+    "line": 1439,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "응. 네가 찍은 것도.",
+    "speaker": "나",
+    "when": [
+      "today=photos"
+    ]
+  },
+  {
+    "id": "script-1440",
+    "line": 1440,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "{{아이}}가 노른자 묻은 손가락을 바지에 닦고 의자를 끌어 붙였다.",
+    "when": [
+      "today=photos"
+    ]
+  },
+  {
+    "id": "script-1442",
+    "line": 1442,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "아무것도 안 해도 돼.",
+    "speaker": "나",
+    "when": [
+      "today=nothing"
+    ]
+  },
+  {
+    "id": "script-1443",
+    "line": 1443,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "아무것도?",
+    "speaker": "아이",
+    "when": [
+      "today=nothing"
+    ]
+  },
+  {
+    "id": "script-1444",
+    "line": 1444,
+    "scene": "S9",
+    "kind": "narration",
+    "text": "{{아이}}가 잠깐 생각하더니 노른자를 마저 찍어 먹었다.",
+    "when": [
+      "today=nothing"
+    ]
+  },
+  {
+    "id": "script-1445",
+    "line": 1445,
+    "scene": "S9",
+    "kind": "dialogue",
+    "text": "좋아.",
+    "speaker": "아이",
+    "when": [
+      "today=nothing"
+    ]
+  }
+]

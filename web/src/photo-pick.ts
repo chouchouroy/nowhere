@@ -18,7 +18,7 @@ export type InspectedPick = {
 
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,image/*";
 
-export function pickPhotoFromSystem(options: { capture?: boolean } = {}): Promise<PickResult> {
+export function pickPhotoFromSystem(options: { capture?: boolean; signal?: AbortSignal } = {}): Promise<PickResult> {
   return new Promise(resolve => {
     const input = document.createElement("input");
     input.type = "file";
@@ -34,10 +34,14 @@ export function pickPhotoFromSystem(options: { capture?: boolean } = {}): Promis
     const finish = (result: PickResult) => {
       if (settled) return;
       settled = true;
+      options.signal?.removeEventListener("abort", onAbort);
       window.removeEventListener("focus", onFocus);
       input.remove();
       resolve(result);
     };
+    const onAbort = () => finish({ kind: "unselected", distinguishable: false });
+    if (options.signal?.aborted) { onAbort(); return; }
+    options.signal?.addEventListener("abort", onAbort, { once: true });
 
     const onFocus = () => {
       window.setTimeout(() => {
