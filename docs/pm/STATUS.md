@@ -41,6 +41,9 @@
 2026-12-12 KST. 개발 013-SF-I-FIX SHA 21b7446f55d03de95eb4e978c05189150ce21ac3, 현재 main 4ae5466bf91967d139284a644a9480a2c901984c(이후 PM 3파일). REPORT-013SF-I-FIX, HANDOVER-SOL, results.json 및 photo-slots/story-first/life, vault/story-first-save/harness/privacy/App, scene/contracts의 관련 코드 정적 대조. waiting 복구, revision CAS, epoch/저널 검사, 사진 재사용 소유 분리, 확인 및 종착 조건, unknown 분리 개선 확인. 보고된 node130/130, tsc/Vite, Chrome24/24+27/27, 외부 요청/POST 0, 일반 개발 샘플 완결/재접속, 013bf 단위 및 로컬 재접속. PM 독립 실행/화면 픽셀/실기기/HEIC/음향/일반 전체 회귀 미검증. quota 주입, 선택 사진 검증은 동일 JPEG 해시 반복, 실제 사진 다중 ID 구분 검증 아님. 기반 기능 별도 수정 라운드 종료, 보호된 본편 개발 경로 착수 조건부 승인. 제품 출시·개인정보 보호 전체 인증 아님.
 [현재 실행 지시](NEXT_TASK.md). 잔여 권위 프로필/epoch·CAS/슬롯 정본·사진 원자 검증 및 URL 생명주기는 본편 통합에서 최소 보완. 안전성 통과 시 보호 Preview만. 중간 엔딩 NO WHERE, W 이동은 최종 장편에만. 장편 기획은 실제 대표작 평가 후.
 
+## 한국 시대 배경 개인화 (2026-12-12)
+사용자 결정: 본인·부모·자녀의 출생 연도 및 실제 장면 시점에 맞는 일반적인 한국 시대 배경/소품/생활문화. [결정](../DECISIONS.md)·[저작 기준](../STORY_AUTHORING.md). 013-SF-F는 확인된 정보로 가능한 대표작 시대 정합성과 후속 자산 선택 계약, 부모 정보 추가·시대 자산 라이브러리는 장편 마스터 플랜. 실제 연도 및 가족 생활상 추정 금지. 현재 실행 범위 유지.
+
 ## 장편 연결형 전체 여정 (2026-12-12, 후속 예약)
 사용자 제품 방향 확정: 충분한 에피소드와 장편소설 같은 전체 흐름, 입력에 맞는 사전 저작 경로, 작품 간 복선 및 감정 회수. 중간 NO WHERE, 최종작만 NOW HERE 및 '지금 여기, 당신의 이야기'. 013sf는 중간 작품 후보, 동결 원고 보존, 후속 Sol에서 중간 엔딩 적용. 구체 편수/순서/최종 소재는 미확정. [결정](../DECISIONS.md)·[서사](../NARRATIVE_DESIGN.md)·[후속 후보](STORY_CONCEPTS.md). I-FIX 현재 범위 유지, 대표작 구현 및 평가 후 장편 마스터 플랜 별도 승인.
 
