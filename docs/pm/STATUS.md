@@ -41,6 +41,9 @@
 2026-12-12 KST. 개발 013-SF-I-FIX SHA 21b7446f55d03de95eb4e978c05189150ce21ac3, 현재 main 4ae5466bf91967d139284a644a9480a2c901984c(이후 PM 3파일). REPORT-013SF-I-FIX, HANDOVER-SOL, results.json 및 photo-slots/story-first/life, vault/story-first-save/harness/privacy/App, scene/contracts의 관련 코드 정적 대조. waiting 복구, revision CAS, epoch/저널 검사, 사진 재사용 소유 분리, 확인 및 종착 조건, unknown 분리 개선 확인. 보고된 node130/130, tsc/Vite, Chrome24/24+27/27, 외부 요청/POST 0, 일반 개발 샘플 완결/재접속, 013bf 단위 및 로컬 재접속. PM 독립 실행/화면 픽셀/실기기/HEIC/음향/일반 전체 회귀 미검증. quota 주입, 선택 사진 검증은 동일 JPEG 해시 반복, 실제 사진 다중 ID 구분 검증 아님. 기반 기능 별도 수정 라운드 종료, 보호된 본편 개발 경로 착수 조건부 승인. 제품 출시·개인정보 보호 전체 인증 아님.
 [현재 실행 지시](NEXT_TASK.md). 잔여 권위 프로필/epoch·CAS/슬롯 정본·사진 원자 검증 및 URL 생명주기는 본편 통합에서 최소 보완. 안전성 통과 시 보호 Preview만. 중간 엔딩 NO WHERE, W 이동은 최종 장편에만. 장편 기획은 실제 대표작 평가 후.
 
+## 장편 시간·시공간 미스터리 (2026-12-12, 후속 예약)
+사용자 초기 기획 강조: 시간과 시공간, 치밀한 인과/공정한 반전/관점 전환과 감정적 해답을 장편 전체의 핵심으로 확정. 구체 세계 규칙·사건·반전 미확정. [결정](../DECISIONS.md)·[서사 설계](../NARRATIVE_DESIGN.md)·[후속 후보](STORY_CONCEPTS.md). 현 013-SF-F 범위 유지, 장편 전체 설계 별도 승인.
+
 ## 한국 시대 배경 개인화 (2026-12-12)
 사용자 결정: 본인·부모·자녀의 출생 연도 및 실제 장면 시점에 맞는 일반적인 한국 시대 배경/소품/생활문화. [결정](../DECISIONS.md)·[저작 기준](../STORY_AUTHORING.md). 013-SF-F는 확인된 정보로 가능한 대표작 시대 정합성과 후속 자산 선택 계약, 부모 정보 추가·시대 자산 라이브러리는 장편 마스터 플랜. 실제 연도 및 가족 생활상 추정 금지. 현재 실행 범위 유지.
 
